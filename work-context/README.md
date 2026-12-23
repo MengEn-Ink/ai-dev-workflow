@@ -23,6 +23,7 @@
 | DeliveryAI 技术架构 | [技术架构与实现细节](docs/architecture/deliveryai-architecture.md) · [项目介绍](docs/projects/deliveryai.md) | 六仓地图、控制面 / 执行面、Workflow、AgentSession / Turn、Daemon、模型网关、多租户、Artifact、评测与 E2E 接入 |
 | 智能客服资料 | [智能客服实践](docs/research/ai-customer-service-practice.md) · [RAG 链路拆解](docs/research/rag-knowledge-retrieval-dialogue.md) · [AI 工作流平台退潮](docs/research/ai-workflow-platform-shift.md) · [2026 智能客服格局](docs/research/customer-service-landscape-2026.md) | 四阶段演进、RAG → 生产级 Harness、电商与本地生活差异、记忆 / 评测 / 沙箱；RAG 对话入口、三索引、Rerank、角标溯源、缓存与降级 |
 | 技术背景与名词 | [背景技术讲解](docs/knowledge/tech-background.md) · [技术名词表](docs/knowledge/tech-glossary.md) | FaaS、沙箱、Turn、Harness、RAG、Lease、Outbox、Artifact 等概念与项目用法 |
+| 页面体系 | [页面体系与知识地图](docs/knowledge/knowledge-system.md) · [知识站总览](site/index.html) | 25 个功能页的分组、图示约定、阅读路径、生成流水线与维护清单 |
 
 ## 目录
 
@@ -75,4 +76,4 @@ python3 work-context/scripts/build_site.py   # 重建静态知识网站
 
 ## 规模
 
-公开知识网站 24 页、约 10.9 万中文字符；更新于 2026-12-24。
+公开知识网站 25 页、61 张图示、约 11 万中文字符；更新于 2026-12-24。

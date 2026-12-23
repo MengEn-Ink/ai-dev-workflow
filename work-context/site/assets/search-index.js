@@ -7,6 +7,139 @@ window.SEARCH_INDEX = [
     "level": "0"
   },
   {
+    "page": "knowledge-map",
+    "title": "页面体系与知识地图",
+    "heading": "页面体系与知识地图",
+    "href": "knowledge-map.html",
+    "level": "0"
+  },
+  {
+    "page": "knowledge-map",
+    "title": "页面体系与知识地图",
+    "heading": "1. 这套页面体系解决什么问题",
+    "href": "knowledge-map.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "knowledge-map",
+    "title": "页面体系与知识地图",
+    "heading": "2. 页面分组与职责",
+    "href": "knowledge-map.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "knowledge-map",
+    "title": "页面体系与知识地图",
+    "heading": "2.1 页面与图示索引",
+    "href": "knowledge-map.html#sec-3",
+    "level": "3"
+  },
+  {
+    "page": "knowledge-map",
+    "title": "页面体系与知识地图",
+    "heading": "3. 页面之间的关系",
+    "href": "knowledge-map.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "knowledge-map",
+    "title": "页面体系与知识地图",
+    "heading": "4. 每个页面的固定结构",
+    "href": "knowledge-map.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "knowledge-map",
+    "title": "页面体系与知识地图",
+    "heading": "5. 图示体系：六类图和三种读法",
+    "href": "knowledge-map.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "knowledge-map",
+    "title": "页面体系与知识地图",
+    "heading": "6. 阅读路径",
+    "href": "knowledge-map.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "knowledge-map",
+    "title": "页面体系与知识地图",
+    "heading": "7. 内容生产与发布流水线",
+    "href": "knowledge-map.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "knowledge-map",
+    "title": "页面体系与知识地图",
+    "heading": "8. 新增或修改页面的步骤",
+    "href": "knowledge-map.html#sec-9",
+    "level": "2"
+  },
+  {
+    "page": "knowledge-map",
+    "title": "页面体系与知识地图",
+    "heading": "9. 页面质量检查清单",
+    "href": "knowledge-map.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "knowledge-map",
+    "title": "页面体系与知识地图",
+    "heading": "10. 常见问题",
+    "href": "knowledge-map.html#sec-11",
+    "level": "2"
+  },
+  {
+    "page": "knowledge-map",
+    "title": "页面体系与知识地图",
+    "heading": "Q1. 为什么不能直接改 `work-context/site/*.html`？",
+    "href": "knowledge-map.html#sec-12",
+    "level": "3"
+  },
+  {
+    "page": "knowledge-map",
+    "title": "页面体系与知识地图",
+    "heading": "Q2. 为什么有些页面的 Mermaid 只显示源码？",
+    "href": "knowledge-map.html#sec-13",
+    "level": "3"
+  },
+  {
+    "page": "knowledge-map",
+    "title": "页面体系与知识地图",
+    "heading": "Q3. 为什么图示要用 HTML / CSS，不用图片？",
+    "href": "knowledge-map.html#sec-14",
+    "level": "3"
+  },
+  {
+    "page": "knowledge-map",
+    "title": "页面体系与知识地图",
+    "heading": "Q4. 新增页面后，搜索为什么没有出现？",
+    "href": "knowledge-map.html#sec-15",
+    "level": "3"
+  },
+  {
+    "page": "knowledge-map",
+    "title": "页面体系与知识地图",
+    "heading": "Q5. 页面内容和源文档冲突怎么办？",
+    "href": "knowledge-map.html#sec-16",
+    "level": "3"
+  },
+  {
+    "page": "knowledge-map",
+    "title": "页面体系与知识地图",
+    "heading": "11. 当前站点数据",
+    "href": "knowledge-map.html#sec-17",
+    "level": "2"
+  },
+  {
+    "page": "knowledge-map",
+    "title": "页面体系与知识地图",
+    "heading": "12. 相关入口",
+    "href": "knowledge-map.html#sec-18",
+    "level": "2"
+  },
+  {
     "page": "evaluation",
     "title": "评测全景：三套系统与优化链路",
     "heading": "评测全景：三套系统与优化链路",

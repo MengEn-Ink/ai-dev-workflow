@@ -56,6 +56,7 @@ DOC_TO_PAGE = {
     "docs/glossary.md": "glossary.html",
     "docs/knowledge/tech-glossary.md": "glossary.html",
     "docs/knowledge/tech-background.md": "tech-background.html",
+    "docs/knowledge/knowledge-system.md": "knowledge-map.html",
 }
 
 
@@ -756,6 +757,320 @@ def glossary_diagrams() -> str:
     return diagram("名词表的五个入口", "图 01", body, "按主题进入，不要按字母背；先理解概念在系统里的位置。", "索引")
 
 
+def eval_practices_diagrams() -> str:
+    objects = (
+        '<div class="compare-grid three">'
+        '<div class="compare-col accent-teal"><span class="col-kicker">对话</span><h3>单轮 / 多轮问答</h3><p>答案正确性、引用支撑、澄清质量；规则 + Rubric + UserAgent 预演。</p></div>'
+        '<div class="compare-col accent-amber"><span class="col-kicker">执行</span><h3>工具 / 执行型 Agent</h3><p>环境最终状态、测试、工具参数与调用链；不只看最后回复。</p></div>'
+        '<div class="compare-col accent-blue"><span class="col-kicker">系统</span><h3>工作流 / 线上服务</h3><p>节点证据、门禁结论、一次通过率；线上看业务指标、风险和成本。</p></div>'
+        "</div>"
+    )
+    evolution = (
+        '<div class="timeline">'
+        '<div class="timeline-item accent-teal"><span class="timeline-dot"></span><div><span class="col-kicker">阶段 1</span><h3>人工抽检与线上问题</h3><p>从真实失败和工单里发现问题，先建立业务语言和样本池。</p></div></div>'
+        '<div class="timeline-item accent-blue"><span class="timeline-dot"></span><div><span class="col-kicker">阶段 2</span><h3>固定 Case 集</h3><p>把可复现问题固化成任务、输入、成功标准和参考解。</p></div></div>'
+        '<div class="timeline-item accent-amber"><span class="timeline-dot"></span><div><span class="col-kicker">阶段 3</span><h3>自动评分器</h3><p>代码规则优先，模型裁判补主观，人工负责校准和争议仲裁。</p></div></div>'
+        '<div class="timeline-item accent-rose"><span class="timeline-dot"></span><div><span class="col-kicker">阶段 4</span><h3>版本冻结与配对比较</h3><p>固定模型、工具、环境与评测集，基线 / 候选看 delta 和翻转。</p></div></div>'
+        '<div class="timeline-item accent-green"><span class="timeline-dot"></span><div><span class="col-kicker">阶段 5</span><h3>门禁与线上回读</h3><p>先 shadow 再 blocking，最后用线上指标验证真实效果。</p></div></div>'
+        "</div>"
+    )
+    split = (
+        '<div class="topic-grid four">'
+        '<a class="topic-card accent-teal" href="evaluation.html"><span class="topic-index">01</span><h3>离线评测中心</h3><p>评测集、评估器、任务、报告；把批量打分做成平台能力。</p><span class="topic-meta">执行底座</span></a>'
+        '<a class="topic-card accent-amber" href="evaluation-optimization.html"><span class="topic-index">02</span><h3>节点评分器池</h3><p>单节点、单 Case、计划与评分分开，评分必须引用证据。</p><span class="topic-meta">节点质量</span></a>'
+        '<a class="topic-card accent-blue" href="evaluation-optimization.html"><span class="topic-index">03</span><h3>评测优化闭环</h3><p>问题池 → 基线 → 诊断 → 候选 → 复评 → 报告 → 采纳。</p><span class="topic-meta">改进闭环</span></a>'
+        '<a class="topic-card accent-rose" href="e2e.html"><span class="topic-index">04</span><h3>E2E 门禁</h3><p>真实 API / UI 链路、三态结论、发布判断与证据。</p><span class="topic-meta">系统准出</span></a>'
+        "</div>"
+    )
+    return (
+        diagram("评测对象决定评分方式", "图 01", objects, "同一套评分器不能覆盖对话、工具执行和系统级验收；先分清对象，再选证据和评分方式。", "对象")
+        + diagram("评测体系的共同演进路径", "图 02", evolution, "从人工抽检到固定 Case、自动评分、配对比较和门禁，最后一定要回到线上指标。", "演进")
+        + diagram("内部评测体系的分工", "图 03", split, "离线评测负责批量打分，节点评分器负责单节点证据，优化闭环负责改进，E2E 负责发布准入。", "分工")
+    )
+
+
+def eval_public_2026_diagrams() -> str:
+    edd = (
+        '<div class="flow-wrap">'
+        '<div class="flow-row">'
+        + node("1", "行为 Spec", "本次该做 / 不该做 / 保持不变", "teal")
+        + arrow("right")
+        + node("2", "先写 Eval", "输入、断言、参考解、阈值", "teal")
+        + arrow("right")
+        + node("3", "单行为改动", "一次只改一个行为", "amber")
+        + arrow("right")
+        + node("4", "多次运行", "pass@k / pass^k / 翻转", "blue")
+        + arrow("right")
+        + node("5", "隐藏集验收", "调优集与验收集分开", "rose")
+        + "</div>"
+        + '<div class="branch-note"><span>只拦重复且明确的回归</span><span>不因单次波动直接阻断</span><span>把成本和延迟一起看</span></div>'
+        + "</div>"
+    )
+    judge = (
+        '<div class="compare-grid three">'
+        '<div class="compare-col accent-rose"><span class="col-kicker">偏差来源</span><h3>Judge 也会偏</h3><p>位置、长度、格式、自我偏好和评测意识都会让分数失真。</p></div>'
+        '<div class="compare-col accent-amber"><span class="col-kicker">校准手段</span><h3>把 Judge 当被测对象</h3><p>交换顺序、长度控制、多家族投票、人工对齐集和版本回归。</p></div>'
+        '<div class="compare-col accent-teal"><span class="col-kicker">监控指标</span><h3>持续看稳定性</h3><p>决策翻转率、准确率 / 召回率、ECE、多 Judge 一致率和长度相关。</p></div>'
+        "</div>"
+    )
+    evidence = (
+        '<div class="stack">'
+        '<div class="stack-layer accent-teal"><span class="layer-index">01</span><div><strong>Transcript / Trajectory</strong><p>消息、工具调用、参数、中间结果与失败恢复。</p></div></div>'
+        '<div class="stack-layer accent-blue"><span class="layer-index">02</span><div><strong>服务端审计日志</strong><p>真实执行记录、权限、外部调用和异常，不依赖模型自报。</p></div></div>'
+        '<div class="stack-layer accent-rose"><span class="layer-index">03</span><div><strong>环境最终快照</strong><p>测试结果、文件状态、数据库或外部系统的最终副作用。</p></div></div>'
+        '</div><div class="branch-note"><span>Completion</span><span>Safety × 乘性门控</span><span>Robustness</span></div>'
+    )
+    routes = (
+        '<div class="compare-grid three">'
+        '<div class="compare-col accent-teal"><span class="col-kicker">知识库路线</span><h3>检索 + 生成</h3><p>看 Context Precision / Recall、Faithfulness 和引用一致性。</p></div>'
+        '<div class="compare-col accent-amber"><span class="col-kicker">结构化 DB 路线</span><h3>查询 + 事实</h3><p>看查询准确率、结果正确性和关键字段是否对；传统上下文指标会失效。</p></div>'
+        '<div class="compare-col accent-blue"><span class="col-kicker">Agent 工具路线</span><h3>路由 + 工具</h3><p>看路由选择、工具参数、执行成功和结果使用是否正确。</p></div>'
+        "</div>"
+    )
+    return (
+        diagram("评测驱动开发（EDD）闭环", "图 01", edd, "先定义好，再写 eval，再改一个行为；用隐藏集和多次运行降低背题与随机性。", "EDD")
+        + diagram("Judge 偏差与校准", "图 02", judge, "Judge 不是标准答案；要像被测系统一样做对齐、偏差审计和版本回归。", "Judge")
+        + diagram("轨迹、审计日志与环境快照", "图 03", evidence, "结果、轨迹和最终环境分开看；安全与鲁棒性不能藏在平均分里。", "证据")
+        + diagram("RAG 与路由型 Agent 的分型评测", "图 04", routes, "知识库检索、结构化查询和 Agent 工具路线的失败模式不同，不能用一套指标量到底。", "路由")
+    )
+
+
+def architecture_qa_diagrams() -> str:
+    decisions = (
+        '<div class="flow-wrap"><div class="flow-row">'
+        + node("在线请求", "API Server", "鉴权 · 状态 · 查询 · 幂等", "teal")
+        + arrow("right")
+        + node("后台推进", "Orchestrator", "调度 · 事件 · 补偿", "blue")
+        + arrow("right")
+        + node("长任务", "Workflow + Session / Turn", "执行下沉 · 可恢复", "amber")
+        + arrow("right")
+        + node("质量闭环", "评测 / E2E", "改进效果与发布准入分开", "rose")
+        + "</div>"
+        + '<div class="branch-note"><span>请求不阻塞在模型调用</span><span>外部副作用先写意图</span><span>依赖方向单向</span><span>质量判断可审计</span></div>'
+        + "</div>"
+    )
+    risks = (
+        '<div class="compare-grid three">'
+        '<div class="compare-col accent-amber"><span class="col-kicker">外部依赖</span><h3>夹具与白名单</h3><p>外部系统、MCP、OAuth 和运行态节点不可用时，保留 BLOCKED，不伪造 PASS。</p></div>'
+        '<div class="compare-col accent-blue"><span class="col-kicker">一致性</span><h3>Outbox 与补偿</h3><p>状态和副作用分开，未知结果先对账；幂等键、租约和 CAS 防重复。</p></div>'
+        '<div class="compare-col accent-rose"><span class="col-kicker">可验证性</span><h3>证据与样本</h3><p>固定版本、Trace、Token / 耗时和独立 E2E 样本，把“看起来跑通”变成可审计结论。</p></div>'
+        "</div>"
+    )
+    return (
+        diagram("架构取舍的决策链", "图 01", decisions, "先按请求生命周期拆控制面与执行面，再把长任务交给 Workflow，把质量判断拆成评测和 E2E。", "取舍")
+        + diagram("架构风险与缓解", "图 02", risks, "最大的风险不是单个接口，而是跨系统链路的可验证性；用边界、补偿和证据分别收敛。", "风险")
+    )
+
+
+def architecture_project_diagrams() -> str:
+    ends = (
+        '<div class="compare-grid two">'
+        '<div class="compare-col accent-teal"><span class="col-kicker">管理端</span><h3>企业管理员</h3><p>开通服务，配置 SSO、用户与权限、模型、沙箱模板、企业集成和全局开关。</p></div>'
+        '<div class="compare-col accent-amber"><span class="col-kicker">用户端</span><h3>空间管理员 / 成员</h3><p>创建空间，配置流程、数字助理、Skill / MCP、环境与自动化；成员处理需求和人工交互。</p></div>'
+        "</div>"
+    )
+    modules = (
+        '<div class="topic-grid four">'
+        '<div class="topic-card accent-teal"><span class="topic-index">01</span><h3>需求与流程</h3><p>需求中心、流程模板、节点、自动化、人工交互和任务终态。</p></div>'
+        '<div class="topic-card accent-amber"><span class="topic-index">02</span><h3>数字助理与工具</h3><p>Agent 模板、Skill、MCP、模型、沙箱模板和运行环境。</p></div>'
+        '<div class="topic-card accent-blue"><span class="topic-index">03</span><h3>知识与评测</h3><p>产品知识库、产品上下文、评测中心、观测中心和报告。</p></div>'
+        '<div class="topic-card accent-rose"><span class="topic-index">04</span><h3>集成与治理</h3><p>代码仓库、需求系统、办公协同、应用托管、登录与权限。</p></div>'
+        "</div>"
+    )
+    return (
+        diagram("产品两端与三类角色", "图 01", ends, "管理端负责全局配置，用户端以空间为边界；管理员、空间管理员和成员看到的是不同层的能力。", "角色")
+        + diagram("产品模块地图", "图 02", modules, "需求、流程、数字助理、工具、知识、评测和集成围绕同一个空间组织，不是孤立功能清单。", "模块")
+    )
+
+
+def cs_rag_diagrams() -> str:
+    main = (
+        '<div class="flow-wrap">'
+        '<div class="flow-row">'
+        + node("入口", "请求", "query · 图片 · 过滤 · 模型", "teal")
+        + arrow("right")
+        + node("缓存", "Redis 命中？", "命中直接取 search_result / token_info", "blue")
+        + arrow("right")
+        + node("预处理", "改写与去重", "国际化 · 视频提权 · 词元拼接", "amber")
+        + arrow("right")
+        + node("检索", "并行搜索", "文本 + 图片 · DOC / WEB / VIDEO", "teal")
+        + "</div>"
+        + '<div class="flow-row">'
+        + node("整理", "内容处理", "图片 / 视频 / 表格 · token 截断", "amber")
+        + arrow("right")
+        + node("生成", "LLM", "Prompt 模板 · 流式 / 非流式", "blue")
+        + arrow("right")
+        + node("出口", "角标与溯源", "合并 · 重排 · 文档 / 段落 / 句子", "rose")
+        + "</div>"
+        + "</div>"
+    )
+    indexes = (
+        '<div class="stack">'
+        '<div class="stack-layer accent-teal"><span class="layer-index">01</span><div><strong>多场景召回</strong><p>DOC / WEB / VIDEO 三个索引，支持融合搜索或分别搜索；视频提权时只保留视频结果。</p></div></div>'
+        '<div class="stack-layer accent-amber"><span class="layer-index">02</span><div><strong>Rerank 精排</strong><p>召回分阈值过滤后批量打分；表格加权最高 25%，再叠加专业词加权。</p></div></div>'
+        '<div class="stack-layer accent-rose"><span class="layer-index">03</span><div><strong>过滤与截断</strong><p>阈值、排序、文档聚合、sentence_dedup、top_k，最后按文档内位置稳定排序。</p></div></div>'
+        "</div>"
+    )
+    citation = (
+        '<div class="flow-wrap"><div class="flow-row">'
+        + node("1", "模型输出", "临时编号可能不连续、乱序或被 chunk 切断", "teal")
+        + arrow("right")
+        + node("2", "跨 chunk 合并", "拼回完整角标 · 去重 · 升序", "blue")
+        + arrow("right")
+        + node("3", "重新编号", "按文档聚合 · 段落 / 句子映射", "amber")
+        + arrow("right")
+        + node("4", "溯源兜底", "越界取最后一条 · 无角标时按开关处理", "rose")
+        + "</div></div>"
+    )
+    fallback = (
+        '<div class="topic-grid four">'
+        '<div class="topic-card accent-teal"><span class="topic-index">01</span><h3>Embedding 异常</h3><p>记录错误码，返回空向量，主流程继续，不把一次向量失败变成整轮崩溃。</p></div>'
+        '<div class="topic-card accent-amber"><span class="topic-index">02</span><h3>Rerank 异常</h3><p>回退到召回分数继续过滤排序；精排为空时用原始查询重试。</p></div>'
+        '<div class="topic-card accent-blue"><span class="topic-index">03</span><h3>复杂分析异常</h3><p>问题拆解失败时兜底回原子检索，不让增强链路阻断主链路。</p></div>'
+        '<div class="topic-card accent-rose"><span class="topic-index">04</span><h3>段落或 LLM 异常</h3><p>段落缺失返回空列表；LLM 错误直接返回 error_code / error_msg。</p></div>'
+        "</div>"
+    )
+    return (
+        diagram("RAG 对话主链路", "图 01", main, "缓存先行、检索与内容处理分层、最后统一做 token 截断和角标溯源；流式与非流式共用后半段。", "主链路")
+        + diagram("三索引、精排与过滤", "图 02", indexes, "召回、精排、过滤是三件事；表格和专业词加权发生在精排阶段，阈值和 top_k 在最后收敛。", "检索")
+        + diagram("角标与跨 chunk 溯源", "图 03", citation, "模型编号不是最终编号；跨 chunk 合并、重排去重后再映射到文档、段落和句子。", "溯源")
+        + diagram("异常与降级策略", "图 04", fallback, "增强链路失败时优先回退到可用主链路；错误保留错误码，不静默吞掉。", "降级")
+    )
+
+
+def cs_landscape_diagrams() -> str:
+    players = (
+        '<div class="topic-grid four">'
+        '<div class="topic-card accent-teal"><span class="topic-index">01</span><h3>云厂商底座派</h3><p>模型、算力、云生态和行业交付一体，适合已有云与业务数据的企业。</p></div>'
+        '<div class="topic-card accent-amber"><span class="topic-index">02</span><h3>专业客服平台派</h3><p>在线客服、呼叫中心、工单、质检和多渠道整合，产品成熟度高。</p></div>'
+        '<div class="topic-card accent-blue"><span class="topic-index">03</span><h3>垂直行业与 AI 原生</h3><p>电商、金融、政务等场景纵深强，但通用全渠道能力要单独评估。</p></div>'
+        '<div class="topic-card accent-rose"><span class="topic-index">04</span><h3>国际 CX 平台</h3><p>工单、SLA、自动化和开放 API 成熟，国内生态与本地化需评估。</p></div>'
+        "</div>"
+    )
+    selection = (
+        '<div class="topic-grid four">'
+        '<div class="topic-card accent-teal"><span class="topic-index">01</span><h3>独立解决率</h3><p>会话内真正闭环、未转人工、短期内未重复咨询；不是答对率或 ASR 准确率。</p></div>'
+        '<div class="topic-card accent-amber"><span class="topic-index">02</span><h3>业务动作闭环</h3><p>能否查单、查物流、改地址、建工单；写操作是否有权限、幂等和回滚。</p></div>'
+        '<div class="topic-card accent-blue"><span class="topic-index">03</span><h3>证据与边界</h3><p>回答是否有原文引用和版本；知识不足时是否承认不知道并转人工。</p></div>'
+        '<div class="topic-card accent-rose"><span class="topic-index">04</span><h3>迁移与资产归属</h3><p>知识、会话、Prompt、评测集和流程配置能否导出，停服后多久能搬走。</p></div>'
+        "</div>"
+    )
+    rollout = (
+        '<div class="timeline">'
+        '<div class="timeline-item accent-teal"><span class="timeline-dot"></span><div><span class="col-kicker">第 1–2 周</span><h3>历史会话与场景优先级</h3><p>拉历史会话分类：答案是否固定、是否查系统、是否需人工判断、是否涉敏；确定首批 1–2 个场景。</p></div></div>'
+        '<div class="timeline-item accent-blue"><span class="timeline-dot"></span><div><span class="col-kicker">第 3–5 周</span><h3>知识库与 RAG</h3><p>清洗、切分、版本、引用、权限；建立 100–300 条评测集。</p></div></div>'
+        '<div class="timeline-item accent-amber"><span class="timeline-dot"></span><div><span class="col-kicker">第 6–8 周</span><h3>只读工具与可回滚写操作</h3><p>先查单、查物流、查权益，再开放可回滚写操作；记录超时和降级。</p></div></div>'
+        '<div class="timeline-item accent-rose"><span class="timeline-dot"></span><div><span class="col-kicker">第 9–12 周</span><h3>灰度与周复盘</h3><p>先坐席辅助，再小流量自助；独立解决率、转人工率、投诉率和 P95 达标后放量。</p></div></div>'
+        "</div>"
+    )
+    return (
+        diagram("智能客服的四类玩家", "图 01", players, "选型先看阵营和生态，再看能力；没有一套产品同时适配所有行业和所有渠道。", "格局")
+        + diagram("选型四问", "图 02", selection, "演示看对答如流，上线看能否稳定办完事；独立解决、动作闭环、证据和迁移要一起看。", "选型")
+        + diagram("12 周落地节奏", "图 03", rollout, "先做高频场景和知识底座，再开放工具和灰度；评测集和验收信号从第一天就要有。", "落地")
+    )
+
+
+def cs_shift_diagrams() -> str:
+    shift = (
+        '<div class="compare-grid two">'
+        '<div class="compare-col accent-amber"><span class="col-kicker">画布式平台</span><h3>人先拆流程</h3><p>业务人员拖拽节点和连线，模型填单个节点；上手快，但流程僵化、资产绑定平台。</p></div>'
+        '<div class="compare-col accent-teal"><span class="col-kicker">Harness 范式</span><h3>Agent 在循环里决策</h3><p>Agent 规划、调工具、检查结果；确定性 Workflow / Skill 负责审批、权限、转人工和校验。</p></div>'
+        "</div>"
+    )
+    timeline = (
+        '<div class="timeline">'
+        '<div class="timeline-item accent-teal"><span class="timeline-dot"></span><div><span class="col-kicker">2024-02</span><h3>扣子国内版发布</h3><p>零代码 Agent 与工作流搭建平台，快速验证 Bot 和话术。</p></div></div>'
+        '<div class="timeline-item accent-amber"><span class="timeline-dot"></span><div><span class="col-kicker">2026-05 / 07</span><h3>专业版下线、渠道收紧</h3><p>用户降为个人免费版，低代码智能体不再支持发布到部分渠道。</p></div></div>'
+        '<div class="timeline-item accent-blue"><span class="timeline-dot"></span><div><span class="col-kicker">2026-08</span><h3>团队并入豆包体系</h3><p>AI 办公重心集中，独立平台的入口和资源被收拢。</p></div></div>'
+        '<div class="timeline-item accent-rose"><span class="timeline-dot"></span><div><span class="col-kicker">2026-10 / 11</span><h3>企业版分阶段下线</h3><p>停止新售新购，旧套餐继续按公告时间表收缩。</p></div></div>'
+        '<div class="timeline-item accent-green"><span class="timeline-dot"></span><div><span class="col-kicker">2026-12 / 2027</span><h3>品牌切换与最终下线</h3><p>二手信息称升级为轻量版；新版企业套餐最晚下线日期到 2027-12-31。</p></div></div>'
+        "</div>"
+    )
+    migration = (
+        '<div class="flow-wrap"><div class="flow-row">'
+        + node("1", "小场景验证", "先用画布验证问题和话术", "teal")
+        + arrow("right")
+        + node("2", "导出资产", "知识 · Prompt · 评测集 · 流程", "amber")
+        + arrow("right")
+        + node("3", "核心自托管", "RAG 知识中台 + 流程集成", "blue")
+        + arrow("right")
+        + node("4", "评测与灰度", "回归 · 线上指标 · 回滚", "rose")
+        + "</div></div>"
+    )
+    return (
+        diagram("从画布式平台到 Harness 范式", "图 01", shift, "退潮的是独立画布生意，不是 Workflow；确定性流程会变成 Agent 的 Skill 或工具。", "范式")
+        + diagram("平台收缩时间线", "图 02", timeline, "先分清企业版、个人版、渠道和品牌切换；标题里的“下线”往往省略了范围和阶段。", "时间线")
+        + diagram("选型与迁移原则", "图 03", migration, "验证可以用画布，长期资产要能导出、能自托管、能评测和回滚。", "迁移")
+    )
+
+
+def knowledge_system_diagrams() -> str:
+    groups = (
+        '<div class="stack">'
+        '<div class="stack-layer accent-teal"><span class="layer-index">01</span><div><strong>总览 · 2 页</strong><p>知识总览、页面体系；负责导航、阅读路径和维护说明。</p></div></div>'
+        '<div class="stack-layer accent-amber"><span class="layer-index">02</span><div><strong>Agent 评测 · 5 页</strong><p>全景、优化与报告、实现问答、项目经验、公开资料补编。</p></div></div>'
+        '<div class="stack-layer accent-blue"><span class="layer-index">03</span><div><strong>端到端测试 · 5 页</strong><p>全景、UI 协议、门禁与报告、实现问答、项目资料。</p></div></div>'
+        '<div class="stack-layer accent-rose"><span class="layer-index">04</span><div><strong>技术架构 · 5 页</strong><p>全景、执行链路、平台与数据、架构问答、项目介绍。</p></div></div>'
+        '<div class="stack-layer accent-green"><span class="layer-index">05</span><div><strong>智能客服 · 5 页</strong><p>全景、业务与底座、RAG 链路、产品格局、平台退潮。</p></div></div>'
+        '<div class="stack-layer accent-teal"><span class="layer-index">06</span><div><strong>知识库 · 2 页</strong><p>背景技术、技术名词表；解释概念和项目用法。</p></div></div>'
+        '<div class="stack-layer accent-amber"><span class="layer-index">07</span><div><strong>面试 · 1 页</strong><p>30 秒 / 2 分钟介绍、答题模板和 105 个问答索引。</p></div></div>'
+        "</div>"
+    )
+    pipeline = (
+        '<div class="flow-wrap">'
+        '<div class="flow-row">'
+        + node("源文档", "Markdown", "docs/ 中的单一事实源", "teal")
+        + arrow("right")
+        + node("生成", "build_site.py", "解析章节 / 表格 / 列表 / Mermaid", "blue")
+        + arrow("right")
+        + node("产物", "25 个 HTML 页面", "页头 · 图示 · 正文 · 目录", "amber")
+        + "</div>"
+        + '<div class="flow-row">'
+        + node("门禁", "make catalog && make check", "结构 · 测试 · 敏感信息", "rose")
+        + arrow("right")
+        + node("部署", "GitHub Actions", "上传 Pages artifact", "blue")
+        + arrow("right")
+        + node("线上", "GitHub Pages", "相对链接 · 子路径访问", "green")
+        + "</div>"
+        + "</div>"
+    )
+    paths = (
+        '<div class="compare-grid three">'
+        '<div class="compare-col accent-teal"><span class="col-kicker">30 分钟</span><h3>面试速览</h3><p>面试速查 → 评测 / E2E 速答表；先能讲清主线和边界。</p></div>'
+        '<div class="compare-col accent-amber"><span class="col-kicker">1 小时</span><h3>项目深挖</h3><p>评测 → E2E → 架构；重点看状态机、证据和失败恢复。</p></div>'
+        '<div class="compare-col accent-rose"><span class="col-kicker">2 小时+</span><h3>架构评审</h3><p>背景技术 → 技术架构 → 评测与 E2E 接入；能画系统图、说取舍。</p></div>'
+        "</div>"
+    )
+    legend = (
+        '<div class="topic-grid four">'
+        '<div class="topic-card accent-teal"><span class="topic-index">01</span><h3>流程 / 分层</h3><p>看谁先谁后、系统有哪几层；先读节点，再看箭头。</p></div>'
+        '<div class="topic-card accent-amber"><span class="topic-index">02</span><h3>对比 / 矩阵</h3><p>看方案、角色或阶段的差异；横向比较同一维度。</p></div>'
+        '<div class="topic-card accent-blue"><span class="topic-index">03</span><h3>状态 / DAG</h3><p>看主链路、分支、退出条件和并行汇聚。</p></div>'
+        '<div class="topic-card accent-rose"><span class="topic-index">04</span><h3>时间线 / 索引</h3><p>看演进和落地节奏；时间线不是性能耗时。</p></div>'
+        '</div><div class="branch-note"><span>青绿 = 主链路</span><span>琥珀 = 输入 / 风险</span><span>蓝色 = 平台 / 执行</span><span>玫红 = 决策 / 边界</span></div>'
+    )
+    maintain = (
+        '<div class="flow-wrap"><div class="flow-row">'
+        + node("1", "改源文档", "只改 docs/ 中的 Markdown", "teal")
+        + arrow("right")
+        + node("2", "重建站点", "python3 build_site.py", "blue")
+        + arrow("right")
+        + node("3", "本地检查", "断链 · 移动端 · 敏感信息", "amber")
+        + arrow("right")
+        + node("4", "提交推送", "main → Actions", "rose")
+        + arrow("right")
+        + node("5", "线上回读", "HTTP 200 · 页面内容", "green")
+        + "</div></div>"
+    )
+    return (
+        diagram("页面体系：7 个导航组、25 个页面", "图 01", groups, "从总览进入，按主题全景、实现细节、问答和实践逐层展开；知识库和面试负责跨主题连接。", "地图")
+        + diagram("内容生产与发布流水线", "图 02", pipeline, "Markdown 是唯一源文档，HTML 和搜索索引由脚本生成；发布前跑门禁，Pages 只托管静态产物。", "流水线")
+        + diagram("三条阅读路径", "图 03", paths, "时间不同，顺序不同；面试速览先背主线，项目深挖看状态机，架构评审先补背景。", "路径")
+        + diagram("图示类型与颜色约定", "图 04", legend, "颜色只做辅助，不替代文字；每张图都应有标题、编号、短标签和图注。", "图例")
+        + diagram("页面维护闭环", "图 05", maintain, "改源文档、重建、检查、推送、线上回读；不要直接手改生成 HTML。", "维护")
+    )
+
+
 def build_home() -> tuple[str, list[tuple[int, str, str]], str]:
     body = """
 <div class="home-intro">
@@ -1094,15 +1409,16 @@ def build_home_v2() -> tuple[str, list[tuple[int, str, str]]]:
     <div class="hero-actions">
       <a class="cta-gold" href="evaluation.html">从评测开始 →</a>
       <a class="text-link" href="tech-background.html">先补背景技术</a>
+      <a class="text-link" href="knowledge-map.html">查看页面体系</a>
     </div>
   </div>
   <aside class="quick-panel">
     <span class="mono-label">KNOWLEDGE SYSTEM</span>
     <div class="quick-stats">
-      <div><strong>24</strong><span>功能页面</span></div>
+      <div><strong>25</strong><span>功能页面</span></div>
       <div><strong>100,000+</strong><span>中文字符</span></div>
       <div><strong>105</strong><span>专题问答</span></div>
-      <div><strong>50+</strong><span>技术名词</span></div>
+      <div><strong>61</strong><span>HTML / CSS 图示</span></div>
     </div>
   </aside>
 </section>
@@ -1122,6 +1438,7 @@ def build_home_v2() -> tuple[str, list[tuple[int, str, str]]]:
     <a class="index-row" href="tech-background.html"><span class="row-num">05</span><span class="row-main"><strong>知识库</strong><span>背景技术：FaaS、沙箱、Turn、Lease、Outbox、RAG 等</span></span><span class="row-arrow">→</span></a>
     <a class="index-row" href="glossary.html"><span class="row-num">06</span><span class="row-main"><strong>技术名词表</strong><span>按平台、Agent、评测、可靠性、智能客服分类的 50+ 名词</span></span><span class="row-arrow">→</span></a>
     <a class="index-row" href="interview.html"><span class="row-num">07</span><span class="row-main"><strong>面试速查</strong><span>30 秒 / 2 分钟介绍、四步答题法、105 个问答索引</span></span><span class="row-arrow">→</span></a>
+    <a class="index-row" href="knowledge-map.html"><span class="row-num">08</span><span class="row-main"><strong>页面体系</strong><span>7 个导航组、25 个页面、图示读法、阅读路径和维护闭环</span></span><span class="row-arrow">→</span></a>
   </div>
 </section>
 
@@ -1145,6 +1462,7 @@ def build_home_v2() -> tuple[str, list[tuple[int, str, str]]]:
     <p>截至 2026-12-24。</p>
   </div>
   <div class="timeline compact">
+    <div class="timeline-item accent-blue"><span class="timeline-dot"></span><div><span class="col-kicker">2026-12-24</span><h3>页面体系与图示补充</h3><p>新增页面体系与知识地图，补齐评测实践、架构问答、RAG、客服格局和平台退潮等页面的图示与图注。</p></div></div>
     <div class="timeline-item accent-teal"><span class="timeline-dot"></span><div><span class="col-kicker">2026-12-24</span><h3>评测与智能客服补编</h3><p>补充 RAG 检索链路、2026 智能客服产品格局、AI 工作流平台退潮和评测公开资料补编，新增 4 个功能页。</p></div></div>
     <div class="timeline-item accent-teal"><span class="timeline-dot"></span><div><span class="col-kicker">2026-12-23</span><h3>评测与 E2E 分功能拆分</h3><p>把评测、E2E 和架构拆成独立功能页，补充背景技术和 50+ 名词解释。</p></div></div>
     <div class="timeline-item accent-amber"><span class="timeline-dot"></span><div><span class="col-kicker">2026-12-23</span><h3>AI Hero 主题站点</h3><p>改用墨色 + 琥珀金主题，增加 62px 顶栏、264px 侧栏、搜索、目录和深色模式。</p></div></div>
@@ -1226,7 +1544,10 @@ NAV_GROUPS = [
     {
         "key": "home",
         "label": "总览",
-        "pages": [("index.html", "知识总览")],
+        "pages": [
+            ("index.html", "知识总览"),
+            ("knowledge-map.html", "页面体系"),
+        ],
     },
     {
         "key": "evaluation",
@@ -1294,8 +1615,9 @@ def side_nav_html(active_slug: str) -> str:
         out.append('<div class="side-group">')
         out.append(f'<div class="side-group-title">{esc(group["label"])}</div>')
         for href, label in group["pages"]:
-            active = " active" if href == active_slug else ""
-            out.append(f'<a class="side-link{active}" href="{href}">{esc(label)}</a>')
+            is_active = href == f"{active_slug}.html"
+            active_attr = ' class="side-link active" aria-current="page"' if is_active else ' class="side-link"'
+            out.append(f'<a{active_attr} href="{href}">{esc(label)}</a>')
         out.append("</div>")
     out.append("</nav>")
     return "".join(out)
@@ -1398,6 +1720,17 @@ def main_v2() -> None:
     records.append(("index", "home", "DeliveryAI 知识体系", home_body, home_toc, "DeliveryAI 知识体系总览：评测、E2E、架构、智能客服、背景技术和面试速查。"))
 
     add(
+        "knowledge-map",
+        "home",
+        "页面体系与知识地图",
+        "SYSTEM / PAGE MAP",
+        "7 个导航组、25 个页面的分组、图示读法、阅读路径、内容生产流水线和维护清单。",
+        [SourcePart(DOCS / "knowledge/knowledge-system.md")],
+        knowledge_system_diagrams(),
+        [("25", "功能页面"), ("7", "导航组"), ("6", "图示类型"), ("1", "唯一源文档")],
+    )
+
+    add(
         "evaluation",
         "evaluation",
         "评测全景：三套系统与优化链路",
@@ -1405,7 +1738,7 @@ def main_v2() -> None:
         "先分清离线评测、节点评估和评测优化三套系统，再看问题池、优化任务和端到端链路。",
         [SourcePart(DOCS / "interview/evaluation-flow.md", sections=["1. ", "2. ", "3. ", "8. ", "11. "])],
         eval_diagrams(),
-        [("3", "套评测系统"), ("4", "个优化阶段"), ("44", "个实现问答"), ("5", "张图示")],
+        [("3", "套评测系统"), ("4", "个优化阶段"), ("44", "个实现问答"), ("3", "张图示")],
     )
     add(
         "evaluation-optimization",
@@ -1434,8 +1767,8 @@ def main_v2() -> None:
         "EVALUATION / PRACTICES",
         "客服平台、离线评测中心、节点评分器池、评测优化、E2E 门禁，以及公开 Agent 评测项目的共性做法。",
         [SourcePart(DOCS / "interview/agent-evaluation-practices.md")],
-        "",
-        [("5", "类内部实践"), ("6", "类公开框架"), ("8", "条原则"), ("5", "张图示")],
+        eval_practices_diagrams(),
+        [("5", "类内部实践"), ("6", "类公开框架"), ("8", "条原则"), ("3", "张图示")],
     )
     add(
         "evaluation-practices-2026",
@@ -1444,8 +1777,8 @@ def main_v2() -> None:
         "EVALUATION / PUBLIC PRACTICE 2026",
         "公众号与平台 2026 年新增评测资料：评测驱动开发、Judge 偏差校准、轨迹与动态基准、RAG 路由评测、可观测和发布门禁。",
         [SourcePart(DOCS / "interview/agent-eval-public-update-2026-12.md")],
-        "",
-        [("6", "条增量结论"), ("4", "类 Judge 偏差"), ("4", "项动态基准"), ("3", "级推进")],
+        eval_public_2026_diagrams(),
+        [("6", "条增量结论"), ("4", "类 Judge 偏差"), ("4", "项动态基准"), ("4", "张图示")],
     )
 
     add(
@@ -1536,8 +1869,8 @@ def main_v2() -> None:
         "ARCHITECTURE / FAQ",
         "架构取舍、当前风险、12 个架构面试问答和参考来源。",
         [SourcePart(DOCS / "architecture/deliveryai-architecture.md", sections=["14. ", "15. ", "16. "])],
-        "",
-        [("12", "个问答"), ("5", "个取舍"), ("6", "类风险"), ("1", "张架构图")],
+        architecture_qa_diagrams(),
+        [("12", "个问答"), ("5", "个取舍"), ("6", "类风险"), ("2", "张图示")],
     )
     add(
         "architecture-project",
@@ -1546,7 +1879,7 @@ def main_v2() -> None:
         "ARCHITECTURE / PROJECT",
         "产品定位、核心概念、角色权限、模块地图、参与范围、技术亮点和当前状态。",
         [SourcePart(DOCS / "projects/deliveryai.md")],
-        "",
+        architecture_project_diagrams(),
         [("9", "个章节"), ("3", "类角色"), ("8", "个亮点"), ("3", "类状态")],
     )
 
@@ -1577,8 +1910,8 @@ def main_v2() -> None:
         "CUSTOMER SERVICE / RAG PIPELINE",
         "从对话入口到检索服务：主流程、ES 三索引、多场景检索与 Rerank、复杂问题拆解、角标溯源、缓存与降级。",
         [SourcePart(DOCS / "research/rag-knowledge-retrieval-dialogue.md")],
-        "",
-        [("3", "类知识索引"), ("10", "个章节"), ("4", "类核对疑点"), ("6", "条工程要点")],
+        cs_rag_diagrams(),
+        [("3", "类知识索引"), ("10", "个章节"), ("4", "类核对疑点"), ("4", "张图示")],
     )
     add(
         "customer-service-landscape",
@@ -1587,8 +1920,8 @@ def main_v2() -> None:
         "CUSTOMER SERVICE / LANDSCAPE 2026",
         "行业数据与口径、四类玩家对比、能力边界、十项评测指标、落地节奏，以及与本仓库项目的对照。",
         [SourcePart(DOCS / "research/customer-service-landscape-2026.md")],
-        "",
-        [("4", "类玩家"), ("10", "项评测指标"), ("3", "类能力边界"), ("6", "条项目建议")],
+        cs_landscape_diagrams(),
+        [("4", "类玩家"), ("10", "项评测指标"), ("3", "类能力边界"), ("3", "张图示")],
     )
     add(
         "customer-service-platform-shift",
@@ -1597,8 +1930,8 @@ def main_v2() -> None:
         "CUSTOMER SERVICE / PLATFORM SHIFT",
         "视频观点核对、Coze 时间线、同类平台对比与选型，落到智能客服项目的 Workflow + Agent 分层和资产可迁移性。",
         [SourcePart(DOCS / "research/ai-workflow-platform-shift.md")],
-        "",
-        [("10+", "同类平台"), ("6", "条观点核对"), ("6", "条落地启示"), ("3", "条口径冲突")],
+        cs_shift_diagrams(),
+        [("10+", "同类平台"), ("6", "条观点核对"), ("6", "条落地启示"), ("3", "张图示")],
     )
 
     add(

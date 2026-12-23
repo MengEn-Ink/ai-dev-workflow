@@ -9,6 +9,7 @@
 | [interview/](interview/README.md) | 面试准备：评测与端到端测试的全流程逻辑、实现细节问答、其他项目经验对照与评测公开资料补编 |
 | [architecture/](architecture/README.md) | 技术架构：六仓、控制面 / 执行面、工作流、Agent 执行、多租户与产物 |
 | [knowledge/](knowledge/README.md) | 知识库：技术名词表、FaaS / 沙箱 / Turn / RAG 等背景技术讲解 |
+| [knowledge/knowledge-system.md](knowledge/knowledge-system.md) | 页面体系与知识地图：25 个页面的分组、图示读法、阅读路径与维护流程 |
 | [glossary.md](glossary.md) | 常用术语与指标口径速查 |
 
 离线知识网站入口：[`site/index.html`](../site/index.html)。

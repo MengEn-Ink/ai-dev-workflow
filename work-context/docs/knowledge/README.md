@@ -6,5 +6,6 @@
 |---|---|
 | [tech-glossary.md](tech-glossary.md) | 技术名词表：FaaS、沙箱、Turn、Harness、RAG、Lease、Outbox、Artifact 等 |
 | [tech-background.md](tech-background.md) | 背景技术讲解：从平台基础设施到 Agent 执行、评测、质量门禁和智能客服 |
+| [knowledge-system.md](knowledge-system.md) | 页面体系与知识地图：页面分组、图示约定、阅读路径、内容生产流水线和维护清单 |
 
 相关：[DeliveryAI 技术架构](../architecture/deliveryai-architecture.md) · [评测全流程](../interview/evaluation-flow.md) · [E2E 全流程](../interview/e2e-flow.md) · [智能客服研究](../research/ai-customer-service-practice.md)
