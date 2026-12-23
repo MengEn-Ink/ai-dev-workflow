@@ -1,0 +1,446 @@
+{
+  "schema_version": 2,
+  "repositories": [
+    {
+      "full_name": "anthropics/skills",
+      "category": "design-skill",
+      "stages": ["brief", "style-card", "prototype"],
+      "tags": ["agent-skill", "frontend-design", "theme-factory", "artifact-theme", "design-workflow", "official"],
+      "capabilities": "Agent Skills 官方案例库，包含前端设计和可视主题选择等可复用工作流",
+      "reuse_mode": "reference",
+      "note": "只按任务读取相关 Skill；theme-factory 适合制品色板与字体抽卡，不替代完整前端令牌系统；采用前核对具体目录的许可证。"
+    },
+    {
+      "full_name": "openai/skills",
+      "category": "design-skill",
+      "stages": ["brief", "style-card", "prototype", "verification"],
+      "tags": ["agent-skill", "codex", "artifact", "official"],
+      "capabilities": "Codex Skills 官方目录，可参考视觉制品、文档和验证类 Skill 的组织方式",
+      "reuse_mode": "reference",
+      "note": "按具体 Skill 判断是否适用，不把整个目录作为项目依赖。"
+    },
+    {
+      "full_name": "Leonxlnx/taste-skill",
+      "category": "design-skill",
+      "stages": ["brief", "style-card", "prototype", "verification"],
+      "tags": ["taste", "art-direction", "reference-image", "browser-check", "anti-slop"],
+      "capabilities": "用艺术指导、参考图和浏览器检查改善 Coding Agent 的前端审美",
+      "reuse_mode": "reference",
+      "note": "适合作为抽卡提示与视觉复核参考；最终风格仍由用户选择。"
+    },
+    {
+      "full_name": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "category": "design-skill",
+      "stages": ["brief", "style-card", "prototype", "frontend"],
+      "tags": ["ui-ux", "design-intelligence", "web", "mobile", "desktop"],
+      "capabilities": "面向 Web、移动端和桌面端的 UI/UX 设计知识与风格检索",
+      "reuse_mode": "reference",
+      "note": "用于扩大候选方向和检查常见模式，不替代品牌规范与用户决策。"
+    },
+    {
+      "full_name": "pbakaus/impeccable",
+      "category": "design-skill",
+      "stages": ["brief", "style-card", "prototype", "verification"],
+      "tags": ["design-vocabulary", "polish", "critique", "audit", "anti-slop"],
+      "capabilities": "给 Coding Agent 提供设计词汇、打磨、批评和审计工作流",
+      "reuse_mode": "reference",
+      "note": "适合卡片定向迭代和成品审美审计，不能绕过可访问性与业务验收。"
+    },
+    {
+      "full_name": "emilkowalski/skills",
+      "category": "design-skill",
+      "stages": ["style-card", "prototype", "frontend", "verification"],
+      "tags": ["agent-skill", "apple-design", "motion", "spring", "gesture", "material", "typography", "reduced-motion"],
+      "capabilities": "把 Apple 的物理动效、手势、速度传递、空间连续性、材质和排版原则映射到 Web 交互",
+      "reuse_mode": "reference",
+      "note": "只在产品方向确实需要 Apple 式交互或高质感动效时参考；不得把 Apple 风格、品牌资产或动效强度设为默认答案。"
+    },
+    {
+      "full_name": "wondelai/skills",
+      "category": "design-skill",
+      "stages": ["style-card", "prototype", "frontend", "verification"],
+      "tags": ["agent-skill", "refactoring-ui", "visual-hierarchy", "spacing-scale", "type-scale", "color-system", "depth", "polish"],
+      "capabilities": "用视觉层级、约束间距、字体、色阶和阴影系统诊断并打磨已有界面",
+      "reuse_mode": "reference",
+      "note": "学习系统化诊断方法，不把固定评分或尺度机械化；不复制或再分发《Refactoring UI》原书内容、图例和品牌资产。"
+    },
+    {
+      "full_name": "design-tokens/community-group",
+      "category": "design-token",
+      "stages": ["brief", "style-card", "architecture"],
+      "tags": ["dtcg", "design-tokens", "specification", "interoperability"],
+      "capabilities": "Design Tokens Community Group 规范与格式参考",
+      "reuse_mode": "reference",
+      "note": "用于定义可迁移令牌模型；实现前核对规范版本与工具支持。"
+    },
+    {
+      "full_name": "style-dictionary/style-dictionary",
+      "category": "design-token",
+      "stages": ["style-card", "frontend", "architecture"],
+      "tags": ["design-tokens", "theme", "cross-platform", "build-system"],
+      "capabilities": "把设计令牌转换为多平台样式和代码产物",
+      "reuse_mode": "component",
+      "note": "需要跨 Web、移动端或多品牌输出时评估；简单单端 MVP 可先保留轻量令牌文件。"
+    },
+    {
+      "full_name": "tokens-studio/figma-plugin",
+      "category": "design-token",
+      "stages": ["style-card", "prototype", "frontend"],
+      "tags": ["design-tokens", "figma", "theme", "multi-brand"],
+      "capabilities": "在 Figma 中创建、组织和同步主题与设计令牌",
+      "reuse_mode": "component",
+      "note": "只有流程实际使用 Figma 时才引入；先确认令牌同步和存储边界。"
+    },
+    {
+      "full_name": "chakra-ui/panda",
+      "category": "design-token",
+      "stages": ["style-card", "frontend", "architecture"],
+      "tags": ["design-system", "tokens", "type-safe", "css-in-js", "recipes"],
+      "capabilities": "类型安全的设计令牌、语义令牌和组件 recipe 系统",
+      "reuse_mode": "component",
+      "note": "适合需要强令牌约束的前端；不要在视觉方向确定前锁定其默认范式。"
+    },
+    {
+      "full_name": "vanilla-extract-css/vanilla-extract",
+      "category": "design-token",
+      "stages": ["frontend", "architecture"],
+      "tags": ["theme", "tokens", "typescript", "zero-runtime", "css"],
+      "capabilities": "用 TypeScript 构建零运行时主题和样式契约",
+      "reuse_mode": "component",
+      "note": "适合类型安全和构建期 CSS；先核对现有构建链与 SSR 约束。"
+    },
+    {
+      "full_name": "system-ui/theme-ui",
+      "category": "design-token",
+      "stages": ["style-card", "prototype", "frontend"],
+      "tags": ["theme", "design-tokens", "constraint-based", "react"],
+      "capabilities": "基于约束和主题令牌快速构建一致的 React 界面",
+      "reuse_mode": "component",
+      "note": "适合作为主题化实现参考；采用前检查维护节奏和 React 版本兼容性。"
+    },
+    {
+      "full_name": "shadcn-ui/ui",
+      "category": "component-system",
+      "stages": ["style-card", "prototype", "frontend"],
+      "tags": ["frontend", "react", "components", "tailwind", "accessibility", "saas"],
+      "capabilities": "可复制、可深度定制的 React 组件与页面模式",
+      "reuse_mode": "component",
+      "note": "适合快速复刻已选方向；必须覆盖默认观感并完成交互与可访问性验证。"
+    },
+    {
+      "full_name": "radix-ui/primitives",
+      "category": "component-system",
+      "stages": ["prototype", "frontend", "verification"],
+      "tags": ["headless", "primitives", "accessibility", "react", "unstyled"],
+      "capabilities": "无样式、可访问的交互原语，便于实现自定义视觉语言",
+      "reuse_mode": "component",
+      "note": "适合视觉定制程度高的产品；样式、组合和完整交互仍需自行实现。"
+    },
+    {
+      "full_name": "tailwindlabs/headlessui",
+      "category": "component-system",
+      "stages": ["prototype", "frontend", "verification"],
+      "tags": ["headless", "accessibility", "tailwind", "react", "vue"],
+      "capabilities": "与 Tailwind 配合的无样式可访问组件",
+      "reuse_mode": "component",
+      "note": "适合已有 Tailwind 约束的项目；不应仅因熟悉而提前决定框架。"
+    },
+    {
+      "full_name": "mui/material-ui",
+      "category": "component-system",
+      "stages": ["style-card", "prototype", "frontend"],
+      "tags": ["material", "react", "components", "enterprise", "accessibility"],
+      "capabilities": "成熟的 Material Design React 组件、主题和数据密集模式",
+      "reuse_mode": "component",
+      "note": "适合需要成熟组件覆盖的产品；若已选方向不是 Material 风格，要评估覆盖成本。"
+    },
+    {
+      "full_name": "ant-design/ant-design",
+      "category": "component-system",
+      "stages": ["style-card", "prototype", "frontend"],
+      "tags": ["enterprise", "data-dense", "react", "components", "admin"],
+      "capabilities": "企业级中后台设计语言和高覆盖度 React 组件",
+      "reuse_mode": "component",
+      "note": "数据密集型后台优先评估；避免让默认样式吞掉已确认品牌方向。"
+    },
+    {
+      "full_name": "chakra-ui/chakra-ui",
+      "category": "component-system",
+      "stages": ["style-card", "prototype", "frontend"],
+      "tags": ["saas", "react", "components", "theme", "accessibility"],
+      "capabilities": "面向 SaaS 产品的主题化组件系统",
+      "reuse_mode": "component",
+      "note": "适合快速交付和主题扩展；采用前核对版本迁移与样式运行时。"
+    },
+    {
+      "full_name": "adobe/react-spectrum",
+      "category": "component-system",
+      "stages": ["style-card", "prototype", "frontend", "verification"],
+      "tags": ["adaptive", "accessibility", "internationalization", "react", "enterprise"],
+      "capabilities": "适配性、可访问性和国际化成熟的 React 组件与 Hooks",
+      "reuse_mode": "component",
+      "note": "复杂交互和国际化产品优先参考；视觉采用需与选定品牌方向对齐。"
+    },
+    {
+      "full_name": "magicuidesign/magicui",
+      "category": "component-system",
+      "stages": ["style-card", "prototype", "frontend"],
+      "tags": ["marketing", "landing-page", "animation", "effects", "copy-paste"],
+      "capabilities": "面向营销页和品牌展示的动效组件与视觉效果",
+      "reuse_mode": "component",
+      "note": "仅在品牌表达确有需要时使用；控制动效数量、性能和可访问性。"
+    },
+    {
+      "full_name": "tremorlabs/tremor",
+      "category": "component-system",
+      "stages": ["style-card", "prototype", "frontend"],
+      "tags": ["dashboard", "data-viz", "saas", "react", "components"],
+      "capabilities": "快速构建现代仪表盘和数据展示的 React 组件",
+      "reuse_mode": "component",
+      "note": "适合数据产品抽卡和实现；采用前检查维护状态与图表定制边界。"
+    },
+    {
+      "full_name": "apache/echarts",
+      "category": "component-system",
+      "stages": ["style-card", "prototype", "frontend", "verification"],
+      "tags": ["chart", "visualization", "data-viz", "dashboard", "canvas"],
+      "capabilities": "浏览器端高覆盖度交互图表和数据可视化",
+      "reuse_mode": "component",
+      "note": "数据可视化需求优先评估；必须验证可读性、响应式和大数据量性能。"
+    },
+    {
+      "full_name": "lucide-icons/lucide",
+      "category": "component-system",
+      "stages": ["style-card", "prototype", "frontend"],
+      "tags": ["icons", "consistent", "svg", "multi-framework"],
+      "capabilities": "风格一致、覆盖广的开源图标工具包",
+      "reuse_mode": "component",
+      "note": "统一使用单一图标家族；采用前核对目标包许可证和品牌图标限制。"
+    },
+    {
+      "full_name": "carbon-design-system/carbon",
+      "category": "brand-system",
+      "stages": ["style-card", "prototype", "frontend"],
+      "tags": ["ibm", "enterprise", "data-dense", "design-system", "accessibility"],
+      "capabilities": "IBM 的企业级设计系统、令牌、组件和内容模式",
+      "reuse_mode": "reference",
+      "note": "适合企业和数据密集产品的行业参考；复制代码前单独评估组件许可证。"
+    },
+    {
+      "full_name": "microsoft/fluentui",
+      "category": "brand-system",
+      "stages": ["style-card", "prototype", "frontend"],
+      "tags": ["microsoft", "productivity", "enterprise", "design-system", "react"],
+      "capabilities": "Microsoft 生产力产品的设计语言、React 组件与 Web Components",
+      "reuse_mode": "reference",
+      "note": "用于生产力和企业软件参考；各包采用前分别核对许可证与版本。"
+    },
+    {
+      "full_name": "primer/react",
+      "category": "brand-system",
+      "stages": ["style-card", "prototype", "frontend"],
+      "tags": ["github", "developer-tools", "data-dense", "design-system", "react"],
+      "capabilities": "GitHub Primer 设计系统的 React 实现和开发者工具模式",
+      "reuse_mode": "reference",
+      "note": "适合开发者工具与高信息密度界面参考；品牌资产不可直接挪用。"
+    },
+    {
+      "full_name": "alphagov/govuk-frontend",
+      "category": "brand-system",
+      "stages": ["style-card", "prototype", "frontend", "verification"],
+      "tags": ["public-service", "accessibility", "forms", "content-design", "responsive"],
+      "capabilities": "GOV.UK 公共服务界面的可访问组件、表单和内容模式",
+      "reuse_mode": "reference",
+      "note": "适合高信任和表单密集服务参考；不要冒用 GOV.UK 品牌。"
+    },
+    {
+      "full_name": "uswds/uswds",
+      "category": "brand-system",
+      "stages": ["style-card", "prototype", "frontend", "verification"],
+      "tags": ["public-service", "accessibility", "mobile-friendly", "design-system", "forms"],
+      "capabilities": "美国政府 Web Design System 的可访问、移动优先服务模式",
+      "reuse_mode": "reference",
+      "note": "用于公共服务和可信界面参考；采用代码前核对仓库与素材的许可证。"
+    },
+    {
+      "full_name": "elastic/eui",
+      "category": "brand-system",
+      "stages": ["style-card", "prototype", "frontend"],
+      "tags": ["observability", "data-dense", "dashboard", "enterprise", "react"],
+      "capabilities": "Elastic 可观测与数据产品的高密度 UI 框架",
+      "reuse_mode": "reference",
+      "note": "适合日志、搜索和可观测产品参考；采用前核对许可证和 Elastic 品牌边界。"
+    },
+    {
+      "full_name": "SAP/fundamental-styles",
+      "category": "brand-system",
+      "stages": ["style-card", "prototype", "frontend"],
+      "tags": ["sap", "enterprise", "erp", "design-system", "multi-framework"],
+      "capabilities": "SAP 企业应用的跨框架基础样式和组件语言",
+      "reuse_mode": "reference",
+      "note": "适合 ERP 与复杂企业流程参考；避免无业务依据地复制高密度模式。"
+    },
+    {
+      "full_name": "material-components/material-web",
+      "category": "brand-system",
+      "stages": ["style-card", "prototype", "frontend"],
+      "tags": ["google", "material", "web-components", "mobile", "design-system"],
+      "capabilities": "Material Design 的 Web Components 实现和视觉模式",
+      "reuse_mode": "reference",
+      "note": "适合 Material 方向的卡片和实现映射；先确认 Web Components 集成成本。"
+    },
+    {
+      "full_name": "vitejs/vite",
+      "category": "frontend-foundation",
+      "stages": ["frontend", "architecture", "verification"],
+      "tags": ["frontend", "typescript", "react", "vue", "build-tool"],
+      "capabilities": "现代前端开发、快速本地预览与静态构建底座",
+      "reuse_mode": "base",
+      "note": "适合无需全栈框架约束的浏览器端 MVP；在视觉方向确认后评估。"
+    },
+    {
+      "full_name": "vercel/next.js",
+      "category": "frontend-foundation",
+      "stages": ["frontend", "architecture", "verification"],
+      "tags": ["react", "ssr", "fullstack", "routing", "web-framework"],
+      "capabilities": "React 路由、渲染、服务端能力和生产构建框架",
+      "reuse_mode": "base",
+      "note": "只有 SSR、路由或全栈能力有明确价值时采用，不因流行度提前锁定。"
+    },
+    {
+      "full_name": "storybookjs/storybook",
+      "category": "frontend-foundation",
+      "stages": ["frontend", "harness", "verification"],
+      "tags": ["component-workshop", "visual-testing", "documentation", "design-system"],
+      "capabilities": "隔离开发、记录和测试 UI 组件的行业标准工作台",
+      "reuse_mode": "component",
+      "note": "组件数量和协作成本足以获益时引入；小型单页 MVP 可用更轻的视觉基线。"
+    },
+    {
+      "full_name": "vercel-labs/agent-skills",
+      "category": "frontend-foundation",
+      "stages": ["frontend", "architecture", "harness", "verification"],
+      "tags": ["agent-skill", "react", "nextjs", "performance", "web-interface-guidelines", "official"],
+      "capabilities": "Vercel 官方 Agent Skills，包含 React/Next.js 性能、组件组合与 Web 界面审计规则",
+      "reuse_mode": "reference",
+      "note": "按任务读取单个 Skill；各 Skill 的许可证和最新远程规则需分别核对，不把整库作为运行时依赖。"
+    },
+    {
+      "full_name": "microsoft/playwright",
+      "category": "frontend-foundation",
+      "stages": ["prototype", "frontend", "harness", "verification"],
+      "tags": ["browser-testing", "e2e", "cross-browser", "screenshot", "trace", "agent-cli"],
+      "capabilities": "跨浏览器端到端测试、Web-first 断言、截图、trace 和面向 Coding Agent 的浏览器自动化入口",
+      "reuse_mode": "component",
+      "note": "优先复用仓库已有测试设施；引入浏览器或 MCP/CLI 前确认依赖、下载、数据和执行范围。"
+    },
+    {
+      "full_name": "argos-ci/argos",
+      "category": "frontend-foundation",
+      "stages": ["frontend", "harness", "verification"],
+      "tags": ["visual-testing", "visual-regression", "screenshot-diff", "storybook", "playwright", "review"],
+      "capabilities": "面向团队和 AI Agent 的视觉测试与截图回归审查平台",
+      "reuse_mode": "service",
+      "note": "需要持续视觉基线和团队审查时评估；简单 MVP 先用本地截图，接入托管或自托管服务前单独确认。"
+    },
+    {
+      "full_name": "appsmithorg/appsmith",
+      "category": "product-base",
+      "stages": ["frontend", "architecture", "backend"],
+      "tags": ["internal-tools", "dashboard", "admin", "low-code"],
+      "capabilities": "快速构建管理后台、数据面板和内部工具",
+      "reuse_mode": "base",
+      "note": "需求以 CRUD、表单和数据源集成为主时，在 Mock 前端通过后评估。"
+    },
+    {
+      "full_name": "tastyeffectco/sandboxd",
+      "category": "product-base",
+      "stages": ["architecture", "harness", "verification"],
+      "tags": ["app-builder", "sandbox", "preview", "docker", "agent"],
+      "capabilities": "隔离运行 Coding Agent、导入公开仓库并提供实时预览",
+      "reuse_mode": "base",
+      "note": "多人或远程构建平台优先评估；单项目本地开发可能过重。"
+    },
+    {
+      "full_name": "supabase/supabase",
+      "category": "backend-service",
+      "stages": ["architecture", "backend", "verification"],
+      "tags": ["backend", "postgres", "auth", "storage", "realtime"],
+      "capabilities": "Postgres 后端、认证、存储、实时数据和边缘函数",
+      "reuse_mode": "component",
+      "note": "Mock 前端通过后再评估托管或自托管方式、权限模型和供应商边界。"
+    },
+    {
+      "full_name": "fastapi/fastapi",
+      "category": "backend-service",
+      "stages": ["architecture", "backend", "verification"],
+      "tags": ["backend", "api", "python", "openapi"],
+      "capabilities": "Python 类型驱动 API、校验与 OpenAPI 文档",
+      "reuse_mode": "base",
+      "note": "适合 API、自动化和 AI 服务后端；以前端已确认的契约驱动实现。"
+    },
+    {
+      "full_name": "appwrite/appwrite",
+      "category": "backend-service",
+      "stages": ["architecture", "backend", "verification"],
+      "tags": ["backend", "auth", "database", "storage", "functions", "realtime"],
+      "capabilities": "认证、数据库、存储、函数、消息和实时能力的一体化后端",
+      "reuse_mode": "component",
+      "note": "需要一体化后端时评估；先核对自托管复杂度、资源成本和数据边界。"
+    },
+    {
+      "full_name": "github/spec-kit",
+      "category": "delivery-workflow",
+      "stages": ["brief", "architecture", "harness", "verification"],
+      "tags": ["requirements", "clarification", "planning", "sdd", "agent"],
+      "capabilities": "需求澄清、规格、技术计划、任务拆解与验收闭环",
+      "reuse_mode": "reference",
+      "note": "优先复用流程思想，不把它当作应用运行时或直接执行远程模板。"
+    },
+    {
+      "full_name": "Fission-AI/OpenSpec",
+      "category": "delivery-workflow",
+      "stages": ["brief", "architecture", "harness", "verification"],
+      "tags": ["requirements", "specification", "planning", "agent"],
+      "capabilities": "轻量 proposal、spec、design、tasks 与 apply 工作流",
+      "reuse_mode": "reference",
+      "note": "适合流程较轻、已有代码库的 MVP；先与仓库现有约定对齐。"
+    },
+    {
+      "full_name": "OpenHands/OpenHands",
+      "category": "delivery-workflow",
+      "stages": ["architecture", "harness", "verification"],
+      "tags": ["coding-agent", "automation", "sandbox", "workspace"],
+      "capabilities": "自托管 Coding Agent 控制面与多后端执行",
+      "reuse_mode": "component",
+      "note": "需要长期运行或多 Agent 调度时再引入；普通单项目 MVP 通常不需要。"
+    },
+    {
+      "full_name": "obra/superpowers",
+      "category": "delivery-workflow",
+      "stages": ["brief", "architecture", "harness", "verification"],
+      "tags": ["agent-skill", "tdd", "systematic-debugging", "code-review", "verification", "evidence"],
+      "capabilities": "覆盖需求推演、计划、TDD、系统化调试、代码评审与完成前证据验证的工程 Skills",
+      "reuse_mode": "reference",
+      "note": "选择性借鉴与当前仓库相容的 Skill；其强制流程不能覆盖用户指令、项目约定或任务实际风险。"
+    },
+    {
+      "full_name": "practicajs/the-frontend-testing-skill",
+      "category": "delivery-workflow",
+      "stages": ["frontend", "harness", "verification"],
+      "tags": ["agent-skill", "frontend-testing", "playwright", "vitest", "test-planning", "flakiness", "mutation-testing"],
+      "capabilities": "前端测试规划、页面分析、Playwright/Vitest 验证、稳定性检查与测试质量报告工作流",
+      "reuse_mode": "reference",
+      "note": "适合复杂前端的测试方法参考；不要默认安装整套插件或 MCP，先核对现有测试栈与维护成本。"
+    },
+    {
+      "full_name": "BarganConstantin/agent-skills",
+      "category": "delivery-workflow",
+      "stages": ["frontend", "harness", "verification"],
+      "tags": ["agent-skill", "first-user", "browser-qa", "persona", "playwright", "evidence"],
+      "capabilities": "用干净浏览器上下文、首次用户视角和可复验证据检查从入口到首次价值的旅程",
+      "reuse_mode": "reference",
+      "note": "选择性参考 first-user-audit；这是启发式模拟而非真实用户研究，也不要求多 Agent 才能验收。"
+    }
+  ]
+}

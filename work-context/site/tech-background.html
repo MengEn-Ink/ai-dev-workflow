@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从 FaaS、沙箱、Agent、Harness、Workflow、Turn、Lease、RAG 到评测和发布判断的技术背景。">
+  <title>背景技术：FaaS、沙箱、Turn 与评测 · DeliveryAI 知识体系</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/aihero-theme.css">
+</head>
+<body data-page="tech-background">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="回到总览">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text"><strong>DeliveryAI</strong><span>/knowledge</span></span>
+      </a>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
+      <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="index.html">总览</a><a class="nav-link" href="evaluation.html">Agent 评测</a><a class="nav-link" href="e2e.html">端到端测试</a><a class="nav-link" href="architecture.html">技术架构</a><a class="nav-link" href="customer-service.html">智能客服</a><a class="nav-link active" href="tech-background.html">知识库</a><a class="nav-link" href="interview.html">面试</a></nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索页面、章节、关键词…" autocomplete="off" aria-label="搜索资料">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="切换主题">◐</button>
+        <button class="icon-button" id="printButton" type="button" aria-label="打印本页">⎙</button>
+      </div>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a></div></nav>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">1. 为什么要补背景知识</a></li><li class="toc-l2"><a href="#sec-2">2. FaaS 是什么</a></li><li class="toc-l2"><a href="#sec-3">3. 沙箱是什么</a></li><li class="toc-l2"><a href="#sec-4">4. Agent 是什么</a></li><li class="toc-l2"><a href="#sec-5">5. Harness 是什么</a></li><li class="toc-l2"><a href="#sec-6">6. Workflow、DAG、Node 和 NodeExecution</a></li><li class="toc-l2"><a href="#sec-7">7. Session、Turn、Event 和 Snapshot</a></li><li class="toc-l2"><a href="#sec-8">8. Daemon、Registration、Claim、Lease 和 Heartbeat</a></li><li class="toc-l2"><a href="#sec-9">9. Skill、MCP 和 Tool</a></li><li class="toc-l2"><a href="#sec-10">10. RAG、知识库和召回</a></li><li class="toc-l2"><a href="#sec-11">11. 评测：Benchmark、Case、Evaluator 和 Judge</a></li><li class="toc-l2"><a href="#sec-12">12. 质量门禁和发布判断</a></li><li class="toc-l2"><a href="#sec-13">13. 多租户、权限与数据隔离</a></li><li class="toc-l2"><a href="#sec-14">14. Outbox、幂等、CAS 和补偿</a></li><li class="toc-l2"><a href="#sec-15">15. 对象存储、Artifact 和 Bundle</a></li><li class="toc-l2"><a href="#sec-16">16. 智能客服里的特殊概念</a></li><li class="toc-l2"><a href="#sec-17">17. 一张图记住这些概念</a></li><li class="toc-l2"><a href="#sec-18">18. 最后记三句话</a></li></ul></nav></div>
+      </div>
+    </aside>
+    <main class="content" id="mainContent">
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">KNOWLEDGE / BACKGROUND</span><h1>背景技术：FaaS、沙箱、Turn 与评测</h1><p class="page-lead">从 FaaS、沙箱、Agent、Harness、Workflow、Turn、Lease、RAG 到评测和发布判断的技术背景。</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>18</strong><span>个主题</span></div><div><strong>16</strong><span>个核心概念</span></div><div><strong>3</strong><span>句话记住</span></div><div><strong>2</strong><span>张图</span></div></div></aside></header><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图 01</span><h2>技术概念的四层结构</h2></div><span class="diagram-badge">分层</span></div><div class="diagram-body"><div class="stack"><div class="stack-layer accent-teal"><span class="layer-index">01</span><div><strong>基础设施</strong><p>FaaS · 容器 · 沙箱 · 对象存储 · MySQL · Kafka · Hive</p></div></div><div class="stack-layer accent-blue"><span class="layer-index">02</span><div><strong>执行与编排</strong><p>Workflow · DAG · NodeExecution · AgentSession · AgentTurn · Daemon · Lease</p></div></div><div class="stack-layer accent-amber"><span class="layer-index">03</span><div><strong>Agent 能力</strong><p>Prompt · Skill · MCP · Tool · Context · Memory · Harness · Model Gateway</p></div></div><div class="stack-layer accent-rose"><span class="layer-index">04</span><div><strong>质量与决策</strong><p>RAG · Benchmark · Rubric · Judge · E2E · Quality Gate · Release Decision</p></div></div></div></div><p class="diagram-caption">从基础设施到执行、Agent 能力，再到质量与决策；先定位层次，再记名词。</p></section><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图 02</span><h2>一条请求怎么穿过系统</h2></div><span class="diagram-badge">链路</span></div><div class="diagram-body"><div class="flow-wrap"><div class="flow-row"><div class="flow-node accent-teal"><span class="node-kicker">请求</span><strong>用户 / 任务</strong><span class="node-desc">输入 · 上下文 · 权限</span></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node accent-blue"><span class="node-kicker">编排</span><strong>Workflow</strong><span class="node-desc">DAG · 节点 · 执行</span></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node accent-amber"><span class="node-kicker">执行</span><strong>AgentTurn</strong><span class="node-desc">Session · Sandbox · 工具</span></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node accent-rose"><span class="node-kicker">结果</span><strong>Artifact / Event</strong><span class="node-desc">证据 · 快照 · 产物</span></div></div></div></div><p class="diagram-caption">FaaS 是短函数，沙箱是隔离环境，Agent 是执行体，Turn 是一次调用。</p></section><section class="doc-part"><blockquote><p>面向“知道名词但不确定它到底是什么”的读者。先讲技术本身，再讲它在 DeliveryAI 或智能客服里的位置。整理日期：2026-12-23。</p></blockquote>
+<h2 id="sec-1">1. 为什么要补背景知识</h2>
+<p>只记接口和状态名，面试时容易变成背答案：知道 <code>AgentTurn</code>、<code>Lease</code>、<code>Outbox</code>，但说不清它们为什么存在；知道 RAG、Harness、沙箱，但不知道它们解决哪一段问题。</p>
+<p>技术背景可以用一条链路串起来：</p>
+<div class="code-wrap"><pre><code class="language-text">用户请求 → 接入层 → 工作流 / 任务 → Agent 执行 → 工具与模型 → 产物与状态 → 评测 / 门禁 → 发布</code></pre></div>
+<p>下面按这条链路解释常见概念。</p>
+<h2 id="sec-2">2. FaaS 是什么</h2>
+<p>FaaS（Function as a Service，函数即服务）是一种按事件执行代码的运行方式：把一段函数部署到平台，平台负责运行环境、弹性扩缩容和按量计费。函数通常短生命周期、无状态，输入来自事件、HTTP 请求或消息队列，输出写到数据库、对象存储或下游消息。</p>
+<p>FaaS 的特点：</p>
+<ul class="md-list"><li><strong>事件驱动</strong>：Kafka 消息、定时任务、HTTP 请求都可以触发函数。</li><li><strong>弹性</strong>：没有请求时不常驻，流量上来时平台扩容。</li><li><strong>无状态</strong>：函数实例可能随时被回收，状态要放到数据库或对象存储。</li><li><strong>有冷启动</strong>：长时间没调用后，第一次启动可能更慢。</li><li><strong>按量计费</strong>：适合突发、短任务和数据处理，不适合长连接、重状态服务。</li></ul>
+<p>在 DeliveryAI 的数据链路里，FaaS 可以承担 Kafka → 数仓之间的转换、过滤、调度和轻量计算。它和 Agent 执行不是一回事：FaaS 函数通常没有多轮会话、工具循环和沙箱工作区；Agent 需要 Sandbox、Session、Turn、Daemon 和模型网关。</p>
+<p>常见误区：</p>
+<ul class="md-list"><li>把 FaaS 当“没有服务器”：服务器还在，只是平台替你管理。</li><li>把 FaaS 当 Agent 运行环境：Agent 需要长会话、文件、工具、快照和权限边界。</li><li>在函数里保存长连接或大状态：函数实例会被回收，状态要外置。</li></ul>
+<h2 id="sec-3">3. 沙箱是什么</h2>
+<p>沙箱（Sandbox）是给不可信或不确定的代码、Agent、浏览器操作准备的隔离执行环境。它通常包含：</p>
+<ul class="md-list"><li>独立的文件系统和 Workspace；</li><li>独立的进程和子进程组；</li><li>网络访问策略；</li><li>CPU、内存、磁盘和运行时间限制；</li><li>快照、恢复、日志和清理机制；</li><li>与宿主和其他任务隔离的权限边界。</li></ul>
+<p>在 DeliveryAI 里，Sandbox 的职责是承载 Agent 进程：代理服务把 Skill、MCP、仓库、上下文、环境和模型凭据注入进去，Agent 在里面读写文件、执行命令、调用工具，最后把事件和产物回传控制面。</p>
+<p>沙箱和容器的关系：</p>
+<ul class="md-list"><li>容器是一种打包和隔离技术，可以作为沙箱的实现基础；</li><li>容器本身不等于强安全边界，镜像、权限、网络和运行时配置同样重要；</li><li>浏览器沙箱、代码执行沙箱和 Agent 沙箱的隔离重点不同：浏览器更关注页面和脚本隔离，Agent 还要关注文件、命令、工具和凭据。</li></ul>
+<p>常见误区：</p>
+<ul class="md-list"><li>把沙箱当“一个临时目录”：目录只是工作区，不是完整隔离。</li><li>把沙箱当测试环境：沙箱是执行隔离，测试环境是部署目标，两者不是同一个概念。</li><li>以为沙箱里可以随便放凭据：凭据应该最小权限、短期、按需注入，并避免进入日志和产物。</li></ul>
+<h2 id="sec-4">4. Agent 是什么</h2>
+<p>Agent 不是一个 Prompt，也不是一次模型调用。更准确地说，Agent 是“模型 + 指令 + 上下文 + 工具 + 执行循环”的系统：它观察当前状态，决定下一步，调用工具或生成内容，再根据结果继续，直到完成、失败或等待人工。</p>
+<p>一个 Agent 通常包含：</p>
+<ul class="md-list"><li><strong>模型</strong>：负责理解、推理和生成。</li><li><strong>指令 / Prompt</strong>：角色、目标、约束和输出格式。</li><li><strong>上下文</strong>：历史消息、任务、知识、仓库和工具结果。</li><li><strong>工具 / Skill / MCP</strong>：让 Agent 能查数据、改文件、调用外部系统。</li><li><strong>执行循环</strong>：多轮工具调用、错误处理、重试和终止条件。</li><li><strong>运行环境</strong>：Sandbox、工作区、权限和资源限制。</li><li><strong>观测</strong>：Trace、事件、产物、Token、耗时和失败原因。</li></ul>
+<p>在 DeliveryAI 里，Agent 由 AgentTemplate 配置，由 AgentSession 和 AgentTurn 执行，由 Sandbox 提供运行环境，由控制面负责调度、状态和权限。</p>
+<h2 id="sec-5">5. Harness 是什么</h2>
+<p>Harness 是 Agent 的执行底座：它不负责“想什么”，而负责“怎么稳定地跑起来”。它通常管理：</p>
+<ul class="md-list"><li>会话历史、摘要、检查点、Resume；</li><li>上下文加载、业务插件和消息聚合；</li><li>工具、MCP、Skill 的挂载和权限；</li><li>模型调用、重试、降级和观测；</li><li>灰度、回滚、Trace 和评测接入。</li></ul>
+<p>智能客服里的 Harness 把多轮对话、澄清续接、知识召回、工具调用、结果选择和人工转接串起来。模型只是其中一个组件；没有 Harness，模型很难稳定处理多轮、权限、工具和线上风险。</p>
+<p>常见误区：</p>
+<ul class="md-list"><li>把 Harness 当框架名字：Harness 是运行时能力集合，不是某一个库。</li><li>把模型能力当全部：模型决定上限，Harness 和知识决定能不能稳定交付。</li></ul>
+<h2 id="sec-6">6. Workflow、DAG、Node 和 NodeExecution</h2>
+<p>Workflow 是业务流程的编排，DAG 是表达依赖关系的有向无环图。一个流程由节点和边组成：</p>
+<ul class="md-list"><li><strong>节点（Node）</strong>：一个步骤，可以是 AI 节点、人工节点、系统节点或门禁节点。</li><li><strong>边（Edge）</strong>：节点之间的依赖和推进条件。</li><li><strong>NodeExecution</strong>：某个节点的一次执行 attempt，保存开始、结果、重试和 AgentTurn。</li></ul>
+<p>Workflow 和 Agent 的分工：</p>
+<ul class="md-list"><li>Workflow 决定“先做什么、后做什么、什么条件下继续”；</li><li>Agent 决定“这个步骤内部怎么用模型和工具完成”；</li><li>一个 AI 节点可以有多次 NodeExecution，每次对应一个 AgentTurn；</li><li>节点完成不等于 Agent 成功，可能还要经过门禁、人工确认或回滚。</li></ul>
+<p>为什么用 DAG：</p>
+<ul class="md-list"><li>支持并行：没有依赖的节点可以同时执行；</li><li>支持恢复：每个节点和执行都有持久化状态；</li><li>支持门禁：节点完成前可以暂停、回滚或等待人工；</li><li>支持审计：能回答“哪个节点、哪次执行、用了什么输入和产物”。</li></ul>
+<h2 id="sec-7">7. Session、Turn、Event 和 Snapshot</h2>
+<p>这是 Agent 执行里最容易混的四个词：</p>
+<div class="table-wrap"><table><thead><tr><th>概念</th><th>是什么</th><th>生命周期</th><th>例子</th></tr></thead><tbody><tr><th>AgentSession</th><td>一个连续 Workspace 的会话</td><td>跨多个 Turn</td><td>一个需求节点的 Agent 工作区，保留仓库、Skill、上下文和快照</td></tr><tr><th>AgentTurn</th><td>Session 上的一次调用</td><td>单次执行</td><td>本轮 Prompt、附件、工具调用、lease 和最终结果</td></tr><tr><th>Event</th><td>Turn 执行过程中的事件</td><td>单次 Turn 内递增</td><td>消息增量、工具调用、命令输出、错误、完成</td></tr><tr><th>Snapshot</th><td>某个时间点的状态副本</td><td>可保存多个版本</td><td>Workspace 快照、Session 快照，用于恢复和审计</td></tr></tbody></table></div>
+<p>关系可以记成：</p>
+<div class="code-wrap"><pre><code class="language-text">WorkflowNode → AgentSession → AgentTurn → Event
+                         └→ Snapshot</code></pre></div>
+<p>为什么要把 Session 和 Turn 分开：</p>
+<ul class="md-list"><li>Session 保存跨轮复用的工作区和初始化配置；</li><li>Turn 保存每轮不同的 Prompt、输入和结果；</li><li>一个 Session 可以有多轮，但同一时刻通常只允许一个 active Turn；</li><li>Session 的 BootstrapSpec 创建后冻结，避免模板变化影响正在运行的会话。</li></ul>
+<h2 id="sec-8">8. Daemon、Registration、Claim、Lease 和 Heartbeat</h2>
+<p>这四个词描述“任务怎么从控制面派到执行者”：</p>
+<ol class="md-list"><li><strong>Daemon</strong> 是常驻执行进程，可能在本机或 Sandbox 里。</li><li><strong>AgentRegistration</strong> 是执行目标的登记，记录 runtime、能力、在线状态和对应 Daemon。</li><li><strong>Claim</strong> 是 Daemon 领取 Turn 的动作；成功后在事务里把 Turn 置为 <code>running</code>。</li><li><strong>Lease</strong> 是租约：一段时间内该 Daemon 对 Turn 有独占执行权，过期后旧 token 失效。</li><li><strong>Heartbeat</strong> 是 Daemon 周期性上报存活和 assignment，也用于接收取消和配置变化。</li></ol>
+<p>为什么需要 Lease 和 Fencing：</p>
+<ul class="md-list"><li>Daemon 可能失联、重启、网络抖动或进程卡死；</li><li>如果只看 <code>running</code> 状态，旧 Daemon 恢复后可能重复提交结果；</li><li>Lease 用过期时间和 token hash 限制提交权限；</li><li>新执行者 Claim 后，旧 token 被替换，旧执行者的结果会被拒绝；</li><li>取消、超时和重试都能通过状态机收敛。</li></ul>
+<p>这和普通任务队列的区别：</p>
+<ul class="md-list"><li>普通队列关注“有没有人消费”；</li><li>Agent 执行还要关注“谁在消费、租约是否有效、结果是否属于这次 attempt、取消是否生效”。</li></ul>
+<h2 id="sec-9">9. Skill、MCP 和 Tool</h2>
+<p>三个词经常一起出现，但层次不同：</p>
+<div class="table-wrap"><table><thead><tr><th>概念</th><th>是什么</th><th>例子</th></tr></thead><tbody><tr><th>Skill</th><td>业务能力包 / 剧本，包含流程、提示词、脚本和资源</td><td>需求创建师、客服退款 Skill、代码审查 Skill</td></tr><tr><th>MCP</th><td>连接模型和外部工具/数据的协议与服务器</td><td>订单查询 MCP、知识检索 MCP、文件系统 MCP</td></tr><tr><th>Tool</th><td>Agent 可以调用的具体动作</td><td>查询订单、读取文件、执行命令、创建工单</td></tr></tbody></table></div>
+<p>Skill 偏“业务能力”，MCP 偏“工具接入协议”，Tool 偏“具体动作”。在智能客服里，工具还分成：</p>
+<ul class="md-list"><li><strong>虚拟工具</strong>：信息采集、授权校验、信息核对，不直接产生业务副作用；</li><li><strong>实体工具</strong>：下单、退款、转人工、写工单，会改变真实业务状态。</li></ul>
+<p>实体工具必须做用户确认、权限校验、幂等和结果回读；不能让模型自由调用所有工具。</p>
+<h2 id="sec-10">10. RAG、知识库和召回</h2>
+<p>RAG（Retrieval-Augmented Generation，检索增强生成）是“先找资料，再让模型基于资料回答”。它不是“接一个向量库”就结束了，真正的工作在：</p>
+<ul class="md-list"><li><strong>知识供给</strong>：知识从哪来、谁维护、如何更新和过期；</li><li><strong>知识分层</strong>：平台规则、商家知识、订单数据、SOP、历史案例和错题本；</li><li><strong>意图识别</strong>：用户到底在问什么，是否需要追问；</li><li><strong>问题改写</strong>：把口语化、省略、指代不清的问题补全成可检索的查询；</li><li><strong>多路召回</strong>：不同知识源用不同检索方式，再做融合；</li><li><strong>冲突与优先级</strong>：平台规则优先于商家话术，高风险场景走兜底；</li><li><strong>引用与风控</strong>：回答要能回到证据，风险场景要拦截或转人工。</li></ul>
+<p>RAG 的输出不是“最终答案”，而是“候选知识 + 证据”。模型再结合上下文、业务工具和策略生成回复。</p>
+<h2 id="sec-11">11. 评测：Benchmark、Case、Evaluator 和 Judge</h2>
+<p>评测的基本单位：</p>
+<ul class="md-list"><li><strong>Benchmark / 评测集</strong>：一组 Case 的集合，带版本和用途；</li><li><strong>Case</strong>：一个任务、输入、期望和成功标准；</li><li><strong>Trial</strong>：同一个 Case 的一次运行；</li><li><strong>Evaluator</strong>：评分逻辑，可以是代码、Prompt、脚本或人工；</li><li><strong>Rubric</strong>：评分标准和档位；</li><li><strong>Judge</strong>：模型裁判，按 Rubric 打分或比较。</li></ul>
+<p>常见评分器：</p>
+<ul class="md-list"><li><strong>代码评分</strong>：测试、状态检查、格式、工具参数、静态分析；</li><li><strong>模型评分</strong>：Rubric、自然语言断言、成对比较；</li><li><strong>人工评分</strong>：专家抽检、争议仲裁、校准裁判模型。</li></ul>
+<p>非确定性：</p>
+<ul class="md-list"><li>同一个 Agent 跑同一个 Case，结果可能不同；</li><li><code>pass@k</code> 是 k 次至少 1 次成功，适合允许重试；</li><li><code>pass^k</code> 是 k 次全部成功，适合要求稳定；</li><li>低温度只能降低随机性，不能保证每次一致。</li></ul>
+<p>评测的边界：</p>
+<ul class="md-list"><li>离线评测用于快速迭代和拦截负向实验；</li><li>节点评估用于工作流执行中的门禁；</li><li>E2E 用于真实 API、页面和发布准入；</li><li>最终业务效果仍要看线上指标和灰度结果。</li></ul>
+<h2 id="sec-12">12. 质量门禁和发布判断</h2>
+<p>质量门禁不是“跑完测试就通过”，而是“按固定规则和证据判断能不能放行”。</p>
+<p>在 DeliveryAI E2E 里：</p>
+<ul class="md-list"><li><strong>FINAL_VERDICT</strong>：记录真实 PASS / FAIL / BLOCKED / FLAKY / SKIPPED 和覆盖完整度；</li><li><strong>RELEASE_DECISION</strong>：读取异常结果的 <code>release_assessment</code>，只有带本轮证据的 <code>confirmed_product_bug</code> 阻塞发布；</li><li><strong>BLOCKED</strong>：环境、凭据、网络或夹具阻塞，不能当 PASS，也不能当产品失败；</li><li><strong>FLAKY</strong>：重试后恢复的异常结果，保留原始异常；</li><li><strong>shadow → warn → block</strong>：先用独立样本观察，再告警，最后才启用发布阻断。</li></ul>
+<p>常见误区：</p>
+<ul class="md-list"><li>把“测试通过”当“可以发布”：还要看覆盖、证据、发布判断和人工审批；</li><li>把“环境阻塞”当“产品失败”：归因错了会误伤发布；</li><li>把“单轮成功”当“稳定性”：重复样本和 SLO 才有意义。</li></ul>
+<h2 id="sec-13">13. 多租户、权限与数据隔离</h2>
+<p>多租户是同一套系统服务多个相互隔离的客户。DeliveryAI 的边界是：</p>
+<ul class="md-list"><li><strong>AccountID</strong>：一级租户边界；</li><li><strong>ProductID</strong>：租户内的空间隔离；</li><li><strong>Principal / SecurityContext</strong>：认证后的调用主体和安全上下文；</li><li><strong>RBAC</strong>：ProductUser 的 admin/user 角色和 Action 授权。</li></ul>
+<p>为什么 <code>X-Top-Account-Id</code> 不能单独当身份：</p>
+<ul class="md-list"><li>它只是路由目标，必须和已验证 Principal 的 AccountID 一致；</li><li>只凭 Header 建租户身份，容易伪造或串租户；</li><li>Repository 查询必须带 <code>account_id</code> 和 <code>product_id</code>；</li><li>异步任务消费时要恢复同样的租户上下文。</li></ul>
+<h2 id="sec-14">14. Outbox、幂等、CAS 和补偿</h2>
+<p>长链路系统不能假设“调用一次就成功”。常见机制：</p>
+<ul class="md-list"><li><strong>幂等</strong>：同一个请求重复执行，不重复改变状态；</li><li><strong>ClientToken</strong>：客户端幂等键，同 token 换请求要冲突；</li><li><strong>CAS / 乐观锁</strong>：比较版本后更新，只有一个并发请求成功；</li><li><strong>Outbox</strong>：业务状态和待发事件在同一事务写入，再异步投递；</li><li><strong>Reconciler</strong>：反复比较期望状态和实际状态，把系统拉回一致；</li><li><strong>Compensation</strong>：外部副作用失败后的补偿或撤销；</li><li><strong>Lease Fencing</strong>：旧执行者的过期结果不能覆盖新执行者。</li></ul>
+<p>为什么不能把外部调用放进数据库事务：</p>
+<ul class="md-list"><li>外部系统不受数据库回滚控制；</li><li>调用超时后不知道对方是否成功；</li><li>长事务会占锁、拖慢系统；</li><li>正确做法是先写状态和意图，再异步执行、对账和补偿。</li></ul>
+<h2 id="sec-15">15. 对象存储、Artifact 和 Bundle</h2>
+<p>对象存储适合大文件、二进制、快照和报告；数据库保存元数据、权限和引用。DeliveryAI 的 Artifact 协议有五类：</p>
+<ul class="md-list"><li><code>spec</code>：多文件 Markdown；</li><li><code>file</code>：单文件，小文件内联，大文件走对象存储；</li><li><code>commit</code>：代码仓库 commit 信息；</li><li><code>link</code>：外部链接；</li><li><code>bundle</code>：多文件目录，例如 HTML 报告。</li></ul>
+<p>为什么 Bundle 不直接用 zip：</p>
+<ul class="md-list"><li>浏览器无法直接渲染 zip 里的相对路径资源；</li><li>对象存储目录 + 服务端文件代理可以让 HTML、CSS、JS 和图片自然解析；</li><li>文件代理必须校验文件列表和路径，防止路径穿越；</li><li>每个文件要有 checksum，报告要有 manifest 和 SHA-256。</li></ul>
+<h2 id="sec-16">16. 智能客服里的特殊概念</h2>
+<ul class="md-list"><li><strong>UserAgent</strong>：模拟用户的多轮对话代理，用来评测对话 Agent；</li><li><strong>SOP</strong>：标准作业流程，客服处理退款、赔付、预约等步骤；</li><li><strong>SOP 预跑</strong>：把 SOP 卡片提前执行成富文本内容，让模型基于内容生成回复；</li><li><strong>规则知识</strong>：把 SOP 叶节点的解决方案描述和提示词转成可召回知识；</li><li><strong>错题本</strong>：收集线上正反例，用于知识召回、评测和模型迭代；</li><li><strong>人工托管</strong>：AI 处理不了或高风险时转人工，人工可以介入、协作和接管；</li><li><strong>工单自动化</strong>：模型给出方案和字段，坐席采纳或自动建单；</li><li><strong>转人工</strong>：不是失败，是安全兜底和体验保障；</li><li><strong>沙箱</strong>：把真实会话、知识、工具和环境做成可控隔离环境，用于回放、试错和灰度前验证。</li></ul>
+<h2 id="sec-17">17. 一张图记住这些概念</h2>
+<details class="mermaid-source"><summary>Mermaid 图示源码</summary><pre><code class="language-mermaid">flowchart TB
+  USER["用户 / 任务 / 自动化"] --&gt; WF["Workflow / DAG"]
+  WF --&gt; NODE["Node / NodeExecution"]
+  NODE --&gt; SESSION["AgentSession"]
+  SESSION --&gt; TURN["AgentTurn"]
+  TURN --&gt; SANDBOX["Sandbox / 代理服务"]
+  SANDBOX --&gt; MODEL["模型 / 模型网关"]
+  SANDBOX --&gt; TOOL["Skill / MCP / Tool"]
+  TURN --&gt; EVENT["Event / Snapshot / Artifact"]
+  EVENT --&gt; EVAL["评测 / 门禁"]
+  EVAL --&gt; DECISION["Release Decision"]
+  STATE["MySQL / Outbox / Lease"] -.-&gt; WF
+  STATE -.-&gt; TURN
+  STATE -.-&gt; EVAL</code></pre></details>
+<h2 id="sec-18">18. 最后记三句话</h2>
+<ol class="md-list"><li><strong>FaaS 是短函数，沙箱是隔离执行环境，Agent 是带工具和循环的执行体。</strong></li><li><strong>Workflow 管编排，Session 管连续工作区，Turn 管一次调用，Lease 管谁有权执行。</strong></li><li><strong>评测看效果，E2E 看真实链路，Quality Gate 看证据，Release Decision 才决定能不能发布。</strong></li></ol>
+<p>相关阅读：<a href="glossary.html">技术名词表</a> · <a href="architecture.html">DeliveryAI 技术架构</a> · <a href="customer-service.html">智能客服研究</a></p></section>
+      <footer class="page-footer">
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-24</span>
+        <a href="index.html">回到总览</a>
+      </footer>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

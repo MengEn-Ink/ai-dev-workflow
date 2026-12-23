@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="工作流执行主链路、节点门禁、AgentSession / Turn、Daemon Claim、Lease、Sandbox 和模型网关。">
+  <title>执行链路：Workflow、Session、Turn 与 Daemon · DeliveryAI 知识体系</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/aihero-theme.css">
+</head>
+<body data-page="architecture-execution">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="回到总览">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text"><strong>DeliveryAI</strong><span>/knowledge</span></span>
+      </a>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
+      <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="index.html">总览</a><a class="nav-link" href="evaluation.html">Agent 评测</a><a class="nav-link" href="e2e.html">端到端测试</a><a class="nav-link active" href="architecture.html">技术架构</a><a class="nav-link" href="customer-service.html">智能客服</a><a class="nav-link" href="tech-background.html">知识库</a><a class="nav-link" href="interview.html">面试</a></nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索页面、章节、关键词…" autocomplete="off" aria-label="搜索资料">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="切换主题">◐</button>
+        <button class="icon-button" id="printButton" type="button" aria-label="打印本页">⎙</button>
+      </div>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a></div></nav>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">5. 工作流执行主链路</a></li><li class="toc-l3"><a href="#sec-2">5.1 从流程模板到工作流实例</a></li><li class="toc-l3"><a href="#sec-3">5.2 节点、执行、门禁和人工交互</a></li><li class="toc-l3"><a href="#sec-4">5.3 DAG 推进、重试、回滚和恢复</a></li><li class="toc-l2"><a href="#sec-5">6. Agent 执行：Session、Turn、Daemon 与 Sandbox</a></li><li class="toc-l3"><a href="#sec-6">6.1 四层对象</a></li><li class="toc-l3"><a href="#sec-7">6.2 Daemon 的 Claim、Heartbeat 与 lease fencing</a></li><li class="toc-l3"><a href="#sec-8">6.3 代理服务与 Sandbox</a></li><li class="toc-l3"><a href="#sec-9">6.4 模型选择与模型网关</a></li><li class="toc-l2"><a href="#sec-10">7. 通用对话、需求创建与自动化</a></li><li class="toc-l3"><a href="#sec-11">7.1 通用对话</a></li><li class="toc-l3"><a href="#sec-12">7.2 定时自动化和代码事件自动化</a></li></ul></nav></div>
+      </div>
+    </aside>
+    <main class="content" id="mainContent">
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">ARCHITECTURE / EXECUTION</span><h1>执行链路：Workflow、Session、Turn 与 Daemon</h1><p class="page-lead">工作流执行主链路、节点门禁、AgentSession / Turn、Daemon Claim、Lease、Sandbox 和模型网关。</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>4</strong><span>层执行对象</span></div><div><strong>3</strong><span>个进程</span></div><div><strong>4</strong><span>个状态</span></div><div><strong>1</strong><span>个事务边界</span></div></div></aside></header><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图 01</span><h2>从业务入口到 Agent Turn</h2></div><span class="diagram-badge">领域</span></div><div class="diagram-body"><div class="flow-wrap"><div class="flow-row"><div class="flow-node accent-amber"><span class="node-kicker">业务入口</span><strong>Task / 自动化 / 对话</strong><span class="node-desc">创建工作流实例</span></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node accent-teal"><span class="node-kicker">编排</span><strong>WorkflowInstance</strong><span class="node-desc">DAG · Node · NodeExecution</span></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node accent-blue"><span class="node-kicker">会话</span><strong>AgentSession</strong><span class="node-desc">连续 Workspace · 冻结 BootstrapSpec</span></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node accent-blue"><span class="node-kicker">一次调用</span><strong>AgentTurn</strong><span class="node-desc">Prompt · Lease · Event · 终态</span></div></div></div></div><p class="diagram-caption">Workflow 保存 AgentSession / Turn 的 ID，Agent 领域不反向感知 Workflow。</p></section><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图 02</span><h2>Agent Turn 状态与 Lease</h2></div><span class="diagram-badge">状态机</span></div><div class="diagram-body"><div class="state-flow"><span class="state-pill accent-amber">pending</span><span class="state-arrow">→</span><span class="state-pill accent-teal">ready</span><span class="state-arrow">→</span><span class="state-pill accent-blue">running</span><span class="state-arrow">→</span><span class="state-pill accent-green">succeeded</span><div class="state-branch"><span>↳ cancel_requested → cancelled</span><span>↳ lease 过期 → ready / failed</span><span>↳ 回传失败 → failed</span></div></div></div><p class="diagram-caption">Claim 成功才进入 running；取消、失联、超时都通过 lease fencing 和状态机收敛。</p></section><section class="doc-part"><h2 id="sec-1">5. 工作流执行主链路</h2>
+<h3 id="sec-2">5.1 从流程模板到工作流实例</h3>
+<p>一条需求的执行通常从流程模板开始：</p>
+<ol class="md-list"><li>空间里配置流程模板：节点、边、节点类型、Agent 模板、环境、提示词、负责人、门禁和自动开关。</li><li>需求任务或自动化触发创建 WorkflowInstance，并把本次输入、上下文和变量冻结到实例。</li><li>Orchestrator 按 DAG 找到 ready 节点，创建 NodeExecution。</li><li>如果节点是 AI 节点，在同一事务里创建或复用 AgentSession，并创建本次 AgentTurn，把 <code>agent_session_id</code> 和 <code>agent_turn_id</code> 分别写回节点和执行记录。</li><li>事务提交后再触发 Sandbox provisioning、Daemon 派单等外部副作用；外部操作失败通过重试、补偿和状态收敛处理。</li></ol>
+<p>这里的关键设计是“数据库绑定先成立，外部资源后创建”。如果在事务里先调外部系统，可能出现数据库回滚但外部资源已经创建；反过来，先写绑定再创建外部资源，失败后可以通过 reconciler 收敛。</p>
+<h3 id="sec-3">5.2 节点、执行、门禁和人工交互</h3>
+<p>一个 AI 节点至少有四个不同层次的状态：</p>
+<div class="table-wrap"><table><thead><tr><th>层次</th><th>回答的问题</th><th>典型状态</th></tr></thead><tbody><tr><th>Node</th><td>这个节点在流程里处于什么状态</td><td>pending / ready / running / awaiting_user / succeeded / failed / skipped</td></tr><tr><th>NodeExecution</th><td>本次 attempt 的主 Agent 是否完成</td><td>running / succeeded / failed / cancelled</td></tr><tr><th>Gate / Evaluation</th><td>这次交付是否满足门禁要求</td><td>queued / running / passed / failed / 异常</td></tr><tr><th>Disposition</th><td>门禁之后要做什么</td><td>complete / pause / rollback / 等待人工</td></tr></tbody></table></div>
+<p>门禁 v2 把“检查结论”和“处置动作”分开：先由独立评估 Agent 对当前 Turn 的冻结输入、最终输出、会话事件和证据做检查，持久化 <code>passed</code> / <code>failed</code>；再由处置阶段根据失败原因和允许的能力提出完成、暂停或回滚建议，服务端校验后执行。模型没有直接修改工作流的权限，不能把失败结论改写成完成。</p>
+<p>主 Agent 自己请求用户输入、门禁暂停、人工手动暂停也是不同语义：</p>
+<ul class="md-list"><li>主 Agent 请求输入：执行层进入 <code>awaiting_user</code>，等待用户回答后继续。</li><li>门禁暂停：主 Agent 的 execution 可能已经成功，但节点保持等待，下游不推进。</li><li>人工手动暂停：保留已经成功的 execution，等待人工恢复或完成。</li></ul>
+<p>把这些状态拆开，排障时才能知道“是 Agent 没跑完、门禁没过，还是人在等待”。</p>
+<h3 id="sec-4">5.3 DAG 推进、重试、回滚和恢复</h3>
+<p>工作流推进依靠持久化状态和后台 reconciler，而不是一次请求里递归调用：</p>
+<ul class="md-list"><li>节点完成后，Orchestrator 根据边和条件计算下游 ready 节点。</li><li>失败、超时、取消、暂停、回滚都写入明确状态和原因。</li><li>自动回滚受目标合法性、次数预算、当前实例状态和锁保护；并发回滚只有一个能占用最后一次预算。</li><li>重试会创建新的执行 attempt，保留旧执行的历史结果；门禁处置和主执行状态分开。</li><li>外部副作用通过 Outbox、补偿任务或事件消费者处理，失败可重放。</li></ul>
+<p><strong>图 4：一次 AI 节点执行的状态分层</strong></p>
+<details class="mermaid-source"><summary>Mermaid 图示源码</summary><pre><code class="language-mermaid">flowchart LR
+  READY["Node ready"] --&gt; EXEC["创建 NodeExecution&lt;br/&gt;+ AgentSession / AgentTurn"]
+  EXEC --&gt; RUN["主 Agent 执行"]
+  RUN --&gt;|"成功"| EVAL["门禁评估&lt;br/&gt;检查结论"]
+  RUN --&gt;|"失败 / 取消"| FAIL["执行失败 / 取消"]
+  EVAL --&gt;|"passed + 允许自动完成"| DONE["节点完成&lt;br/&gt;推进下游"]
+  EVAL --&gt;|"passed + 需人工"| REVIEW["等待人工 Review"]
+  EVAL --&gt;|"failed + 可回滚"| ROLLBACK["回滚到合法上游"]
+  EVAL --&gt;|"failed / 证据不足"| PAUSE["暂停 / 转人工"]
+  REVIEW --&gt;|"人工完成"| DONE
+  ROLLBACK --&gt; READY</code></pre></details>
+<h2 id="sec-5">6. Agent 执行：Session、Turn、Daemon 与 Sandbox</h2>
+<h3 id="sec-6">6.1 四层对象</h3>
+<p>Agent 执行可以拆成四个层次：</p>
+<ol class="md-list"><li><strong>AgentSession</strong>：一个连续 Workspace 的生命周期，保存初始化配置、Skill / MCP、仓库、提示词和会话快照。</li><li><strong>AgentTurn</strong>：一次具体调用，保存本轮 Prompt、输入上下文、附件、执行目标、租约和终态。</li><li><strong>AgentSessionEvent</strong>：Session 内严格递增的事件流，包含消息、工具调用、命令输出、进度、错误和完成事件。</li><li><strong>AgentRegistration / Daemon</strong>：执行目标和执行进程。Daemon 注册能力、上报心跳、领取 Turn、持有租约并回传结果。</li></ol>
+<p><strong>图 5：一次 Agent Turn 的生命周期</strong></p>
+<details class="mermaid-source"><summary>Mermaid 图示源码</summary><pre><code class="language-mermaid">stateDiagram-v2
+  [*] --&gt; pending: 创建 Turn
+  pending --&gt; ready: Registration active 且 Daemon 在线
+  ready --&gt; running: Claim 成功，生成 lease
+  running --&gt; cancel_requested: 请求取消
+  running --&gt; succeeded: 回传成功
+  running --&gt; failed: 回传失败
+  running --&gt; ready: lease 过期且可重试
+  cancel_requested --&gt; cancelled: 回传取消
+  cancel_requested --&gt; succeeded: 取消竞态下已成功
+  cancel_requested --&gt; failed: 取消竞态下已失败
+  succeeded --&gt; [*]
+  failed --&gt; [*]
+  cancelled --&gt; [*]</code></pre></details>
+<p>几个关键约束：</p>
+<ul class="md-list"><li>一个 AgentSession 默认同时最多一个 <code>running</code> 或 <code>cancel_requested</code> Turn。</li><li>Turn 的 <code>agent_registration_id</code> 创建后不可变；换执行目标要创建新 Turn。</li><li>Claim 成功时递增 <code>attempt_no</code>，生成 lease token hash 和过期时间；终态保留最后一次 hash 仅用于重放鉴权。</li><li>取消不是直接删除进程，而是进入 <code>cancel_requested</code>，Heartbeat 下发 stop command，最终由结果或超时收敛。</li><li>事件按 Session 递增，Daemon 从 Claim 返回的 <code>LatestSessionEventSeq + 1</code> 继续写；重复事件和乱序事件必须校验。</li><li>Session 快照分为 Workspace 快照和 Agent Session 快照，用于恢复、重连和审计。</li></ul>
+<h3 id="sec-7">6.2 Daemon 的 Claim、Heartbeat 与 lease fencing</h3>
+<p>Daemon 不是简单轮询“有没有任务”，而是一套带租约的执行协议：</p>
+<ol class="md-list"><li>Daemon 启动后注册或激活 Registration，上报 runtime、版本和能力。</li><li>周期性 Heartbeat 返回当前 AssignmentSnapshot，告诉 Daemon 有哪些 Turn 可领取、哪些需要取消。</li><li>Daemon 调用 Claim 领取一个 Turn；控制面在事务里检查状态、租约、能力、版本和并发，成功后把 Turn 置为 <code>running</code>。</li><li>Daemon 执行 Agent 进程，持续追加事件，最后调用 ReportResult 提交终态。</li><li>如果 Daemon 失联，lease 过期后由 Reaper 把 Turn 放回 <code>ready</code> 或置为 <code>failed</code>；旧 token 因为 hash 被替换而失效，不能继续提交结果。</li></ol>
+<p>这套协议的重点是 <strong>fencing</strong>：旧执行者即使稍后恢复，也不能用过期 lease 覆盖新执行者的结果。只靠“状态是 running”不够，必须有 lease token hash、attempt_no 和事务校验。</p>
+<h3 id="sec-8">6.3 代理服务与 Sandbox</h3>
+<p>Sandbox 里运行代理服务。它承担三类工作：</p>
+<ul class="md-list"><li><strong>拉起 Agent 进程</strong>：按 runtime 注册表启动不同的 Agent，HTTP 请求通过 ACP（stdio）转换到 Agent 进程。</li><li><strong>准备工作区</strong>：解压 Skill、写 <code>AGENTS.md</code>、准备仓库和上下文、注入环境变量和凭据引用。</li><li><strong>桥接事件与产物</strong>：把 Agent 的消息、工具调用、命令输出、文件变化和产物回传控制面。</li></ul>
+<p>控制面只决定“装哪些 Skill、给什么上下文、用哪个模型和凭据”，代理服务负责在 Sandbox 里落地。这样不同 runtime 可以复用同一套工作流和 Agent 调度协议。</p>
+<h3 id="sec-9">6.4 模型选择与模型网关</h3>
+<p>模型配置不是简单存一个 model name，而是一条生命周期链：</p>
+<ul class="md-list"><li>账号或空间维护模型凭据、Provider、模型 ID、稳定模型身份和默认模型。</li><li>节点调度前解析并冻结本次使用的 credential / model / provider；后续默认配置变化不能悄悄影响已冻结的 Turn。</li><li>模型网关场景下，平台为账号、Sandbox 和创建代数绑定 Consumer、Association 和 Proxy Key；Sandbox 只拿到本轮需要的 Key 和网关地址。</li><li>授权更新、传播等待、失败重试、回收和补偿都有状态；日志只记录阶段、耗时、状态和脱敏标识，不记录 Key 或请求正文。</li><li>普通来源和网关来源有各自的 fallback 规则，不能把不同来源的模型随意互换。</li></ul>
+<p>模型网关解决的是“模型凭据不直接散落在 Sandbox、模型切换可控制、授权可回收”的问题，不只是换一个 Base URL。</p>
+<h2 id="sec-10">7. 通用对话、需求创建与自动化</h2>
+<h3 id="sec-11">7.1 通用对话</h3>
+<p>通用对话是一个轻量 bounded context，不是独立的重型 Agent 系统。它复用了工作流和 Agent 执行链路：</p>
+<ol class="md-list"><li>用户发首条消息，创建 <code>Conversation</code>，按 <code>(scene, agent)</code> 找到预置的单节点流程模板。</li><li>创建 WorkflowInstance，把首条消息作为初始输入，启动 Agent Turn。</li><li>后续消息通过 Agent Session 输入队列提交，由同一个 Session 继续多轮。</li><li>Agent 调用 <code>project-management</code> 等 Skill 创建 WorkItem，平台同步成 Task，并把 <code>result_ref</code> 写回 Conversation。</li><li>用户可以从历史 Conversation 重新打开，读取 Turn 和事件，继续或查看结果。</li></ol>
+<p>这个设计的价值是“对话是入口，不是另一套执行引擎”。多轮上下文、工具、产物和权限都复用现有 Agent 能力。</p>
+<h3 id="sec-12">7.2 定时自动化和代码事件自动化</h3>
+<p>自动化配置最初以 Cron 为核心，后来扩展到多触发源：</p>
+<ul class="md-list"><li><strong>Cron 触发</strong>：按计划时间创建 Execution，再启动 WorkflowInstance。</li><li><strong>手动触发</strong>：管理页“立即执行”，与 Cron 使用相同配置，但触发来源不同。</li><li><strong>代码仓库事件触发</strong>：MR/PR 评论、CI 失败、冲突等事件进入归一化事件流，匹配订阅后投递给 Workflow 或 Automation。</li></ul>
+<p>代码事件自动化最重要的设计是“事件事实与投递状态分离”：</p>
+<ol class="md-list"><li>代码域发现事件，归一化为代码合并事件 / Outbox。</li><li>为每个订阅生成独立的 delivery，记录谁需要处理、是否处理完成。</li><li>Workflow MR Consumer 和 Automation Consumer 各自消费，不共享一个全局 ACK。</li><li>Automation 用事件级 receipt + 稳定 idempotency key 保证同一配置对同一事件最多创建一个 Execution。</li><li>仓库身份在事件进入系统时解析为稳定 RepoID，消费阶段不靠模糊路径比较。</li></ol>
+<p>这解决了“至少一次投递”下的重复执行、多个订阅互相抢 ACK、普通仓库 MR 发现不到等问题。</p></section>
+      <footer class="page-footer">
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-24</span>
+        <a href="index.html">回到总览</a>
+      </footer>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

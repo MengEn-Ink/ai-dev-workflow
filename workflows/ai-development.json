@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "id": "ai-development",
+  "entrypoint": "dev-agentnative-delivery",
+  "categories": {
+    "agentnative": {
+      "workstreams": ["DELIVERYAI_AGENTNATIVE"],
+      "entrypoint": "dev-agentnative-delivery",
+      "skills": [],
+      "contract": "skills/dev-agentnative-delivery/references/work-categories-and-cli.md",
+      "domain_stages": ["product", "implementation", "artifact", "environment"],
+      "assets": {}
+    },
+    "charts": {
+      "workstreams": ["INFRA_PLATFORM_INSIGHTS"],
+      "entrypoint": "dev-charts-delivery",
+      "skills": ["dev-charts-delivery"],
+      "contract": "skills/dev-charts-delivery/SKILL.md",
+      "domain_stages": ["metric", "source", "warehouse", "schedule", "bi", "migration", "verify"],
+      "assets": {
+        "chart": ["metric", "source", "bi", "migration", "verify"],
+        "dashboard": ["metric", "source", "bi", "migration", "verify"],
+        "dataset": ["metric", "source", "bi", "migration", "verify"],
+        "sql": ["metric", "source", "warehouse", "schedule", "bi", "migration", "verify"],
+        "task": ["metric", "source", "warehouse", "schedule", "bi", "migration", "verify"]
+      },
+      "stage_contracts": {
+        "intake": "skills/dev-charts-delivery/SKILL.md",
+        "baseline": "skills/dev-charts-delivery/references/source-governance.md",
+        "diagnose": "skills/dev-charts-delivery/SKILL.md",
+        "design": "skills/dev-charts-delivery/references/metric-contract.md",
+        "implement": "skills/dev-charts-delivery/references/warehouse-development.md",
+        "local-verify": "skills/dev-charts-delivery/references/verification-and-handoff.md",
+        "audit": "skills/dev-charts-delivery/references/verification-and-handoff.md",
+        "mr": "skills/dev-charts-delivery/references/verification-and-handoff.md",
+        "artifact": "skills/dev-charts-delivery/SKILL.md",
+        "environment": "skills/dev-charts-delivery/SKILL.md",
+        "release": "skills/dev-charts-delivery/SKILL.md",
+        "close": "skills/dev-charts-delivery/references/state-machine-and-evidence.md"
+      }
+    }
+  },
+  "capabilities": {
+    "unit-test": {"kind": "skill", "group": "testing", "categories": ["agentnative", "charts"], "stages": ["implement", "local-verify"], "source": "bits-unit-test-gen/SKILL.md", "entrypoints": [], "discovery": "从当前技能目录解析官方 Skill，按 quick/full/add 场景一次执行", "limitations": "编码中 quick、完成后 full、存量 add；禁止重复运行同一生成流程"},
+    "code-review": {"kind": "skill", "group": "review", "categories": ["agentnative", "charts"], "stages": ["audit"], "source": "bits-code-guard/SKILL.md", "entrypoints": [], "discovery": "先读取官方 Skill 并按支持的平台与审核对象选择", "limitations": "独立审核不能复用实现者自述；只报告证据成立的问题"},
+    "security-review": {"kind": "skill", "group": "review", "categories": ["agentnative", "charts"], "stages": ["audit"], "source": "TRAE-security-review/SKILL.md", "entrypoints": [], "discovery": "按当前技能目录加载，核对语言和审查对象", "limitations": "由本次变更引入且可证实可利用；必要时执行独立安全审核"},
+    "argos": {"kind": "skill", "group": "diagnostics", "categories": ["agentnative", "charts"], "stages": ["diagnose", "environment"], "source": "argos/SKILL.md", "entrypoints": [], "discovery": "读取官方 Skill，按服务与观测需求发现工具", "limitations": "可选诊断失败不能阻断已具备充分验证的主链"},
+    "bifrost": {"kind": "cli", "group": "diagnostics", "categories": ["agentnative", "charts"], "stages": ["diagnose"], "source": "bifrost/SKILL.md", "entrypoints": ["bifrost"], "discovery": "读取官方 Skill 后使用 bifrost --help", "limitations": "只在请求、代理或流量诊断场景触发；不能自动扩展远端权限"},
+    "github": {"kind": "cli", "group": "platform", "categories": ["agentnative", "charts"], "stages": ["baseline", "audit", "mr", "release", "close"], "source": "gh-cli/SKILL.md", "entrypoints": ["gh"], "discovery": "gh --help；再按具体动作发现参数", "limitations": "commit/push/merge/release 必须有对应授权；原生 checks 和 review 需回读当前 head"},
+    "auth": {"kind": "skill", "group": "platform", "categories": ["agentnative", "charts"], "stages": ["intake", "implement", "environment"], "source": "dev-auth/SKILL.md", "entrypoints": [], "discovery": "加载本地 Skill dev-auth，按统一检查确认控制台、vefaas、bytedcli、leapcli 的登录态；未安装时运行 ai-dev-workflow 的 scripts/cli_doctor.py", "limitations": "只做登录、切换账号与状态检查，不改云端资源；缺授权按 BLOCKED/HITL_REQUIRED 处理"},
+    "devx": {"kind": "cli", "group": "platform", "categories": ["agentnative"], "stages": ["artifact", "environment", "release"], "source": "devx-skill/SKILL.md", "entrypoints": ["devx-cli"], "discovery": "加载 devx-skill，按 devx-cli --help 发现当前 schema", "limitations": "遵循平台发布流程；组件、环境、制品和授权必须明确"},
+    "meego": {"kind": "skill", "group": "platform", "categories": ["agentnative"], "stages": ["intake", "artifact"], "source": "meego-platform-guidelines/SKILL.md", "entrypoints": [], "discovery": "从当前技能目录或平台工具发现 Meego 官方能力", "limitations": "创建前查重并核对项目；回执未知先对账"},
+    "bytecli": {"kind": "skill", "group": "platform", "categories": ["agentnative"], "stages": ["artifact", "environment", "release"], "source": "deployment-recognize → scm-build → backend-env-deploy（三个 Skill，无固定二进制）", "entrypoints": [], "discovery": "按顺序加载三个 Skill 的 SKILL.md，先识别服务与发布轨道，再构建不可变版本并部署；不要用 which bytecli 或猜二进制", "limitations": "禁止猜测二进制；服务、SCM版本、目标环境与实际泳道命中必须核验"},
+    "leap-dev": {"kind": "cli", "group": "platform", "categories": ["charts"], "stages": ["baseline", "design", "implement", "local-verify"], "source": "leap-dev-pub/SKILL.md", "entrypoints": ["leapcli"], "discovery": "加载公开版 Skill；按 leapcli help/schema 和任务类型发现动作", "limitations": "运行先查 task_type，仅 Notebook 转 leap-notebook；HSQL 不支持运行，禁止改成 Notebook 或底层 API 绕过"},
+    "leap-ops": {"kind": "cli", "group": "platform", "categories": ["charts"], "stages": ["baseline", "environment", "release"], "source": "leap-ops-pub/SKILL.md", "entrypoints": ["leapcli"], "discovery": "加载公开版 Skill 和对应 L1/L2 白名单", "limitations": "只允许公开白名单；支持的 L2 写入先 dry-run 再明确确认；不支持动作禁止绕过"},
+    "aeolus": {"kind": "cli", "group": "platform", "categories": ["charts"], "stages": ["baseline", "design", "implement", "environment"], "source": "data-cli/SKILL.md → Aeolus 模块", "entrypoints": ["aeolus"], "discovery": "data-cli 是路由 Skill；加载完整 Aeolus 模块后按实际 help/schema 发现参数", "limitations": "先检查共享引用、字段ID、过滤与权限；同步和查询结果需独立回读"},
+    "coral": {"kind": "cli", "group": "platform", "categories": ["charts"], "stages": ["intake", "baseline", "design"], "source": "data-cli/SKILL.md → Coral 模块", "entrypoints": ["brain-cli", "bytedcli"], "discovery": "加载完整 Coral 模块，按官方路由选择 brain-cli 或 bytedcli", "limitations": "候选入口不是同时必需；以当前权威 Schema、血缘、Owner 与权限为准"},
+    "lark": {"kind": "cli", "group": "platform", "categories": ["agentnative", "charts"], "stages": ["intake", "close"], "source": "lark-doc/lark-im/lark-task/SKILL.md（按资源与动作加载）", "entrypoints": ["lark-cli"], "discovery": "读取对应官方 Skill；lark-cli --help；资源类型依据路径路由", "limitations": "聊天读取不授权发消息；飞书发送任何消息必须另有用户明确授权"}
+  },
+  "actions": {
+    "task-read": {"provider": "leap-dev", "stages": ["baseline", "design"], "object": "开发态任务代码与配置", "operation": "读取当前任务及 task_type、code、config", "effect": "read", "authorization": "READ_ONLY", "readback": "独立获取同一 task_id 的当前代码、配置与版本", "evidence_fields": ["target", "task_type", "code_hash", "config_version", "observed_at"], "required_when": "受影响任务存在；计划创建先记录 PLANNED，不猜测 ID"},
+    "task-update": {"provider": "leap-dev", "stages": ["implement"], "object": "开发态任务", "operation": "按公开支持范围更新代码和配置", "effect": "remote-write", "authorization": "EXPLICIT_WRITE_AND_OFFICIAL_CONFIRMATION", "readback": "回读当前代码与最终配置；按支持范围执行 lint", "evidence_fields": ["target", "code_hash", "config_version", "lint_result", "observed_at"], "required_when": "用户授权且受影响任务需要开发态写入"},
+    "instance-read": {"provider": "leap-ops", "stages": ["baseline", "environment"], "object": "运行态实例与日志", "operation": "按公开白名单读取实例与日志摘要", "effect": "read", "authorization": "READ_ONLY", "readback": "独立查询实例终态并绑定代码、配置与数据窗口", "evidence_fields": ["target", "instance_id", "code_hash", "config_version", "data_window", "result"], "required_when": "用户要求原生运行或落数验收，且官方能力支持读取"},
+    "bi-read": {"provider": "aeolus", "stages": ["baseline", "design", "environment"], "object": "Dataset/Chart/Dashboard", "operation": "读取字段、查询、筛选、共享引用及同步结果", "effect": "read", "authorization": "READ_ONLY", "readback": "独立查询相同资产的当前配置、数据新鲜度和查询结果", "evidence_fields": ["target", "asset_version", "data_window", "query_result", "observed_at"], "required_when": "受影响 BI 资产及其共享消费链路"},
+    "bi-update": {"provider": "aeolus", "stages": ["implement", "environment"], "object": "Dataset/Chart/Dashboard", "operation": "按官方支持范围修改或同步已确认资产", "effect": "remote-write", "authorization": "EXPLICIT_WRITE_AND_OFFICIAL_CONFIRMATION", "readback": "独立读回配置、字段ID、同步终态并查询当前数据", "evidence_fields": ["target", "asset_version", "sync_result", "query_result", "data_window"], "required_when": "目标范围要求且用户已明确授权修改或同步"},
+    "schema-read": {"provider": "coral", "stages": ["intake", "baseline", "design"], "object": "Schema/血缘/权限", "operation": "读取权威元数据与消费关系", "effect": "read", "authorization": "READ_ONLY", "readback": "按完整库表名与区域回读结构化元数据", "evidence_fields": ["target", "schema_hash", "owner", "region", "observed_at"], "required_when": "字段、来源、粒度与影响范围核对"},
+    "pr-read": {"provider": "github", "stages": ["baseline", "audit", "mr", "close"], "object": "PR/checks/review", "operation": "读取当前 head、checks 与审核状态", "effect": "read", "authorization": "READ_ONLY", "readback": "按 PR 与当前 head 独立查询 checks、线程及合并事实", "evidence_fields": ["target", "head_sha", "checks", "review", "observed_at"], "required_when": "代码托管提供方为 GitHub"},
+    "auth-check": {"provider": "auth", "stages": ["intake", "implement", "environment"], "object": "账号与登录态", "operation": "检查控制台、CLI 与数据平台授权状态", "effect": "read", "authorization": "READ_ONLY", "readback": "按统一检查命令回读账号、令牌来源和有效期", "evidence_fields": ["account", "source", "expires_at", "observed_at"], "required_when": "需要控制台、CLI 或数据平台操作且登录态未知"},
+    "devx-deploy": {"provider": "devx", "stages": ["environment"], "object": "组件/制品/环境", "operation": "按 DevX 流程部署已固定的授权版本", "effect": "deploy", "authorization": "EXPLICIT_ENVIRONMENT_SCOPE", "readback": "回读发布终态并通过真实路径验证目标版本命中", "evidence_fields": ["target", "head_sha", "artifact_version", "environment", "version_hit", "result"], "required_when": "AgentNative 的已授权 DevX 验收"},
+    "document-read": {"provider": "lark", "stages": ["intake", "close"], "object": "需求文档或聊天来源", "operation": "按官方资源路由读取需求与最新上下文", "effect": "read", "authorization": "READ_ONLY", "readback": "按文档版本或消息ID核对引用与时间", "evidence_fields": ["target", "source_version", "observed_at"], "required_when": "需求正本或来源在飞书"}
+  },
+  "skills": {
+    "dev-agentnative-delivery": {"role": "core", "path": "skills/dev-agentnative-delivery/SKILL.md"},
+    "dev-plan": {"role": "core", "path": "skills/dev-plan/SKILL.md"},
+    "dev-tdd": {"role": "core", "path": "skills/dev-tdd/SKILL.md"},
+    "dev-debug": {"role": "core", "path": "skills/dev-debug/SKILL.md"},
+    "dev-handoff": {"role": "core", "path": "skills/dev-handoff/SKILL.md"},
+    "dev-agent-docs": {"role": "core", "path": "skills/dev-agent-docs/SKILL.md"},
+    "dev-charts-delivery": {"role": "domain", "path": "skills/dev-charts-delivery/SKILL.md"},
+    "dev-aihero-theme": {"role": "extension", "path": "skills/dev-aihero-theme/SKILL.md"}
+  },
+  "stages": [
+    {
+      "id": "intake", "title": "确认目标、授权与可判定验收",
+      "skills": ["dev-agentnative-delivery"], "optional_skills": [],
+      "effects": ["read"],
+      "contract": "skills/dev-agentnative-delivery/references/requirements-and-spec.md"
+    },
+    {
+      "id": "baseline", "title": "保护工作区、确认基线与目标分支",
+      "skills": ["dev-agentnative-delivery"], "optional_skills": [],
+      "effects": ["read"],
+      "contract": "skills/dev-agentnative-delivery/references/branch-and-release.md"
+    },
+    {
+      "id": "diagnose", "title": "建立复现、根因假设与反馈环",
+      "skills": ["dev-debug"], "optional_skills": [],
+      "effects": ["read", "code"],
+      "contract": "skills/dev-debug/SKILL.md"
+    },
+    {
+      "id": "design", "title": "收敛方案、任务与验收矩阵",
+      "skills": ["dev-agentnative-delivery"],
+      "optional_skills": ["dev-plan"],
+      "effects": ["read"],
+      "contract": "skills/dev-agentnative-delivery/references/review-checklist.md"
+    },
+    {
+      "id": "implement", "title": "测试先行，完成最小纵向切片",
+      "skills": ["dev-tdd"], "optional_skills": ["dev-agent-docs"],
+      "effects": ["code"],
+      "contract": "skills/dev-tdd/SKILL.md"
+    },
+    {
+      "id": "local-verify", "title": "执行仓库门禁并保存版本证据",
+      "skills": ["dev-agentnative-delivery"], "optional_skills": [],
+      "effects": ["build"],
+      "contract": "skills/dev-agentnative-delivery/references/review-checklist.md"
+    },
+    {
+      "id": "audit", "title": "独立代码与安全审核，复核发现",
+      "skills": ["dev-agentnative-delivery"], "optional_skills": [],
+      "effects": ["read"],
+      "contract": "skills/dev-agentnative-delivery/references/ai-review-and-risk.md"
+    },
+    {
+      "id": "mr", "title": "提交与 MR 契约、CI 和评论闭环",
+      "skills": ["dev-agentnative-delivery"], "optional_skills": [],
+      "effects": ["remote-write"],
+      "contract": "skills/dev-agentnative-delivery/references/comment-closure-control.md"
+    },
+    {
+      "id": "artifact", "title": "固定制品、配置与发布轨道",
+      "skills": ["dev-agentnative-delivery"], "optional_skills": [],
+      "effects": ["build"],
+      "contract": "skills/dev-agentnative-delivery/SKILL.md"
+    },
+    {
+      "id": "environment", "title": "部署、版本命中与真实路径验收",
+      "skills": ["dev-agentnative-delivery"], "optional_skills": [],
+      "effects": ["deploy"],
+      "contract": "skills/dev-agentnative-delivery/references/delivery-evidence-package.md"
+    },
+    {
+      "id": "release", "title": "回读合并事实，按授权渐进发布与观察",
+      "skills": ["dev-agentnative-delivery"], "optional_skills": [],
+      "effects": ["release"],
+      "contract": "skills/dev-agentnative-delivery/references/branch-and-release.md"
+    },
+    {
+      "id": "close", "title": "核验终态、证据与后续改进",
+      "skills": ["dev-agentnative-delivery"], "optional_skills": ["dev-handoff"],
+      "effects": ["read"],
+      "contract": "skills/dev-agentnative-delivery/references/delivery-evidence-package.md"
+    }
+  ],
+  "modes": {
+    "feature": {
+      "delivery_mode": "DEMAND_DELIVERY",
+      "stages": ["intake", "baseline", "design", "implement", "local-verify", "audit", "mr", "artifact", "environment", "close"]
+    },
+    "bugfix": {
+      "delivery_mode": "DEMAND_DELIVERY",
+      "stages": ["intake", "baseline", "diagnose", "design", "implement", "local-verify", "audit", "mr", "artifact", "environment", "close"]
+    },
+    "review": {
+      "delivery_mode": "MR_CLOSURE",
+      "stages": ["intake", "baseline", "implement", "local-verify", "audit", "mr", "artifact", "environment", "close"]
+    },
+    "release": {
+      "delivery_mode": "DEPLOY_VALIDATE",
+      "stages": ["intake", "baseline", "audit", "artifact", "environment", "release", "close"]
+    },
+    "read-only": {
+      "delivery_mode": "READ_ONLY",
+      "stages": ["intake", "baseline", "audit", "close"]
+    }
+  }
+}

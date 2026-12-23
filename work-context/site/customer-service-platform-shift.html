@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="视频观点核对、Coze 时间线、同类平台对比与选型，落到智能客服项目的 Workflow + Agent 分层和资产可迁移性。">
+  <title>从 Coze 企业版下线看 AI 工作流平台退潮 · DeliveryAI 知识体系</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/aihero-theme.css">
+</head>
+<body data-page="customer-service-platform-shift">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="回到总览">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text"><strong>DeliveryAI</strong><span>/knowledge</span></span>
+      </a>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
+      <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="index.html">总览</a><a class="nav-link" href="evaluation.html">Agent 评测</a><a class="nav-link" href="e2e.html">端到端测试</a><a class="nav-link" href="architecture.html">技术架构</a><a class="nav-link active" href="customer-service.html">智能客服</a><a class="nav-link" href="tech-background.html">知识库</a><a class="nav-link" href="interview.html">面试</a></nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索页面、章节、关键词…" autocomplete="off" aria-label="搜索资料">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="切换主题">◐</button>
+        <button class="icon-button" id="printButton" type="button" aria-label="打印本页">⎙</button>
+      </div>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a></div></nav>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">一、视频信息与主旨</a></li><li class="toc-l2"><a href="#sec-2">二、事实核对：Coze 到底下线了什么</a></li><li class="toc-l2"><a href="#sec-3">三、视频观点拆解：哪些成立，哪些说过头</a></li><li class="toc-l2"><a href="#sec-4">四、为什么会集中退场</a></li><li class="toc-l2"><a href="#sec-5">五、同类型产品对比</a></li><li class="toc-l3"><a href="#sec-6">1、平台对比（状态截至 2026-12 下旬的公开信息）</a></li><li class="toc-l3"><a href="#sec-7">2、怎么选</a></li><li class="toc-l3"><a href="#sec-8">3、一句话记住</a></li><li class="toc-l2"><a href="#sec-9">六、结合智能客服项目发展现状</a></li><li class="toc-l3"><a href="#sec-10">1、行业侧：从「规则 + 画布」走到「RAG + Harness」</a></li><li class="toc-l3"><a href="#sec-11">2、项目侧：本仓库记录的进展与缺口</a></li><li class="toc-l3"><a href="#sec-12">3、这次平台退潮对项目的直接启示</a></li><li class="toc-l2"><a href="#sec-13">七、口径提醒与待确认</a></li><li class="toc-l2"><a href="#sec-14">来源</a></li></ul></nav></div>
+      </div>
+    </aside>
+    <main class="content" id="mainContent">
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">CUSTOMER SERVICE / PLATFORM SHIFT</span><h1>从 Coze 企业版下线看 AI 工作流平台退潮</h1><p class="page-lead">视频观点核对、Coze 时间线、同类平台对比与选型，落到智能客服项目的 Workflow + Agent 分层和资产可迁移性。</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>10+</strong><span>同类平台</span></div><div><strong>6</strong><span>条观点核对</span></div><div><strong>6</strong><span>条落地启示</span></div><div><strong>3</strong><span>条口径冲突</span></div></div></aside></header><section class="doc-part"><p>整理日期：2026-12-24。起因是一条视频号内容，主题是「Coze 下线，AI 工作流时代结束了」。本文先核对视频能拿到的事实，再看公开报道和同类产品现状，最后落回智能客服项目与当前在研工作。视频分享页只提供标题、作者、发布时间、互动数据和封面，没有逐字稿、字幕或音频，所以视频内容按标题主旨和公开话题解析，不假装复述口播原文。</p>
+<h2 id="sec-1">一、视频信息与主旨</h2>
+<div class="table-wrap"><table><thead><tr><th>项</th><th>内容</th></tr></thead><tbody><tr><th>账号</th><td>AI路小飞西安运营中心（公开视频号）</td></tr><tr><th>文案</th><td>「Coze 下线  AI工作流时代结束了....#人工智能#ai创业#ai编程#coze」</td></tr><tr><th>发布时间</th><td>2026-11-04 19:27</td></tr><tr><th>页面标注地点</th><td>西安</td></tr><tr><th>互动数据（2026-12-24 抓取）</th><td>点赞 3,729、收藏 6,486、转发 1.0 万、评论 687</td></tr><tr><th>可解析范围</th><td>标题、文案、发布时间、互动、封面；无逐字稿和音频</td></tr></tbody></table></div>
+<p>标题的情绪很直接：把「Coze 企业版下线」说成「Coze 下线」，再推到「AI 工作流时代结束」。它踩中了 2026 年 10 月底到 11 月初的真实新闻，但结论下得比事实大得多，适合当成一个观点样本，不适合当成事实来源。</p>
+<h2 id="sec-2">二、事实核对：Coze 到底下线了什么</h2>
+<p>据公告和多家媒体报道，时间线如下：</p>
+<div class="table-wrap"><table><thead><tr><th>时间</th><th>事件</th><th>说明</th></tr></thead><tbody><tr><th>2024-02</th><td>扣子国内版发布</td><td>字节的零代码 Agent 与工作流搭建平台，2023-12 先上线海外版</td></tr><tr><th>2025</th><td>IDC 中国智能体开发平台公有云市场份额</td><td>扣子 19.3% 排第一，百度智能云 13.9%、腾讯云 12.6%；该市场约 2.5 亿元</td></tr><tr><th>2026-05-30</th><td>扣子专业版下线</td><td>用户自动降为个人免费版，第一次明确的收缩信号</td></tr><tr><th>2026-07-01</th><td>低代码智能体不再支持发布到豆包渠道</td><td>分发链路被切断；同期分四批下架 28 款以上模型</td></tr><tr><th>2026-08-24</th><td>扣子、TRAE 团队并入豆包体系</td><td>次日「豆包工作」发布，AI 办公重心集中到豆包</td></tr><tr><th>2026-10-29</th><td>《扣子企业版下线公告》发布</td><td>企业标准版、企业旗舰版自 11-30 起停止新售新购</td></tr><tr><th>2026-11-30</th><td>企业标准版、旗舰版停止接受新客户购买</td><td>已签合同未下单的客户转商务经理确认</td></tr><tr><th>2026-12-31</th><td>火山引擎渠道旧版套餐下线</td><td>旧个人进阶版、旧企业版、旧团队版；未用部分自动退款</td></tr><tr><th>2027-12-31</th><td>新版企业套餐最晚下线</td><td>新购、续费、增购席位的服务到期日均不得晚于此日</td></tr><tr><th>据公众号整理</th><td>12-11 起 Coze 升级为 TRAE 轻量版</td><td>品牌和域名切换；属二手信息，引用前回读官方公告</td></tr></tbody></table></div>
+<p>几处需要说清的口径：</p>
+<ol class="md-list"><li><strong>下线的是企业版套餐，不是所有 Coze 用户</strong>。个人免费版、团队版、扣子编程在公告后仍运营；到 12 月又整体并入 TRAE 轻量版。视频标题省掉了「企业版」和阶段，容易让人误以为平台一夜关停。</li><li><strong>这不是孤例，而是大厂集中收拢</strong>。据 Tech 星球统计，2026 年有 38 款 AI 产品关停或被合并，其中大厂产品 25 款：腾讯元器 10-08 通知、11-09 停服，存量智能体迁移至腾讯云 ADP；腾讯 QClaw 3-20 公测、12-24 停运，生命周期约 9 个月；百度文心智能体平台 8-31 关闭创建入口、11-18 发停服公告、12-31 停运，能力整合到数字人平台「百度一镜」；百度秒哒团队并入「百度搭子」，秒哒变成搭子里的一个 Skill；阿里 8-03 把 QoderWork、MuleRun、悟空整合成「千问办公」。</li><li><strong>公有云盘子小、私有化盘子大</strong>。IDC 2025 年数据是公有云约 2.5 亿元、私有化约 17.5 亿元，后者是前者的 7 倍。媒体按份额粗算，扣子公有云收入不足 5000 万元。靠卖画布编辑器收席位费，天花板很低。</li></ol>
+<h2 id="sec-3">三、视频观点拆解：哪些成立，哪些说过头</h2>
+<div class="table-wrap"><table><thead><tr><th>视频暗示的判断</th><th>核对结论</th><th>依据</th></tr></thead><tbody><tr><th>Coze 下线了</th><td>部分成立，但范围是「企业版套餐分阶段下线」，不是全平台关停</td><td>公告列的是标准版、旗舰版和旧版套餐；个人版、扣子编程仍在，12 月转为 TRAE 轻量版</td></tr><tr><th>AI 工作流时代结束了</th><td>说过头。结束的是「独立画布式搭建平台」作为一门独立生意，不是 Workflow 范式</td><td>Dify 2026 年发了 13 个版本并完成 3000 万美元 Pre-A；n8n 被 SAP 战略投资；企业端 ADP、HiAgent 等仍保留低代码编排</td></tr><tr><th>模型自己会规划，人工画流程没必要了</th><td>方向成立，但要区分「手动拖拽画布」和「确定性流程」</td><td>被冲击的是让人提前把任务拆成节点的低代码方式；审批、权限、转人工、合规校验仍要固定流程兜底</td></tr><tr><th>大厂不需要 Agent 平台了</th><td>不成立，大厂是把能力收回主入口</td><td>豆包工作、千问办公、WorkBuddy、百度一镜接住能力；独立平台要么被合并，要么转向编码或行业交付</td></tr><tr><th>工作流平台都不值得用</th><td>不成立，取决于场景与资产归属</td><td>验证想法用画布最快；长期生产要可导出、可版本化、能私有化；确定性流程用 Workflow，动态判断用 Agent</td></tr></tbody></table></div>
+<p>更准确的说法是：<strong>低代码工作流平台从「人画好流程、模型填节点」变成「Agent 负责决策，Workflow 作为 Skill 或工具被调用」</strong>。行业里流行的公式是 <code>Agent = Model + Harness</code>，模型负责推理，Harness 负责上下文、工具、沙箱、权限、观测和评测，价值从画布迁移到模型之外那一层。</p>
+<details class="mermaid-source"><summary>Mermaid 图示源码</summary><pre><code class="language-mermaid">flowchart LR
+    subgraph OLD["画布式平台：人先拆流程"]
+        U1["业务人员"] --&gt; C1["拖拽画布&lt;br/&gt;节点与连线"] --&gt; M1["模型填单个节点"] --&gt; R1["发布 Bot"]
+    end
+    subgraph NEW["Harness 范式：Agent 在循环里决策"]
+        U2["用户说目标"] --&gt; A1["Agent 主循环&lt;br/&gt;规划 / 调工具 / 检查结果"]
+        A1 --&gt; W1["确定性 Workflow / Skill&lt;br/&gt;审批、权限、转人工、校验"]
+        W1 --&gt; A1
+        A1 --&gt; R2["结果校验与交付"]
+    end</code></pre></details>
+<h2 id="sec-4">四、为什么会集中退场</h2>
+<ol class="md-list"><li><strong>技术侧：模型能力上来了</strong>。长上下文、自主规划、工具调用、多步执行成为基础能力后，人提前画好的节点从脚手架变成束缚；原来靠低代码解决的「模型不会拆任务」，现在模型自己能做。</li><li><strong>组织侧：大厂收拢入口</strong>。扣子企业版与豆包工作、飞书、火山引擎在 AI 办公和企业交付上重叠；腾讯、阿里、百度同样把分散的 AI 产品线收回主入口，减少重复投入。</li><li><strong>商业侧：ToB 生态和交付能力不够</strong>。独立平台卖的是编辑器，买单的是少数搭建者；企业更愿意在自己已有的办公、云和业务系统里加 AI。公有云市场只有 2.5 亿元，私有化才是 17.5 亿元，而私有化要的是深度集成、权限和交付，不是画布。</li><li><strong>资产侧：平台绑定风险显性化</strong>。对话、记忆、文件、编程项目、低代码工作流的完整导出方案在公告时尚未公布，这比「平台关停」本身更值得个人开发者和企业警惕。</li></ol>
+<h2 id="sec-5">五、同类型产品对比</h2>
+<h3 id="sec-6">1、平台对比（状态截至 2026-12 下旬的公开信息）</h3>
+<div class="table-wrap"><table><thead><tr><th>产品 / 路线</th><th>归属</th><th>形态与部署</th><th>2026 年状态</th><th>强项</th><th>短板</th><th>对智能客服 / RAG 的适配</th></tr></thead><tbody><tr><th>扣子 Coze</th><td>字节</td><td>闭源 SaaS，画布搭 Bot / 工作流 / 插件</td><td>企业版套餐分阶段下线，12 月并入 TRAE 轻量版；个人版、扣子编程仍在</td><td>上手最快，渠道分发和模板多</td><td>企业系统深度集成弱，私有化基本没有，资产难搬</td><td>适合快速做客服 Bot MVP、验证话术与流程；不适合长期承载核心客服数据</td></tr><tr><th>Dify</th><td>苏州语灵</td><td>开源 + 商业版，云 / 私有化 / 混合 / 自托管</td><td>正常运营，2026 年发布 13 个版本，3 月完成 3000 万美元 Pre-A</td><td>知识库、RAG 分块与检索、工作流、权限和观测齐全，可进机房</td><td>非技术同学上手偏陡，复杂流程调试仍需工程能力</td><td>最贴近企业知识库问答与 RAG 客服中台，可自托管、数据可控</td></tr><tr><th>n8n</th><td>柏林，开源社区</td><td>fair-code，自托管 / 云</td><td>正常运营，2026-05 获 SAP 战略投资，行业整理称估值约 52 亿美元</td><td>连接器多、触发器与重试成熟、代码可兜底，擅长跨系统自动化</td><td>没有原生知识库，文档问答要自己拼向量库；偏工程</td><td>适合客服工单同步、定时外呼、CRM / ERP 写入和跨系统编排，不做主问答入口</td></tr><tr><th>腾讯元器</th><td>腾讯</td><td>闭源 SaaS 智能体搭建与分发</td><td>10-08 通知，11-09 正式停服；存量智能体迁腾讯云 ADP</td><td>可发布到 QQ、微信客服、公众号等腾讯渠道</td><td>平台停服即不可用，迁移有成本</td><td>历史项目若在元器上，尽快迁 ADP 或自建；新项目不再选它做底座</td></tr><tr><th>腾讯云 ADP / 火山引擎 HiAgent</th><td>腾讯云 / 火山引擎</td><td>企业级智能体开发平台，保留低代码编排与行业交付</td><td>正常运营；元器、扣子的企业需求向这类平台承接</td><td>企业交付、私有化、权限和合规能力更完整</td><td>平台绑定仍在，费用与实施周期高于开源方案</td><td>适合大型企业统一智能客服底座；仍要保留数据与流程导出方案</td></tr><tr><th>千问办公</th><td>阿里</td><td>AI 办公入口，整合 QoderWork、MuleRun、悟空</td><td>2026-08-03 整合完成</td><td>依托钉钉 / 阿里办公生态，入口集中</td><td>独立开发与深度定制空间待观察</td><td>若企业已在阿里生态，可承接客服坐席助手和办公流程；核心客服仍要独立评估</td></tr><tr><th>豆包工作 / WorkBuddy</th><td>字节 / 腾讯</td><td>AI 办公与桌面工作台，Harness 形态</td><td>豆包工作 2026-08-25 发布；WorkBuddy 持续运营，官方称其为多产品共用的 Harness</td><td>直接进入员工工作现场，能读写文档、跑工具、带沙箱和权限</td><td>偏通用办公，客服领域知识、评测与合规要自己接</td><td>适合坐席辅助、知识运营、质检与评测工作台；不等于完整客服系统</td></tr><tr><th>百度文心智能体平台 / 秒哒</th><td>百度</td><td>闭源 SaaS 智能体与零代码应用搭建</td><td>文心 12-31 停运，能力并入百度一镜；秒哒并入百度搭子成为 Skill</td><td>早期开发者生态和搜索分发</td><td>与字节、腾讯同类，平台退场风险高</td><td>不作为新项目底座；百度生态客户看百度一镜的承接方案</td></tr><tr><th>开源自托管组合：Dify + n8n + LangGraph / LoopForge</th><td>社区 / 腾讯等</td><td>源码或 MIT 协议，自托管，审批与回放自行编排</td><td>活跃；LoopForge 为腾讯 11 月开源，细节以仓库为准</td><td>资产可带走，模型与工具可替换，容易接 Harness 与评测</td><td>运维、安全、升级和合规责任全在自己</td><td>适合把智能客服拆成「RAG 知识中台 + 流程集成 + Agent 执行」三层自建</td></tr></tbody></table></div>
+<h3 id="sec-7">2、怎么选</h3>
+<div class="table-wrap"><table><thead><tr><th>诉求</th><th>优先看</th><th>备注</th></tr></thead><tbody><tr><th>一句话快速出客服 Bot、验证话术</th><td>扣子 / Dify</td><td>验证完把知识、Prompt、评测集导出来，别把长期资产留在试用平台</td></tr><tr><th>企业知识库问答、RAG 客服、要私有化</th><td>Dify 自托管，或企业平台 ADP / HiAgent + 自建知识中台</td><td>重点看分块、召回、Rerank、引用溯源、权限和日志</td></tr><tr><th>连接订单、工单、CRM、ERP，定时任务</th><td>n8n，或企业集成平台</td><td>这层是确定性编排，不要求模型自主决策</td></tr><tr><th>坐席辅助、质检、评测、知识运营</th><td>WorkBuddy / 豆包工作类 Harness，加自建评测集</td><td>通用工作台负责交互与执行，业务规则与评测口径自己掌握</td></tr><tr><th>长期核心系统</th><td>开源自托管 + 可导出的配置和知识 + 评测回归</td><td>先问「如果明天平台停服，我多久能搬走」</td></tr></tbody></table></div>
+<h3 id="sec-8">3、一句话记住</h3>
+<ul class="md-list"><li>要「让人人快速搭起来」，画布平台曾经最强，现在退潮。</li><li>要「让 AI 想明白并做对」，看知识、工具、上下文和评测，也就是 Harness 那一层。</li><li>要「让系统连起来」，Workflow 和集成编排不会消失，反而会被封装成 Agent 的 Skill 或工具。</li></ul>
+<h2 id="sec-9">六、结合智能客服项目发展现状</h2>
+<h3 id="sec-10">1、行业侧：从「规则 + 画布」走到「RAG + Harness」</h3>
+<p><a href="customer-service.html">智能客服在 AI 时代的演进与业务实践</a> 把智能客服分成四个阶段：人工客服 → 规则机器人 → 多小模型 Pipeline → 生成式服务。第三阶段很像 Coze 这类画布平台擅长的形态：意图识别、SOP 编排、规则知识、人工兜底，全是人提前拆好的节点。到了生成式服务阶段，链路的重心变成：</p>
+<ul class="md-list"><li><strong>知识供给靠 RAG</strong>：多路召回平台信息、商家知识、挖掘答案、平台 SOP，处理冲突、时效和引用；</li><li><strong>执行靠 Harness</strong>：上下文管理、工具调用、澄清续接、执行观测、灰度回滚、按场景评测；</li><li><strong>业务按交易链路分</strong>：电商与本地生活的履约方式不同，知识、话术和流程分开建；</li><li><strong>底座共建</strong>：长短期记忆、评测体系、沙箱系统。</li></ul>
+<p>这正好对照视频说的「工作流时代结束」：不是客服不需要流程，而是流程从「产品经理在画布上预先画好每一步」退到「Agent 主循环里按需调用确定性 Skill」。高风险操作、转人工、工单、退款、权限校验仍要固定流程，只是不再由画布主导全部对话。</p>
+<h3 id="sec-11">2、项目侧：本仓库记录的进展与缺口</h3>
+<p>截至 2026-12-23，项目记录中的现状：</p>
+<div class="table-wrap"><table><thead><tr><th>方向</th><th>已有进展</th><th>未闭环 / 风险</th></tr></thead><tbody><tr><th>RAG 知识检索与对话</th><td>已梳理对话入口与检索服务全链路：缓存、并行检索、DOC / WEB / VIDEO 三索引、Rerank 与表格 / 专业词加权、复杂问题拆解、角标溯源、异常降级</td><td>文档导出时间为 2026-02-05，配置和模型清单可能已变；缓存 key 缺过滤和模型字段等待回读代码</td></tr><tr><th>评测优化系统</th><td>问题池、创建 / 启动、生成校验与上传已跑通；门禁一次通过率、重新发起、多需求合并、模型兜底、工作流采纳等能力已落地</td><td>部分评测导入与真实模型链路仍在验收中，完整业务链未闭环</td></tr><tr><th>端到端测试</th><td>离线门禁可用；API 核心 P0 可执行；UI 核心部分可执行（空间初始化、成员角色、定时自动化闭环通过）；报告可用；发布判断有条件可用</td><td>真实流程导入、MCP、外部需求系统等外部前置阻塞；稳定性准入未完成</td></tr><tr><th>智能客服资料</th><td>实践整理与 RAG 实现拆解两份文档已入库；本文补充平台退潮与产品对比</td><td>视频无逐字稿；平台状态和 IDC 数据有时效，引用带日期</td></tr></tbody></table></div>
+<h3 id="sec-12">3、这次平台退潮对项目的直接启示</h3>
+<ol class="md-list"><li><strong>确定性流程和 Agent 决策分开建</strong>。智能客服里退款、转人工、工单流转、权限审批、敏感操作确认，属于必须可审计、可回滚的流程，应该做成 Skill / Workflow 被调用；用户理解、知识检索、澄清续接、方案生成交给 Agent 和 RAG。不要把所有对话画成一张大画布。</li><li><strong>评测与门禁建在结果上，不建在画布上</strong>。评测优化系统现在的方向是对的：问题池、评测集、评测报告、回放、工作流采纳，盯的是一次通过的节点和最终交付结果。平台退潮不影响这套资产；真正会贬值的是绑定在某个平台的节点配置。</li><li><strong>知识和评测集要能搬走</strong>。RAG 链路里的索引结构、分段、阈值、角标映射和评测用例，应该以文档、配置和可导出数据保存；选平台时把「停服后多久能迁完」当成硬指标，而不是只看上手速度。</li><li><strong>模型之外那一层才是护城河</strong>。缓存、检索、Rerank、溯源、降级、观测、评测、权限，这些在这份 RAG 拆解和 Harness 实践里反复出现，也是平台切换时能带走的能力。模型会换、平台会关，这些工程资产不会白做。</li><li><strong>大厂平台当工具，不做唯一底座</strong>。扣子、元器、文心、秒哒的共同教训是：平台的生死常由公司战略决定，不由技术好坏决定。内部项目可以借它的入口和效率，但核心数据和流程要留在自己能控制的地方。</li><li><strong>对「AI 开发工作流」本身同样成立</strong>。本仓库坚持的「流程注册 + Skill 阶段能力 + 门禁校验 + 任务卡证据」，本质也是 Harness 思路：流程保持显性和可验证，模型在阶段内做判断。这比押注某个画布产品的节点形态更稳定。</li></ol>
+<h2 id="sec-13">七、口径提醒与待确认</h2>
+<div class="table-wrap"><table><thead><tr><th>项</th><th>说明</th></tr></thead><tbody><tr><th>视频逐字稿</th><td>分享页只拿到标题、作者、时间、互动和封面；正文只能按标题与公开报道解析，不补写口播细节</td></tr><tr><th>互动数据</th><td>抓取于 2026-12-24，会随时间变化，引用时写日期</td></tr><tr><th>Coze 时间线</th><td>公告与报道写的是 10-29 发布、11-30 停新售、12-31 旧版下线、2027-12-31 新版下线；「12-11 升级 TRAE 轻量版」来自公众号整理，尚未回读官方公告</td></tr><tr><th>12-11 之前的媒体口径</th><td>11 月初的报道说个人免费版、团队版、扣子编程仍在运营；12 月品牌变化后是否保留，需以 TRAE 官方说明为准</td></tr><tr><th>IDC 数据</th><td>2025 年公有云约 2.5 亿元、私有化约 17.5 亿元、扣子份额 19.3%，来自媒体引用；不是 2026 年实时市场数据</td></tr><tr><th>投资类信息</th><td>Dify 3000 万美元 Pre-A、n8n 获 SAP 战略投资及 52 亿美元估值来自行业整理，未核对融资公告</td></tr><tr><th>平台对比范围</th><td>只列有公开停服、整合或融资动态的产品；企业自建与开源方案能力以实际版本和私有化评估为准</td></tr></tbody></table></div>
+<h2 id="sec-14">来源</h2>
+<ul class="md-list"><li>视频号分享页公开元数据（AI路小飞西安运营中心，2026-11-04 发布，2026-12-24 抓取）；无逐字稿。</li><li>公开报道：扣子企业版下线公告及媒体报道（2026-10-29 至 11 月）、Tech 星球 AI 产品关停统计、界面新闻、证券时报、新浪科技、中国经营报（2026-12-21）。</li><li>行业分析：虎嗅《AI 时代的浪花：Coze 从开源到下线》《Coze 是真的没了，那我们还要学工作流吗？》、腾讯云开发者社区《从扣子下线到 Harness 走红》（2026 年 11 月）。</li><li>代码走读与项目资料：<a href="customer-service-rag.html">RAG 知识检索与对话链路拆解</a>、<a href="customer-service.html">智能客服在 AI 时代的演进与业务实践</a>、<a href="customer-service-landscape.html">2026 智能客服产品格局与工程落地现状</a>。</li></ul></section>
+      <footer class="page-footer">
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-24</span>
+        <a href="index.html">回到总览</a>
+      </footer>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

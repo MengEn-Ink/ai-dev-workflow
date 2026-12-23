@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "requirement_id": "__REQUIRED__",
+  "work_category": "charts",
+  "delivery_scope": "__REQUIRED__",
+  "domain_stage": "__REQUIRED__",
+  "applicable_stages": [],
+  "stage_applicability_evidence": [],
+  "platform_evidence": [
+    {
+      "id": "__REQUIRED__",
+      "platform": "__REQUIRED__",
+      "kind": "__REQUIRED__",
+      "subject_asset_ids": [],
+      "source_locator": "__REQUIRED__",
+      "captured_at": "__REQUIRED__",
+      "content_sha256": "__REQUIRED__",
+      "expires_at": null,
+      "status": "__REQUIRED__"
+    }
+  ],
+  "local_validation": [
+    {
+      "id": "__REQUIRED__",
+      "kind": "__REQUIRED__",
+      "command": "__REQUIRED__",
+      "executed_at": "__REQUIRED__",
+      "acceptance_ids": [],
+      "code_asset_ids": [],
+      "output_path": "__REQUIRED__",
+      "output_sha256": "__REQUIRED__",
+      "status": "__REQUIRED__"
+    }
+  ],
+  "conclusion": {
+    "state": "__REQUIRED__",
+    "status": "__REQUIRED__",
+    "metric_contract_hash": "__REQUIRED__",
+    "source_snapshot_evidence_id": "__REQUIRED__",
+    "code_asset_ids": [],
+    "platform_evidence_ids": [],
+    "local_validation_ids": [],
+    "invalidated_evidence_ids": [],
+    "owner": "__REQUIRED__",
+    "next_action": "__REQUIRED__"
+  }
+}

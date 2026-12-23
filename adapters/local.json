@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "id": "local",
+  "description": "当前 Agent 读取目标仓库契约并使用真实本地命令；MR 和环境阶段需另行确定平台入口",
+  "supported_modes": ["feature", "bugfix", "review", "read-only"],
+  "bindings": {},
+  "optional_bindings": {},
+  "external_tools": [],
+  "capabilities": ["auth"],
+  "contract": "adapters/README.md"
+}

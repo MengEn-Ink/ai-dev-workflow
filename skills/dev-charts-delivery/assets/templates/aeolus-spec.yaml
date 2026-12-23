@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "requirement_id": "__REQUIRED__",
+  "datasets": [
+    {
+      "id": "__REQUIRED__",
+      "name": "__REQUIRED__",
+      "action": "__REQUIRED__",
+      "platform_identifier": null,
+      "source_asset_id": "__REQUIRED__",
+      "source_table": "__REQUIRED__",
+      "connection_mode": "__REQUIRED__",
+      "extract_sql_asset_id": "__REQUIRED__",
+      "extract_sql_path": "__REQUIRED__",
+      "partition_filter": "dt = '${date}'",
+      "sync": {
+        "frequency": "__REQUIRED__",
+        "timezone": "UTC",
+        "freshness_expectation": "__REQUIRED__"
+      },
+      "permissions": {
+        "scope": "__REQUIRED__",
+        "owner": "__REQUIRED__"
+      },
+      "fields": [
+        {
+          "id": "__REQUIRED__",
+          "name": "__REQUIRED__",
+          "platform_identifier": null,
+          "field_mapping_id": "__REQUIRED__",
+          "source_field": "__REQUIRED__",
+          "data_type": "__REQUIRED__",
+          "role": "__REQUIRED__",
+          "aggregation": "__REQUIRED__",
+          "calculation": null,
+          "format": "__REQUIRED__",
+          "null_semantics": "__REQUIRED__",
+          "quality_field": false,
+          "metric_ids": []
+        }
+      ]
+    }
+  ],
+  "charts": [
+    {
+      "id": "__REQUIRED__",
+      "name": "__REQUIRED__",
+      "platform_identifier": null,
+      "dataset_id": "__REQUIRED__",
+      "business_question": "__REQUIRED__",
+      "audience": "__REQUIRED__",
+      "grain_field_ids": [],
+      "dimension_field_ids": [],
+      "measures": [
+        {
+          "id": "__REQUIRED__",
+          "field_id": "__REQUIRED__",
+          "metric_id": "__REQUIRED__",
+          "aggregation": "__REQUIRED__"
+        }
+      ],
+      "filters": [
+        {
+          "id": "__REQUIRED__",
+          "field_id": "__REQUIRED__",
+          "operator": "__REQUIRED__",
+          "value": "__REQUIRED__"
+        }
+      ],
+      "sort_field_ids": [],
+      "chart_type": "__REQUIRED__",
+      "unit": "__REQUIRED__",
+      "precision": "__REQUIRED__",
+      "empty_state": "__REQUIRED__",
+      "drill_field_ids": [],
+      "acceptance_ids": []
+    }
+  ],
+  "dashboards": [
+    {
+      "id": "__REQUIRED__",
+      "name": "__REQUIRED__",
+      "platform_identifier": null,
+      "chart_ids": [],
+      "sections": [
+        {
+          "id": "__REQUIRED__",
+          "title": "__REQUIRED__",
+          "chart_ids": []
+        }
+      ],
+      "filters": [
+        {
+          "id": "__REQUIRED__",
+          "field_id": "__REQUIRED__",
+          "scope_chart_ids": [],
+          "operator": "__REQUIRED__",
+          "default_value": "__REQUIRED__"
+        }
+      ],
+      "interactions": [
+        {
+          "id": "__REQUIRED__",
+          "source_chart_id": "__REQUIRED__",
+          "target_chart_id": "__REQUIRED__",
+          "action": "__REQUIRED__"
+        }
+      ],
+      "freshness_field_id": "__REQUIRED__",
+      "quality_field_ids": [],
+      "exception_state": "__REQUIRED__",
+      "permissions": {
+        "scope": "__REQUIRED__",
+        "owner": "__REQUIRED__"
+      },
+      "acceptance_ids": []
+    }
+  ]
+}

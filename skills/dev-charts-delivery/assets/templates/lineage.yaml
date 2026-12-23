@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "requirement_id": "__REQUIRED__",
+  "edges": [
+    {
+      "id": "__REQUIRED__",
+      "from_asset_id": "__REQUIRED__",
+      "to_asset_id": "__REQUIRED__",
+      "field_mapping_ids": [],
+      "metric_ids": [],
+      "task_id": null,
+      "relation": "__REQUIRED__",
+      "cardinality": "__REQUIRED__",
+      "join_keys": [],
+      "row_count_invariant": "__REQUIRED__",
+      "transformation": "__REQUIRED__",
+      "evidence_ids": []
+    }
+  ]
+}

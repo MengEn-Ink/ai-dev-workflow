@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "requirement_id": "__REQUIRED__",
+  "fields": [
+    {
+      "id": "__REQUIRED__",
+      "source_asset_id": "__REQUIRED__",
+      "source_field": "__REQUIRED__",
+      "source_type": "__REQUIRED__",
+      "target_asset_id": "__REQUIRED__",
+      "target_field": "__REQUIRED__",
+      "target_type": "__REQUIRED__",
+      "dataset_field_id": null,
+      "metric_ids": [],
+      "ordinal": "__REQUIRED__",
+      "partition": false,
+      "transformation": "__REQUIRED__",
+      "null_semantics": "__REQUIRED__",
+      "compatibility": "__REQUIRED__",
+      "evidence_ids": []
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "bytecli",
+  "supported_categories": ["agentnative"],
+  "capabilities": ["bytecli", "lark", "auth"],
+  "description": "明确后端服务、SCM 不可变版本、授权环境与实际泳道命中后，按 deployment-recognize → scm-build → backend-env-deploy 三个 Skill 执行 ByteCli 轨道",
+  "supported_modes": ["feature", "bugfix", "review", "release", "read-only"],
+  "bindings": {},
+  "optional_bindings": {},
+  "external_tools": [],
+  "contract": "skills/dev-agentnative-delivery/references/bytecli-lane-release.md"
+}

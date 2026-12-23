@@ -1,0 +1,106 @@
+<!doctype html>
+<!--
+  AI Hero 风格起始页（Tailwind v4 浏览器版，零构建）
+  用法：复制本文件后替换文案；令牌与 references/tokens.css 保持一致。
+  交互：右上角切换亮/暗；复制按钮写入剪贴板并给出反馈。
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Hero Theme Starter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @custom-variant dark (&:where(.dark, .dark *));
+    :root {
+      --page-background:#f1f2f5; --background:#fbfbfc; --foreground:#14161a; --card:#fff;
+      --muted:#f5f6f8; --muted-foreground:#14161a9e; --primary:#14161a; --primary-foreground:#fbfbfc;
+      --accent-fill:#f5c451; --accent-fill-hover:#eab534; --accent-fill-foreground:#191510;
+      --border:#14161a1a; --input:#14161a24; --ring:#14161a59;
+      --ah-fg-body:#14161acc; --ah-fg-muted:#14161ab3; --ah-fg-subtle:#14161aa3; --ah-fg-label:#14161a99; --ah-fg-faint:#14161a59;
+      --ah-hover:#14161a0f; --ah-band:#f1f2f5; --ah-accent-line:#14161a38; --ah-accent-wash:#14161a0a;
+    }
+    .dark {
+      --page-background:#080808; --background:#0b0b0b; --foreground:#f4f3f1; --card:#100f0e;
+      --muted:#0d0d0c; --muted-foreground:#f4f3f199; --primary:#f5c451; --primary-foreground:#191510;
+      --accent-fill:#f5c451; --accent-fill-hover:#ffd873; --accent-fill-foreground:#191510;
+      --border:#ffffff14; --input:#ffffff1f; --ring:#f5c45159;
+      --ah-fg-body:#f4f3f1b8; --ah-fg-muted:#f4f3f199; --ah-fg-subtle:#f4f3f185; --ah-fg-label:#f4f3f17a; --ah-fg-faint:#f4f3f14d;
+      --ah-hover:#ffffff12; --ah-band:#0e0e0d; --ah-accent-line:#f5c45159; --ah-accent-wash:#f5c45112;
+    }
+    @theme inline {
+      --font-sans: "DM Sans", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+      --font-serif: "Source Serif 4", "Songti SC", Georgia, serif;
+      --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+      --ease-out-quart: cubic-bezier(.22,1,.36,1);
+      --color-page-background: var(--page-background); --color-background: var(--background);
+      --color-foreground: var(--foreground); --color-card: var(--card); --color-muted: var(--muted);
+      --color-muted-foreground: var(--muted-foreground); --color-primary: var(--primary);
+      --color-accent-fill: var(--accent-fill); --color-accent-fill-hover: var(--accent-fill-hover);
+      --color-accent-fill-foreground: var(--accent-fill-foreground);
+      --color-border: var(--border); --color-input: var(--input); --color-ring: var(--ring);
+    }
+  </style>
+</head>
+<body class="bg-page-background font-sans text-foreground antialiased">
+  <div class="mx-auto min-h-screen max-w-[1180px] border-x border-border bg-background">
+    <header class="flex h-[62px] items-center justify-between border-b border-border px-8">
+      <a href="#" class="text-[17px] font-bold tracking-[-0.02em]">AIHero<span class="text-[color:var(--ah-fg-faint)]">/theme</span></a>
+      <div class="flex items-center gap-3">
+        <button id="theme" class="h-[30px] rounded-[7px] border border-input px-3 font-mono text-[11px] uppercase tracking-[0.12em] text-[color:var(--ah-fg-muted)] transition duration-300 ease-out-quart hover:bg-[color:var(--ah-hover)]">Dark</button>
+        <a href="#install" class="inline-flex h-[30px] items-center rounded-[7px] bg-accent-fill px-5 text-[13px] font-bold text-accent-fill-foreground transition hover:bg-accent-fill-hover">开始使用</a>
+      </div>
+    </header>
+
+    <main class="grid gap-12 px-8 py-14 lg:grid-cols-[1.25fr_1fr]">
+      <section>
+        <p class="mb-4 font-mono text-[11px] uppercase tracking-[0.12em] text-[color:var(--ah-fg-label)]">Skills · 27 · MIT</p>
+        <h1 class="mb-4 max-w-[22ch] text-balance text-[2.125rem] font-bold leading-[1.04] tracking-[-0.032em] sm:text-[2.75rem] lg:text-[3.25rem] lg:leading-[1.02] lg:tracking-[-0.036em]">给真正工程师的 AI 技能</h1>
+        <p class="max-w-[46ch] text-[17px] leading-[1.55] text-[color:var(--ah-fg-muted)] sm:text-[18.5px]">墨色负责信息，金色只负责下一步。安装需要的技能，然后输入一个 slash 命令。</p>
+        <div class="mt-8 flex items-end gap-8 border-t border-border pt-6">
+          <div><div class="font-mono text-[26px] tabular-nums">307,654</div><div class="font-mono text-[10px] uppercase tracking-[0.16em] text-[color:var(--ah-fg-label)]">GitHub stars</div></div>
+          <div><div class="font-mono text-[26px] tabular-nums">31.0M</div><div class="font-mono text-[10px] uppercase tracking-[0.16em] text-[color:var(--ah-fg-label)]">Installs</div></div>
+        </div>
+      </section>
+
+      <section id="install" class="space-y-3">
+        <h2 class="text-[17px] font-bold">安装技能</h2>
+        <p class="text-[15.5px] text-[color:var(--ah-fg-subtle)]">安装器会把可编辑文件写入你的项目。</p>
+        <div class="flex items-center gap-3 rounded-[9px] border border-border bg-card px-4 py-3 font-mono text-[13px]">
+          <span class="text-[color:var(--ah-fg-faint)]">$</span>
+          <code class="flex-1 truncate" data-cmd>npx skills@latest add mattpocock/skills</code>
+          <button data-copy class="grid size-[30px] place-items-center rounded-sm bg-accent-fill/[0.14] text-primary transition-colors duration-300 ease-out-quart hover:bg-accent-fill/25" aria-label="复制命令">⧉</button>
+        </div>
+        <p data-status class="font-mono text-[12px] text-[color:var(--ah-fg-label)]" aria-live="polite">更新：npx skills update</p>
+      </section>
+    </main>
+
+    <section class="border-y border-border bg-[color:var(--ah-band)] px-8 py-12">
+      <div class="grid gap-8 lg:grid-cols-[1fr_1.4fr]">
+        <div>
+          <h2 class="text-2xl font-bold leading-[1.08] tracking-[-0.028em] sm:text-[1.75rem]"><span class="mr-2 font-mono text-[13px] font-normal text-[color:var(--ah-fg-faint)]">02</span>主流程</h2>
+          <p class="mt-3 text-[15.5px] text-[color:var(--ah-fg-subtle)]">从想法到上线的主干，按顺序使用。</p>
+          <p class="mt-3 font-mono text-[12.5px] text-[color:var(--ah-fg-label)]">Start with <span class="text-foreground underline decoration-[color:var(--ah-accent-line)]">/grill-with-docs</span></p>
+        </div>
+        <ul class="divide-y divide-border rounded-[11px] border border-border bg-background">
+          <li><a href="#" class="flex items-center gap-4 px-5 py-4 transition hover:bg-[color:var(--ah-hover)]"><span class="flex-1"><span class="block font-mono text-[12.5px] text-[color:var(--ah-fg-muted)]">/to-spec</span><span class="block font-bold">把对话写成规格</span><span class="block text-[15px] text-[color:var(--ah-fg-subtle)]">不再追问，只综合已达成的共识。</span></span><span aria-hidden="true">→</span></a></li>
+          <li><a href="#" class="flex items-center gap-4 px-5 py-4 transition hover:bg-[color:var(--ah-hover)]"><span class="flex-1"><span class="block font-mono text-[12.5px] text-[color:var(--ah-fg-muted)]">/tdd</span><span class="block font-bold">红绿循环</span><span class="block text-[15px] text-[color:var(--ah-fg-subtle)]">只在约定的接缝上写测试。</span></span><span aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+  <script>
+    const root = document.documentElement, btn = document.getElementById('theme');
+    const apply = d => { root.classList.toggle('dark', d); btn.textContent = d ? 'Light' : 'Dark'; };
+    apply(matchMedia('(prefers-color-scheme: dark)').matches);
+    btn.onclick = () => apply(!root.classList.contains('dark'));
+    document.querySelector('[data-copy]').onclick = async () => {
+      const s = document.querySelector('[data-status]');
+      try { await navigator.clipboard.writeText(document.querySelector('[data-cmd]').textContent); s.textContent = '已复制到剪贴板'; }
+      catch { s.textContent = '复制失败，请手动选择命令'; }
+    };
+  </script>
+</body>
+</html>

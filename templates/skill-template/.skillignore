@@ -1,0 +1,10 @@
+temp_data/
+__pycache__/
+*.pyc
+.DS_Store
+# Skill runtime artifacts
+*.zip
+.idea/
+*/__pycache__/
+.aime/.setup_status
+*/temp_data/

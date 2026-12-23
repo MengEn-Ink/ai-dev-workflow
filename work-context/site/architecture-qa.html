@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="架构取舍、当前风险、12 个架构面试问答和参考来源。">
+  <title>架构问答与取舍 · DeliveryAI 知识体系</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/aihero-theme.css">
+</head>
+<body data-page="architecture-qa">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="回到总览">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text"><strong>DeliveryAI</strong><span>/knowledge</span></span>
+      </a>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
+      <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="index.html">总览</a><a class="nav-link" href="evaluation.html">Agent 评测</a><a class="nav-link" href="e2e.html">端到端测试</a><a class="nav-link active" href="architecture.html">技术架构</a><a class="nav-link" href="customer-service.html">智能客服</a><a class="nav-link" href="tech-background.html">知识库</a><a class="nav-link" href="interview.html">面试</a></nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索页面、章节、关键词…" autocomplete="off" aria-label="搜索资料">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="切换主题">◐</button>
+        <button class="icon-button" id="printButton" type="button" aria-label="打印本页">⎙</button>
+      </div>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a></div></nav>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">14. 架构取舍与演进方向</a></li><li class="toc-l3"><a href="#sec-2">14.1 已做出的关键取舍</a></li><li class="toc-l3"><a href="#sec-3">14.2 当前风险与待补项</a></li><li class="toc-l2"><a href="#sec-4">15. 架构面试问答</a></li><li class="toc-l2"><a href="#sec-17">16. 参考来源</a></li></ul></nav></div>
+      </div>
+    </aside>
+    <main class="content" id="mainContent">
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">ARCHITECTURE / FAQ</span><h1>架构问答与取舍</h1><p class="page-lead">架构取舍、当前风险、12 个架构面试问答和参考来源。</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>12</strong><span>个问答</span></div><div><strong>5</strong><span>个取舍</span></div><div><strong>6</strong><span>类风险</span></div><div><strong>1</strong><span>张架构图</span></div></div></aside></header><section class="doc-part"><h2 id="sec-1">14. 架构取舍与演进方向</h2>
+<h3 id="sec-2">14.1 已做出的关键取舍</h3>
+<div class="table-wrap"><table><thead><tr><th>取舍</th><th>选择</th><th>原因</th></tr></thead><tbody><tr><th>单体还是控制面 / 数据面分离</th><td>控制面与执行面分离</td><td>请求处理、长任务和沙箱执行的生命周期不同</td></tr><tr><th>对话是否独立建执行引擎</th><td>复用工作流 + AgentSession</td><td>避免多套执行、工具和上下文逻辑漂移</td></tr><tr><th>Workflow 是否感知 Agent 内部</th><td>不反向依赖</td><td>降低领域耦合，方便替换 runtime</td></tr><tr><th>外部副作用是否放事务</th><td>先写状态，后执行，再补偿</td><td>避免长事务和跨系统不一致</td></tr><tr><th>产物是否都进数据库</th><td>小内容内联，大文件 / bundle 走对象存储</td><td>控制数据库体积，支持浏览器直看</td></tr><tr><th>评测是否让 Agent 自报分数</th><td>后端生成报告和校验</td><td>保证口径可复算、可比较</td></tr><tr><th>门禁是否直接阻断发布</th><td>shadow → warn → block</td><td>用独立样本和 SLO 降低误伤</td></tr></tbody></table></div>
+<h3 id="sec-3">14.2 当前风险与待补项</h3>
+<p>从架构角度，后续仍要持续关注：</p>
+<ul class="md-list"><li><strong>外部依赖和夹具</strong>：外部需求系统、MCP、OAuth、真实仓库、可重置 HITL 和运行态节点仍会影响 E2E 与自动化闭环。</li><li><strong>完整业务链验证</strong>：Chat → 真实 Task → 全节点终态、产品上下文、CLI Bot 等链路还需要真实执行证据。</li><li><strong>模型网关与沙箱</strong>：授权传播、回收、失败补偿和真实推理需要持续联调；日志只能证明准备阶段，不等于推理到达。</li><li><strong>数据迁移与旧契约</strong>：钉版 IDL、legacy contract、旧任务表和历史数据需要在版本升级时保持兼容。</li><li><strong>可观测性和成本</strong>：多 Agent、多模型、多工具后，Token、耗时、重试和失败归因需要统一口径。</li><li><strong>稳定性准入</strong>：E2E 仍需要积累独立样本，不能把单轮通过当作稳定性。</li></ul>
+<h2 id="sec-4">15. 架构面试问答</h2>
+<h3 id="sec-5">Q1. 为什么 API 不直接跑 Agent？</h3>
+<p>Agent 执行是长任务，涉及模型、工具、Sandbox、文件、重试和取消；如果放在 API 请求线程里，会拖住请求、难以扩缩容，也无法在进程重启后恢复。API 负责状态和编排，执行下沉到 Orchestrator、Daemon 和 Sandbox。</p>
+<h3 id="sec-6">Q2. 为什么 API 和 Orchestrator 要拆进程？</h3>
+<p>API 面向在线请求，强调低延迟和稳定；Orchestrator 面向后台推进，强调扫描、调度、补偿和恢复。拆开后可以独立扩缩容、独立发布，也避免后台长任务占用在线请求资源。</p>
+<h3 id="sec-7">Q3. 为什么 Workflow 保存 AgentSession 和 AgentTurn，而 Agent 不保存 Workflow？</h3>
+<p>依赖方向要单向：Workflow 是业务编排层，Agent 是执行能力层。Workflow 保存 ID 就能关联执行；Agent 不需要知道自己是哪个流程节点，方便复用、测试和替换 runtime。</p>
+<h3 id="sec-8">Q4. 一次 AI 节点执行怎么保证不重复？</h3>
+<p>节点 ready 后，Runner 在事务里锁定节点、按唯一键创建 NodeExecution、必要时创建 AgentSession 和 AgentTurn，并写回绑定；外部 provisioning 在事务提交后进行。重复 Runner 会被节点状态、唯一约束和锁挡住。</p>
+<h3 id="sec-9">Q5. Daemon Claim 为什么需要 lease 和 fencing？</h3>
+<p>Daemon 可能失联、重启或网络抖动。只把 Turn 标成 running 不够，必须有过期时间、lease token hash 和 attempt_no；旧 Daemon 恢复后不能拿过期 token 提交结果，否则会覆盖新执行者的状态。</p>
+<h3 id="sec-10">Q6. 门禁为什么要分“检查结论”和“处置动作”？</h3>
+<p>“交付是否满足要求”和“接下来完成、暂停还是回滚”不是同一个事实。检查结论必须不可覆盖，处置动作要受权限、预算、当前状态和服务端校验约束；分开后模型不能把 failed 直接改成 complete。</p>
+<h3 id="sec-11">Q7. 多租户怎么防止越权？</h3>
+<p>三层：认证产出可信 Principal 和 AccountID；请求绑定的 AccountID 必须和 Principal 一致；Repository 查询强制带 <code>account_id</code> 和 <code>product_id</code>，Product 操作再校验成员和角色。异步任务消费时也要恢复同样的租户上下文。</p>
+<h3 id="sec-12">Q8. 为什么用 Outbox 和 reconciler，不直接同步调用？</h3>
+<p>同步调用跨系统时，数据库提交和外部副作用无法保证原子性。Outbox 先把“要做什么”持久化，再异步投递；失败可重试，进程重启可恢复，结果不明可以对账，避免重复创建或状态卡死。</p>
+<h3 id="sec-13">Q9. Artifact 为什么分五种类型？</h3>
+<p>不同产物的存储和访问方式不同：Spec 是内联 Markdown，File 可能很大，Commit 是结构化信息，Link 只保存地址，Bundle 是多文件目录需要浏览器直接访问。拆类型后可以分别校验、存储、下载和做权限控制。</p>
+<h3 id="sec-14">Q10. 评测和 E2E 为什么要分开？</h3>
+<p>评测关注评测集上的能力、回归和优化对比；E2E 关注真实 API、页面、工作流和发布准入。离线评测不能替代真实系统链路，E2E 也不能替代评测集的细粒度分析和优化闭环。</p>
+<h3 id="sec-15">Q11. 当前架构最大的风险是什么？</h3>
+<p>不是某一个接口，而是跨系统链路的可验证性：外部依赖多、执行状态多、模型和沙箱行为有随机性。需要靠版本冻结、证据、幂等、补偿、SLO 和真实 E2E 样本，把“看起来跑通”变成“有证据地跑通”。</p>
+<h3 id="sec-16">Q12. 如果只记一句话，怎么概括 DeliveryAI 架构？</h3>
+<p>用控制面管状态和编排，用工作流统一执行载体，用 AgentSession / Turn / Daemon 把 Agent 执行解耦，用租户与权限守住边界，用 Outbox、幂等和恢复保证长链路收敛，最后用评测和 E2E 把质量变成可审计的决策。</p>
+<h2 id="sec-17">16. 参考来源</h2>
+<ul class="md-list"><li>DeliveryAI 相关仓库的架构、需求、设计、运行手册和代码契约（截至 2026-12-23）。</li><li><a href="evaluation.html">评测功能全流程逻辑</a>、<a href="evaluation-qa.html">评测实现细节问答</a>、<a href="evaluation-practices.html">其他项目评测经验与实现对照</a>。</li><li><a href="e2e.html">端到端测试体系全流程逻辑</a>、<a href="e2e-qa.html">端到端测试实现细节问答</a>、<a href="e2e-project.html">DeliveryAI 端到端测试体系</a>。</li><li><a href="customer-service.html">智能客服在 AI 时代的演进与业务实践</a>。</li></ul></section>
+      <footer class="page-footer">
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-24</span>
+        <a href="index.html">回到总览</a>
+      </footer>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

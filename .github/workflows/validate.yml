@@ -1,0 +1,43 @@
+name: Validate Skills
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: 校验 Skill 结构
+        run: python3 scripts/validate_skills.py
+      - name: 运行仓库工具测试
+        run: python3 -m unittest discover -s tests -v
+      - name: 校验目录索引未漂移
+        run: python3 scripts/check_catalog.py
+      - name: 校验开发工作流注册
+        run: make workflow-check
+      - name: 运行离线路由评测
+        run: make eval
+      - name: 校验 Python 脚本语法
+        run: python3 -m compileall -q scripts src skills
+      - name: 校验需求选型收藏夹
+        run: python3 skills/dev-plan/scripts/update_favorites.py --check
+      - name: 扫描敏感信息
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

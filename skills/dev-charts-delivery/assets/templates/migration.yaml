@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "requirement_id": "__REQUIRED__",
+  "datasets": [
+    {
+      "id": "__REQUIRED__",
+      "old_dataset_id": "__REQUIRED__",
+      "new_dataset_id": "__REQUIRED__",
+      "strategy": "__REQUIRED__",
+      "field_mapping_ids": [],
+      "preserved_field_ids": [],
+      "expected_consumer_asset_ids": [],
+      "dual_run_acceptance_ids": [],
+      "difference_evidence_ids": [],
+      "owner": "__REQUIRED__",
+      "status": "__REQUIRED__"
+    }
+  ],
+  "shared_references": [
+    {
+      "id": "__REQUIRED__",
+      "consumer_asset_id": "__REQUIRED__",
+      "old_field_id": "__REQUIRED__",
+      "new_field_id": "__REQUIRED__",
+      "strategy": "__REQUIRED__",
+      "validation_acceptance_ids": [],
+      "owner": "__REQUIRED__",
+      "status": "__REQUIRED__"
+    }
+  ],
+  "cutover": {
+    "freeze_at": "__REQUIRED__",
+    "entry_acceptance_ids": [],
+    "steps": [
+      {
+        "id": "__REQUIRED__",
+        "sequence": "__REQUIRED__",
+        "action": "__REQUIRED__",
+        "target_asset_ids": [],
+        "owner": "__REQUIRED__",
+        "status": "PENDING_OPERATOR_EXECUTION"
+      }
+    ],
+    "observation_window": "__REQUIRED__",
+    "exit_acceptance_ids": [],
+    "owner": "__REQUIRED__",
+    "status": "PENDING_OPERATOR_EXECUTION"
+  },
+  "rollback": {
+    "trigger_acceptance_ids": [],
+    "steps": [
+      {
+        "id": "__REQUIRED__",
+        "sequence": "__REQUIRED__",
+        "action": "__REQUIRED__",
+        "target_asset_ids": [],
+        "owner": "__REQUIRED__",
+        "status": "PENDING_OPERATOR_EXECUTION"
+      }
+    ],
+    "recovery_acceptance_ids": [],
+    "owner": "__REQUIRED__",
+    "status": "PENDING_OPERATOR_EXECUTION"
+  }
+}

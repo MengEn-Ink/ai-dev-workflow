@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="产品定位、核心概念、角色权限、模块地图、参与范围、技术亮点和当前状态。">
+  <title>DeliveryAI 项目介绍 · DeliveryAI 知识体系</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/aihero-theme.css">
+</head>
+<body data-page="architecture-project">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="回到总览">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text"><strong>DeliveryAI</strong><span>/knowledge</span></span>
+      </a>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
+      <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="index.html">总览</a><a class="nav-link" href="evaluation.html">Agent 评测</a><a class="nav-link" href="e2e.html">端到端测试</a><a class="nav-link active" href="architecture.html">技术架构</a><a class="nav-link" href="customer-service.html">智能客服</a><a class="nav-link" href="tech-background.html">知识库</a><a class="nav-link" href="interview.html">面试</a></nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索页面、章节、关键词…" autocomplete="off" aria-label="搜索资料">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="切换主题">◐</button>
+        <button class="icon-button" id="printButton" type="button" aria-label="打印本页">⎙</button>
+      </div>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a></div></nav>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">1. 产品定位</a></li><li class="toc-l2"><a href="#sec-2">2. 核心概念</a></li><li class="toc-l2"><a href="#sec-3">3. 角色与权限</a></li><li class="toc-l2"><a href="#sec-4">4. 产品模块地图</a></li><li class="toc-l2"><a href="#sec-5">5. 我参与的范围</a></li><li class="toc-l3"><a href="#sec-6">5.1 评测优化系统（评测与改进）</a></li><li class="toc-l3"><a href="#sec-7">5.2 工作流与需求系统集成</a></li><li class="toc-l3"><a href="#sec-8">5.3 DeliveryAI 端到端测试体系</a></li><li class="toc-l2"><a href="#sec-9">6. 技术亮点</a></li><li class="toc-l2"><a href="#sec-10">7. 技术栈</a></li><li class="toc-l2"><a href="#sec-11">8. 成果与当前状态</a></li><li class="toc-l2"><a href="#sec-12">9. 术语</a></li></ul></nav></div>
+      </div>
+    </aside>
+    <main class="content" id="mainContent">
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">ARCHITECTURE / PROJECT</span><h1>DeliveryAI 项目介绍</h1><p class="page-lead">产品定位、核心概念、角色权限、模块地图、参与范围、技术亮点和当前状态。</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>9</strong><span>个章节</span></div><div><strong>3</strong><span>类角色</span></div><div><strong>8</strong><span>个亮点</span></div><div><strong>3</strong><span>类状态</span></div></div></aside></header><section class="doc-part"><blockquote><p>火山引擎 AgentKit 旗下的 AI 研发交付平台。本文整理产品定位、核心概念、模块地图，以及本人在评测优化、工作流集成、端到端测试与安全稳定性方向的具体工作。</p></blockquote>
+<h2 id="sec-1">1. 产品定位</h2>
+<p>DeliveryAI 是火山引擎 AgentKit 提供的面向团队的端到端需求交付平台。它以需求为中心，由多个 Agent 协作驱动需求在开发工作流中自动向前流转，人工只在关键决策或异常节点介入确认。企业接入自有的需求系统与代码仓库后，需求创建即可关联到预先配置好的流程，随后各节点自动执行、逐步交付。</p>
+<p>产品分为两端：</p>
+<ul class="md-list"><li><strong>管理端</strong>：火山引擎 AgentKit 控制台中的交付官入口，供企业管理员做全局配置（SSO、用户与权限、模型、沙箱模板、企业集成），不承载具体研发业务。</li><li><strong>用户端</strong>：独立的 Web 页面与桌面客户端，采用独立账号体系，承载空间创建、流程配置与需求处理等实际业务。</li></ul>
+<h2 id="sec-2">2. 核心概念</h2>
+<div class="table-wrap"><table><thead><tr><th>概念</th><th>说明</th></tr></thead><tbody><tr><th>交付官 / DeliveryAI</th><td>火山引擎 AgentKit 提供的研发交付工作空间，让需求在多 Agent 协作下自动向前流转，人工只在关键或异常节点介入</td></tr><tr><th>管理端</th><td>AgentKit 控制台中的交付官入口，企业管理员做全局配置</td></tr><tr><th>用户端</th><td>独立 Web 页面与桌面客户端，承载空间、流程与需求处理</td></tr><tr><th>空间（Space）</th><td>团队专属的研发工作空间，承载流程、Agent、成员与集成资源</td></tr><tr><th>流程 / 流程模板</th><td>一条需求的开发工作流，由多个节点串联，与需求系统中的工作流对应</td></tr><tr><th>节点（Node）</th><td>流程中的一步，可为 Agent 自动执行节点或人工处理节点</td></tr><tr><th>数字助理</th><td>承担产品、研发、测试、架构、DevOps 等职责的智能角色，包含角色定位、工作规范、Skill、MCP 和运行环境等配置</td></tr><tr><th>Agent</th><td>DeliveryAI 执行任务时使用的智能体</td></tr><tr><th>Skill / MCP</th><td>Agent 可调用的技能与外部工具服务</td></tr><tr><th>沙箱模板</th><td>定义 Agent 运行环境的模板；流程运行时据此创建沙箱实例</td></tr><tr><th>模型</th><td>供 Agent 推理调用的大模型（由火山方舟提供）</td></tr><tr><th>需求中心</th><td>空间成员查看并处理指派给自己需求任务的入口</td></tr><tr><th>个人中心</th><td>空间成员完成个人授权与个人专属配置的入口</td></tr></tbody></table></div>
+<h2 id="sec-3">3. 角色与权限</h2>
+<div class="table-wrap"><table><thead><tr><th>角色</th><th>使用端 / 账号</th><th>主要职责</th></tr></thead><tbody><tr><th>企业管理员</th><td>管理端（火山引擎账号）</td><td>开通服务，配置 SSO 认证与用户，划分空间管理员与空间成员，配置模型、沙箱模板与企业集成，分发用户端入口</td></tr><tr><th>空间管理员</th><td>用户端（SSO 账号）</td><td>创建空间，配置空间流程、数字助理、Skill / MCP 与消息通知，添加空间成员</td></tr><tr><th>空间成员</th><td>用户端 · 个人中心（SSO 账号）</td><td>基于空间流程，在个人中心完成个人授权并配置个人专属数字助理 / Skill / MCP</td></tr></tbody></table></div>
+<h2 id="sec-4">4. 产品模块地图</h2>
+<ul class="md-list"><li><strong>需求中心</strong>：空间成员查看并处理指派给自己的需求任务。</li><li><strong>产品知识库 / 产品上下文</strong>：产品知识、上下文与模板规范（仓库规范、设计系统）。</li><li><strong>评测中心</strong>：评估器、评测集、评测任务。</li><li><strong>观测中心</strong>：洞察、Trace 分析。</li><li><strong>产品设置</strong>：基本设置、集成配置。</li><li><strong>数字助理</strong>：角色定位、工作规范、Skill、MCP、运行环境配置。</li><li><strong>技能与工具</strong>：Skill / MCP 管理。</li><li><strong>运行环境</strong>：环境管理、沙箱模板。</li><li><strong>流程管理</strong>：流程模板、节点（Agent 自动执行节点 / 人工处理节点）。</li><li><strong>企业集成</strong>：代码仓库（GitLab / GitHub / Gitee / Codeup）、需求系统（Jira / 飞书项目 / 禅道）、办公协同（飞书）、应用托管（Vercel）、登录方式（飞书 / 平台托管 / OIDC / OAuth 2.0）。</li></ul>
+<h2 id="sec-5">5. 我参与的范围</h2>
+<p><strong>时间</strong>：2026.07 – 2026.12<strong>角色</strong>：后端开发 / 评测系统接口负责人</p>
+<h3 id="sec-6">5.1 评测优化系统（评测与改进）</h3>
+<ul class="md-list"><li><strong>全流程</strong>：问题池 → 优化任务（创建冻结输入 / 启动生成 / 生成校验 / 自动导入）→ 评测集（Harbor zip → AgentKit Benchmark）→ 工作流优化（baseline-evaluation → analyze-report → optimize-candidate → evaluate-candidate）→ 最终报告 → 人工采纳；任务状态 <code>PENDING_GENERATION → GENERATING → UPLOADING → IMPORTING → READY</code>，失败 / 取消可原地重置。</li><li><strong>问题池</strong>：人工录入问题；list / submit / upsert 接口；问题保存、列表、节点来源、筛选与计数；忽略 / 恢复、删除、开通字段；列表按更新时间倒序、状态收敛为两态。</li><li><strong>优化任务</strong>：创建（冻结输入，不启动生成）、启动生成、生成校验、自动导入；任务历史筛选；任务历史不展示问题修复；创建与启动分别保留幂等键。</li><li><strong>评测集</strong>：评测集接入与反馈入池；按 Harbor 规范 zip 上传；AgentKit 原生评测集选择接口；同流程多需求合并优化。</li><li><strong>评测报告</strong>：基线 / 最终报告；门禁一次通过率（gate_pass_rate）；优化前后对比与回放对比；报告 JSON 结构（workflow、evaluation Task/Run、scores、usage、cases、analysis、comparison、workflow_changes）。</li><li><strong>工作流优化采纳</strong>：采纳时弹出二级命名 UI（默认原名 +「（副本）」）；新增修改名称与类型接口；候选工作流保留、不自动回收；优化任务新增新工作流 ID 字段，结果页跳转新工作流；采纳后克隆新流程、保留原流程、不自动启动。</li><li><strong>评测统计接口</strong>：门禁通过率、耗时、Token 用量等；GetTaskGateFirstPassRate 返回 GateFirstPassRate / FirstPass / GateNodeCount / FirstPassNodeCount 及逐节点首次门禁明细；GateFirstPassRate = FirstPassNodeCount / GateNodeCount，分母含全部实例节点（含无门禁记录节点），首次判定取最早一条评估。</li><li><strong>模型兜底</strong>：统一模型兜底解析、评测模板切换（模型不可用时）。</li></ul>
+<p>流程与实现细节见<a href="evaluation.html">评测功能全流程逻辑</a>、<a href="evaluation-qa.html">评测实现细节问答</a>；其他项目经验对照见<a href="evaluation-practices.html">其他项目评测经验与实现对照</a>。</p>
+<h3 id="sec-7">5.2 工作流与需求系统集成</h3>
+<ul class="md-list"><li><strong>节点回滚</strong>：允许从 awaiting_user 节点发起回滚；任务视图透出节点回滚入口。</li><li><strong>流程名同步</strong>：流程名变更触发需求系统同步；同步预览暴露流程名变更；防止 UpdateWorkflowDefinition 覆盖流程名。</li><li><strong>负责人同步</strong>：工作项负责人兜底同步节点负责人；修复“需求有负责人但 DA 检测不到”。</li><li><strong>节点提醒</strong>：节点运行时推送消息按钮（SendUserInteractionReminder），通知负责人登录平台补充信息。</li><li><strong>孤儿待办清理</strong>：拓扑重建后清理 node_owner_required 交互残留与管理员待办。</li><li><strong>任务统计</strong>：任务进入终态写入 finished_at；统一待人工处理统计口径、消除僵尸任务；任务列表筛选。</li><li><strong>交互</strong>：同 execution 复用 canonical 合并 ask_user payload / 归属 / assignee 并同步 IM 卡片；AskUserInteraction 创建后立即激活。</li><li><strong>提示词优化</strong>：修复优化指令漏传、超长提示词（10000 字）、maxTokens 4096、截断兜底；18 项交互升级。</li><li><strong>稳定性</strong>：统一 turn / registration 加锁顺序，根治节点凭证接口 InnoDB 死锁。</li><li><strong>安全与稳定性</strong>：参与凭据治理、权限边界与配置注入排查；具体安全审计细节不公开。</li><li><strong>项目管理系统对接</strong>：禅道外部需求创建接口；需求与节点状态双向同步方案。</li><li><strong>Demo 空间</strong>：GitHub 个人仓库 + Pages、Gitee 等平台建仓与可信部署。</li><li><strong>数据链路</strong>：AgentKit 网关日志计量链路（Kafka → Hive、三地数据、日结、流量列）；Kafka → FaaS → 数仓。</li></ul>
+<h3 id="sec-8">5.3 DeliveryAI 端到端测试体系</h3>
+<ul class="md-list"><li><strong>目标</strong>：用公开 API、真实 EndUser 页面、固定质量门禁和定时拨测验证核心用户链路，为发布提供可审计证据；不跑生产，不用 API 通过替代 UI 通过。</li><li><strong>仓库</strong>：E2E 测试仓库，含 <code>api-e2e</code>（Go + Ginkgo v2 / Gomega；Manager 使用服务端签名凭据，EndUser 默认使用用户级访问令牌、Cookie 兜底）、<code>ui-e2e</code>（Markdown 自然语言用例 + <code>agent-browser</code> 两段式协议）与 <code>cmd/e2ectl</code>。</li><li><strong>质量门禁</strong>：固定 DAG <code>gate-static-readonly → (gate-write ∥ gate-l3) → gate-journey → gate-aggregate</code>；required 节点只有 PASSED 放行，NOT_RUN、缺证据、旧证据和未知状态 fail-closed；探针提供锁、抖动、退出码和 SLO 趋势，按 <code>shadow → warn → block</code> 晋级。</li><li><strong>结果与报告</strong>：<code>FINAL_VERDICT</code> 记录 PASS / FAIL / BLOCKED / FLAKY / SKIPPED；<code>RELEASE_DECISION</code> 单独读取 <code>release_assessment</code>，只有带本轮证据的 <code>confirmed_product_bug</code> 阻塞发布；报告由固定 renderer 生成并校验 manifest。</li><li><strong>当前状态（截至 2026-12-23）</strong>：离线门禁可用；API 核心 P0 可执行；UI 核心部分可执行；报告可用；发布判断有条件可用；稳定性准入未完成。主要缺口是外部需求系统、MCP、Chat→Task→Workflow、产品上下文、CLI Bot、专用夹具和 SLO 样本。</li></ul>
+<p>项目资料见<a href="e2e-project.html">DeliveryAI 端到端测试体系</a>，流程与问答见<a href="e2e.html">端到端测试体系全流程逻辑</a>和<a href="e2e-qa.html">端到端测试实现细节 · 面试问答</a>。</p>
+<h2 id="sec-9">6. 技术亮点</h2>
+<ol class="md-list"><li><strong>评测优化完整链路</strong>：问题采集 → 评测集生成 → 评测执行 → 优化报告 → 采纳克隆；问题池只做人工录入、不依赖 AgentKit；创建只冻结输入、启动才生成。</li><li><strong>门禁一次通过率</strong>：按任务唯一来源需求展示；多来源 / 缺记录 / 读取异常时显示占位符；按节点首次评估判定统计。</li><li><strong>重新发起 = 原地重置</strong>：原任务全量重置回初始状态、旧历史隐藏，不新建任务再跳转，避免状态机 / 并发问题。</li><li><strong>多需求合并优化</strong>：同一流程多需求合并优化，前后端联动。</li><li><strong>并发与稳定性</strong>：统一加锁顺序根治 InnoDB 死锁；幂等键、并发控制、状态机。</li><li><strong>E2E 门禁</strong>：API / UI 分层、两段式 UI Agent 协议、固定 DAG、fail-closed、测试事实与发布判断分离、固定报告、探针与 SLO 晋级。</li><li><strong>安全治理</strong>：参与凭据治理、权限边界与配置注入排查；具体漏洞与修复细节不公开。</li><li><strong>数据链路</strong>：Kafka → FaaS → 数仓（Hive）、三地数据、日结与流量计量。</li></ol>
+<h2 id="sec-10">7. 技术栈</h2>
+<ul class="md-list"><li><strong>语言</strong>：Go（Go 1.25、Kitex、Hertz）、Python（代理服务、SQLAlchemy / PyMySQL）、TypeScript（CLI、React 前端）</li><li><strong>后端</strong>：REST / RPC、MySQL（事务 / 锁顺序 / 死锁）、Redis、Kafka、FaaS、Hive、工作流 / 状态机</li><li><strong>测试</strong>：Ginkgo v2 / Gomega、agent-browser、CI 门禁、质量门禁与固定报告体系</li><li><strong>安全</strong>：凭据治理、越权审计、配置注入排查</li></ul>
+<h2 id="sec-11">8. 成果与当前状态</h2>
+<ul class="md-list"><li>评测优化主流程：问题池、创建 / 启动、生成校验与上传已跑通；门禁通过率、重新发起、多需求合并、模型兜底、工作流采纳等能力已完成多轮迭代。</li><li>端到端测试：离线门禁和 API 核心 P0 可执行，UI 核心部分可执行，固定报告可用；发布判断有条件可用，稳定性准入未完成。</li><li>安全：参与凭据治理、权限边界与配置注入排查，细节不公开。</li><li>工作流：修复孤儿待办、节点回滚、流程名同步等问题。</li><li>未闭环：部分评测导入与真实模型链路仍在验收中；完整业务链尚未闭环。</li></ul>
+<h2 id="sec-12">9. 术语</h2>
+<div class="table-wrap"><table><thead><tr><th>术语</th><th>说明</th></tr></thead><tbody><tr><th>评测优化</th><td>从问题池收集问题，生成评测集并执行评测，产出优化报告，最后人工决定是否采纳的闭环</td></tr><tr><th>评测集</th><td>按 Harbor 规范生成的评测数据集（zip 包），可导入 AgentKit 评测中心</td></tr><tr><th>门禁一次通过率</th><td>工作流实例中各门禁节点首次评估判定通过的比率</td></tr><tr><th>优化任务</th><td>针对选定问题生成评测集、执行评测并产出优化报告的任务</td></tr><tr><th>采纳</th><td>将优化结果克隆为新流程，保留原流程，不自动启动</td></tr><tr><th>重新发起</th><td>在原任务上全量重置回初始状态并隐藏旧历史，不新建任务</td></tr><tr><th>多需求合并优化</th><td>同一流程下的多个需求合并优化，共用一套优化任务</td></tr></tbody></table></div></section>
+      <footer class="page-footer">
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-24</span>
+        <a href="index.html">回到总览</a>
+      </footer>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

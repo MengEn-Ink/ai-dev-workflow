@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="先分清离线评测、节点评估和评测优化三套系统，再看问题池、优化任务和端到端链路。">
+  <title>评测全景：三套系统与优化链路 · DeliveryAI 知识体系</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/aihero-theme.css">
+</head>
+<body data-page="evaluation">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="回到总览">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text"><strong>DeliveryAI</strong><span>/knowledge</span></span>
+      </a>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
+      <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="index.html">总览</a><a class="nav-link active" href="evaluation.html">Agent 评测</a><a class="nav-link" href="e2e.html">端到端测试</a><a class="nav-link" href="architecture.html">技术架构</a><a class="nav-link" href="customer-service.html">智能客服</a><a class="nav-link" href="tech-background.html">知识库</a><a class="nav-link" href="interview.html">面试</a></nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索页面、章节、关键词…" autocomplete="off" aria-label="搜索资料">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="切换主题">◐</button>
+        <button class="icon-button" id="printButton" type="button" aria-label="打印本页">⎙</button>
+      </div>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a></div></nav>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">1. 先分清三套系统</a></li><li class="toc-l2"><a href="#sec-2">2. 端到端链路</a></li><li class="toc-l2"><a href="#sec-3">3. 阶段一：问题池</a></li><li class="toc-l2"><a href="#sec-4">8. 状态与字段速查</a></li><li class="toc-l2"><a href="#sec-5">11. 和其他评测实践的关系</a></li></ul></nav></div>
+      </div>
+    </aside>
+    <main class="content" id="mainContent">
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">EVALUATION / OVERVIEW</span><h1>评测全景：三套系统与优化链路</h1><p class="page-lead">先分清离线评测、节点评估和评测优化三套系统，再看问题池、优化任务和端到端链路。</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>3</strong><span>套评测系统</span></div><div><strong>4</strong><span>个优化阶段</span></div><div><strong>44</strong><span>个实现问答</span></div><div><strong>5</strong><span>张图示</span></div></div></aside></header><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图 01</span><h2>三套评测系统，别混在一起</h2></div><span class="diagram-badge">边界</span></div><div class="diagram-body"><div class="compare-grid three"><div class="compare-col accent-amber"><span class="col-kicker">事后 / 批量</span><h3>离线评测中心</h3><p>评测集、评估器、实验、Case、报告；把结果沉淀为可复跑的数据。</p></div><div class="compare-col accent-rose"><span class="col-kicker">执行中 / 门禁</span><h3>工作流节点评估</h3><p>节点级 gate：检查交付是否满足冻结要求，产出 passed / failed 与处置。</p></div><div class="compare-col accent-teal"><span class="col-kicker">人工发起 / 改进</span><h3>评测优化系统</h3><p>问题池 → 评测集 → 基线 / 候选 → 报告 → 人工采纳，把分数接到改动。</p></div></div></div><p class="diagram-caption">离线评测负责打分，节点评估负责执行中的门禁，评测优化负责把问题接到改动与采纳。</p></section><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图 02</span><h2>评测优化的端到端闭环</h2></div><span class="diagram-badge">闭环</span></div><div class="diagram-body"><div class="flow-wrap"><div class="flow-row"><div class="flow-node accent-amber"><span class="node-kicker">1</span><strong>问题池</strong><span class="node-desc">人工录入 · 节点反馈 · 对话添加</span></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node accent-amber"><span class="node-kicker">2</span><strong>优化任务</strong><span class="node-desc">冻结题目 · 模板版本 · 仓库上下文</span></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node accent-teal"><span class="node-kicker">3</span><strong>评测集</strong><span class="node-desc">Harbor zip · 校验 · 导入</span></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node accent-teal"><span class="node-kicker">4</span><strong>基线评测</strong><span class="node-desc">baseline-evaluation</span></div></div><div class="flow-row"><div class="flow-node accent-blue"><span class="node-kicker">5</span><strong>诊断报告</strong><span class="node-desc">analyze-report · findings</span></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node accent-blue"><span class="node-kicker">6</span><strong>优化候选</strong><span class="node-desc">optimize-candidate · 独立候选</span></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node accent-teal"><span class="node-kicker">7</span><strong>候选复评</strong><span class="node-desc">evaluate-candidate</span></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node accent-teal"><span class="node-kicker">8</span><strong>最终报告</strong><span class="node-desc">comparison · gate_pass_rate · patch</span></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node accent-rose"><span class="node-kicker">9</span><strong>人工采纳</strong><span class="node-desc">改名 · eval→custom · 写回 ID</span></div></div></div></div><p class="diagram-caption">每一步都有冻结输入和状态；报告由后端生成，comparison 只列 delta，最后由人决定是否采纳。</p></section><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图 03</span><h2>评分器组合</h2></div><span class="diagram-badge">方法</span></div><div class="diagram-body"><div class="compare-grid three"><div class="compare-col accent-teal"><span class="col-kicker">确定性</span><h3>代码评分</h3><p>测试、状态检查、格式、工具参数、静态分析。快、可复现，但对合理变体容易误杀。</p></div><div class="compare-col accent-blue"><span class="col-kicker">开放式</span><h3>模型裁判</h3><p>Rubric、自然语言断言、成对比较。能处理主观质量，但需要校准偏差和多次运行。</p></div><div class="compare-col accent-amber"><span class="col-kicker">校准</span><h3>人工评分</h3><p>专家抽检、争议仲裁、校准裁判模型。最接近真实判断，但慢且贵。</p></div></div></div><p class="diagram-caption">代码优先、模型补主观、人工做校准；没有一种评分器能单独覆盖 Agent 的全部行为。</p></section><section class="doc-part"><h2 id="sec-1">1. 先分清三套系统</h2>
+<div class="table-wrap"><table><thead><tr><th>系统</th><th>做什么</th><th>何时发生</th><th>上游 / 执行</th><th>代码根</th></tr></thead><tbody><tr><th>离线评测（评测中心）</th><td>把评测集、评估器提交成实验，跑分并聚合报告</td><td>事后</td><td>内部评测平台 API → 评测执行服务</td><td>离线评测领域与应用服务</td></tr><tr><th>工作流节点评估（门禁）</th><td>工作流节点级 gate 评估，产出 passed / failed 判定</td><td>工作流执行中</td><td>评测沙箱内跑 Agent</td><td>工作流评估领域与应用服务</td></tr><tr><th>评测优化系统（评测与改进）</th><td>问题池 → 生成评测集 → 基线 → 分析 → 优化候选 → 复评 → 报告 → 采纳</td><td>人工发起</td><td>生成 Agent + AgentKit 评测中心 + 工作流优化</td><td>评测优化应用服务与领域</td></tr></tbody></table></div>
+<p>两个容易混的点：节点评估、离线评测、评测优化是三套不同的服务边界；评测优化是最上层的改进闭环。</p>
+<h2 id="sec-2">2. 端到端链路</h2>
+<p><strong>图 1：评测优化端到端链路</strong></p>
+<details class="mermaid-source"><summary>Mermaid 图示源码</summary><pre><code class="language-mermaid">flowchart TD
+  Q["问题池&lt;br/&gt;人工录入 · 需求中心节点反馈 · 对话添加"] --&gt; T["创建优化任务&lt;br/&gt;冻结题目 / 目标模板与版本 / 仓库上下文"]
+  T --&gt; G["启动生成&lt;br/&gt;绑定生成对话 · 组装首轮输入"]
+  G --&gt; A["生成 Agent 产出 bundle&lt;br/&gt;manifest.json + validation.json + 评测集 zip"]
+  A --&gt; S["提交产物&lt;br/&gt;校验 manifest / 哈希 / 覆盖全部冻结问题"]
+  S --&gt; I["上传评测集包 → AgentKit 导入&lt;br/&gt;Benchmark / 版本 / Case"]
+  I --&gt; R["READY：可发起工作流优化"]
+  R --&gt; B["baseline-evaluation&lt;br/&gt;基线评测（system 节点）"]
+  B --&gt; AN["analyze-report&lt;br/&gt;诊断 Agent 产出分析报告"]
+  AN --&gt; O["optimize-candidate&lt;br/&gt;优化 Agent 产出候选工作流 + 编辑提案"]
+  O --&gt; E["evaluate-candidate&lt;br/&gt;候选复评（system 节点）"]
+  E --&gt; F["最终报告&lt;br/&gt;comparison + gate_pass_rate + workflow_changes"]
+  F --&gt; AD["人工采纳&lt;br/&gt;改名 · eval→custom · 记录 adopted_workflow_id"]</code></pre></details>
+<h2 id="sec-3">3. 阶段一：问题池</h2>
+<ul class="md-list"><li>接口：<code>ListOptimizationQuestions</code>（读）、<code>UpsertOptimizationQuestion</code>（写）、<code>IgnoreOptimizationQuestions</code>（批量忽略 / 恢复）、<code>DeleteOptimizationQuestions</code>（批量删除）。</li><li>主要字段：QuestionId、ProductId、Category、Title、Prompt、RubricJson、Enabled、Revision、Source、Status、RequirementId、Stage、Workflow、WorkflowInstanceNodeId、SubmitterId、SubmitterName、TriageState。</li><li>来源：本期只允许 <code>USER_FEEDBACK</code>（用户反馈）；历史 <code>AUTO_DETECTION</code> 只保留读取。</li><li>状态：<ul class="md-list"><li>Status：<code>PENDING</code> 待处理 → <code>PROCESSED</code> 已处理；进入优化任务即置为已处理，任务后续失败也不回退。</li><li>TriageState：<code>ACTIVE</code> / <code>IGNORED</code> / <code>DELETED</code>；已忽略在统计和筛选中归入已处理，列表标签仍显示「已忽略」。</li><li>Counts：Pending、Processed（含已忽略）、Ignored；历史状态字段保留并固定返回 0。</li></ul></li><li>排序：更新时间倒序 + 问题 ID 倒序（同时间戳按 ID 倒序）。</li><li>幂等与并发：ClientToken + RequestDigest 走共享回执；Revision 乐观并发（ExpectedRevision）；编辑来源冲突 409。</li><li>权限与归属：普通成员只能编辑本人反馈；归档产品、已删除条目禁止写入；节点反馈按 RequirementId（DA TaskID）+ WorkflowInstanceNodeId 关联，服务端校验归属并保存首次来源快照。</li><li>脱敏：问题正文、关键词、提交人、共享回执在 SQL / HTTP / 网关观测副本里脱敏，业务内容保留原值。</li></ul>
+<h2 id="sec-4">8. 状态与字段速查</h2>
+<div class="table-wrap"><table><thead><tr><th>对象</th><th>状态 / 字段</th></tr></thead><tbody><tr><th>评测优化任务</th><td>PENDING_GENERATION / GENERATING / UPLOADING / IMPORTING / READY / FAILED / CANCELLED</td></tr><tr><th>评测集（Benchmark）</th><td>UPLOADING / IMPORTING / READY / FAILED（+ ErrorCode / DatasetName）</td></tr><tr><th>工作流优化阶段</th><td>baseline-evaluation / analyze-report / optimize-candidate / evaluate-candidate / COMPLETED</td></tr><tr><th>工作流实例</th><td>pending / running / awaiting_user / succeeded / failed / cancelled</td></tr><tr><th>优化结果</th><td>FINAL_REPORT / NO_CHANGES / COMPLETED_WITHOUT_REPORT</td></tr><tr><th>门禁评估（节点）</th><td>1 Queued / 2 Running / 3 Completed / 4 Failed / 5 TimedOut / 6 CancelRequested / 7 Cancelled</td></tr><tr><th>页面五步</th><td>setup（评测集设置）→ process（评测过程）→ suggestions（评测与优化建议）→ replay（回放与采纳）→ merged（合入结果）</td></tr></tbody></table></div>
+<h2 id="sec-5">11. 和其他评测实践的关系</h2>
+<p>其他项目（客服平台、离线评测中心、节点评分器池、E2E 门禁）的做法和横向对照见<a href="evaluation-practices.html">其他项目评测经验与实现对照</a>。</p></section>
+      <footer class="page-footer">
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-24</span>
+        <a href="index.html">回到总览</a>
+      </footer>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

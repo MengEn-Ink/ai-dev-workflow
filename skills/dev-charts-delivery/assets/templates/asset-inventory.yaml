@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "requirement_id": "__REQUIRED__",
+  "assets": [
+    {
+      "id": "__REQUIRED__",
+      "name": "__REQUIRED__",
+      "kind": "__REQUIRED__",
+      "platform": "__REQUIRED__",
+      "platform_identifier": null,
+      "environment": "__REQUIRED__",
+      "layer": null,
+      "physical_name": "__REQUIRED__",
+      "owner": "__REQUIRED__",
+      "repo_path": null,
+      "content_sha256": null,
+      "partition_fields": [],
+      "access": {
+        "read": "__REQUIRED__",
+        "write": "__REQUIRED__",
+        "sensitive_data": "__REQUIRED__"
+      },
+      "freshness": {
+        "expectation": "__REQUIRED__",
+        "observed_at": null
+      },
+      "evidence_ids": [],
+      "status": "__REQUIRED__"
+    }
+  ]
+}

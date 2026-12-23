@@ -1,0 +1,56 @@
+# DeliveryAI 工作上下文站点
+
+这是一个离线可打开的静态知识站，使用 AI Hero 墨色 + 琥珀金主题，内容由 `work-context/scripts/build_site.py` 从 `work-context/docs/` 的 Markdown 文档生成。
+
+## 打开方式
+
+直接用浏览器打开 [`index.html`](index.html)，不需要启动服务，也不需要联网。
+
+## 页面（按功能拆分）
+
+| 分类 | 页面 | 内容 |
+|---|---|---|
+| 总览 | `index.html` | 知识体系、功能入口、阅读路径、最近更新 |
+| Agent 评测 | `evaluation.html` | 三套评测系统、优化链路、状态与接口 |
+| Agent 评测 | `evaluation-optimization.html` | 优化任务、四阶段工作流、报告、采纳 |
+| Agent 评测 | `evaluation-qa.html` | 44 个实现问答 |
+| Agent 评测 | `evaluation-practices.html` | 其他项目经验与公开实践 |
+| Agent 评测 | `evaluation-practices-2026.html` | 评测公开资料补编：EDD、Judge 元评估、轨迹基准、RAG 路由评测与安全门禁 |
+| 端到端测试 | `e2e.html` | E2E 全景、API 链路、环境、核心业务 |
+| 端到端测试 | `e2e-ui.html` | UI 两段式 Agent 协议、结果契约、退出码 |
+| 端到端测试 | `e2e-gate.html` | 固定 DAG、归因、固定报告、探针与 SLO |
+| 端到端测试 | `e2e-qa.html` | 61 个实现问答 |
+| 端到端测试 | `e2e-project.html` | 项目资料、难点与当前缺口 |
+| 技术架构 | `architecture.html` | 六仓、领域模型、进程分工 |
+| 技术架构 | `architecture-execution.html` | Workflow、Session、Turn、Daemon、Sandbox、模型网关 |
+| 技术架构 | `architecture-platform.html` | 多租户、Artifact、可靠性、前端、评测 / E2E 接入 |
+| 技术架构 | `architecture-qa.html` | 架构取舍、风险与 12 个问答 |
+| 技术架构 | `architecture-project.html` | DeliveryAI 项目介绍 |
+| 智能客服 | `customer-service.html` | 演进、RAG、生产级 Harness |
+| 智能客服 | `customer-service-practice.html` | 电商 / 本地生活差异、评测、记忆、沙箱 |
+| 智能客服 | `customer-service-rag.html` | RAG 知识检索与对话链路拆解：主流程、三索引、Rerank、角标溯源、缓存与降级 |
+| 智能客服 | `customer-service-landscape.html` | 2026 智能客服产品格局与工程落地现状：四类玩家、能力边界、评测指标 |
+| 智能客服 | `customer-service-platform-shift.html` | 从 Coze 企业版下线看 AI 工作流平台退潮与 Workflow + Agent 分层 |
+| 知识库 | `tech-background.html` | FaaS、沙箱、Turn、Lease、Outbox、RAG 等背景技术 |
+| 知识库 | `glossary.html` | 50+ 技术名词：定义、项目用法、常见误区 |
+| 面试 | `interview.html` | 30 秒 / 2 分钟介绍、答题模板、105 个问答索引 |
+
+## 重新生成
+
+在仓库根目录执行：
+
+```bash
+python3 work-context/scripts/build_site.py
+```
+
+生成器只使用 Python 标准库。页面正文来自 Markdown，按 H2 分节提取后组成独立功能页；顶部图示由生成器输出为 HTML/CSS 组件，原始 Mermaid 源码折叠保留在正文里。主题令牌来自 `skills/dev-aihero-theme/references/tokens.css`，站点样式在 `assets/aihero-theme.css`。
+
+## 发布
+
+GitHub Pages 的部署步骤与访问地址见 [PUBLISH.md](PUBLISH.md)。
+
+## 约定
+
+- 全部资料已脱敏，不写内部链接、系统 ID、工单号、人名和内部代号。
+- 数字和状态带日期；动态数量以仓库最新命令或报告为准。
+- 站点不依赖外部 CDN、字体或脚本，断网也能打开。

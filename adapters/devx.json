@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "devx",
+  "supported_categories": ["agentnative"],
+  "capabilities": ["devx", "meego", "lark", "auth"],
+  "description": "按 DevX 与 Meego 的工作项、开发任务、制品、发布单和非生产泳道核验",
+  "supported_modes": ["feature", "bugfix", "review", "release", "read-only"],
+  "bindings": {},
+  "optional_bindings": {},
+  "external_tools": [],
+  "contract": "skills/dev-agentnative-delivery/references/devx-lane-release-retest.md"
+}

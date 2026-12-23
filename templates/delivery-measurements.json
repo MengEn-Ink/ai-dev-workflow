@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "kind": "delivery-measurements",
+  "window_start": "2026-11-01T00:00:00+00:00",
+  "window_end": "2026-12-01T00:00:00+00:00",
+  "records": [
+    {
+      "task_key": "0000000000000000",
+      "work_category": "charts",
+      "scope": "LOCAL_PACKAGE",
+      "risk": "LOW",
+      "skill_version": "ebf8a6c",
+      "sample_kind": "SYNTHETIC",
+      "outcome": "BLOCKED",
+      "evidence_ref": "https://docs.example.com/docx/EXAMPLE",
+      "requested_at": null,
+      "finished_at": "2026-11-24T12:00:00+00:00",
+      "elapsed_minutes": null,
+      "human_minutes": null,
+      "wait_minutes": null,
+      "rework_minutes": null,
+      "review_rounds": null,
+      "retries": null,
+      "duplicate_actions": null,
+      "rollbacks": null,
+      "incidents": null
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+/*
+ * AI Hero 主题令牌快照
+ * 来源：https://www.aihero.dev/skills 生产 CSS（2026-10-31 抓取）
+ * 结构：shadcn/ui 语义变量 + 站点自定义 --ah-* 前景/线条层级 + --ch-* 代码高亮
+ * 复核：python3 scripts/extract_theme_tokens.py
+ * 用法：整段复制到项目全局 CSS；暗色在 <html class="dark"> 上切换。
+ */
+
+:root {
+  /* 布局 */
+  --nav-height: 62px;
+  --command-bar-height: 37px;
+
+  /* 表面 */
+  --page-background: #f1f2f5; /* 页面外框（两侧留白的灰） */
+  --background: #fbfbfc;      /* 内容主面板 */
+  --foreground: #14161a;      /* 墨黑，所有透明度派生的基色 */
+  --card: #fff;
+  --card-foreground: #14161a;
+  --popover: #fff;
+  --popover-foreground: #14161a;
+  --muted: #f5f6f8;
+  --muted-foreground: #14161a9e;
+
+  /* 动作 */
+  --primary: #14161a;
+  --primary-foreground: #fbfbfc;
+  --accent-fill: #f5c451;            /* 唯一品牌色：琥珀金，只给主 CTA / 强调 */
+  --accent-fill-hover: #eab534;
+  --accent-fill-foreground: #191510;
+  --secondary: #14161a0f;
+  --secondary-foreground: #14161a;
+  --accent: #14161a0f;
+  --accent-foreground: #14161a;
+  --destructive: #d2483a;
+  --destructive-foreground: #fefcf9;
+
+  /* 边界 */
+  --border: #14161a1a;
+  --input: #14161a24;
+  --ring: #14161a59;
+  --radius: 9px;
+
+  /* --ah-* 前景层级：同一墨色的 alpha 阶梯，不引入新色相 */
+  --ah-fg-body: #14161acc;    /* 正文 80% */
+  --ah-fg-muted: #14161ab3;   /* 次要 70% */
+  --ah-fg-subtle: #14161aa3;  /* 说明 64% */
+  --ah-fg-label: #14161a99;   /* 等宽标签 60% */
+  --ah-fg-faint: #14161a59;   /* 序号/占位 35% */
+  --ah-line: #14161a1a;
+  --ah-line-strong: #14161a24;
+  --ah-line-soft: #14161a12;
+  --ah-hover: #14161a0f;
+  --ah-accent-wash: #14161a0a;
+  --ah-accent-panel: #ecedef;
+  --ah-accent-line: #14161a38;
+  --ah-band: #f1f2f5;          /* 横向分区色带 */
+  --ah-mark-yes: #007e46;
+  --ah-mark-gold: #a57700;
+  --ah-mark-no: #c9302d;
+
+  /* 代码高亮（节选） */
+  --ch-1: #14161a99;  /* 注释 */
+  --ch-2: #6d3f9c;    /* 关键字 */
+  --ch-6: #1f6b47;    /* 字符串 */
+  --ch-7: #1f4c8c;    /* 函数 */
+  --ch-9: #9b2c26;    /* 删除/错误 */
+  --ch-22: #f5f6f8;   /* 代码块底色 */
+
+  color-scheme: light;
+}
+
+.dark {
+  --page-background: #080808;
+  --background: #0b0b0b;
+  --foreground: #f4f3f1;      /* 暖白，不是纯白 */
+  --card: #100f0e;            /* 带一点暖棕的黑 */
+  --card-foreground: #f4f3f1;
+  --popover: #0d0d0c;
+  --popover-foreground: #f4f3f1;
+  --muted: #0d0d0c;
+  --muted-foreground: #f4f3f199;
+
+  --primary: #f5c451;         /* 暗色下 primary 直接变金 */
+  --primary-foreground: #191510;
+  --accent-fill: #f5c451;
+  --accent-fill-hover: #ffd873;
+  --accent-fill-foreground: #191510;
+  --secondary: #ffffff12;
+  --secondary-foreground: #f4f3f1;
+  --accent: #ffffff12;
+  --accent-foreground: #f4f3f1;
+  --destructive: #960000;
+  --destructive-foreground: #e5e4e1;
+
+  --border: #ffffff14;
+  --input: #ffffff1f;
+  --ring: #f5c45159;
+  --radius: 9px;
+
+  --ah-fg-body: #f4f3f1b8;
+  --ah-fg-muted: #f4f3f199;
+  --ah-fg-subtle: #f4f3f185;
+  --ah-fg-label: #f4f3f17a;
+  --ah-fg-faint: #f4f3f14d;
+  --ah-line: #ffffff14;
+  --ah-line-strong: #ffffff1f;
+  --ah-line-soft: #ffffff0f;
+  --ah-hover: #ffffff12;
+  --ah-accent-wash: #f5c45112;  /* 暗色下 wash/panel/line 都染金 */
+  --ah-accent-panel: #1d1a11;
+  --ah-accent-line: #f5c45159;
+  --ah-band: #0e0e0d;
+  --ah-mark-yes: #58da98;
+  --ah-mark-gold: var(--accent-fill);
+  --ah-mark-no: #fd736d;
+
+  --ch-1: #f4f3f180;
+  --ch-2: #d9a3c4;
+  --ch-6: #86c98d;
+  --ch-7: #f5c451;
+  --ch-9: #d99a92;
+  --ch-22: #0b0b0b;
+
+  color-scheme: dark;
+}
+
+/* 字体与动效（Tailwind v4 @theme 写法；v3 见 references/design-language.md） */
+@theme inline {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;           /* 站点变量名叫 geist，实际加载 DM Sans */
+  --font-serif: "Source Serif 4", ui-serif, Georgia, Cambria, serif;     /* 长文/引语 */
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; /* 命令、标签、slash 名 */
+  --ease-out-quart: cubic-bezier(.22, 1, .36, 1);
+  --breakpoint-desk: 900px;
+  --animate-shine: shine 5s linear infinite forwards 5s;
+
+  --color-page-background: var(--page-background);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent-fill: var(--accent-fill);
+  --color-accent-fill-hover: var(--accent-fill-hover);
+  --color-accent-fill-foreground: var(--accent-fill-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@keyframes shine { 0% { background-position: 200%; } to { background-position: -200%; } }

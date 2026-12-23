@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="智能客服的四阶段演进、多源知识与 RAG、生产级 Harness、工具调用、澄清续接和可观测性。">
+  <title>智能客服全景：从 RAG 到 Harness · DeliveryAI 知识体系</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/aihero-theme.css">
+</head>
+<body data-page="customer-service">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="回到总览">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text"><strong>DeliveryAI</strong><span>/knowledge</span></span>
+      </a>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
+      <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="index.html">总览</a><a class="nav-link" href="evaluation.html">Agent 评测</a><a class="nav-link" href="e2e.html">端到端测试</a><a class="nav-link" href="architecture.html">技术架构</a><a class="nav-link active" href="customer-service.html">智能客服</a><a class="nav-link" href="tech-background.html">知识库</a><a class="nav-link" href="interview.html">面试</a></nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索页面、章节、关键词…" autocomplete="off" aria-label="搜索资料">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="切换主题">◐</button>
+        <button class="icon-button" id="printButton" type="button" aria-label="打印本页">⎙</button>
+      </div>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a></div></nav>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">一、整体逻辑</a></li><li class="toc-l2"><a href="#sec-2">二、演进：从呼叫中心到生成式服务</a></li><li class="toc-l2"><a href="#sec-3">三、做好生成式回答：从 RAG 到生产级 Harness</a></li><li class="toc-l3"><a href="#sec-4">1. RAG 先把知识做对</a></li><li class="toc-l3"><a href="#sec-5">2. 从 RAG 走到生产级 Harness</a></li><li class="toc-l3"><a href="#sec-13">3. Skill（剧本）的设计方法</a></li><li class="toc-l3"><a href="#sec-14">4. 模型、风险防控与 Agent 演进路径</a></li></ul></nav></div>
+      </div>
+    </aside>
+    <main class="content" id="mainContent">
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">CUSTOMER SERVICE / OVERVIEW</span><h1>智能客服全景：从 RAG 到 Harness</h1><p class="page-lead">智能客服的四阶段演进、多源知识与 RAG、生产级 Harness、工具调用、澄清续接和可观测性。</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>4</strong><span>个演进阶段</span></div><div><strong>4</strong><span>路知识</span></div><div><strong>3</strong><span>层风控</span></div><div><strong>2.0</strong><span>Harness</span></div></div></aside></header><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图 01</span><h2>从 RAG 到生产级 Harness</h2></div><span class="diagram-badge">链路</span></div><div class="diagram-body"><div class="flow-wrap"><div class="flow-row"><div class="flow-node accent-teal"><span class="node-kicker">用户</span><strong>Query / 卡片 / 选择器</strong><span class="node-desc">口语化 · 省略 · 多诉求</span></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node accent-blue"><span class="node-kicker">接入</span><strong>业务接入层</strong><span class="node-desc">鉴权 · 风控 · 消息聚合 · 会话映射</span></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node accent-blue"><span class="node-kicker">执行底座</span><strong>Harness</strong><span class="node-desc">历史 · 检查点 · Skill · 工具 · 观测</span></div></div><div class="flow-row"><div class="flow-node accent-amber"><span class="node-kicker">知识</span><strong>多路召回</strong><span class="node-desc">订单 · 商家知识 · 挖掘答案 · SOP · 错题本</span></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node accent-amber"><span class="node-kicker">模型</span><strong>生成与决策</strong><span class="node-desc">意图 · 澄清 · 方案 · 工具调用</span></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node accent-rose"><span class="node-kicker">出口</span><strong>风控与结果选择</strong><span class="node-desc">转人工 · 业务采纳 · 回写</span></div></div></div></div><p class="diagram-caption">RAG 解决知识供给，Harness 解决上下文、工具、澄清、观测和灰度；两者缺一不可。</p></section><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图 02</span><h2>客服评测体系三阶段</h2></div><span class="diagram-badge">演进</span></div><div class="diagram-body"><div class="timeline"><div class="timeline-item accent-teal"><span class="timeline-dot"></span><div><span class="col-kicker">探索期</span><h3>安全评测守底线</h3><p>多类别风险测试集、风控拦截与止损，先压线上风险浓度。</p></div></div><div class="timeline-item accent-amber"><span class="timeline-dot"></span><div><span class="col-kicker">增长期</span><h3>对话效果评测</h3><p>UserAgent 多轮预演、1:1 工程环境复刻、裁判模型元评估与人工校准。</p></div></div><div class="timeline-item accent-rose"><span class="timeline-dot"></span><div><span class="col-kicker">爆发期</span><h3>多 Agent 复用</h3><p>语音客服、自动化工作流等场景复用评测框架、方法论和工程链路。</p></div></div></div></div><p class="diagram-caption">先安全、再效果、再复用；评测框架和工程链路最终要服务多个场景。</p></section><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图 03</span><h2>虚拟工具与实体工具</h2></div><span class="diagram-badge">工具</span></div><div class="diagram-body"><div class="flow-wrap"><div class="flow-row"><div class="flow-node accent-teal"><span class="node-kicker">信息层</span><strong>虚拟工具</strong><span class="node-desc">授权校验 · 信息采集 · 信息核对</span></div><div class="flow-arrow" aria-hidden="true">→<span class="arrow-label">确认</span></div><div class="flow-node accent-amber"><span class="node-kicker">交互层</span><strong>用户确认 / 二次确认</strong><span class="node-desc">写操作前必须明确确认</span></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node accent-rose"><span class="node-kicker">执行层</span><strong>实体工具</strong><span class="node-desc">下单 · 退款 · 转人工</span></div></div><div class="branch-note"><span>宁可多问一次</span><span>不要误操作一次</span><span>工具失败要可回退</span></div></div></div><p class="diagram-caption">信息核验可以反复调用；产生真实业务影响的工具必须用户确认后执行。</p></section><section class="doc-part"><h2 id="sec-1">一、整体逻辑</h2>
+<p>智能客服从“规则驱动的问答”转向“听得懂、答得准、能解决的生成式服务”。</p>
+<ul class="md-list"><li><strong>技术侧</strong>：靠 RAG（检索增强生成）解决知识供给，靠 Harness（Agent 执行底座）解决上下文管理、工具调用、澄清续接、执行观测、灰度放量与回滚、按场景评测。</li><li><strong>业务侧</strong>：按交易链路差异分别落地。电商与本地生活服务（下称“本地生活”）的履约方式不同，知识、话术、流程和机器人划分方式也不同，平台统一的是底座而不是一套话术。</li></ul>
+<p>一句话：模型能力决定上限，知识与工程底座决定能不能稳定交付。</p>
+<h2 id="sec-2">二、演进：从呼叫中心到生成式服务</h2>
+<p><strong>图 1：智能客服的四个演进阶段</strong></p>
+<details class="mermaid-source"><summary>Mermaid 图示源码</summary><pre><code class="language-mermaid">flowchart LR
+    A["呼叫中心 / 人工客服&lt;br/&gt;培训上岗 · SOP · 人工处理复杂问题"] --&gt; B["规则机器人&lt;br/&gt;关键词 / FAQ 匹配 · 树状流程"]
+    B --&gt; C["多小模型 Pipeline&lt;br/&gt;意图识别 · 知识映射 · SOP 执行"]
+    C --&gt; D["生成式服务&lt;br/&gt;LLM + RAG + Agent / Harness"]
+    D --&gt; E["规划与执行分离&lt;br/&gt;Planner-Expert-Agent"]</code></pre></details>
+<div class="table-wrap"><table><thead><tr><th>阶段</th><th>典型形态</th><th>解决了什么</th><th>主要瓶颈</th></tr></thead><tbody><tr><th>呼叫中心 / 人工客服</th><td>培训上岗 + SOP + 人工处理复杂问题</td><td>能商量、有同理心，可做复杂决策</td><td>成本高、效率低、一致性差</td></tr><tr><th>规则机器人</th><td>关键词/FAQ 匹配 + 树状流程</td><td>覆盖预设内的线性问题，成本低</td><td>机械重复、答非所问、转人工难</td></tr><tr><th>多小模型 Pipeline</th><td>意图识别模型 + 知识映射 + SOP 执行</td><td>意图和知识点可配置，链路可控</td><td>复杂诉求理解弱、切意图易失败、方案僵化</td></tr><tr><th>生成式服务</th><td>LLM + RAG + Agent / Harness</td><td>端到端理解、动态协商、多轮记忆、工具调用</td><td>知识治理、幻觉与风险、时延成本、工程解耦、评测</td></tr></tbody></table></div>
+<p>各阶段的典型特征：</p>
+<ol class="md-list"><li><strong>人工客服</strong>：靠培训和 SOP 保证服务质量，能在权限范围内处理纠纷、协商和例外情况，有同理心和情绪管理能力；但成本高、效率低、不同坐席口径一致性差，满意度作为基准最高。</li><li><strong>规则机器人</strong>：把常见问题做成关键词匹配、FAQ 和树状流程，覆盖预设范围内的线性问题，成本低、可控；但语言理解深度不足，灵活性、交互深度和自主进化能力弱，一旦用户问法偏离或诉求组合出现，就答非所问，转人工体验差。</li><li><strong>多小模型 Pipeline</strong>：意图识别模型、知识映射、SOP 执行串成链路，意图和知识点可配置，链路可观测；问题是每个环节独立训练和配置，复杂诉求理解弱，切意图容易失败，方案难以随用户诉求动态调整。</li><li><strong>生成式服务</strong>：LLM 端到端理解用户诉求，结合 RAG 动态检索、逻辑推理、技能、多轮记忆和主动追问，从“响应式”转向“预测式”；成本大幅降低，支持不合适时转人工；新的瓶颈转移到知识治理、幻觉与风险控制、时延与成本、工程解耦和评测体系。</li></ol>
+<p>几个值得记住的事实：</p>
+<ul class="md-list"><li>传统机器人受限于人工预设规则和浅层语义理解，完结率约四成、满意度六成出头；人工客服满意度约七成半。大模型把完结率拉到六成以上、满意度七成左右。<strong>解决能力明显上来了，但满意度还没超过成熟人工</strong>，行业仍处在人机协同、按场景转人工的阶段。</li><li>某电商智能客服约半年把九成对话流量从意图识别链路迁到大模型链路，转人工率下降约 6–7 个百分点、方案采纳率提升约 12 个百分点、满意度提升约 12 个百分点。</li><li>意图体系升级后，二级意图准确率约九成，提升约 7–8 个百分点。</li><li>传统 Pipeline 的问题不只在模型大小，还在流程形态。例如用户明确说“不是退货退款，是协调赔偿”，旧链路仍反复推荐退货退款；为提覆盖不断堆 SOP，配置越来越复杂，方案却无法随用户诉求动态调整。</li></ul>
+<h2 id="sec-3">三、做好生成式回答：从 RAG 到生产级 Harness</h2>
+<h3 id="sec-4">1. RAG 先把知识做对</h3>
+<p>RAG 不是“接一个向量库”就完了。真正花工作量的是多源知识建设、冲突与时效处理，以及把知识和业务工具接起来。</p>
+<p><strong>图 2：多源知识召回与端到端生成链路</strong></p>
+<details class="mermaid-source"><summary>Mermaid 图示源码</summary><pre><code class="language-mermaid">flowchart TB
+    Q["用户 query&lt;br/&gt;手动输入 · 猜问 · 卡片点击"] --&gt; GATE{"端到端 LLM 准入"}
+    GATE --&gt;|"不走端到端"| OLD["老链路 / FAQ 答案"]
+    GATE --&gt;|"进入端到端"| RECALL["多路召回与预跑&lt;br/&gt;订单与团购信息 · 文档知识 · 错题本&lt;br/&gt;SOP 预跑答案 · SOP 规则知识 · 详情页图文"]
+    RECALL --&gt; PROMPT["组装 Prompt&lt;br/&gt;角色与任务 · 历史摘要与工单&lt;br/&gt;业务数据 · 知识片段 · 输出与易读性要求"]
+    PROMPT --&gt; LLM["LLM 生成结果"]
+    LLM --&gt; SAFE{"安全拦截&lt;br/&gt;风险词 · 转人工规则 · 内容风控"}
+    SAFE --&gt;|"命中"| HUMAN["转人工 / 业务兜底"]
+    SAFE --&gt;|"通过"| ASSEMBLE["组装答案&lt;br/&gt;按钮 · 富文本 · 多气泡 · 引用卡片"]
+    ASSEMBLE --&gt; OUT["输出给用户"]
+    ASSEMBLE --&gt; CARD["引用信息卡片"]
+    OLD --&gt; OUT</code></pre></details>
+<p><strong>四路知识：</strong></p>
+<ul class="md-list"><li><strong>平台信息</strong>：订单金额、优惠、订单状态、物流状态等，来自业务接口，特点是客观、准确、时效高，不能靠商家自配或人工抄写。</li><li><strong>商家知识库</strong>：商家自配的 FAQ、商品知识、赠品和优惠方案，覆盖面广但质量参差，需要格式约束和审核。</li><li><strong>挖掘答案知识库</strong>：用大模型离线挖掘人工客服的历史优质对话，产出单轮 FAQ 和多轮剧本；相当于把人工经验批量转成可检索知识，是冷启动和长尾覆盖的重要来源。</li><li><strong>平台 SOP 知识库</strong>：平台统一规则、售后政策、流程步骤和例外处理办法。</li></ul>
+<p>本地生活侧还单独沉淀了六类知识：活动、FAQ、平台通用知识等文档知识，订单信息，方案与规则知识，工单信息，历史对话，以及沉淀线上正反例的案例库（错题本）。知识接入会同时覆盖文档片段、SOP/QA、订单与团购、图文详情页和规则知识，而不是只靠单一知识库。</p>
+<p><strong>检索前先理解用户：</strong></p>
+<ul class="md-list"><li>升级意图体系：要求同层 MECE（相互独立、完全穷尽）、颗粒度一致、补齐上下文，覆盖用户从决策下单到售后的全链路；意图是后续知识路由、工具选择与风险评估的基础。</li><li>引入 LLM 做问题改写与扩写，解决“用户问法不好就召回不到”的问题；把口语化、省略、错别字和复合诉求改写为可检索的查询，例如把“那多久到”补成“佣金提现一般多久到账”。改写为空或失败时沿用原问题。</li><li>意图模糊或多诉求冲突时，用追问、选项式消歧做澄清，而不是猜测后直接给方案。</li></ul>
+<p><strong>知识不足时要能行动：</strong></p>
+<ul class="md-list"><li>工具调用从“人下发”变成“策略/模型调度”，把催发货、发商品卡、下单卡、转人工等做成标准化接口。</li><li>工具接入协议需要在 token 开销与复用既有业务原子能力之间取舍：接口要原子化、可组合、可观测，参数要可信。实际落地选择过 function call 方式，主要考虑输入输出 token 更少、能复用既有原子工具；MCP 方式更标准化，但 token 成本和接入改造更大。</li><li>工具不是越多越好，关键是每个能力边界清晰、失败可回退、调用后可验证结果。</li></ul>
+<p><strong>RAG 还要管冲突和优先级：</strong></p>
+<ul class="md-list"><li>模型输出通常带“回复 + 接口 + 来源”，例如属性答案、商家编辑答案、SOP 答案、挖掘答案、兜底答案等按优先级采用，减少多源冲突导致的乱答。</li><li>平台信息优先于商家配置，平台规则优先于商家话术，高风险或冲突场景走兜底或转人工。</li><li>知识要处理时效与过期：活动、优惠、政策变化后，旧知识应及时失效；冲突和过期不能只靠模型“自己判断”。</li><li>本地生活侧的“SOP 预跑”与“规则知识”是两个关键做法：SOP 预跑是在把 SOP 卡片展示给用户前，由工程侧提前执行 SOP 拿到富文本内容，让模型把 SOP 当参考知识生成回复，而不是像传统链路那样只做选择执行；规则知识是在 SOP 的解决方案节点上编排“解决方案描述 + 提示词”，把解决方案内容提供给模型，帮助模型理解业务知识并作答。这相当于从“答案配置”转向“知识配置”。</li></ul>
+<p><strong>多源知识召回的演进：</strong></p>
+<p>从多个回复链路并行存在，逐步收敛为基于多源知识召回的端到端融合 LLM（类似沟通协商 Agent）统一回复。早期链路按“意图识别 → SOP 操作 → 方案沟通”分工，随后进入“多路召回 + SOP 预跑 + SOP 规则知识 + 沟通协商 LLM”的过渡态，再升级为“场景定位 Agent + 方案召回 Agent + 沟通协商 Agent”的 Multi-Agent 形态。</p>
+<h3 id="sec-5">2. 从 RAG 走到生产级 Harness</h3>
+<p>只加 RAG 和 Prompt，解决不了生产环境的几类问题：</p>
+<ul class="md-list"><li><strong>链路耦合</strong>：前后端和 Agent 链路都长在业务系统里，一次回答不理想要跨多个环节排查，改造成本高。</li><li><strong>上下文与多模态</strong>：多轮理解、上下文存储与跨轮传输、图片和卡片等多模态消息处理不够；例如用户发来报错截图或页面截图时，纯文本 Agent 无法直接理解。</li><li><strong>交互状态</strong>：澄清到一半用户补充信息，需要能中断再续接；用户连续输入时，不能让旧请求产生过期回复；转人工或切场景时要保留状态。</li><li><strong>生产要求</strong>：权限与可信参数、工具调用可观测、灰度放量、回滚、按场景评测，任何一项缺失都难以稳定上线。</li></ul>
+<h4 id="sec-6">2.1 入口与 Agent 形态</h4>
+<p>入口是否合并由产品决定，技术架构需要兼容三种组合：</p>
+<div class="table-wrap"><table><thead><tr><th>形态</th><th>入口</th><th>Agent 结构</th></tr></thead><tbody><tr><th>A 入口合并</th><td>合并入口</td><td>主 Agent → 客服子 Agent</td></tr><tr><th>B 入口不合并 · 选项一</th><td>客服独立入口</td><td>独立客服 Agent</td></tr><tr><th>C 入口不合并 · 选项二</th><td>客服独立入口</td><td>主 Agent → 客服子 Agent</td></tr></tbody></table></div>
+<p>三种形态都希望复用“通用 Harness + 同一套客服业务能力”；需要人工时，由客服平台继续承接人工服务。迁移要求包括：智能侧迁出，人工侧仍由客服平台承接；坐席可查看前序会话；相关渠道能展示人工回复。</p>
+<p><strong>现状会话模型与迁移问题：</strong></p>
+<ul class="md-list"><li><code>conversation</code> 是长期保留的通信群，用户和机器人在群内，坐席接单后入群、结束服务后退群。</li><li><code>session</code> 表示一次进线，贯穿智能和人工阶段；智能阶段对应智能任务，转人工后生成人工任务，坐席流转可能生成新的会话。</li><li><code>message</code> 负责用户、机器人、坐席和系统消息的持久化与收发，底层由统一通信层封装。</li><li>迁移期要回答的问题包括：现有“客服平台式”会话如何迁移到适配 Harness 的会话、历史消息如何处理；两种 Agent 形态能否复用同一套能力；转人工、排队和结束状态如何通知 Agent；消息窗口是否需要聚合、是否允许用户在不中断 Agent 的情况下继续发送 query。这些问题决定了会话映射、上下文存储和通知机制的设计。</li></ul>
+<h4 id="sec-7">2.2 生产级 Harness 总体架构</h4>
+<p>Harness 需要覆盖的能力诉求：</p>
+<ul class="md-list"><li><strong>多轮对话</strong>：保留已确认信息、支持澄清；明确会话历史、同会话历史消息、知识召回结果和工具调用情况的存储与跨轮传递方式。</li><li><strong>多模态消息</strong>：支持图片、卡片和用户交互；明确转人工、排队和结束状态如何通知 Agent。</li><li><strong>按需执行</strong>：按需澄清、检索和调用工具/Skill；明确工具和 Skill 由业务方还是底座加载、何时加载。</li><li><strong>连续输入与消息窗口</strong>：识别用户输入状态，在连续输入场景下避免发送过期回复；明确是否支持消息窗口聚合，以及允许用户在 Agent 执行过程中继续发送 query。</li></ul>
+<p><strong>图 3：生产级 Harness 总体架构</strong></p>
+<details class="mermaid-source"><summary>Mermaid 图示源码</summary><pre><code class="language-mermaid">flowchart TB
+    U["用户 / 客服入口"] --&gt; BIZ["业务接入层&lt;br/&gt;鉴权 · 输入风控 · 消息聚合 · 会话映射 · 可信参数 · 结果选择与回写"]
+
+    BIZ --&gt; RUN
+    subgraph HARNESS["执行底座 Harness"]
+        RUN["Agent 运行内核"]
+        HIST["历史 / 摘要 / 检查点 / Resume"]
+        TOOL["工具调用与 MCP&lt;br/&gt;按 Skill 声明开放已授权工具"]
+        OBS["轮次事件 · Trace 观测"]
+        RUN &lt;--&gt; HIST
+        RUN &lt;--&gt; TOOL
+        RUN --&gt; OBS
+    end
+
+    subgraph PLUGIN["业务插件（业务方维护，Harness 调用）"]
+        CP["ContextProvider&lt;br/&gt;补充业务上下文"]
+        IC["Interceptor&lt;br/&gt;模型前外部分流"]
+        PK["Packer / Merge&lt;br/&gt;打包 · 适用时润色 · 合并"]
+    end
+
+    subgraph SKILLSET["Skill 体系"]
+        PL["Planner Skill&lt;br/&gt;执行顺序 · 回复格式 · 结束条件"]
+        IK["意图与知识 Skill&lt;br/&gt;场景识别 · 知识检索"]
+        BS["业务排查 Skill&lt;br/&gt;按需加载 · 声明专属工具"]
+        PL --&gt; IK --&gt; BS
+    end
+
+    RUN --&gt; PL
+    RUN --&gt; CP
+    RUN --&gt; IC
+    RUN --&gt; PK
+    CP --&gt; BIZ
+    TOOL --&gt; MCP["业务工具 / MCP / 数据服务"]
+    IK --&gt; KNOW["知识检索 / 候选场景"]
+    RUN --&gt; MODEL["模型服务"]
+    CFG["配置平台&lt;br/&gt;Prompt · 模型 · Skill · 工具 · 插件快照"] -.-&gt; RUN
+    BIZ &lt;--&gt; S1[("业务会话 / 消息库")]
+    BIZ &lt;--&gt; S2[("业务状态库")]
+    HIST &lt;--&gt; S3[("执行历史 / 摘要 / 执行记录")]</code></pre></details>
+<p>各模块职责：</p>
+<div class="table-wrap"><table><thead><tr><th>模块</th><th>承担的职责</th></tr></thead><tbody><tr><th>业务接入层</th><td>入口鉴权、输入风控、输入聚合、会话映射、可信参数、结果选择与消息回写；把可信入口和业务引用传给 Harness；接回外部业务或转办结果，按入口和业务映射生成原动作；用户可见历史继续读取业务存储。</td></tr><tr><th>执行底座 Harness</th><td>管理执行会话、历史与摘要，执行模型和 Skill，处理 MCP、HITL、Resume、重连及轮次事件；调度 Interceptor 和 Packer，并按 Agent 开关选择模型历史正文。</td></tr><tr><th>业务插件</th><td>ContextProvider 只补业务上下文，不整段提供聊天历史；Interceptor 在模型前调外部分流，分类异常记录后放行，但插件调用故障不自动视为放行；Packer 在正常完成时打包文本并执行适用的润色，同时返回可用于历史的正文；澄清、外部业务和转办结果按各自协议打包，Merge 只做合并。</td></tr><tr><th>配置平台</th><td>管理 Agent 的 Prompt、模型、Skill、工具和扩展点，维护工具挂载与授权，并配置业务 Trace 的目标空间和凭证。</td></tr><tr><th>知识与业务服务</th><td>通过 MCP 提供客服场景候选、知识检索和账户、订单、资金等查询；外部分流与润色由业务插件调用对应业务能力，不作为模型可自主调用的 MCP 工具挂载。</td></tr></tbody></table></div>
+<p><strong>迁移目标、范围与验收：</strong></p>
+<ul class="md-list"><li>目标：支持按场景验证、放量和回滚；上线前用同类咨询对比新旧链路的答复质量和耗时；上线后能从一次业务请求查到场景识别、知识检索、工具调用和最终回复，定位问题发生在哪一步；降低客服策略维护成本，把业务规则放回 Skill 和插件；迁移过程可灰度、可回滚，用户和业务无感知。</li><li>覆盖范围：智能客服链路迁入 Harness；独立代客咨询入口本期不迁移；部分托管链路复用智能客服 Agent 执行链路，业务侧继续负责窗口、风控、结果选择和投递，原在业务侧后置执行的文本润色改由 Packer 在 Harness 返回前处理。</li><li>验收与收益：核心业务收益是降低转人工率。验收看三类指标：转人工率（同一时段、同一入口、同类咨询下分场景比较新旧链路）、问题实际解决率（抽查未转人工会话是否答对并给出可执行的下一步；抽查需要人工介入的会话能否正常转接）、回复耗时。不能把“没有报错”当作解决。</li></ul>
+<p><strong>为什么采用“单 Agent、多 Skill”：</strong></p>
+<ul class="md-list"><li>客服场景要复用账号信息、权限信息、订单、佣金、保证金等上下文，也存在跨场景流转（例如关闭权限会涉及佣金和保证金，注销账号要串联权限与资金处理），最终回答还要保持统一客服口径。</li><li>同一个 Agent 可以处理不同深度的咨询：问通用规则时查知识直接回答；问“我这笔订单为什么还没结算”时再加载对应的业务排查 Skill 查订单。</li><li>用户补充信息后要接着处理原问题：缺少订单时，用户选完订单后从检查点恢复原轮，同一个 Agent 沿着原问题和已完成的排查步骤继续，不需要在多个 Agent 之间传递“正在查什么、查到了哪一步、用户选了哪一单”。</li><li>业务规则各自维护，客服入口可以共用：调整某个业务场景的排查步骤时，只改对应 Skill；新增场景时挂载新 Skill 和所需工具。</li></ul>
+<h4 id="sec-8">2.3 老链路的请求处理流程</h4>
+<p><strong>图 4：老链路请求处理流程</strong></p>
+<details class="mermaid-source"><summary>Mermaid 图示源码</summary><pre><code class="language-mermaid">flowchart TD
+    S1["1. 接收问题与上下文&lt;br/&gt;业务侧提供历史与可信上下文"] --&gt; S2["2. 问题风控"]
+    S2 --&gt; S3{"3. 是否续接原任务"}
+    S3 --&gt;|"是：选择器 / 文本澄清匹配"| CONT["续接原 Skill 或场景&lt;br/&gt;沿用连续澄清次数"]
+    S3 --&gt;|"否"| S4["4. 新问题识别&lt;br/&gt;外部分流 · 场景识别 · 问题改写"]
+    S4 --&gt;|"命中外部分流"| OUT["提前返回&lt;br/&gt;结束本分支或跳转"]
+    S4 --&gt;|"留在客服"| S5["5. 知识召回&lt;br/&gt;按改写问题与场景检索"]
+    S5 --&gt; S6["6. 知识与业务执行&lt;br/&gt;知识 ReAct → 按需 Skill ReAct"]
+    S6 --&gt;|"信息不足且澄清次数小于 2"| CLAR["返回澄清问题&lt;br/&gt;选择器或纯文本二选一"]
+    S6 --&gt; S7["7. 回复风控"]
+    CONT --&gt; S7
+    S7 --&gt; S8["8. 返回处理结果&lt;br/&gt;答复 / 选择器或纯文本澄清&lt;br/&gt;携带待采纳状态"]
+    CLAR --&gt; S8
+    OUT --&gt; S8</code></pre></details>
+<p>老链路的主要步骤：</p>
+<p>老链路的现状是：工程链路前置执行改写、召回和信息获取，随后由 ReAct 生成回复；外层仍保留多路候选和固定排序。具体步骤如下：</p>
+<ol class="md-list"><li><strong>输入风控</strong>：接收业务侧提供的问题、历史和可信上下文，检查 Query 风险，命中风险则直接返回。</li><li><strong>判断业务归属</strong>：匹配选择器回调或纯文本澄清回答时继续原任务，沿用最多连续两次的澄清计数；普通新咨询根据本轮原话和最多数条历史用户提问判断是否属于其他业务，命中则退出当前分支交回业务侧；分类报错或无有效业务映射时记录原因后继续。</li><li><strong>识别场景并改写问题</strong>：留在客服时，并行识别场景、补全检索问题。改写结合历史补全指代；改写为空或失败时沿用原问题。</li><li><strong>检索知识并回答</strong>：进入知识问答的场景按场景和改写问题查知识卡片（TopK 约 20 条）；知识 ReAct 可以直接回答、查工具或加载业务 Skill 排查。进入 Skill 后加载正文和参考文件，启动单独的 Skill ReAct，按业务步骤排查。</li><li><strong>检查回复</strong>：普通问答和澄清沿用已有回复风控；回答或澄清对应的状态只有业务侧采纳后才提交。</li><li><strong>返回本轮处理结果</strong>：将回答、选择器或纯文本澄清交回业务侧；每次澄清二选一，两种方式合并计数，最多连续命中两次。</li></ol>
+<p>老链路 agent 执行环节的职责拆分：</p>
+<div class="table-wrap"><table><thead><tr><th>步骤</th><th>输入</th><th>输出及用途</th></tr></thead><tbody><tr><th>场景候选召回</th><td>原始问题、用户 query 消息</td><td>工作流返回可选场景记录，缩小后续分类范围</td></tr><tr><th>场景识别</th><td>问题、历史、候选场景</td><td>选择一、二、三级场景；命中特定业务范围时在知识检索前结束并走转办</td></tr><tr><th>外部分流识别</th><td>问题、历史，与场景识别并发</td><td>输出是否属于其他业务承接范围，给出流转卡片</td></tr><tr><th>Query 改写</th><td>问题和历史，与场景识别并发</td><td>补全指代，生成知识检索用的问题</td></tr><tr><th>知识召回</th><td>改写问题、一级场景、TopK</td><td>返回知识卡片；不同调用可按二、三级场景过滤</td></tr><tr><th>知识 ReAct</th><td>知识卡片、会话历史、可信上下文、场景工具、可用 Skill 摘要</td><td>直接回答通用问题、调用场景工具，或选择 Skill 进一步排查</td></tr><tr><th>Skill ReAct</th><td>已选 Skill 正文、参考文件、历史和业务状态、Skill 声明的工具</td><td>按业务步骤排查，输出回答、完成/取消/等待状态和需要保存的任务上下文</td></tr></tbody></table></div>
+<h4 id="sec-9">2.4 新链路的请求处理流程</h4>
+<p><strong>图 5：一次客服请求在新链路中的处理流程</strong></p>
+<details class="mermaid-source"><summary>Mermaid 图示源码</summary><pre><code class="language-mermaid">flowchart TD
+    START["用户消息 / 选择器回调 / 纯文本澄清"] --&gt; AGG{"输入类型"}
+    AGG --&gt;|"普通新咨询"| PREP["业务接入层：输入聚合（最多约 5 秒）&lt;br/&gt;校验身份 · 关联会话 · 输入风控"]
+    AGG --&gt;|"澄清回答"| RESUME["业务接入层：匹配原中断&lt;br/&gt;校验身份与所选记录归属"]
+    PREP --&gt; IC{"Interceptor 外部分流"}
+    IC --&gt;|"命中有效外部业务"| EXTERNAL["结束本次执行&lt;br/&gt;返回结构化分流结果"]
+    IC --&gt;|"未命中 / 分类异常记录后放行"| PLAN["按 Planner 加载意图与知识 Skill&lt;br/&gt;召回候选场景 · 识别场景"]
+    PLAN --&gt; XIAO{"是否转其他业务"}
+    XIAO --&gt;|"是"| XRESULT["在知识检索前结束&lt;br/&gt;返回结构化结果"]
+    XIAO --&gt;|"否"| RETRIEVE["按需检索知识"]
+    RETRIEVE --&gt; NEED{"是否需要业务排查"}
+    NEED --&gt;|"否"| ENOUGH{"信息是否足够"}
+    NEED --&gt;|"是"| BSKILL["加载业务 Skill&lt;br/&gt;按声明开放已授权工具"]
+    BSKILL --&gt; CALL["调用业务工具 / MCP&lt;br/&gt;模型参数 + 可信参数"]
+    CALL --&gt; ENOUGH
+    RESUME --&gt; RESUME2["从检查点恢复原轮&lt;br/&gt;不重新外部分流和场景识别"]
+    RESUME2 --&gt; ENOUGH
+    ENOUGH --&gt;|"信息足够"| GEN["按 Planner 回复格式生成答复"]
+    ENOUGH --&gt;|"不足且连续澄清次数小于 2"| ASK["发起澄清：选择器或纯文本二选一&lt;br/&gt;连续次数加一，保存中断检查点"]
+    ENOUGH --&gt;|"第二次回答后仍不足"| FALLBACK["不发起第三次澄清&lt;br/&gt;说明限制，交业务兜底"]
+    GEN --&gt; PACK["Packer 打包；适用时做一次文本润色"]
+    ASK --&gt; WAIT["返回用户，等待回答"]
+    WAIT -.-&gt;|"用户回复"| START
+    PACK --&gt; RESULT["返回业务接入层&lt;br/&gt;风控 · 结果选择 · 采纳 · 回写"]
+    EXTERNAL --&gt; RESULT
+    XRESULT --&gt; RESULT
+    FALLBACK --&gt; RESULT</code></pre></details>
+<p>新链路与老链路的差异可以概括为几个环节的移位：</p>
+<div class="table-wrap"><table><thead><tr><th>环节</th><th>老链路</th><th>新链路</th></tr></thead><tbody><tr><th>接入与输入聚合</th><td>业务侧接收上游整理后的问题再进入问答；输入聚合在 Agent 执行前完成，与回复窗口分别处理</td><td>业务侧在调用执行底座前最多等待约 5 秒，按发送顺序合并窗口内用户消息；窗口结束后的消息作为新输入，沿用同一会话；连续提问还可按阈值停止旧请求、拼接或排队</td></tr><tr><th>风控</th><td>普通咨询先做输入风控，命中后交回业务侧处理</td><td>业务侧仍负责入口鉴权与输入风控；执行底座只补业务上下文，安全边界不下放给模型；回复风控与结果采纳仍由业务侧负责</td></tr><tr><th>业务分流</th><td>先判断是否续接任务，普通新问题再判断是否转其他业务</td><td>普通请求先由业务插件的 Interceptor 在模型前分流；命中则结束本次执行，分类异常记录后放行；澄清续接不重新分流</td></tr><tr><th>场景识别与改写</th><td>场景识别与问题改写由前置工程分别调用</td><td>由意图与知识 Skill 在 Agent 内完成，结合上下文组织检索问题，减少独立的前置调用；场景候选召回仍复用既有工作流</td></tr><tr><th>知识检索与排查</th><td>知识 ReAct 与业务 Skill ReAct 分两段执行，各自维护工具集</td><td>同一个 Agent 按需加载业务 Skill，沿用本轮上下文执行；默认按 Skill 声明逐步开放已授权工具，同一轮加载多个 Skill 时取工具并集</td></tr><tr><th>澄清与续接</th><td>业务状态驱动，在新请求中重建执行上下文；老链路不调用执行底座的 Resume</td><td>执行底座保存中断检查点和原任务，用户回复后 Resume 原轮次；选择器与纯文本合计最多连续两次</td></tr><tr><th>回复与采纳</th><td>业务侧做候选选择、风控和答复回写</td><td>业务侧继续做风控、结果选择与采纳；执行底座保存本轮执行记录，不能把正常完成等同于业务已采纳</td></tr><tr><th>文本润色</th><td>外层选定最终动作后，仅对符合条件的内容调用润色</td><td>润色迁入业务插件的 Packer，在整轮正常完成时执行一次；失败回退未润色的有效文本；业务侧不重复润色新链路结果；润色时机前移可能产生未被最终采纳的润色调用</td></tr><tr><th>人机与历史存储</th><td>用户可见会话由业务侧保存；执行轨迹分散</td><td>用户可见历史仍在业务侧；执行底座独立保存执行历史、摘要和检查点，两类存储用途不混用；历史正文按 Agent 开关选择</td></tr></tbody></table></div>
+<h4 id="sec-10">2.5 澄清中断与 Resume</h4>
+<p><strong>图 6：澄清中断与 Resume 时序</strong></p>
+<details class="mermaid-source"><summary>Mermaid 图示源码</summary><pre><code class="language-mermaid">sequenceDiagram
+    autonumber
+    participant U as 用户
+    participant B as 业务接入层
+    participant H as 执行底座 Harness
+    participant P as 业务插件
+    participant T as 知识 / 业务工具
+    U-&gt;&gt;B: 咨询某笔记录或业务问题
+    B-&gt;&gt;H: 创建或复用会话，提交问题与可信上下文
+    H-&gt;&gt;P: 补充业务上下文
+    P--&gt;&gt;H: 身份、业务状态、已采纳工具结果
+    H-&gt;&gt;H: 加载 Planner 与意图知识 Skill，识别场景
+    H-&gt;&gt;T: 按需检索知识 / 查询业务数据
+    T--&gt;&gt;H: 知识卡片 / 查询结果
+    alt 信息不足且连续澄清次数小于 2
+        H-&gt;&gt;H: 选择选择器或纯文本澄清，次数加一，保存中断检查点
+        H--&gt;&gt;B: 中断事件：interrupt_id、澄清方式、问题
+        B--&gt;&gt;U: 展示选择器或纯文本问题
+        U-&gt;&gt;B: 选定记录或输入文字
+        B-&gt;&gt;B: 校验身份、会话与所选记录归属
+        B-&gt;&gt;H: Resume 原轮次：interrupt_id、回复内容、可信参数
+        H-&gt;&gt;H: 从检查点恢复，继续原任务，不重新分流
+        H-&gt;&gt;P: Resume 时再次更新业务上下文
+        P--&gt;&gt;H: 身份、业务状态、已采纳工具结果
+        H-&gt;&gt;T: 使用可信参数查询业务数据
+        T--&gt;&gt;H: 查询结果
+    else 所需信息已具备
+        H-&gt;&gt;H: 生成客服回复
+    else 第二次回答后仍不足
+        H-&gt;&gt;H: 不发起第三次澄清，说明限制并交业务兜底
+    end
+    H-&gt;&gt;P: 正常完成时打包，适用时润色一次
+    P--&gt;&gt;H: 展示文本与历史正文
+    H--&gt;&gt;B: 返回本轮结果
+    B-&gt;&gt;B: 回复风控、结果选择与采纳
+    B--&gt;&gt;U: 展示并保存实际回复</code></pre></details>
+<p><strong>澄清与续接的关键约束：</strong></p>
+<ul class="md-list"><li>澄清方式每次二选一：需要指定记录（如订单、提现、罚单）时用选择器，需要补充文字信息时用纯文本；两种方式共用连续次数，最多连续两次，切换方式、Resume 或重连都不重置。第二次回答后仍缺信息，不发起第三次，说明限制并交业务兜底。</li><li>选择器型仅用于需要指定记录的情况；纯文本澄清只展示提示问题，不附带选择器标签。等待状态会保存原问题、已确认信息、已完成步骤、待回答问题、澄清方式、连续澄清次数及所需实体类型；下一次请求匹配原任务且能力仍启用时直接续接，不重新识别问题和召回知识；未匹配或状态失效时不强行续接。</li><li>业务侧负责把用户回复与原中断关联并校验归属；执行底座恢复原轮的检查点、ReAct 消息与运行时变量；续接保留原任务连续澄清次数。</li><li>重复回调或文字回答要去重；原问题、对象类型或记录归属不匹配时不调用 Resume；中断已失效时提示重新选择或重新回答。</li></ul>
+<h4 id="sec-11">2.6 工具调用、可信参数与权限</h4>
+<p>工具调用前依次执行以下处理：</p>
+<div class="table-wrap"><table><thead><tr><th>顺序</th><th>处理</th><th>不满足时</th></tr></thead><tbody><tr><th>选择工具范围</th><td>场景白名单或 Skill 声明，与实际工具定义、当前模式策略一起确定可用工具</td><td>未开放的工具不会成为本轮可用工具；Skill 声明缺失工具时加载失败</td></tr><tr><th>解析与校验</th><td>将模型参数解析为 JSON，并按工具 InputSchema 校验</td><td>返回参数错误，不调用下游</td></tr><tr><th>构建可信参数</th><td>按配置从可信上下文提取用户 ID、订单、罚单、提现记录等，组装调用元信息</td><td>必填可信参数缺失时返回错误，可进一步转换为需要选择记录的澄清</td></tr><tr><th>覆盖可信字段</th><td>对有可信值且对应工具接收的字段覆盖模型参数，清理互斥字段，再做 Schema 校验</td><td>校验不通过则拒绝调用，不是把任意空值无条件覆盖</td></tr><tr><th>控制重复与预算</th><td>同一次执行中，工具名和最终参数都相同才算重复；参数变化可再次调用，仍受次数限制；模型轮数单独计数（生产配置上限约 8 轮）</td><td>返回受控失败或结束本轮执行</td></tr><tr><th>调用并处理结果</th><td>通过 MCP 调用业务工具，检查超时、上游错误、结果能否序列化和大小限制</td><td>以工具失败结果交给运行时处理，不伪造查询成功</td></tr></tbody></table></div>
+<p>权限边界：业务侧提供可信身份和已选记录，运行时限制可用工具并绑定对应参数；业务数据的最终访问权限仍由下游服务保证；工具包装层不等同于通用的业务对象归属校验。未选记录时先澄清，不能默认取第一笔或最近一笔。</p>
+<h4 id="sec-12">2.7 存储、可观测与灰度切流</h4>
+<ul class="md-list"><li><strong>存储职责</strong>：业务侧保存用户可见会话与消息、原始输入、实际展示的答复和交互卡片；执行底座保存执行消息、模型原文、打包展示结果和检查点。后续历史与摘要统一使用选定正文来源，卡片 JSON 不进入聊天历史；原始执行记录保留，开关默认沿现状且不回填旧数据。</li><li><strong>可观测</strong>：业务插件记录外部分流、异常放行、文本润色及降级；执行底座关联接口、模型、Skill、工具、历史正文来源和压缩过程；业务侧记录结果采纳及实际投递；通过请求、会话和助手消息标识关联。业务 Trace 与平台 Prompt 配置分开。</li><li><strong>灰度切流</strong>：方案一是入口按实验切流；方案二是在业务侧新增执行底座路由。两种方案都要求保留回滚路径，并按场景对比新旧链路的指标与耗时。</li></ul>
+<h3 id="sec-13">3. Skill（剧本）的设计方法</h3>
+<p>Skill 不是一段 Prompt，更是一套包含业务逻辑、特征工程和工具调度的系统。</p>
+<p><strong>图 7：Skill 的设计流程</strong></p>
+<details class="mermaid-source"><summary>Mermaid 图示源码</summary><pre><code class="language-mermaid">flowchart LR
+    A["明确目标与范围"] --&gt; B["梳理输入特征"] --&gt; C["设计执行逻辑"] --&gt; D["定义工具能力"] --&gt; E["编写 Skill 剧本"] --&gt; F["测试与调优"] --&gt; G["上线与迭代"]</code></pre></details>
+<p><strong>优秀 Skill 的六个核心特征：</strong></p>
+<ol class="md-list"><li><strong>任务聚焦</strong>：单 Skill 只聚焦单一核心任务，不混杂多个无关任务。</li><li><strong>逻辑自洽</strong>：业务逻辑各情形互斥、无遗漏、不冗余。</li><li><strong>指令明确</strong>：描述具象化、确定性，不给模型留自由解读空间。</li><li><strong>依赖完整</strong>：相关特征和工具都已明确告知模型。</li><li><strong>格式规范</strong>：按 Markdown 等约定格式编写，可读性强。</li><li><strong>可维护可迭代</strong>：结构分层清晰，逻辑模块独立，规则归类明确。</li></ol>
+<p><strong>关键检查项：</strong></p>
+<ul class="md-list"><li>影响范围和目标明确：说明触发条件、要解决什么问题、业务导向是什么；在主流程覆盖不到时，明确告诉模型决策导向。</li><li>输入输出明确：列出特征清单、数据类型与示例值、来源与加工逻辑、异常兜底默认值；列出工具名称、描述、限制条件、频控规则。</li><li>执行逻辑完整：按决策、执行、校验、兜底分层拆解关键步骤；分支条件互斥且全集无遗漏；判断节点用确定性表述；明确告知禁止行为；补充边缘异常处理。</li><li>格式符合要求，并有示例 case 和评测结果：测试 case 覆盖主流程的主要分支，按 case 调试 Skill。</li></ul>
+<p><strong>工具设计方法：</strong></p>
+<p><strong>图 8：虚拟工具与实体工具的分层</strong></p>
+<details class="mermaid-source"><summary>Mermaid 图示源码</summary><pre><code class="language-mermaid">flowchart LR
+    subgraph VIRTUAL["虚拟工具层（不直接执行业务操作）"]
+        V1["授权校验工具"]
+        V2["信息采集工具"]
+        V3["信息核对工具"]
+    end
+    subgraph GATE["用户交互层"]
+        CFM["用户确认 / 二次确认"]
+    end
+    subgraph REAL["实体工具层（直接产生业务影响）"]
+        R1["执行操作工具"]
+        R2["转人工工具"]
+    end
+    V1 --&gt; CFM
+    V2 --&gt; CFM
+    V3 --&gt; CFM
+    CFM --&gt; R1
+    CFM --&gt; R2</code></pre></details>
+<ul class="md-list"><li><strong>虚拟工具</strong>：用于信息采集、状态核验、权限确认，不直接执行业务操作，可以多轮调用、反复确认。</li><li><strong>实体工具</strong>：直接执行业务操作，会产生实际业务影响（写入数据、触发赔付、创建工单等），必须在用户明确确认后才能调用。</li><li>设计原则是“宁可多问用户一次，也不要误操作一次”。</li></ul>
+<p><strong>正反例经验：</strong></p>
+<ul class="md-list"><li>好的做法：用可合并订单数量等条件做前置硬过滤；不向用户暴露“商家是否支持”等授权状态，只给最终结论；用户明确确认后才执行操作；覆盖无待发货订单、仅一单、未授权、用户拒绝、定制化需求等异常分支。</li><li>常见问题：使用“尽量安抚”“适当给出方案”等模糊词汇，导致每次执行不一致；只考虑正常流程，遗漏用户拒绝、情绪激动、工具失败等分支；缺少转人工兜底。</li><li>实践场景示例：合并发货、拆分发货、指定商品等售中场景，都按“前置校验 → 授权判断 → 用户确认 → 工具执行 → 异常兜底”组织剧本，并用正反例持续迭代。</li></ul>
+<h3 id="sec-14">4. 模型、风险防控与 Agent 演进路径</h3>
+<p><strong>电商侧的演进大致分五步</strong>，每一步解决上一阶段留下的问题：</p>
+<ol class="md-list"><li><strong>澄清、协商 Agent</strong>：先澄清再给方案，并对文案做拟人化润色；但协商只停在文案层，仍可能重复推同一方案。</li><li><strong>方案决策 Agent + SOP 原子化</strong>：把冗长 SOP 拆成原子能力，由方案决策 Agent 做协商与排序，减少僵化流程和重复推荐。</li><li><strong>Multi-Agent + 流式输出</strong>：前置理解、图片 Caption、方案生成、转人工、负向情绪、巡检风控等 Agent 协同，降低首 Token 时延，改善等待体验。</li><li><strong>RAG 案例库 / 知识库 + ICL</strong>：把正例、反例召回给模型作参考（上下文学习），提升协商和解决能力。</li><li><strong>持续实验</strong>：用传统链路组、月度对照组、合并策略组持续跑实验，按核心指标决定是否合并新策略；实验规模到千余个量级、每月百余个，形成持续迭代机制。</li></ol>
+<p>模型侧配套：</p>
+<ul class="md-list"><li><strong>模型选型</strong>：任务明确、输出简单时用小尺寸模型；任务复杂、输出多样、需要更多发挥时用大尺寸模型，由算法团队负责。</li><li><strong>领域预训练（CPT）</strong>：用通用语料、定向收集的客服会话和合成数据做领域继续预训练，让基座模型掌握原本不具备的领域术语和业务知识；数据按阶段混合并做清洗去重、质量过滤，训练时让学习率渐次衰减。目标是保证通用能力不丢的同时补上领域知识。</li><li><strong>监督微调（SFT）</strong>：用少量高质量问答数据提升指令遵循和应答能力；数据经基座模型与业务模型 loss 对比过滤低质量与不相关样本，再做标签分类、指标过滤、指令改写与指令进化，缓解过拟合。</li><li><strong>偏好学习（DPO）</strong>：用同一输入采样的正反回答做偏好对齐，一方面抑制无中生有、过度承诺、重复答案、答非所问等边界问题，另一方面优化回复风格，更接近人工客服的简洁表达；同时做长度控制，避免输出越训越长。</li><li>训练与评测要配套：通过真实线上 case 对比、人工抽检和离线评测验证业务收益；接入通用大模型后，售前和售后 Agent 的完结率、满意率、询单转化率均有小幅提升（大多在 1 个百分点上下），说明领域数据和后训练有效，但单靠换模型收益有限。</li></ul>
+<p><strong>风险防控分三层：</strong></p>
+<ul class="md-list"><li><strong>识别</strong>：按意图识别风险并训练识别模型，覆盖站外引流、虚假宣传、信息泄漏、过度承诺等场景，提升风险场景的准确率和召回率。</li><li><strong>拦截</strong>：准入拦截（高风险用户、劣质商家不服务）加内容拦截（质检模型、风控模型），在生成前和生成后都设防线。</li><li><strong>止血</strong>：从知识召回、模型回复、转人工等维度快速干预，出问题时能切断风险回复；干预能力支持直接采用商家答案、屏蔽某类答案、直接转人工等方式。</li></ul>
+<p><strong>下一步：从固定编排走向规划与执行分离</strong></p>
+<p><strong>图 9：Workflow-Agent 与 Planner-Expert-Agent 对比</strong></p>
+<details class="mermaid-source"><summary>Mermaid 图示源码</summary><pre><code class="language-mermaid">flowchart LR
+    subgraph WF["Workflow-Agent：预定义代码路径"]
+        A1["用户问题"] --&gt; A2["固定步骤 1"] --&gt; A3["固定步骤 2"] --&gt; A4["生成回复"]
+    end
+    subgraph PE["Planner-Expert-Agent：规划与执行分离"]
+        B1["用户问题"] --&gt; B2["Planner：全局规划"]
+        B2 --&gt; B3["Expert：知识 / 工具 / 业务 Skill"]
+        B3 --&gt; B2
+        B2 --&gt; B4["生成最优回复"]
+    end</code></pre></details>
+<ul class="md-list"><li><strong>Workflow-Agent</strong>：流程和回复方案稳定可控，对模型深度思考要求不高，可用工程编排快速实现；缺点是缺少自主规划能力，复杂场景解决能力不足，灵活性差，产品迭代会持续推高系统复杂度。</li><li><strong>Planner-Expert-Agent</strong>：任务分为规划与执行两阶段，Planner 具备全局感知和自主规划能力，可与 Expert 动态交互并根据结果决定下一步；控制权和灵活性更高，能通过多轮决策生成更优答案，但强依赖模型能力，模型不足时下限可能低于固定编排。</li></ul></section>
+      <footer class="page-footer">
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-24</span>
+        <a href="index.html">回到总览</a>
+      </footer>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

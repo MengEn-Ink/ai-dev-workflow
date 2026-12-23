@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "requirement_id": "__REQUIRED__",
+  "tasks": [
+    {
+      "id": "__REQUIRED__",
+      "name": "__REQUIRED__",
+      "task_type": "__REQUIRED__",
+      "action": "__REQUIRED__",
+      "platform_identifier": null,
+      "project_identifier": "__REQUIRED__",
+      "project_key": "__REQUIRED__",
+      "directory": "__REQUIRED__",
+      "owner": "__REQUIRED__",
+      "environment": "__REQUIRED__",
+      "repo_path": "__REQUIRED__",
+      "ddl_path": "__REQUIRED__",
+      "ddl_asset_id": "__REQUIRED__",
+      "writer_asset_id": "__REQUIRED__",
+      "target_asset_id": "__REQUIRED__",
+      "target_table": "__REQUIRED__",
+      "target_layer": "__REQUIRED__",
+      "field_mapping_ids": [],
+      "schedule": {
+        "frequency": "__REQUIRED__",
+        "cron": "__REQUIRED__",
+        "data_date": "${date}",
+        "timezone": "UTC",
+        "start_boundary": "__REQUIRED__",
+        "freeze_semantics": "__REQUIRED__"
+      },
+      "dependencies": [
+        {
+          "id": "__REQUIRED__",
+          "upstream_task_id": "__REQUIRED__",
+          "region": "__REQUIRED__",
+          "offset": "__REQUIRED__",
+          "offset_frequency": "__REQUIRED__",
+          "missing_instance_policy": "__REQUIRED__"
+        }
+      ],
+      "output_asset_ids": [],
+      "partition": {
+        "field": "__REQUIRED__",
+        "expression": "${date}",
+        "idempotent": true
+      },
+      "resources": {
+        "queue": "__REQUIRED__",
+        "driver": "__REQUIRED__",
+        "executors": "__REQUIRED__",
+        "executor_memory": "__REQUIRED__"
+      },
+      "retry": {
+        "max_attempts": "__REQUIRED__",
+        "timeout": "__REQUIRED__"
+      },
+      "backfill": {
+        "supported": "__REQUIRED__",
+        "semantics": "__REQUIRED__"
+      },
+      "recovery": {
+        "strategy": "__REQUIRED__",
+        "idempotency": "__REQUIRED__"
+      },
+      "status": "__REQUIRED__"
+    }
+  ]
+}

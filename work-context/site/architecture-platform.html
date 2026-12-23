@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="多租户与权限、数据与 Artifact、幂等与 Outbox、前端架构、评测 / E2E 接入和关键模块实现清单。">
+  <title>平台与数据：多租户、Artifact 与可靠性 · DeliveryAI 知识体系</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/aihero-theme.css">
+</head>
+<body data-page="architecture-platform">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="回到总览">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text"><strong>DeliveryAI</strong><span>/knowledge</span></span>
+      </a>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
+      <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="index.html">总览</a><a class="nav-link" href="evaluation.html">Agent 评测</a><a class="nav-link" href="e2e.html">端到端测试</a><a class="nav-link active" href="architecture.html">技术架构</a><a class="nav-link" href="customer-service.html">智能客服</a><a class="nav-link" href="tech-background.html">知识库</a><a class="nav-link" href="interview.html">面试</a></nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索页面、章节、关键词…" autocomplete="off" aria-label="搜索资料">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="切换主题">◐</button>
+        <button class="icon-button" id="printButton" type="button" aria-label="打印本页">⎙</button>
+      </div>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a></div></nav>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">8. 多租户、认证与权限</a></li><li class="toc-l3"><a href="#sec-2">8.1 三层边界</a></li><li class="toc-l3"><a href="#sec-3">8.2 统一安全上下文</a></li><li class="toc-l3"><a href="#sec-4">8.3 认证通道与凭据</a></li><li class="toc-l2"><a href="#sec-5">9. 数据、产物与对象存储</a></li><li class="toc-l3"><a href="#sec-6">9.1 业务数据库</a></li><li class="toc-l3"><a href="#sec-7">9.2 Artifact 协议 v2</a></li><li class="toc-l2"><a href="#sec-8">10. 可靠性、幂等与可观测性</a></li><li class="toc-l3"><a href="#sec-9">10.1 幂等和并发</a></li><li class="toc-l3"><a href="#sec-10">10.2 Outbox、队列和恢复</a></li><li class="toc-l3"><a href="#sec-11">10.3 日志、指标与审计</a></li><li class="toc-l2"><a href="#sec-12">11. 前端架构</a></li><li class="toc-l2"><a href="#sec-13">12. 评测与 E2E 如何接入架构</a></li><li class="toc-l3"><a href="#sec-14">12.1 评测</a></li><li class="toc-l3"><a href="#sec-15">12.2 E2E</a></li><li class="toc-l2"><a href="#sec-16">13. 关键模块实现清单</a></li><li class="toc-l3"><a href="#sec-17">13.1 空间、成员与产品配置</a></li><li class="toc-l3"><a href="#sec-18">13.2 Agent 配置与运行时解析</a></li><li class="toc-l3"><a href="#sec-19">13.3 工作流、节点与门禁</a></li><li class="toc-l3"><a href="#sec-20">13.4 知识、产品上下文与仓库规范</a></li><li class="toc-l3"><a href="#sec-21">13.5 自动化与事件</a></li><li class="toc-l3"><a href="#sec-22">13.6 评测中心与优化闭环</a></li><li class="toc-l3"><a href="#sec-23">13.7 集成、OAuth 与 PAT</a></li><li class="toc-l3"><a href="#sec-24">13.8 一次需求执行的完整时序</a></li><li class="toc-l3"><a href="#sec-25">13.9 常见失败场景与恢复</a></li></ul></nav></div>
+      </div>
+    </aside>
+    <main class="content" id="mainContent">
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">ARCHITECTURE / PLATFORM</span><h1>平台与数据：多租户、Artifact 与可靠性</h1><p class="page-lead">多租户与权限、数据与 Artifact、幂等与 Outbox、前端架构、评测 / E2E 接入和关键模块实现清单。</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>3</strong><span>层租户边界</span></div><div><strong>5</strong><span>种 Artifact</span></div><div><strong>4</strong><span>个可靠性动作</span></div><div><strong>6</strong><span>个模块</span></div></div></aside></header><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图 01</span><h2>多租户三层边界</h2></div><span class="diagram-badge">隔离</span></div><div class="diagram-body"><div class="tenant-grid"><div class="tenant-box accent-rose"><span class="col-kicker">一级边界</span><h3>Account</h3><p>认证 Principal 绑定 AccountID；租户查询强制带 account_id。</p></div><div class="tenant-box accent-amber"><span class="col-kicker">空间边界</span><h3>Product</h3><p>Product 子资源同时带 account_id + product_id。</p></div><div class="tenant-box accent-teal"><span class="col-kicker">资源边界</span><h3>Action / Resource</h3><p>Service 授权 + Repository 作用域 + 异步上下文恢复。</p></div></div></div><p class="diagram-caption">AccountID 是一级租户，ProductID 是空间隔离，Action 和 Repository 共同守住资源边界。</p></section><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图 02</span><h2>可靠性的四个动作</h2></div><span class="diagram-badge">可靠性</span></div><div class="diagram-body"><div class="flow-wrap"><div class="flow-row"><div class="flow-node accent-teal"><span class="node-kicker">1</span><strong>业务状态 + Outbox</strong><span class="node-desc">同一事务写状态和待发事件</span></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node accent-blue"><span class="node-kicker">2</span><strong>异步投递 / Reconciler</strong><span class="node-desc">重试、对账、补偿</span></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node accent-amber"><span class="node-kicker">3</span><strong>外部副作用</strong><span class="node-desc">创建、回收、通知</span></div></div><div class="branch-note"><span>幂等键防重复</span><span>CAS / 行锁防并发</span><span>Lease Fencing 防旧执行者</span><span>Checksum 防内容漂移</span></div></div></div><p class="diagram-caption">外部副作用不放进数据库事务；先写意图，再异步执行、对账和补偿。</p></section><section class="doc-part"><h2 id="sec-1">8. 多租户、认证与权限</h2>
+<h3 id="sec-2">8.1 三层边界</h3>
+<p>DeliveryAI 的权限边界分三层：</p>
+<ol class="md-list"><li><strong>AccountID</strong>：一级租户边界。认证方式最终都必须产出可信 Principal，并绑定 AccountID。</li><li><strong>ProductID</strong>：租户内的空间隔离边界。Product 子资源同时保存 <code>account_id + product_id</code>。</li><li><strong>资源与动作</strong>：Product 成员、角色和具体 Action 决定能不能读、写、执行或管理。</li></ol>
+<p><code>X-Top-Account-Id</code> 只是路由目标，不能单独证明调用方属于该租户；它必须与已验证 Principal 的 AccountID 一致。缺少 AccountID、缺少 Principal、跨租户或跨 Product 访问都要 fail-closed，并且不能通过错误信息泄露资源是否存在。</p>
+<h3 id="sec-3">8.2 统一安全上下文</h3>
+<p>不同认证方式（企业 SSO、Identity Session、OAuth、CLI Token、Daemon Token、Service Identity）最终都收敛到统一的 Principal 和 SecurityContext。Service 和 Repository 使用同一安全上下文，不再各自从 <code>CurrentUser</code>、<code>CurrentAccountID</code>、Header 或请求体里拼身份。</p>
+<p>Repository 层必须把租户条件写进查询：</p>
+<div class="code-wrap"><pre><code class="language-text">TenantRow.account_id == SecurityContext.AccountID
+ProductChild.account_id == Product.account_id
+ProductChild.product_id == Product.product_id</code></pre></div>
+<p>后台任务和异步队列也一样：每条任务保存租户和 Product 信封，消费时先恢复 SecurityContext，再访问租户数据；不能用无租户的上下文直接查业务表。</p>
+<h3 id="sec-4">8.3 认证通道与凭据</h3>
+<ul class="md-list"><li>Manager 使用服务端签名凭据。</li><li>EndUser 支持 SSO / OAuth / PAT / Cookie 等认证通道，具体以接口和部署配置为准。</li><li>CLI / Daemon 使用独立的 CLI Token、Daemon Token 或运行时凭据。</li><li>模型、仓库、IM、对象存储等外部凭据使用加密存储或引用绑定，不进入日志、报告和命令参数。</li><li>预签名 URL 有短有效期和明确作用域；对象访问必须校验路径、归属和权限，防止路径穿越和越权。</li></ul>
+<h2 id="sec-5">9. 数据、产物与对象存储</h2>
+<h3 id="sec-6">9.1 业务数据库</h3>
+<p>业务数据以 MySQL 为主，核心表使用 <code>an_*</code> 前缀。常见数据包括：</p>
+<ul class="md-list"><li>空间、成员、角色、租户配置。</li><li>流程模板、节点、边、工作流实例、节点执行。</li><li>Agent 模板、Skill、MCP、外部 Agent、运行环境。</li><li>AgentSession、AgentTurn、事件、快照、租约。</li><li>Conversation、Task、WorkItem、AutomationConfig、Execution。</li><li>评测集、评估器、评测任务、报告、优化任务。</li><li>Outbox、工作队列、幂等回执、审计记录。</li></ul>
+<p>数据库设计不只追求“字段齐全”，还要保证：</p>
+<ul class="md-list"><li>唯一约束和幂等键能阻止重复创建。</li><li>事务边界覆盖同一业务对象的多张表。</li><li>行锁顺序固定，避免并发死锁。</li><li>状态和事实分开，历史 attempt 不被覆盖。</li><li>长任务不把外部调用放进数据库事务。</li></ul>
+<h3 id="sec-7">9.2 Artifact 协议 v2</h3>
+<p>产物从早期的 <code>file / commit / report</code> 扩展为五类：</p>
+<div class="table-wrap"><table><thead><tr><th>类型</th><th>用途</th><th>存储方式</th></tr></thead><tbody><tr><th><code>spec</code></th><td>多文件 Markdown 文档集</td><td>内联内容</td></tr><tr><th><code>file</code></th><td>单文件，文本或二进制</td><td>小文件内联，大文件走对象存储</td></tr><tr><th><code>commit</code></th><td>代码仓库 commit 信息</td><td>内联结构化信息</td></tr><tr><th><code>link</code></th><td>外部链接</td><td>只保存 URL，不抓取内容</td></tr><tr><th><code>bundle</code></th><td>多文件目录，例如 HTML 报告</td><td>对象存储前缀 + 服务端文件代理</td></tr></tbody></table></div>
+<p>所有产物都记录名称、类型、内容或存储 URI、大小、MIME、校验和和元数据。大文件、快照、附件和 bundle 使用对象存储；读取时通过权限校验和短有效期下载 URL 或文件代理返回。</p>
+<p><code>bundle</code> 使用对象存储目录而不是 zip，是为了让浏览器能直接解析相对路径的 HTML、CSS、JS 和图片；文件代理必须校验 <code>file_path</code> 在声明的文件列表里，防止路径穿越。</p>
+<h2 id="sec-8">10. 可靠性、幂等与可观测性</h2>
+<h3 id="sec-9">10.1 幂等和并发</h3>
+<p>系统中的幂等通常分三层：</p>
+<ol class="md-list"><li><strong>请求幂等</strong>：<code>ClientToken + RequestDigest</code> 或业务幂等键，重复请求返回原回执；同 token 换请求返回冲突。</li><li><strong>状态幂等</strong>：重复的 Claim、ReportResult、事件投递、门禁提交和外部写入，不重复改变状态。</li><li><strong>数据约束</strong>：唯一键、状态条件更新、行锁和 CAS 防止并发覆盖。</li></ol>
+<p>典型并发保护包括：</p>
+<ul class="md-list"><li>工作流实例和节点行锁。</li><li>任务行锁、候选工作流行锁。</li><li>AgentTurn Claim 的事务条件更新和 lease fencing。</li><li>门禁回滚的预算锁与实例锁。</li><li>自动化事件 receipt 唯一约束。</li><li>对象存储上传的 checksum 和 HeadObject 校验。</li></ul>
+<h3 id="sec-10">10.2 Outbox、队列和恢复</h3>
+<p>外部副作用不直接依赖“请求成功”，而是通过 Outbox、工作队列或 reconciler 收敛：</p>
+<ul class="md-list"><li>节点完成写 Outbox，消费者推进下游或发送通知。</li><li>外部创建失败时保留状态和错误码，后台按预算重试。</li><li>结果不明时保留意图，等待对账，不盲目重复创建。</li><li>进程重启后从数据库状态继续，不依赖内存中的任务列表。</li><li>定时任务、Leader Election、锁和幂等回执保证多实例下只有一个执行者。</li></ul>
+<h3 id="sec-11">10.3 日志、指标与审计</h3>
+<p>可观测性至少覆盖四类信号：</p>
+<ul class="md-list"><li><strong>请求与 Action</strong>：Action、状态码、耗时、Request ID、错误分类。</li><li><strong>工作流</strong>：实例、节点、执行、重试、回滚、门禁、人工交互。</li><li><strong>Agent 执行</strong>：Session、Turn、Daemon、Registration、事件序号、lease、模型和 runtime。</li><li><strong>外部依赖</strong>：模型网关、Sandbox、对象存储、代码仓库、Webhook 和评测服务。</li></ul>
+<p>日志必须脱敏：不记录 AK/SK、Cookie、PAT、JWT、API Key、STS Token、请求正文和未脱敏的响应体。诊断时靠 Request ID、资源 ID、阶段、错误码和脱敏摘要定位，而不是打印原始凭据。</p>
+<h2 id="sec-12">11. 前端架构</h2>
+<p>Web 端使用 React、Rspack，桌面端基于 Electron。前端不是简单的表单集合，它要处理多空间、多角色、长流程和实时状态：</p>
+<ul class="md-list"><li><strong>路由与页面</strong>：需求看板、需求详情、流程画布、Agent / Skill / MCP 配置、环境、自动化、知识库、产品上下文、评测中心、个人设置和空间设置。</li><li><strong>API 层</strong>：通过 BAM 生成的客户端或兼容层调用统一 Action，不手写一套与后端漂移的接口。</li><li><strong>空间上下文</strong>：当前空间、成员角色、个人 / 产品作用域影响页面可见性和可操作项；切换空间要清理旧请求，避免旧响应覆盖新页面。</li><li><strong>长任务交互</strong>：轮询或增量读取 Turn / 事件 / 执行状态，处理加载、空态、失败、重试、暂停、取消和人工交互。</li><li><strong>状态恢复</strong>：刷新后能从服务端恢复流程、会话、执行和产物，不依赖 localStorage 作为唯一真相。</li><li><strong>安全展示</strong>：凭据只显示掩码和状态，不在前端保存明文；敏感操作有确认和权限校验。</li></ul>
+<h2 id="sec-13">12. 评测与 E2E 如何接入架构</h2>
+<h3 id="sec-14">12.1 评测</h3>
+<p>评测体系分三层：</p>
+<ul class="md-list"><li><strong>离线评测中心</strong>：把评测集、评估器提交成实验，跑分并聚合报告。</li><li><strong>工作流节点评估</strong>：在工作流执行中做节点级门禁，决定完成、暂停或回滚。</li><li><strong>评测优化系统</strong>：问题池 → 评测集 → 基线 → 诊断 → 优化候选 → 复评 → 报告 → 人工采纳。</li></ul>
+<p>评测优化复用工作流和 Agent 执行：生成评测集、诊断报告、优化候选和候选复评都落到工作流节点；报告由后端生成，comparison 只列 delta，不替人判断好坏；采纳是独立事务，候选改名、来源切换、写回 <code>adopted_workflow_id</code>，重复调用幂等。</p>
+<h3 id="sec-15">12.2 E2E</h3>
+<p>E2E 从外部验证系统级行为，不进入业务进程：</p>
+<ul class="md-list"><li>API E2E 用公开接口验证资源、状态、执行、产物和清理。</li><li>UI E2E 用自然语言用例 + agent-browser 两段式协议验证真实页面。</li><li>质量门禁用固定 DAG 聚合静态、只读、写入、L3、Journey 和报告。</li><li>测试事实 <code>FINAL_VERDICT</code> 与发布判断 <code>RELEASE_DECISION</code> 分离，只有带本轮证据的 <code>confirmed_product_bug</code> 阻塞发布。</li><li>探针、锁、SLO 和 <code>shadow → warn → block</code> 负责稳定性准入。</li></ul>
+<p>评测回答“Agent 或工作流在评测集上表现如何”，E2E 回答“真实产品链路能不能进入发布判断”，两者都需要版本冻结、证据和归因，但不能互相替代。</p>
+<h2 id="sec-16">13. 关键模块实现清单</h2>
+<h3 id="sec-17">13.1 空间、成员与产品配置</h3>
+<p>空间是 DeliveryAI 的业务容器，成员和角色决定谁能配置流程、数字助理、环境、集成和自动化。空间初始化时会创建默认流程、默认 Agent 和系统级预置资源；产品级配置与个人级配置通过 <code>scope_type + scope_id</code> 隔离。</p>
+<p>配置类资源的共同要求是：</p>
+<ul class="md-list"><li>写操作校验管理员或资源所有者，不能只靠前端隐藏按钮。</li><li>引用依赖时校验作用域，不能把个人 Skill 绑定到产品模板，或跨空间引用 MCP。</li><li>更新前冻结执行快照；运行中的实例不因模板被修改而漂移。</li><li>归档 / 删除要考虑引用关系，不能留下悬空 ID。</li></ul>
+<h3 id="sec-18">13.2 Agent 配置与运行时解析</h3>
+<p>Agent 模板把“角色”落到可执行配置：runtime、模型、System Prompt、Skill、MCP、外部 Agent、执行目标和工作区初始化信息。解析过程分两步：</p>
+<ol class="md-list"><li><strong>配置解析</strong>：按当前空间和模板 ID 读取模板及依赖，校验权限、作用域、模型、Skill / MCP 可用性。</li><li><strong>运行时冻结</strong>：在节点第一次创建 AgentSession 时生成 <code>AgentSessionBootstrapSpec</code>，冻结仓库、Prompt、Skill / MCP、环境引用、模型和执行目标；后续 Turn 不重新读取最新模板。</li></ol>
+<p>这样做的原因是“模板会变，执行要可复现”。如果每个 Turn 都重新解析模板，同一次任务的前后轮次可能使用不同配置，排障时无法判断结果差异来自哪里。</p>
+<p>执行目标有两种：平台管理的 Sandbox runtime，或已登记的 AgentRegistration。前者由平台按 RuntimeType 创建 Sandbox，后者使用已登记设备的 runtime。两种目标通过互斥字段校验，避免同时给出两个执行目标。</p>
+<h3 id="sec-19">13.3 工作流、节点与门禁</h3>
+<p>工作流模板是 DAG：节点描述职责、执行者、依赖和配置，边描述推进关系。工作流实例是模板在某一轮需求上的冻结副本。节点执行时，平台保存节点状态、执行 attempt、AgentSession、AgentTurn、人工交互和产物。</p>
+<p>门禁 v2 的职责边界值得单独记：</p>
+<ul class="md-list"><li>主 Agent 执行成功只是“候选交付完成”，不等于节点完成。</li><li>独立评估 Agent 读取冻结的节点配置、上下文、最终输出、事件和产物，先提交不可覆盖的检查结论。</li><li>处置阶段再根据检查结论和允许动作提出完成、暂停或回滚建议；服务端校验权限、预算、合法目标和当前状态后执行。</li><li>人工放行是独立的覆盖操作，不把 <code>failed</code> 改写成 <code>passed</code>。</li><li>检查异常、证据不可读、模型超时和真实不通过分开处理，不能把运行异常伪装成质量结论。</li></ul>
+<h3 id="sec-20">13.4 知识、产品上下文与仓库规范</h3>
+<p>知识库和产品上下文服务于 Agent 的上下文供给：</p>
+<ul class="md-list"><li>知识文档、仓库规范、设计系统、产品上下文和附件通过不同资源类型管理。</li><li>仓库上下文来自代码仓库和版本快照，不是临时读取当前工作区。</li><li>产品上下文生成需要冻结源事实、触发执行、关联本轮产物，再做人审或规则核对；历史文件能打开不代表本轮生成正确。</li><li>知识引用进入 Agent 工作区时，要记录来源、版本和权限，不能把不可见知识注入给无权用户。</li></ul>
+<h3 id="sec-21">13.5 自动化与事件</h3>
+<p>自动化配置由触发源、执行主体、Agent、仓库范围、环境、提示词和会话策略组成。触发源包括 Cron、手动和代码仓库事件。执行时创建 AutomationExecution，再启动 WorkflowInstance；执行记录、产物、事件和清理分开保存。</p>
+<p>代码仓库事件的关键实现是：</p>
+<ul class="md-list"><li>代码域负责发现、归一化和事件 Outbox；自动化域只做订阅匹配和执行。</li><li>每个订阅独立生成 delivery，避免多个消费者抢同一个 ACK。</li><li>同一配置对同一事件最多创建一个 execution，靠 receipt 和稳定幂等键保证。</li><li>仓库身份在事件进入系统时解析为稳定 RepoID，避免消费阶段依赖模糊路径。</li><li>事件发现与执行解耦，事件可以先落库，消费者失败后重试。</li></ul>
+<h3 id="sec-22">13.6 评测中心与优化闭环</h3>
+<p>评测中心负责评测集、评估器、评测任务、Case 和报告；评测优化系统在其上增加问题池、优化任务、工作流优化和采纳。两者都依赖统一的执行、产物和报告能力。</p>
+<p>评测链路里几个实现点：</p>
+<ul class="md-list"><li>评测集和评估器有版本冻结；基线和候选必须同 benchmark、同 case 集合。</li><li>报告由后端生成，comparison 只列 delta，不判断好坏。</li><li>门禁一次通过率按工作流实例全部节点计算，首次门禁取最早一条记录。</li><li>优化任务创建冻结输入，启动生成、上传、导入和评测分阶段推进；外部写入结果不明时对账，不盲目重试。</li><li>采纳在事务里锁任务行和候选工作流，候选改名、来源切换、写回采纳 ID，重复调用幂等。</li></ul>
+<h3 id="sec-23">13.7 集成、OAuth 与 PAT</h3>
+<p>外部集成包括代码仓库、需求系统、IM、模型、对象存储和第三方 OAuth。集成的共同边界是：</p>
+<ul class="md-list"><li>外部凭据加密存储或由密钥系统注入，业务表只保存引用和状态。</li><li>回调、Webhook 和 OAuth 绑定都要校验来源、租户、状态和幂等。</li><li>用户级授权与产品级授权分开，不能拿管理员授权替代用户授权。</li><li>授权失效、撤销和过期要有明确状态，不能静默当成成功。</li><li>集成写入必须可清理；无法安全自动清理的动作进入 gate 外台账或专用环境。</li></ul>
+<h3 id="sec-24">13.8 一次需求执行的完整时序</h3>
+<p>把前面的模块串起来，一次需求执行大致是这样：</p>
+<ol class="md-list"><li>用户创建需求或从对话生成需求，平台创建 WorkItem / Task。</li><li>Task 绑定流程模板，Orchestrator 创建 WorkflowInstance 并冻结本次输入和上下文。</li><li>DAG 找到 ready 节点，创建 NodeExecution；AI 节点创建 AgentSession / AgentTurn，并把绑定写回节点和执行。</li><li>事务提交后触发 Sandbox provisioning；Daemon 注册、心跳并 Claim Turn。</li><li>Sandbox 里的代理服务拉起 Agent，注入 Skill、MCP、仓库、上下文、模型和环境。</li><li>Agent 执行工具调用和代码操作，持续上报 SessionEvent、产物和最终结果。</li><li>主 Agent 成功后进入节点门禁；门禁通过则推进下游，不通过则按处置暂停或回滚。</li><li>人工交互、重试、跳过或回滚都会生成新的执行事实，不覆盖旧结果。</li><li>全部节点终态后，Task 和 WorkflowInstance 汇总结果；产物、报告和证据可回读。</li><li>发布前由 E2E 和固定质量门禁验证真实 API、页面和关键链路；只有确认产品缺陷阻塞发布。</li></ol>
+<h3 id="sec-25">13.9 常见失败场景与恢复</h3>
+<div class="table-wrap"><table><thead><tr><th>失败场景</th><th>系统行为</th><th>恢复方式</th></tr></thead><tbody><tr><th>API 请求重复</th><td>幂等回执返回原结果，同 token 换请求冲突</td><td>客户端复用原 token 或生成新 token</td></tr><tr><th>节点 ready 后 Runner 崩溃</th><td>事务回滚，未留下半绑定对象</td><td>下一轮 reconciler 重新创建</td></tr><tr><th>Sandbox 创建失败</th><td>Turn 保持 pending / failed，记录错误</td><td>重试 provisioning 或创建新 Turn</td></tr><tr><th>Daemon 失联</th><td>lease 过期，旧 token 失效</td><td>Reaper 放回 ready 或置失败，新 Daemon Claim</td></tr><tr><th>Agent 执行超时</th><td>Turn 进入失败 / 取消收敛</td><td>新 Turn 重试，不覆盖旧结果</td></tr><tr><th>门禁评估异常</th><td>检查运行异常，不伪造 passed / failed</td><td>有界重试或转人工</td></tr><tr><th>外部写入超时</th><td>保留意图和阶段，等待对账</td><td>对账确认后推进或显式重试</td></tr><tr><th>评测集不可比</th><td>不生成 comparison，保留原始报告</td><td>修正 case 集合或重新生成同版本评测集</td></tr><tr><th>E2E 结果缺失</th><td>记 BLOCKED，不伪造 PASS</td><td>补跑缺失用例并重新 collect</td></tr></tbody></table></div></section>
+      <footer class="page-footer">
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-24</span>
+        <a href="index.html">回到总览</a>
+      </footer>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

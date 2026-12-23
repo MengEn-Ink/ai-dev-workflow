@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "id": "github",
+  "capabilities": ["github", "lark", "auth"],
+  "description": "使用 GitHub 原生 PR、checks、review、合并队列与仓库已有发布流程",
+  "supported_modes": ["feature", "bugfix", "review", "release", "read-only"],
+  "bindings": {},
+  "optional_bindings": {},
+  "external_tools": [],
+  "contract": "skills/dev-agentnative-delivery/references/branch-and-release.md"
+}

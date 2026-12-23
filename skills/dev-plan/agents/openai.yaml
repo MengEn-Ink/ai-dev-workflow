@@ -1,0 +1,4 @@
+interface:
+  display_name: "需求与方案"
+  short_description: "收敛需求、技术取舍与 MVP，按需查找开源候选"
+  default_prompt: "Use $dev-plan to clarify this product request, select a UI direction with style cards when applicable, then choose suitable GitHub projects, establish the project harness, and deliver a verified MVP."

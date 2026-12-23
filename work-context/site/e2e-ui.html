@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="为什么自然语言 UI 用例需要两段式执行、emit-plan / emit-result / collect 的边界、结果契约和退出码。">
+  <title>UI 两段式 Agent 协议 · DeliveryAI 知识体系</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/aihero-theme.css">
+</head>
+<body data-page="e2e-ui">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="回到总览">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text"><strong>DeliveryAI</strong><span>/knowledge</span></span>
+      </a>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
+      <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="index.html">总览</a><a class="nav-link" href="evaluation.html">Agent 评测</a><a class="nav-link active" href="e2e.html">端到端测试</a><a class="nav-link" href="architecture.html">技术架构</a><a class="nav-link" href="customer-service.html">智能客服</a><a class="nav-link" href="tech-background.html">知识库</a><a class="nav-link" href="interview.html">面试</a></nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索页面、章节、关键词…" autocomplete="off" aria-label="搜索资料">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="切换主题">◐</button>
+        <button class="icon-button" id="printButton" type="button" aria-label="打印本页">⎙</button>
+      </div>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a></div></nav>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">4. UI E2E 两段式 Agent 协议</a></li><li class="toc-l3"><a href="#sec-2">4.1 三段分工</a></li><li class="toc-l3"><a href="#sec-3">4.2 结果契约</a></li><li class="toc-l3"><a href="#sec-4">4.3 关键边界</a></li><li class="toc-l3"><a href="#sec-5">4.4 退出码</a></li></ul></nav></div>
+      </div>
+    </aside>
+    <main class="content" id="mainContent">
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">E2E / UI PROTOCOL</span><h1>UI 两段式 Agent 协议</h1><p class="page-lead">为什么自然语言 UI 用例需要两段式执行、emit-plan / emit-result / collect 的边界、结果契约和退出码。</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>3</strong><span>段协议</span></div><div><strong>3</strong><span>种结果</span></div><div><strong>4</strong><span>个退出码</span></div><div><strong>2</strong><span>次安全重试</span></div></div></aside></header><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图 01</span><h2>UI 两段式 Agent 协议</h2></div><span class="diagram-badge">协议</span></div><div class="diagram-body"><div class="flow-wrap"><div class="flow-row"><div class="flow-node accent-teal"><span class="node-kicker">第一段</span><strong>emit-plan</strong><span class="node-desc">会话预检 · 生成 plan/index.json · 绝不产出 PASSED</span></div><div class="flow-arrow" aria-hidden="true">→<span class="arrow-label">指令包</span></div><div class="flow-node accent-amber"><span class="node-kicker">第二段</span><strong>Agent 执行</strong><span class="node-desc">按队列串行操作真实页面 · 写证据 · emit-result</span></div><div class="flow-arrow" aria-hidden="true">→<span class="arrow-label">回传</span></div><div class="flow-node accent-blue"><span class="node-kicker">第三段</span><strong>collect</strong><span class="node-desc">同一 RunID / profile · validate_result · summary</span></div></div><div class="branch-note"><span>缺结果 → BLOCKED / 退出码 20</span><span>非法结果 → FAILED / 退出码 1</span><span>PASSED 必须有本轮证据</span></div></div></div><p class="diagram-caption">调度器不能同步 exec 一个 Agent，所以用文件交接；runner 只调度和校验，不补写 PASS。</p></section><section class="doc-part"><h2 id="sec-1">4. UI E2E 两段式 Agent 协议</h2>
+<p>UI 用例是 Markdown 自然语言描述，没有选择器和可执行步骤，必须由具备浏览器能力的 Agent 执行。调度环境通常不能把一个 Agent 塞进 <code>&lt;执行器&gt; &lt;用例文件&gt; &lt;结果文件&gt;</code> 的同步进程调用，于是仓库把它拆成两段：调度侧产出指令包，Agent 用自己的浏览器执行并回传，调度侧再回收校验。</p>
+<p><strong>图 3：UI 两段式执行时序</strong></p>
+<details class="mermaid-source"><summary>Mermaid 图示源码</summary><pre><code class="language-mermaid">sequenceDiagram
+  autonumber
+  participant S as 调度侧 run-suite.sh
+  participant R as Runner / 校验器
+  participant A as 执行 Agent
+  participant B as 浏览器与页面
+  S-&gt;&gt;R: --emit-plan（manifest / profile）
+  R-&gt;&gt;R: 逐条预检，写 plan/index.json 和 plan/&lt;case&gt;.json
+  R--&gt;&gt;S: PLANNED / BLOCKED，绝不产出 PASSED
+  S-&gt;&gt;A: 读取 plan/index.json，按队列串行执行
+  A-&gt;&gt;B: 操作真实页面并逐步断言
+  A-&gt;&gt;A: 写截图、console、network、errors、cleanup 证据
+  A-&gt;&gt;R: emit-result.sh 回传 PASSED / FAILED / BLOCKED
+  S-&gt;&gt;R: --collect（同一 RunID / profile）
+  R-&gt;&gt;R: validate_result + 汇总 summary.json
+  R--&gt;&gt;S: 退出码 0 / 1 / 20 / 2</code></pre></details>
+<h3 id="sec-2">4.1 三段分工</h3>
+<ol class="md-list"><li><code>--emit-plan</code>：做会话预检，为通过的用例写出 <code>plan/&lt;case_id&gt;.json</code> 和 <code>plan/index.json</code>；预检不通过写 <code>BLOCKED</code>，不产出指令包；内部硬断言禁止产出 <code>PASSED</code>。</li><li>Agent 执行：读 <code>plan/index.json</code>，按 <code>queue</code> 顺序串行执行；一条用例使用一个 Markdown 文件，按“前置条件 → 操作步骤 → 清理”执行并逐步断言，证据写进本轮 <code>run_dir</code>。</li><li><code>--collect</code>：只读已存在的 run 目录，复用与 <code>--executor</code> 模式相同的 <code>validate_result</code>；缺结果记 <code>BLOCKED</code>，非法结果、证据缺失、路径越界或伪造 <code>PASSED</code> 记 <code>FAILED</code>。</li></ol>
+<h3 id="sec-3">4.2 结果契约</h3>
+<ul class="md-list"><li>状态只有 <code>PASSED</code>、<code>FAILED</code>、<code>BLOCKED</code>。</li><li>每条结果必须有非空 <code>steps</code>；整体 <code>PASSED</code> 时所有步骤都必须 <code>PASSED</code>。</li><li><code>PASSED</code> 必须带至少一个真实存在、位于 <code>run_dir</code> 内的证据文件，并带完整 <code>closure</code>。</li><li>证据路径只能是相对路径，拒绝绝对路径、<code>..</code> 穿越和软链越界。</li><li><code>cleanup</code> 取值 <code>DONE</code> / <code>FAILED</code> / <code>NOT_SUPPORTED</code> / <code>NOT_REQUIRED</code>（<code>SKIPPED</code> 是兼容别名，落盘归一为 <code>NOT_REQUIRED</code>）；<code>FAILED</code> / <code>NOT_SUPPORTED</code> 必须记录 residuals，清理失败与业务结果分开保留。</li><li>异常结果可以带 <code>release_assessment</code>，必须写类别、原因和本用例证据；<code>non_blocking</code> 不能把 <code>FAIL</code> / <code>BLOCKED</code> / <code>FLAKY</code> 改写为 <code>PASSED</code>。</li></ul>
+<h3 id="sec-4">4.3 关键边界</h3>
+<ul class="md-list"><li><strong>结果缺失记 BLOCKED，不记 FAILED。</strong> 没被执行的用例既没有通过证据，也没有证伪产品的证据；它同样不能算通过，整批以退出码 <code>20</code> 收口。</li><li><strong>重试恢复记 FLAKY。</strong> UI 出现 502/503/504 或网络重置时，先保留首次现场再按规则最多重试 2 次；写操作只有确认前次未发出请求且未创建资源才允许重试。恢复后在 <code>actual</code> 前缀标 <code>[FLAKY]</code>，最终报告显示 <code>FLAKY</code>，不冒充稳定通过。</li><li><strong>自动化任务分 Phase A / Phase B。</strong> Phase A 创建本轮任务并写交接文件，继续执行队列中其他用例；Phase B 回到同一 RunID 验证并清理。中间失败也必须返回 Phase B；中断恢复优先按交接文件续跑或清理，禁止重复创建。</li><li><strong>上传字节保真先验证再归因。</strong> 浏览器提示文件损坏时，先在页面内读取 <code>input.files[0]</code> 的大小和 SHA-256，与磁盘文件比对；不一致记 <code>BLOCKED</code>，一致且产品仍拒绝才记 <code>FAILED</code>。</li><li><strong>不新增必填环境变量。</strong> 上下文来自指令包文件；模式用 <code>--emit-plan</code> / <code>--collect</code> 显式参数；RunID 等沿用既有变量。<code>--executor</code> 只是可选的同步适配入口，后端缺失时 fail-closed 为 <code>BLOCKED</code>。</li></ul>
+<h3 id="sec-5">4.4 退出码</h3>
+<div class="table-wrap"><table><thead><tr><th>退出码</th><th>含义</th></tr></thead><tbody><tr><th><code>0</code></th><td>全部通过；<code>--emit-plan</code> 时表示计划全部产出</td></tr><tr><th><code>1</code></th><td>存在 <code>FAILED</code>，或结果非法、证据越界、<code>PASSED</code> 无证据</td></tr><tr><th><code>20</code></th><td>无 <code>FAILED</code> 但存在 <code>BLOCKED</code>，包括预检不通过或 Agent 未回传结果</td></tr><tr><th><code>2</code></th><td>参数或配置错误，如 RunID 非法、run 目录不存在、模式冲突</td></tr></tbody></table></div></section>
+      <footer class="page-footer">
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-24</span>
+        <a href="index.html">回到总览</a>
+      </footer>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

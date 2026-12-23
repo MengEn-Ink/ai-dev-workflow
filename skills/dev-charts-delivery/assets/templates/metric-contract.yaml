@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "requirement_id": "__REQUIRED__",
+  "title": "__REQUIRED__",
+  "mode": "NEW",
+  "business_question": "__REQUIRED__",
+  "scope": [],
+  "non_goals": [],
+  "metrics": [
+    {
+      "id": "__REQUIRED__",
+      "name": "__REQUIRED__",
+      "kind": "ATOMIC",
+      "grain": [],
+      "dimensions": [],
+      "formula": "__REQUIRED__",
+      "numerator": null,
+      "denominator": null,
+      "aggregation": "__REQUIRED__",
+      "dedup_keys": [],
+      "time": {
+        "event_field": "__REQUIRED__",
+        "timezone": "UTC",
+        "window": "__REQUIRED__",
+        "snapshot": "__REQUIRED__"
+      },
+      "null_semantics": "__REQUIRED__",
+      "zero_semantics": "__REQUIRED__",
+      "unit": "__REQUIRED__",
+      "producer_asset_id": "__REQUIRED__",
+      "acceptance_ids": []
+    }
+  ]
+}

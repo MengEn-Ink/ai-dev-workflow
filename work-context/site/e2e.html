@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="E2E 的定位、仓库分层、API 执行链路、环境认证、核心业务闭环、当前状态和快速命令。">
+  <title>E2E 全景：API、环境与核心链路 · DeliveryAI 知识体系</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/aihero-theme.css">
+</head>
+<body data-page="e2e">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="回到总览">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text"><strong>DeliveryAI</strong><span>/knowledge</span></span>
+      </a>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
+      <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="index.html">总览</a><a class="nav-link" href="evaluation.html">Agent 评测</a><a class="nav-link active" href="e2e.html">端到端测试</a><a class="nav-link" href="architecture.html">技术架构</a><a class="nav-link" href="customer-service.html">智能客服</a><a class="nav-link" href="tech-background.html">知识库</a><a class="nav-link" href="interview.html">面试</a></nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索页面、章节、关键词…" autocomplete="off" aria-label="搜索资料">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="切换主题">◐</button>
+        <button class="icon-button" id="printButton" type="button" aria-label="打印本页">⎙</button>
+      </div>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a></div></nav>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">1. 先看定位</a></li><li class="toc-l2"><a href="#sec-2">2. 仓库与事实源</a></li><li class="toc-l2"><a href="#sec-3">3. API E2E 链路</a></li><li class="toc-l3"><a href="#sec-4">3.1 配置与认证</a></li><li class="toc-l3"><a href="#sec-5">3.2 用例与清理</a></li><li class="toc-l3"><a href="#sec-6">3.3 Action 覆盖与契约</a></li><li class="toc-l2"><a href="#sec-7">7. 环境、隔离与清理</a></li><li class="toc-l2"><a href="#sec-8">8. 核心业务链路</a></li><li class="toc-l2"><a href="#sec-9">10. 当前状态与缺口</a></li><li class="toc-l2"><a href="#sec-10">12. 快速命令</a></li></ul></nav></div>
+      </div>
+    </aside>
+    <main class="content" id="mainContent">
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">E2E / OVERVIEW</span><h1>E2E 全景：API、环境与核心链路</h1><p class="page-lead">E2E 的定位、仓库分层、API 执行链路、环境认证、核心业务闭环、当前状态和快速命令。</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>4</strong><span>层结构</span></div><div><strong>4</strong><span>节点 DAG</span></div><div><strong>6</strong><span>个退出码</span></div><div><strong>61</strong><span>个问答</span></div></div></aside></header><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图 01</span><h2>E2E 的四层结构</h2></div><span class="diagram-badge">分层</span></div><div class="diagram-body"><div class="stack"><div class="stack-layer accent-teal"><span class="layer-index">01</span><div><strong>事实源</strong><p>IDL pin · Action scope · EnvRegistry · Ginkgo labels · UI manifest / profile</p></div></div><div class="stack-layer accent-blue"><span class="layer-index">02</span><div><strong>执行</strong><p>API Ginkgo · UI agent-browser · quality-gate DAG · probe</p></div></div><div class="stack-layer accent-amber"><span class="layer-index">03</span><div><strong>证据</strong><p>JUnit / JSON · 截图 · 日志 · fixture / cleanup 账本</p></div></div><div class="stack-layer accent-rose"><span class="layer-index">04</span><div><strong>判定</strong><p>FINAL_VERDICT · 失败归因 · RELEASE_DECISION · 固定报告</p></div></div></div></div><p class="diagram-caption">测试不是“跑一下”，而是事实源、执行、证据和判定的完整链路。</p></section><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图 02</span><h2>UI 两段式 Agent 协议</h2></div><span class="diagram-badge">协议</span></div><div class="diagram-body"><div class="flow-wrap"><div class="flow-row"><div class="flow-node accent-teal"><span class="node-kicker">调度侧</span><strong>emit-plan</strong><span class="node-desc">预检 · 写 plan/index.json · 绝不产出 PASSED</span></div><div class="flow-arrow" aria-hidden="true">→<span class="arrow-label">指令包</span></div><div class="flow-node accent-amber"><span class="node-kicker">执行位</span><strong>Agent 执行</strong><span class="node-desc">按队列串行操作真实页面 · 逐步断言 · 写证据</span></div><div class="flow-arrow" aria-hidden="true">→<span class="arrow-label">emit-result</span></div><div class="flow-node accent-blue"><span class="node-kicker">调度侧</span><strong>collect</strong><span class="node-desc">复用 validate_result · 汇总 summary · 退出码</span></div></div><div class="branch-note"><span>缺结果 → BLOCKED（退出码 20）</span><span>非法结果 / 伪造 PASSED → FAILED（退出码 1）</span><span>PASSED 必须有本轮证据</span></div></div></div><p class="diagram-caption">调度器不能同步 exec 一个 Agent，所以用文件交接；runner 只校验，不补写 PASS。</p></section><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图 03</span><h2>固定质量门禁 DAG</h2></div><span class="diagram-badge">门禁</span></div><div class="diagram-body"><div class="dag"><div class="dag-row"><div class="dag-node accent-teal">gate-static-readonly</div></div><div class="dag-connector">↓</div><div class="dag-row two"><div class="dag-node accent-amber">gate-write</div><div class="dag-node accent-amber">gate-l3</div></div><div class="dag-connector">↓</div><div class="dag-row"><div class="dag-node accent-blue">gate-journey</div></div><div class="dag-connector">↓</div><div class="dag-row"><div class="dag-node accent-rose">gate-aggregate</div></div></div></div><p class="diagram-caption">required 节点只有 PASSED 放行；gate-aggregate 无条件执行并保留上游失败原因。</p></section><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图 04</span><h2>测试事实与发布判断分离</h2></div><span class="diagram-badge">双层</span></div><div class="diagram-body"><div class="verdict-grid"><div class="verdict-box accent-teal"><span class="col-kicker">测试事实</span><h3>FINAL_VERDICT</h3><p>PASS / FAIL / BLOCKED / FLAKY / SKIPPED + 覆盖完整度</p></div><div class="verdict-arrow">→</div><div class="verdict-box accent-amber"><span class="col-kicker">异常归因</span><h3>release_assessment</h3><p>product / environment / test_issue / unconfirmed</p></div><div class="verdict-arrow">→</div><div class="verdict-box accent-rose"><span class="col-kicker">发布判断</span><h3>RELEASE_DECISION</h3><p>只有带本轮证据的 confirmed_product_bug 阻塞发布</p></div></div></div><p class="diagram-caption">环境问题、测试问题和待核查项保留原始异常，不自动阻塞；只有确认产品缺陷阻塞发布。</p></section><section class="doc-part"><h2 id="sec-1">1. 先看定位</h2>
+<p>DeliveryAI E2E 是面向发布准入的系统级质量保障体系：用公开 API 和真实浏览器验证核心用户链路，把每次运行绑定到明确的提交、用例、结果、证据和归因，再由固定报告和门禁给出可审计的结论。</p>
+<p>它和单元测试、集成测试的分工不同：</p>
+<div class="table-wrap"><table><thead><tr><th>层</th><th>负责什么</th><th>不负责什么</th></tr></thead><tbody><tr><th>EndUser API E2E</th><td>公开接口的资源创建、状态、关联、执行、产物和清理</td><td>页面交互、视觉反馈和数据库内部状态</td></tr><tr><th>Manager API E2E</th><td>管理控制面的接口基线</td><td>Manager UI</td></tr><tr><th>EndUser UI E2E</th><td>用户入口、页面反馈、刷新回显、HITL 和可见产物</td><td>直接验证内部接口或绕过页面查库</td></tr><tr><th>CLI Bot</th><td>产品公开 Bot 入口的受理与对象关联</td><td>普通网页 Chat 或内部 daemon 协议</td></tr></tbody></table></div>
+<p>测试环境只面向仓库登记的共享测试环境，不跑生产。API、UI、CLI 和外部集成各自记录结论，不能用某一层的通过替代另一层。</p>
+<p><strong>图 1：E2E 的四层结构</strong></p>
+<details class="mermaid-source"><summary>Mermaid 图示源码</summary><pre><code class="language-mermaid">flowchart TB
+  F["事实源&lt;br/&gt;IDL pin · Action scope · 环境变量 registry&lt;br/&gt;Ginkgo labels · UI manifest / profile"] --&gt; X["执行&lt;br/&gt;API Ginkgo · UI agent-browser&lt;br/&gt;quality-gate DAG · probe"]
+  X --&gt; E["证据&lt;br/&gt;JSON / JUnit · 截图 · 日志&lt;br/&gt;fixture / cleanup 账本"]
+  E --&gt; D["判定&lt;br/&gt;FINAL_VERDICT · 失败归因&lt;br/&gt;RELEASE_DECISION · 固定报告"]
+  D -.-&gt;|"问题回流"| F</code></pre></details>
+<h2 id="sec-2">2. 仓库与事实源</h2>
+<div class="table-wrap"><table><thead><tr><th>目录</th><th>职责</th><th>关键文件</th></tr></thead><tbody><tr><th><code>api-e2e/</code></th><td>Go + Ginkgo v2 / Gomega API E2E、质量门禁、报告和拨测</td><td><code>config/registry.go</code>、<code>contracts/</code>、<code>cases/</code>、<code>qualitygate/</code>、<code>cmd/e2ectl</code></td></tr><tr><th><code>ui-e2e/</code></th><td><code>agent-browser</code> 自然语言 UI 用例与结果协议</td><td><code>cases/enduser/</code>、<code>runner/manifest.json</code>、<code>runner/*.profile.json</code>、<code>scripts/emit-result.sh</code></td></tr><tr><th><code>docs/</code></th><td>架构、上手、核心范围、覆盖、环境和当前状态</td><td><code>functional-architecture.md</code>、<code>e2e-core-worklist.md</code>、<code>e2e-stage-summary.md</code></td></tr><tr><th><code>scripts/</code></th><td>仓库级离线 CI、文档治理和检查</td><td><code>ci-gate.sh</code>、<code>check-docs.sh</code></td></tr></tbody></table></div>
+<p>长期事实源不只一处，各自负责一件事：</p>
+<ul class="md-list"><li>环境变量：<code>api-e2e/config/registry.go</code> 的 <code>EnvRegistry</code>。</li><li>API 契约：钉版 IDL 与 <code>api-e2e/contracts/action-scope.json</code>。</li><li>执行范围：Ginkgo labels 与 <code>ui-e2e/runner/manifest.json</code> / profile。</li><li>当前状态：<code>docs/e2e-stage-summary.md</code>；单轮报告和 RunID 不写进长期文档。</li></ul>
+<h2 id="sec-3">3. API E2E 链路</h2>
+<p><strong>图 2：API E2E 执行链路</strong></p>
+<details class="mermaid-source"><summary>Mermaid 图示源码</summary><pre><code class="language-mermaid">flowchart LR
+  C["分环境配置 + EnvRegistry"] --&gt; P["preflight&lt;br/&gt;环境 / 凭据 / 写开关"]
+  P --&gt; M["Manager 服务端签名客户端"]
+  P --&gt; E["EndUser Client&lt;br/&gt;用户级访问令牌默认 · Cookie 兜底"]
+  M --&gt; G["Ginkgo 用例&lt;br/&gt;e2e build tag"]
+  E --&gt; G
+  G --&gt; R["JUnit / Ginkgo JSON"]
+  R --&gt; A["节点归因与 summary"]</code></pre></details>
+<h3 id="sec-4">3.1 配置与认证</h3>
+<ul class="md-list"><li>非敏感配置按环境放在 <code>config/environments/&lt;env&gt;.yaml</code>；敏感值放在被 gitignore 的 <code>&lt;env&gt;.secrets.env</code>，或由执行环境注入。</li><li>当前登记环境包括 <code>stg</code>、<code>pre</code>，<code>test</code> 作为历史别名兼容；<code>local</code> 指向本地服务和测试数据库。任何未登记目标、非测试站 Host 或非指定测试空间，都必须在请求发出前阻断。</li><li>Manager 使用服务端签名凭据；EndUser 默认使用用户级访问令牌，只有令牌不可用时才回退 Cookie。Cookie 与令牌只能设置一个。</li><li>认证状态以实时 <code>/api/sso/me</code> 和 <code>ListProducts</code> 结果为准，不根据历史签发时间推断。Account ID 缺省时由 <code>/api/sso/me</code> 推导。</li><li>UI runner 用临时 0600 配置把用户级访问令牌的 Authorization 限定在配置中的 DeliveryAI API/UI origin，不把 token 放进命令行参数，也不跨域发送。</li><li>401/403、凭据缺失或会话过期归类为 <code>BLOCKED/auth</code>；5xx 和超时归类为 <code>BLOCKED/network</code>。日志、报告和截图说明不得出现 Cookie、用户级访问令牌、服务端签名凭据或签名 URL。</li></ul>
+<h3 id="sec-5">3.2 用例与清理</h3>
+<ul class="md-list"><li>真实环境用例带 <code>e2e</code> build tag；普通 <code>go test ./...</code> 只跑离线测试，不访问外部环境。</li><li>每个 <code>It</code> 使用 <code>SpecContext</code> 和 <code>SpecTimeout</code>；异步状态用 <code>Eventually</code> 观察，不写长时间固定 sleep。</li><li>只读基础用例标记 <code>smoke, readonly</code>；无法并发隔离的写用例标记 <code>Serial</code>。</li><li>创建成功后立即用 <code>DeferCleanup</code> 注册逆序清理，只删除当前 RunID 创建的对象；共享资源只在用例明确授权时恢复原状态。</li><li>Manager / EndUser Client 统一处理业务错误 envelope、请求 ID 和脱敏；<code>Do</code> 只接受相对路径，避免绕过 base URL 或泄露凭据。</li></ul>
+<h3 id="sec-6">3.3 Action 覆盖与契约</h3>
+<p><code>make check-coverage</code> 是覆盖数量的唯一动态口径。覆盖不是“接口能返回 200”：</p>
+<ul class="md-list"><li>真实断言：通过公开 Action 调用并验证业务结果、状态和清理。</li><li>gate 外登记：无法在共享用户态 E2E 中安全执行的 Action 登记到 <code>contracts/action-scope.json</code>，写清分类、原因、Owner 和解封条件；不再生成占位 <code>SKIP</code>。</li><li>legacy contract：钉版 IDL 还没包含、但公开接口已被真实用例验证的 Action 做临时登记，刷新 pin 后移除。</li><li>契约漂移：<code>make verify-idl-pin</code> 对可信业务仓库核对钉版 IDL；<code>make check-coverage</code> 对 IDL、scope 和用例登记三方对账。</li></ul>
+<p>覆盖数量以 <code>make check-coverage</code> 输出为准；历史数字只作参考。</p>
+<h2 id="sec-7">7. 环境、隔离与清理</h2>
+<ul class="md-list"><li>每轮生成唯一 RunID；所有写入资源名称携带 RunID。</li><li>写操作经过三重门禁：登记环境、固定测试空间、<code>E2E_ALLOW_WRITE=true</code>。</li><li>只清理由本轮创建的资源；共享前置在使用期间不删除，只在用例明确授权时恢复原状态。</li><li>无删除能力的对象记录精确 ID、状态和风险，不中断其他可安全执行分支。</li><li>清理失败与业务结果同时保留，不能互相覆盖。</li><li>环境变量在 Workflow Instance Node 创建时保存快照；修改环境配置后要刷新节点快照或新建 Sandbox，不能假设旧实例自动生效。</li><li>第二成员身份、可重置 HITL、OAuth 外部集成等需要专用夹具；缺少时按环境阻塞，不临时发明变量或用主账号硬跑。</li></ul>
+<h2 id="sec-8">8. 核心业务链路</h2>
+<div class="table-wrap"><table><thead><tr><th>链路</th><th>目标闭环</th><th>关键完成条件</th></tr></thead><tbody><tr><th>需求链路</th><td>Chat → 真实 Task → Workflow Instance → 全部节点终态 → 产物与效果</td><td>同一对象链；预期节点全部成功；HITL 按 InteractionID 去重；不能只验证 Conversation 或 Bot 回复</td></tr><tr><th>定时自动化链路</th><td>创建配置 → 真实 cron → 唯一 Execution → HITL → 成功终态 → 删除</td><td>不调用“现在执行”冒充 cron；用独占配置、计划时间窗和唯一 ExecutionID 证明；清理顺序为停用 → 停止 → 删执行 → 删配置 → 回查</td></tr><tr><th>产品上下文链路</th><td>冻结源事实 → 触发生成 → 关联本轮产物 → 规则核对 → 语义判断</td><td>结果绑定本轮 ProductID、仓库和版本；先做确定性规则，再做语义判断；历史文件可打开或 HTTP 200 不算本轮正确</td></tr><tr><th>CLI Bot 链路</th><td>公开 Bot 入口 → 意图和参数 → 请求受理 → 对象关联</td><td>只覆盖公开支持的命令或自然语言入口；结果必须关联真实 Task、AutomationConfig 或上下文任务；与定时自动化分开配置</td></tr></tbody></table></div>
+<p>公共初始化按“隔离空间 → 成员与角色 → 流程 → Skill / MCP → Agent 模板 → 节点配置”组织。后续分支必须消费本轮初始化得到的真实 ID，单独复跑时重新创建所需夹具，不依赖其他用例残留。</p>
+<h2 id="sec-9">10. 当前状态与缺口</h2>
+<p>截至 2026-12-23，当前结论：</p>
+<div class="table-wrap"><table><thead><tr><th>维度</th><th>状态</th><th>说明</th></tr></thead><tbody><tr><th>离线质量门禁</th><td>可用</td><td>build、vet、race、Ginkgo dry-run、Action 覆盖、UI 规范、runner 和文档治理由 <code>scripts/ci-gate.sh</code> 检查</td></tr><tr><th>API 核心 P0</th><td>可执行</td><td>固定 <code>core-p0</code> label 可在真实环境运行，结果必须来自当前提交</td></tr><tr><th>UI 核心链路</th><td>部分可执行</td><td>两段式执行已接入；外部需求系统能力和可访问 MCP 仍可能形成环境阻塞</td></tr><tr><th>报告</th><td>可用</td><td>固定 renderer 生成并校验 HTML 和 manifest；测试状态与发布判断分离</td></tr><tr><th>发布判断</th><td>有条件可用</td><td>只有带本轮证据的 <code>confirmed_product_bug</code> 阻塞发布；环境问题和待核查项不改写原始状态</td></tr><tr><th>稳定性准入</th><td>未完成</td><td>仍需按探针规则累积有效样本并满足 SLO</td></tr></tbody></table></div>
+<p>最新有效验证：核心 API 集合在候选分支完整执行通过；UI 核心 profile 完成一轮结果收集；部分外部前置仍阻塞；固定报告完成结构化归因并通过发布校验。</p>
+<p>当前缺口：</p>
+<ol class="md-list"><li>真实流程导入需要外部需求系统官方工具能力和独立认证上下文。</li><li>需要经批准、无需敏感凭据且可从测试环境访问的 MCP endpoint。</li><li>需要串起 Chat 创建的真实 Task、Task 全节点终态、产品上下文生成和 CLI Bot 受理四条完整业务分支。</li><li>需要第二成员身份、可重置 HITL、OAuth 外部集成等专用夹具。</li><li>需要累积符合要求的独立样本，达到 SLO 晋级条件。</li><li>MR/PR 开关真实事件、沙箱事件派发、工作流评估唤醒等专项已有设计或用例，但真实执行和证据仍待补齐。</li></ol>
+<h2 id="sec-10">12. 快速命令</h2>
+<div class="code-wrap"><pre><code class="language-bash"># 离线质量门禁
+bash scripts/ci-gate.sh
+
+# API 真实只读 / 写入
+cd api-e2e
+make test-smoke
+E2E_ALLOW_WRITE=true make test-core-p0
+make check-coverage
+
+# UI 两段式执行
+cd ui-e2e
+./scripts/run-suite.sh --emit-plan --profile core-ui6 --run-id &lt;RunID&gt;
+# Agent 逐条执行并 emit-result 后：
+./scripts/run-suite.sh --collect --profile core-ui6 --run-id &lt;RunID&gt;
+
+# 质量门禁 / 探针
+cd ../api-e2e
+./scripts/run-quality-gate.sh quality-gate.shadow.json -run-id &lt;RunID&gt;
+./scripts/run-probe.sh quality-gate.shadow.json
+
+# 固定报告
+make report-input REPORT_DIR=&lt;报告目录&gt;
+make publish-report REPORT_DIR=&lt;报告目录&gt;</code></pre></div></section>
+      <footer class="page-footer">
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-24</span>
+        <a href="index.html">回到总览</a>
+      </footer>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

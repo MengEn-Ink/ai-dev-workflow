@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "data",
+  "description": "图表工作按 Coral、Leap dev/ops 和 Aeolus 官方模块加载动作，代码托管提供方另行绑定",
+  "supported_modes": ["feature", "bugfix", "review", "release", "read-only"],
+  "supported_categories": ["charts"],
+  "bindings": {},
+  "optional_bindings": {},
+  "external_tools": [],
+  "capabilities": ["leap-dev", "leap-ops", "aeolus", "coral", "lark", "auth"],
+  "contract": "skills/dev-charts-delivery/SKILL.md"
+}

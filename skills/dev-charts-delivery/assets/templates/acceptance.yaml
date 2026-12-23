@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "requirement_id": "__REQUIRED__",
+  "cases": [
+    {
+      "id": "__REQUIRED__",
+      "title": "__REQUIRED__",
+      "category": "__REQUIRED__",
+      "kind": "__REQUIRED__",
+      "priority": "__REQUIRED__",
+      "metric_ids": [],
+      "target_asset_ids": [],
+      "field_ids": [],
+      "fixture_path": null,
+      "precondition": "__REQUIRED__",
+      "input": "__REQUIRED__",
+      "assertion": "__REQUIRED__",
+      "expected": "__REQUIRED__",
+      "execution_mode": "__REQUIRED__",
+      "owner": "__REQUIRED__",
+      "status": "__REQUIRED__",
+      "evidence_ids": []
+    }
+  ]
+}

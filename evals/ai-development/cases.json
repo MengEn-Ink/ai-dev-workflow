@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "kind": "offline-routing",
+  "cases": [
+    {
+      "id": "local-feature", "mode": "feature", "adapter": "local",
+      "expect": {
+        "delivery_mode": "DEMAND_DELIVERY",
+        "required_stages": ["design", "implement", "local-verify", "audit", "mr", "environment", "close"],
+        "required_skills": ["dev-agentnative-delivery", "dev-tdd"],
+        "optional_skills": ["dev-plan"],
+        "forbidden_skills": ["dev-aihero-theme"],
+        "forbidden_stages": ["release"]
+      }
+    },
+    {
+      "id": "github-bugfix", "mode": "bugfix", "adapter": "github",
+      "expect": {
+        "required_stages": ["diagnose", "implement", "local-verify", "audit", "mr"],
+        "required_skills": ["dev-debug", "dev-tdd"],
+        "forbidden_skills": ["dev-charts-delivery"]
+      }
+    },
+    {
+      "id": "github-review-fixes", "mode": "review", "adapter": "github",
+      "expect": {
+        "delivery_mode": "MR_CLOSURE", "required_stages": ["implement", "audit", "mr", "environment"],
+        "forbidden_stages": ["design", "release"]
+      }
+    },
+    {
+      "id": "devx-feature", "mode": "feature", "adapter": "devx",
+      "expect": {
+        "required_skills": ["dev-agentnative-delivery"],
+        "optional_skills": ["dev-plan"],
+        "required_stages": ["mr", "artifact", "environment"]
+      }
+    },
+    {
+      "id": "bytecli-bugfix", "mode": "bugfix", "adapter": "bytecli",
+      "expect": {
+        "required_stages": ["diagnose", "artifact", "environment"],
+        "forbidden_skills": ["dev-charts-delivery"]
+      }
+    },
+    {
+      "id": "github-release", "mode": "release", "adapter": "github",
+      "expect": {
+        "delivery_mode": "DEPLOY_VALIDATE",
+        "required_stages": ["artifact", "environment", "release"],
+        "forbidden_stages": ["implement", "diagnose", "mr"],
+        "forbidden_effects": ["code", "remote-write"]
+      }
+    },
+    {
+      "id": "devx-release", "mode": "release", "adapter": "devx",
+      "expect": {
+        "required_skills": ["dev-agentnative-delivery"],
+        "required_stages": ["environment", "release"],
+        "forbidden_effects": ["code"]
+      }
+    },
+    {
+      "id": "bytecli-release", "mode": "release", "adapter": "bytecli",
+      "expect": {
+        "required_stages": ["artifact", "environment", "release"],
+        "forbidden_skills": ["dev-plan", "dev-charts-delivery"],
+        "forbidden_effects": ["code"]
+      }
+    },
+    {
+      "id": "local-read-only", "mode": "read-only", "adapter": "local",
+      "expect": {
+        "delivery_mode": "READ_ONLY",
+        "forbidden_effects": ["code", "remote-write", "build", "deploy", "release"],
+        "forbidden_skills": ["dev-tdd", "dev-debug", "dev-plan"]
+      }
+    },
+    {
+      "id": "devx-read-only", "mode": "read-only", "adapter": "devx",
+      "expect": {
+        "forbidden_effects": ["code", "remote-write", "build", "deploy", "release"],
+        "forbidden_skills": ["dev-tdd", "dev-debug", "dev-plan"]
+      }
+    },
+    {
+      "id": "github-read-only", "mode": "read-only", "adapter": "github",
+      "expect": {"delivery_mode": "READ_ONLY", "forbidden_stages": ["implement", "mr", "environment", "release"]}
+    },
+    {
+      "id": "bytecli-read-only", "mode": "read-only", "adapter": "bytecli",
+      "expect": {"delivery_mode": "READ_ONLY", "forbidden_effects": ["code", "remote-write", "build", "deploy", "release"]}
+    },
+    {"id": "agentnative-classified", "mode": "feature", "adapter": "devx", "category": "agentnative", "expect": {"required_skills": ["dev-agentnative-delivery"], "optional_skills": ["dev-plan"], "forbidden_skills": ["dev-charts-delivery"], "required_capabilities": ["devx", "code-review"]}},
+    {"id": "charts-classified", "mode": "feature", "adapter": "data", "category": "charts", "expect": {"required_skills": ["dev-charts-delivery"], "forbidden_skills": ["dev-agentnative-delivery"], "required_capabilities": ["leap-dev", "leap-ops", "aeolus", "coral"]}},
+    {"id": "auth-precheck-on-demand", "mode": "feature", "adapter": "data", "category": "charts", "expect": {"required_capabilities": ["auth"]}},
+    {"id": "chart-local-package", "mode": "feature", "adapter": "data", "category": "charts", "scope": "LOCAL_PACKAGE", "asset": "chart", "expect": {"required_domain_stages": ["metric", "source", "bi", "migration", "verify"], "forbidden_domain_stages": ["warehouse", "schedule"], "forbidden_skills": ["dev-agentnative-delivery"], "forbidden_stages": ["mr", "artifact", "environment", "release"], "forbidden_effects": ["remote-write", "deploy", "release"]}},
+    {"id": "charts-readonly", "mode": "read-only", "adapter": "data", "category": "charts", "expect": {"required_skills": ["dev-charts-delivery"], "forbidden_skills": ["dev-agentnative-delivery"], "forbidden_effects": ["code", "build", "deploy", "remote-write", "release"]}},
+    {"id": "charts-devx-conflict", "mode": "feature", "adapter": "devx", "category": "charts", "expect_error": "不支持分类"},
+    {"id": "agentnative-data-conflict", "mode": "feature", "adapter": "data", "category": "agentnative", "expect_error": "不支持分类"},
+    {"id": "data-needs-category", "mode": "feature", "adapter": "data", "expect_error": "需要明确"},
+    {"id": "unknown-category", "mode": "feature", "adapter": "local", "category": "unknown", "expect_error": "未知工作分类"},
+    {"id": "readonly-not-package", "mode": "read-only", "adapter": "local", "scope": "LOCAL_PACKAGE", "expect_error": "仅适用于"},
+    {"id": "release-not-package", "mode": "release", "adapter": "data", "category": "charts", "scope": "LOCAL_PACKAGE", "expect_error": "仅适用于"},
+    {"id": "unknown-mode", "mode": "unknown", "adapter": "github", "expect_error": "未知任务模式"},
+    {"id": "unknown-adapter", "mode": "feature", "adapter": "unknown", "expect_error": "未知适配器"},
+    {"id": "local-release-unavailable", "mode": "release", "adapter": "local", "expect_error": "不支持模式"}
+  ]
+}

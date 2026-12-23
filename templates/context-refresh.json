@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "kind": "context-refresh",
+  "work_category": "charts",
+  "coverage": {
+    "documents": {
+      "status": "COMPLETE",
+      "observed_at": "2026-11-24T11:00:00+00:00",
+      "review_after": "2026-11-25T11:00:00+00:00"
+    },
+    "p2p": {
+      "status": "NONE",
+      "observed_at": "2026-11-24T11:00:00+00:00",
+      "review_after": "2026-11-25T11:00:00+00:00"
+    },
+    "group": {
+      "status": "NONE",
+      "observed_at": "2026-11-24T11:00:00+00:00",
+      "review_after": "2026-11-25T11:00:00+00:00"
+    }
+  },
+  "search_reference": "https://docs.example.com/docx/EXAMPLE",
+  "sources": [
+    {
+      "source_key": "0000000000000000",
+      "source_type": "documents",
+      "source_ref": "https://docs.example.com/docx/EXAMPLE",
+      "source_revision": "2",
+      "background_revision": "1",
+      "observed_at": "2026-11-24T11:00:00+00:00",
+      "review_after": "2026-11-25T11:00:00+00:00"
+    }
+  ]
+}

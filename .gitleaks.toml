@@ -1,0 +1,10 @@
+title = "ai-dev-workflow secret scanning"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "work-context 本地抓取缓存（gitignore，不入库）"
+paths = [
+  '''^work-context/\.staging/''',
+]

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="优化任务状态机、生成与导入、四阶段工作流优化、报告可比性、门禁通过率和采纳事务。">
+  <title>优化与报告：从优化任务到人工采纳 · DeliveryAI 知识体系</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/aihero-theme.css">
+</head>
+<body data-page="evaluation-optimization">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="回到总览">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text"><strong>DeliveryAI</strong><span>/knowledge</span></span>
+      </a>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
+      <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="index.html">总览</a><a class="nav-link active" href="evaluation.html">Agent 评测</a><a class="nav-link" href="e2e.html">端到端测试</a><a class="nav-link" href="architecture.html">技术架构</a><a class="nav-link" href="customer-service.html">智能客服</a><a class="nav-link" href="tech-background.html">知识库</a><a class="nav-link" href="interview.html">面试</a></nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索页面、章节、关键词…" autocomplete="off" aria-label="搜索资料">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="切换主题">◐</button>
+        <button class="icon-button" id="printButton" type="button" aria-label="打印本页">⎙</button>
+      </div>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a></div></nav>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">4. 阶段二：优化任务</a></li><li class="toc-l3"><a href="#sec-2">4.1 状态机</a></li><li class="toc-l3"><a href="#sec-3">4.2 创建（冻结输入）</a></li><li class="toc-l3"><a href="#sec-4">4.3 启动生成</a></li><li class="toc-l3"><a href="#sec-5">4.4 生成契约与模型兜底</a></li><li class="toc-l3"><a href="#sec-6">4.5 提交产物与导入</a></li><li class="toc-l3"><a href="#sec-7">4.6 重新发起 = 原地重置</a></li><li class="toc-l3"><a href="#sec-8">4.7 任务历史</a></li><li class="toc-l2"><a href="#sec-9">5. 阶段三：工作流优化（四阶段）</a></li><li class="toc-l3"><a href="#sec-10">诊断师 / 优化师边界</a></li><li class="toc-l2"><a href="#sec-11">6. 阶段四：报告与对比</a></li><li class="toc-l2"><a href="#sec-12">7. 阶段五：采纳</a></li><li class="toc-l2"><a href="#sec-13">9. 数据表（评测优化）</a></li><li class="toc-l2"><a href="#sec-14">10. 接口清单（评测优化相关）</a></li></ul></nav></div>
+      </div>
+    </aside>
+    <main class="content" id="mainContent">
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">EVALUATION / OPTIMIZATION</span><h1>优化与报告：从优化任务到人工采纳</h1><p class="page-lead">优化任务状态机、生成与导入、四阶段工作流优化、报告可比性、门禁通过率和采纳事务。</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>7</strong><span>个任务状态</span></div><div><strong>4</strong><span>个工作流阶段</span></div><div><strong>2</strong><span>层报告</span></div><div><strong>3</strong><span>张数据表</span></div></div></aside></header><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图 01</span><h2>工作流优化四阶段</h2></div><span class="diagram-badge">阶段</span></div><div class="diagram-body"><div class="flow-wrap"><div class="flow-row"><div class="flow-node accent-teal"><span class="node-kicker">阶段 1</span><strong>baseline-evaluation</strong><span class="node-desc">基线评测 · 冻结评测集</span></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node accent-blue"><span class="node-kicker">阶段 2</span><strong>analyze-report</strong><span class="node-desc">诊断报告 · findings</span></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node accent-amber"><span class="node-kicker">阶段 3</span><strong>optimize-candidate</strong><span class="node-desc">候选工作流 · 编辑提案</span></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node accent-rose"><span class="node-kicker">阶段 4</span><strong>evaluate-candidate</strong><span class="node-desc">候选复评 · 最终报告</span></div></div></div></div><p class="diagram-caption">四阶段在一个工作流实例里顺序推进；源工作流只读，优化只作用于独立候选。</p></section><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图 02</span><h2>报告可比性校验</h2></div><span class="diagram-badge">报告</span></div><div class="diagram-body"><div class="compare-grid three"><div class="compare-col accent-teal"><span class="col-kicker">前提 1</span><h3>同 Benchmark</h3><p>benchmark ID + 版本一致，case 数和 case 集合一致。</p></div><div class="compare-col accent-amber"><span class="col-kicker">前提 2</span><h3>报告可用</h3><p>两边都有 task / experiment / run，cases 数量正确且 item_key 唯一。</p></div><div class="compare-col accent-rose"><span class="col-kicker">结果</span><h3>只列 Delta</h3><p>comparison 给 baseline / candidate / delta，不替人判断好坏。</p></div></div></div><p class="diagram-caption">不可比就不生成 comparison，保留原始报告；未取到的值写 null，不估算。</p></section><section class="doc-part"><h2 id="sec-1">4. 阶段二：优化任务</h2>
+<h3 id="sec-2">4.1 状态机</h3>
+<details class="mermaid-source"><summary>Mermaid 图示源码</summary><pre><code class="language-mermaid">stateDiagram-v2
+  [*] --&gt; PENDING_GENERATION
+  PENDING_GENERATION --&gt; GENERATING: 绑定生成对话
+  GENERATING --&gt; UPLOADING: 产物校验通过
+  UPLOADING --&gt; IMPORTING: 上传完成
+  IMPORTING --&gt; READY: 全部评测集 READY
+  GENERATING --&gt; FAILED: 生成明确失败
+  UPLOADING --&gt; FAILED: 上传明确失败
+  IMPORTING --&gt; FAILED: 导入明确失败
+  PENDING_GENERATION --&gt; CANCELLED: 取消
+  GENERATING --&gt; CANCELLED: 取消
+  UPLOADING --&gt; CANCELLED: 取消
+  IMPORTING --&gt; CANCELLED: 取消
+  FAILED --&gt; PENDING_GENERATION: 原地重置
+  CANCELLED --&gt; PENDING_GENERATION: 原地重置
+  FAILED --&gt; UPLOADING: 显式重新提交产物
+  READY --&gt; [*]
+  FAILED --&gt; [*]
+  CANCELLED --&gt; [*]
+  note right of UPLOADING
+    结果不明时保留原阶段与写入意图，
+    等待对账；只有显式重试才清过期意图
+  end note</code></pre></details>
+<ul class="md-list"><li>全部冻结评测集 READY 才算任务 READY；任一评测集 FAILED 任务 FAILED。</li><li>结果不明（超时等）不推进，保留原阶段等待对账；显式重新提交产物可重建评测集子集回到 UPLOADING。</li></ul>
+<h3 id="sec-3">4.2 创建（冻结输入）</h3>
+<ul class="md-list"><li><code>CreateOptimizationTask(ProductId, ClientToken, WorkflowInstanceId, QuestionIds[1..100], WorkflowInstanceIds[可选，多需求合并])</code>。</li><li>校验：产品管理员；所有来源实例同产品、同流程模板、同模板版本；题目的需求归属必须在来源实例集合内（多实例无法归属则拒绝）。</li><li>冻结：目标模板 / 版本、题目快照（Revision、标题、Prompt、Rubric、来源上下文）、工作区、生成配置（请求摘要、输入摘要、模板、模型、镜像）。</li><li>进入优化任务即把题目置为 PROCESSED。</li><li>幂等：ClientToken；同 token 换请求 409。</li></ul>
+<h3 id="sec-4">4.3 启动生成</h3>
+<ul class="md-list"><li><code>StartOptimizationTaskGeneration(ProductId, OptimizationTaskId, ClientToken, 可选 AgentTemplateID / ModelID / ReasoningLevel)</code>。</li><li>后端读取冻结的仓库上下文、组装首轮输入并启动生成，返回 ConversationId + GenerationWorkflowInstanceId。</li><li>缺少仓库上下文 → 400；产品管理员才能调用；幂等摘要排除 Top 等传输字段；回执提交后立即 Reconcile。</li></ul>
+<h3 id="sec-5">4.4 生成契约与模型兜底</h3>
+<ul class="md-list"><li>生成契约 <code>benchmark-profile/v1</code>：Required 裁判 + 运行时环境变量绑定；保留原评分协议。</li><li>裁判失败不回退程序评分、不发布数值分数；纯程序评分用字符串 <code>None</code>。</li><li>生成器注入模型连接配置（默认 <code>chat_completions</code>）；模型连接项需同时配置。</li><li>模型兜底：<code>ResolveWithFallbackAndDefaultReasoning</code> —— 模型可用但推理档位失效时回退到模型默认档位；离线评测与优化候选共用。</li></ul>
+<h3 id="sec-6">4.5 提交产物与导入</h3>
+<ul class="md-list"><li><code>SubmitOptimizationTaskArtifact(ArtifactId, ClientToken)</code>：只消费绑定到本任务生成实例的受控 bundle（<code>entry=manifest.json</code>）。</li><li>校验：manifest.complete=true、任务 ID / 输入摘要 / 镜像一致、仓库上下文与冻结输入一致、文件列表安全且不重复、manifest.json + validation.json 齐全、文件大小与 SHA256 一致、数据集覆盖全部冻结问题、Case 引用的题目 revision 一致。</li><li>导入：每个评测集 <code>UPLOADING → IMPORTING → READY</code>；聚合出任务状态。</li><li>外部写入三态：发送前失败（RequestNotSent）撤销意图可重试；明确 4xx 拒绝 → 评测集 FAILED；结果不明 → 保留阶段 + ErrorCode 等待对账，只有显式重试才清过期意图。</li><li>读驱动推进：<code>GetOptimizationTask</code> 在到期时推进一次导入（每任务 30s 节流，缓存上限 1024），避免 Agent 停止轮询后任务不收敛。</li></ul>
+<h3 id="sec-7">4.6 重新发起 = 原地重置</h3>
+<ul class="md-list"><li><code>ResetOptimizationTask(ClientToken)</code>：仅 FAILED / CANCELLED 可重置；原任务 ID 不变，旧轮次归档隐藏，<code>attempt_no</code> + 1，回到 <code>PENDING_GENERATION</code>。</li><li>表结构：任务表加 <code>attempt_no</code>；评测集回执表唯一键改为 <code>(optimization_task_id, attempt_no, dataset_key)</code>；新增轮次历史表。</li><li><code>GetOptimizationTask</code> 返回 <code>AttemptNo</code>；旧轮次仍可反查归属。</li></ul>
+<h3 id="sec-8">4.7 任务历史</h3>
+<ul class="md-list"><li><code>ListOptimizationTasks</code> 筛选：Keyword、Statuses（生成状态）、CreatedAfter / CreatedBefore（RFC3339 闭区间）、OverallStatuses（未发起优化按生成状态，已发起按绑定工作流实例状态；与 Statuses 取交集）。</li><li>摘要字段：DatasetName、CreatedBy、QuestionTitle、WorkflowName、WorkflowOptimizationStatus、WorkflowOptimizationDisplayStage、WorkflowOptimizationResult、OptimizationId、ErrorMessage 等。</li><li><code>DeleteOptimizationTask</code> 软删任务历史，详情与子表保留。</li></ul>
+<h2 id="sec-9">5. 阶段三：工作流优化（四阶段）</h2>
+<ul class="md-list"><li>阶段：<code>baseline-evaluation → analyze-report → optimize-candidate → evaluate-candidate</code>；全部 succeeded / skipped 后 CurrentStage = <code>COMPLETED</code>。</li><li>节点 key：<code>baseline_node</code> / <code>analyze_node</code> / <code>optimize_node</code> / <code>evaluate_node</code>。</li><li>实例状态：pending / running / awaiting_user / succeeded / failed / cancelled。</li><li>结果：<code>FINAL_REPORT</code> / <code>NO_CHANGES</code> / <code>COMPLETED_WITHOUT_REPORT</code>。</li><li>接口：<ul class="md-list"><li><code>StartWorkflowOptimization</code>：ProductId、ClientToken、WorkflowTemplateId、EvaluationSetId、EvaluationSetVersionId、WorkspaceId、EvaluatorIds / VersionIds、CaseTimeoutSeconds、OptimizationTaskId → CandidateWorkflowId、ConversationId、WorkflowInstanceId、OptimizationId。</li><li><code>GetWorkflowOptimization(OptimizationId)</code>：CurrentStage、Status、Nodes、Artifacts、BaselineEvaluationTaskId / RunId、BaselineReportUrl、FinalReportUrl、BenchmarkId / VersionId。</li><li><code>ApplyWorkflowOptimizationPatch</code>：产品管理员把最终报告里选定的 RFC 6902 操作应用到源工作流模板（校验报告来源、操作顺序、冻结定义、拓扑版本）。</li><li><code>AdoptWorkflowOptimization</code>：采纳候选为新流程（见阶段五）。</li></ul></li><li>约束：一个评测优化任务只对应一次工作流优化；源工作流只读，优化只作用于独立候选工作流；候选保留不自动回收。</li></ul>
+<p><strong>图 2：工作流优化四阶段与页面五步</strong></p>
+<details class="mermaid-source"><summary>Mermaid 图示源码</summary><pre><code class="language-mermaid">flowchart TB
+  subgraph PAGE["页面五步"]
+    direction LR
+    P1["setup&lt;br/&gt;评测集设置"] --&gt; P2["process&lt;br/&gt;评测过程"] --&gt; P3["suggestions&lt;br/&gt;评测与优化建议"] --&gt; P4["replay&lt;br/&gt;回放与采纳"] --&gt; P5["merged&lt;br/&gt;合入结果"]
+  end
+  subgraph STAGE["后端阶段"]
+    direction LR
+    S1["baseline-evaluation&lt;br/&gt;基线评测"] --&gt; S2["analyze-report&lt;br/&gt;诊断报告"] --&gt; S3["optimize-candidate&lt;br/&gt;优化候选"] --&gt; S4["evaluate-candidate&lt;br/&gt;候选复评"] --&gt; S5["COMPLETED&lt;br/&gt;最终报告"]
+  end
+  P1 --&gt;|"READY 后发起"| S1
+  P2 --- S1
+  P3 --- S2
+  P3 --- S3
+  P4 --- S4
+  P4 --- S5
+  P5 --- S5</code></pre></details>
+<h3 id="sec-10">诊断师 / 优化师边界</h3>
+<ul class="md-list"><li>诊断师读完整来源，产出完整报告（schema_version 2：evaluation_task_ids、summary、findings、unlocated、external_issues）；findings 每项含 symptom / root_cause / evidence / change / expected_effect / acceptance。</li><li>平台从每条 finding 构造独立请求 <code>{id, change, expected_effect, acceptance}</code>，change 只描述行为缺口与修复目标，不给具体改法。</li><li>优化师只看候选、独立请求和必要编辑上下文，不拿源定义、完整报告、证据、轨迹、基线。</li><li>优化师通过 <code>SubmitWorkflowEditProposal</code> 提交类型化 <code>WorkflowEditOperation</code>；稳定 node_key、字段掩码、最终定义校验由平台落实。</li></ul>
+<h2 id="sec-11">6. 阶段四：报告与对比</h2>
+<ul class="md-list"><li>报告由后端生成（不是 Agent 写）：基线报告在基线评测后，最终报告在分析、优化、复评后。</li><li><code>ReportDocument</code>（schema_version 1）：<ul class="md-list"><li><code>workflow</code>{id, version}</li><li><code>evaluation</code>{task_id, experiment_id, run_id, status, benchmark_id, benchmark_version_id, workspace_id, evaluators[], started_at, finished_at, summary{completeness, scored_cases, unscorable_cases, average_duration_ms}}</li><li><code>scores</code>{overall, metrics[]}</li><li><code>usage</code>{duration_ms{total, average}, tokens{input, output, total}}</li><li><code>cases</code>[]（case_id、task_key、status、error、scoring_status、duration_ms、metrics、tokens、trace_id、evidence_files）</li><li><code>analysis</code>{summary, findings[], external_issues[], unlocated[]}</li><li><code>comparison</code>{baseline_evaluation_task_id, baseline_failed_cases[], metrics[{key, aggregation, baseline, candidate, delta}]}</li><li><code>workflow_changes</code>{source, candidate, patch}</li></ul></li><li>可比性 <code>ReportsComparable</code>：两边都可用（非 results_pending、有 evaluation_task_id / experiment_id / run_id、cases 数量 = case_count 且 item_key 唯一）、同 benchmark ID + 版本、同 case 数、同 case 集合；用例是否成功不参与判断。</li><li>comparison 只列差异（delta），不判断好坏。</li><li><code>workflow_changes.patch</code> 是源定义到候选定义的 RFC 6902 JSON Patch。</li><li><code>gate_pass_rate</code>：按评测全部 Case 关联需求任务的工作流节点合计，一次通过节点数 / 节点总数，口径与 <code>GetTaskGateFirstPassRate</code> 一致；任一 Case 找不到需求任务或无实例节点时不写该指标；最终报告对比带出前后差值。</li><li>未取到的值为 null，不估算。</li></ul>
+<p><strong>图 3：报告生成与可比性校验</strong></p>
+<details class="mermaid-source"><summary>Mermaid 图示源码</summary><pre><code class="language-mermaid">flowchart TD
+  B["基线评测结果"] --&gt; G["后端组装 ReportDocument"]
+  C["候选复评结果"] --&gt; G
+  G --&gt; C1{"两边报告都可用？"}
+  C1 --&gt;|"否"| NA["不生成 comparison&lt;br/&gt;保留原始报告"]
+  C1 --&gt;|"是"| C2{"同 benchmark ID + 版本？"}
+  C2 --&gt;|"否"| NA
+  C2 --&gt;|"是"| C3{"case 数相同、case 集合一致？"}
+  C3 --&gt;|"否"| NA
+  C3 --&gt;|"是"| CMP["生成 comparison&lt;br/&gt;只列 baseline / candidate / delta"]
+  CMP --&gt; OUT["最终报告&lt;br/&gt;可取时附 gate_pass_rate"]</code></pre></details>
+<h2 id="sec-12">7. 阶段五：采纳</h2>
+<ul class="md-list"><li><code>AdoptWorkflowOptimization(ProductId, OptimizationTaskId, Name)</code>：<ol class="md-list"><li>校验产品管理员、产品未归档；</li><li>任务已发起优化且候选存在；</li><li>最终报告存在、<code>evaluation.status = SUCCEEDED</code>、<code>workflow_changes</code> 非空；</li><li>事务内锁任务行 → 锁候选工作流 → 候选改名、来源 <code>eval</code> → <code>custom</code> → 记录 <code>adopted_workflow_id</code>。</li></ol></li><li>幂等：重复调用返回已采纳工作流，不改名、不 409。</li><li><code>GetOptimizationTask</code> 返回 <code>AdoptedWorkflowId</code>；结果页跳新工作流。</li><li>未采纳候选保留（12-21 起不再自动回收）。</li></ul>
+<p><strong>图 4：采纳事务与幂等返回</strong></p>
+<details class="mermaid-source"><summary>Mermaid 图示源码</summary><pre><code class="language-mermaid">sequenceDiagram
+  autonumber
+  participant U as 用户
+  participant API as 后端
+  participant DB as 任务与工作流存储
+  U-&gt;&gt;API: AdoptWorkflowOptimization(任务, 名称)
+  API-&gt;&gt;API: 校验管理员、产品、候选和最终报告
+  API-&gt;&gt;DB: 锁任务行
+  API-&gt;&gt;DB: 锁候选工作流
+  alt 已经采纳
+    DB--&gt;&gt;API: 返回已采纳工作流
+    API--&gt;&gt;U: 幂等返回同一结果
+  else 首次采纳
+    API-&gt;&gt;DB: 候选改名；eval → custom；写 adopted_workflow_id
+    API--&gt;&gt;U: 返回新工作流
+  end</code></pre></details>
+<h2 id="sec-13">9. 数据表（评测优化）</h2>
+<div class="table-wrap"><table><thead><tr><th>表</th><th>用途</th></tr></thead><tbody><tr><th>优化任务表</th><td>优化任务（状态、目标、工作区、优化 ID、采纳工作流 ID、attempt_no）</td></tr><tr><th>题目快照表</th><td>冻结题目快照</td></tr><tr><th>评测集回执表</th><td>评测集（Benchmark）导入回执</td></tr><tr><th>轮次历史表</th><td>轮次历史（旧轮次指针与隐藏标记）</td></tr><tr><th>问题池表</th><td>问题池</td></tr><tr><th>离线评测相关表</th><td>任务、Case、数据集、评估器与集合版本等</td></tr></tbody></table></div>
+<h2 id="sec-14">10. 接口清单（评测优化相关）</h2>
+<div class="table-wrap"><table><thead><tr><th>分类</th><th>Action</th></tr></thead><tbody><tr><th>问题池（离线评测 / 工作流优化）</th><td>ListOptimizationQuestions、UpsertOptimizationQuestion、IgnoreOptimizationQuestions、DeleteOptimizationQuestions</td></tr><tr><th>优化任务（离线评测 / 工作流优化）</th><td>CreateOptimizationTask、GetOptimizationTask、StartOptimizationTaskGeneration、SubmitOptimizationTaskArtifact、CheckOptimizationTaskImport、ListOptimizationTasks、DeleteOptimizationTask、ResetOptimizationTask</td></tr><tr><th>工作流优化（产品管理 / 流程优化）</th><td>StartWorkflowOptimization、GetWorkflowOptimization、ApplyWorkflowOptimizationPatch、AdoptWorkflowOptimization</td></tr><tr><th>门禁统计（任务管理）</th><td>GetTaskGateFirstPassRate</td></tr></tbody></table></div></section>
+      <footer class="page-footer">
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-24</span>
+        <a href="index.html">回到总览</a>
+      </footer>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

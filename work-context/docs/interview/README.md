@@ -1,0 +1,15 @@
+# 面试准备
+
+围绕当前工作整理的面试材料：用流程图讲清全链路，用问答拆实现细节，用开放题接行业资料。
+
+| 文档 | 用途 |
+|---|---|
+| [evaluation-flow.md](evaluation-flow.md) | 评测功能全流程逻辑：三套系统边界、端到端链路、状态机、数据模型、接口清单 |
+| [evaluation-qa.md](evaluation-qa.md) | 评测实现细节问答：分模块一问一答 + 开放题 + 追问速答 + 数字速查 |
+| [agent-evaluation-practices.md](agent-evaluation-practices.md) | 其他项目评测经验与实现对照：客服平台、离线评测中心、节点评分器池、评测优化、E2E 门禁和公开实践 |
+| [agent-eval-public-update-2026-12.md](agent-eval-public-update-2026-12.md) | 评测公开资料补编：EDD、Judge 元评估与偏差、轨迹 / 动态基准、RAG 路由评测、可观测与安全门禁 |
+| [e2e-flow.md](e2e-flow.md) | 端到端测试体系全流程逻辑：API / UI 执行链路、两段式协议、质量门禁、归因、报告、探针与 SLO |
+| [e2e-qa.md](e2e-qa.md) | 端到端测试实现细节问答：边界、认证隔离、API / UI、质量门禁、归因、当前状态与追问速答 |
+| [interview-cheatsheet.md](interview-cheatsheet.md) | 面试速查与答题地图：30 秒 / 2 分钟介绍、高频问题、答题模板和数字速查 |
+
+相关：[DeliveryAI 技术架构](../architecture/deliveryai-architecture.md) · [背景技术讲解](../knowledge/tech-background.md) · [技术名词表](../knowledge/tech-glossary.md) · [项目介绍](../projects/README.md) · [智能客服研究](../research/ai-customer-service-practice.md) · [本地知识网站](../../site/index.html)

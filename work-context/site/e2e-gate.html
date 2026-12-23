@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="固定质量门禁 DAG、fail-closed、测试事实与发布判断分离、固定报告、探针退出码和 SLO 晋级。">
+  <title>质量门禁、归因与探针 · DeliveryAI 知识体系</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/aihero-theme.css">
+</head>
+<body data-page="e2e-gate">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="回到总览">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text"><strong>DeliveryAI</strong><span>/knowledge</span></span>
+      </a>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
+      <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="index.html">总览</a><a class="nav-link" href="evaluation.html">Agent 评测</a><a class="nav-link active" href="e2e.html">端到端测试</a><a class="nav-link" href="architecture.html">技术架构</a><a class="nav-link" href="customer-service.html">智能客服</a><a class="nav-link" href="tech-background.html">知识库</a><a class="nav-link" href="interview.html">面试</a></nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索页面、章节、关键词…" autocomplete="off" aria-label="搜索资料">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="切换主题">◐</button>
+        <button class="icon-button" id="printButton" type="button" aria-label="打印本页">⎙</button>
+      </div>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a></div></nav>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">5. 质量门禁 DAG</a></li><li class="toc-l2"><a href="#sec-2">6. 测试事实与发布判断</a></li><li class="toc-l3"><a href="#sec-3">6.1 固定报告</a></li><li class="toc-l2"><a href="#sec-4">9. 探针与 SLO</a></li><li class="toc-l2"><a href="#sec-5">11. 和评测体系的关系</a></li></ul></nav></div>
+      </div>
+    </aside>
+    <main class="content" id="mainContent">
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">E2E / QUALITY GATE</span><h1>质量门禁、归因与探针</h1><p class="page-lead">固定质量门禁 DAG、fail-closed、测试事实与发布判断分离、固定报告、探针退出码和 SLO 晋级。</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>4</strong><span>类归因</span></div><div><strong>4</strong><span>个 DAG 节点</span></div><div><strong>4</strong><span>个 SLO 指标</span></div><div><strong>3</strong><span>个晋级阶段</span></div></div></aside></header><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图 01</span><h2>固定质量门禁 DAG</h2></div><span class="diagram-badge">门禁</span></div><div class="diagram-body"><div class="dag"><div class="dag-row"><div class="dag-node accent-teal">gate-static-readonly</div></div><div class="dag-connector">↓</div><div class="dag-row two"><div class="dag-node accent-amber">gate-write</div><div class="dag-node accent-amber">gate-l3</div></div><div class="dag-connector">↓</div><div class="dag-row"><div class="dag-node accent-blue">gate-journey</div></div><div class="dag-connector">↓</div><div class="dag-row"><div class="dag-node accent-rose">gate-aggregate</div></div></div></div><p class="diagram-caption">required 节点只有 PASSED 放行；gate-aggregate 无条件执行并保留上游失败原因。</p></section><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图 02</span><h2>测试事实与发布判断</h2></div><span class="diagram-badge">双层</span></div><div class="diagram-body"><div class="verdict-grid"><div class="verdict-box accent-teal"><span class="col-kicker">测试事实</span><h3>FINAL_VERDICT</h3><p>PASS / FAIL / BLOCKED / FLAKY / SKIPPED</p></div><div class="verdict-arrow">→</div><div class="verdict-box accent-amber"><span class="col-kicker">异常归因</span><h3>release_assessment</h3><p>product / environment / test_issue / unconfirmed</p></div><div class="verdict-arrow">→</div><div class="verdict-box accent-rose"><span class="col-kicker">发布判断</span><h3>RELEASE_DECISION</h3><p>只有 confirmed_product_bug 阻塞发布</p></div></div></div><p class="diagram-caption">环境问题、测试问题和待核查项保留原始异常，不自动阻塞。</p></section><section class="doc-part"><h2 id="sec-1">5. 质量门禁 DAG</h2>
+<p><strong>图 4：固定质量门禁 DAG</strong></p>
+<details class="mermaid-source"><summary>Mermaid 图示源码</summary><pre><code class="language-mermaid">flowchart LR
+  S["gate-static-readonly"] --&gt; W["gate-write"]
+  S --&gt; L["gate-l3"]
+  W --&gt; J["gate-journey"]
+  L --&gt; J
+  J --&gt; A["gate-aggregate"]</code></pre></details>
+<ul class="md-list"><li>DAG 由 <code>qualitygate/</code> 固定，配置只能提供节点命令和验收标准映射。</li><li>每个节点必须写结构化结果，并引用自己预声明、在执行窗口内生成的证据。</li><li>required 节点只有 <code>PASSED</code> 放行；<code>NOT_RUN</code>、缺失、未知、超时或证据不可信都 fail-closed。</li><li><code>gate-aggregate</code> 无条件执行，保留上游失败和未运行原因，不能覆盖上游红灯。</li><li>调度器直接调用 <code>run-probe.sh</code>，不要通过 <code>make</code> 间接调用，因为 <code>make</code> 会改写非零退出码。</li></ul>
+<h2 id="sec-2">6. 测试事实与发布判断</h2>
+<p><strong>图 5：异常结果归因</strong></p>
+<details class="mermaid-source"><summary>Mermaid 图示源码</summary><pre><code class="language-mermaid">flowchart TD
+  X["异常结果"] --&gt; E{"证据确认外部前置缺失？"}
+  E --&gt;|"是"| ENV["confirmed_environment"]
+  E --&gt;|"否"| T{"证据确认测试实现错误？"}
+  T --&gt;|"是"| TEST["test_issue"]
+  T --&gt;|"否"| P{"稳定复现且违反公开契约？"}
+  P --&gt;|"是"| BUG["confirmed_product_bug"]
+  P --&gt;|"否"| UNK["unconfirmed"]</code></pre></details>
+<p>测试状态和发布判断必须分开：</p>
+<div class="table-wrap"><table><thead><tr><th>字段</th><th>回答的问题</th><th>取值 / 作用</th></tr></thead><tbody><tr><th><code>FINAL_VERDICT</code></th><td>这轮实际跑出了什么</td><td><code>PASS</code>、<code>FAIL</code>、<code>BLOCKED</code>、<code>FLAKY</code>、<code>SKIPPED</code> 及覆盖完整度</td></tr><tr><th><code>RELEASE_DECISION</code></th><td>这轮异常是否阻塞发布</td><td>读取异常结果的 <code>release_assessment</code>；只有 <code>confirmed_product_bug</code> 阻塞发布</td></tr></tbody></table></div>
+<p>归因要求：</p>
+<ul class="md-list"><li><code>confirmed_product_bug</code>：本轮可复现、违反公开契约，已排除夹具、权限、模型、环境和执行器问题；阻塞发布。</li><li><code>confirmed_environment</code>：证据确认凭据、权限、配额、依赖或测试环境配置缺失；保留异常，不自动阻塞。</li><li><code>test_issue</code>：证据确认断言、夹具、执行器或报告实现有误；保留异常，不自动阻塞。</li><li><code>unconfirmed</code>：证据不足、偶发未复现或尚未覆盖；不自动阻塞，但不能声明完整验收通过。</li></ul>
+<p>日志关键词、HTTP 5xx 或单次超时不能单独证明归因；节点级环境 marker 只能描述该节点，包含多个 spec 的 job 必须用 JUnit/Ginkgo JSON 做 spec 级核对。<code>release_assessment</code> 必须带原因和属于同一用例的证据 URL。</p>
+<h3 id="sec-3">6.1 固定报告</h3>
+<ol class="md-list"><li><code>make report-input</code> 扫描报告目录内的 Ginkgo JSON，按实际选中规格生成 <code>report-input.json</code> 骨架；逐用例结果优先用稳定的 <code>CORE-*</code> 标签作为 ID，没有独立标签时用源码路径和行号。</li><li>执行器或 builder 补充无法从机器证据推导的人工归因。</li><li><code>make publish-report</code> 用固定 renderer 生成 <code>report.html</code>，并生成 <code>report.html.manifest.json</code>。</li><li>校验器重新渲染并逐字节比对，manifest 记录输入、模板和 HTML 的 SHA-256；禁止手写或二次编辑 HTML。</li></ol>
+<p>报告导入只纳入 <code>NumAttempts &gt; 0</code> 的实际选中规格：标签过滤产生的零次执行 Skip 不进入报告；运行时环境 Skip 单独展示为 <code>BLOCKED</code>。</p>
+<h2 id="sec-4">9. 探针与 SLO</h2>
+<p>执行分层：</p>
+<div class="table-wrap"><table><thead><tr><th>层</th><th>内容</th><th>触发</th><th>阻断力</th></tr></thead><tbody><tr><th>smoke</th><td>预检与只读健康检查</td><td>高频拨测、部署后</td><td>部署后阻断</td></tr><tr><th>gate</th><td>固定 DAG 的写入、L3 和核心 Journey</td><td>常规拨测、发版前</td><td>默认 shadow，达标后可晋级</td></tr><tr><th>regression</th><td>写入扩展与全量队列</td><td>夜间、手动</td><td>告警和趋势</td></tr><tr><th>exploratory</th><td>UI manifest / profile</td><td>版本节点、手动</td><td>人工判定</td></tr></tbody></table></div>
+<p><code>run-probe.sh</code> 提供原子目录锁、陈旧锁接管、启动抖动、INT/TERM 子进程组终止、结构化告警和 summary 校验；退出码如下：</p>
+<div class="table-wrap"><table><thead><tr><th>退出码</th><th>含义</th><th>默认处置</th></tr></thead><tbody><tr><th><code>0</code></th><td>本轮通过</td><td>写趋势</td></tr><tr><th><code>1</code></th><td>产品问题或无法归类</td><td>P1；保留证据，不自动重试掩盖</td></tr><tr><th><code>20</code></th><td>环境、凭据、网络或夹具阻塞</td><td>P3；有界重试后继续批次</td></tr><tr><th><code>21</code></th><td>上一轮仍在运行，本轮跳过</td><td>不计有效样本</td></tr><tr><th><code>22</code></th><td>被中断或上一轮超过锁 TTL</td><td>P3；接管锁后最多重跑一次</td></tr><tr><th><code>2</code></th><td>参数、配置或运行器契约错误</td><td>修正配置后最多重跑一次</td></tr></tbody></table></div>
+<p>稳定性指标由去重 RunID 的白名单历史记录计算：<code>success_rate</code>、<code>environment_blocked_rate</code>、<code>flaky_rate</code>、<code>p95_ms</code>。<code>E2E_SLO_THRESHOLDS</code> 只能收紧不能放宽；观察窗低于最低样本数时自动抬升。晋级顺序固定为 <code>shadow → warn → block</code>，需要足够独立样本、<code>slo-gate</code> 通过、调度和告警路由生效，以及人工审批启用发布阻断。重复写同一个 RunID 不增加样本。</p>
+<h2 id="sec-5">11. 和评测体系的关系</h2>
+<p>E2E、离线评测和节点评估不是互相替代的关系：</p>
+<ul class="md-list"><li>离线评测回答“这批评测集上，Agent 或工作流候选得分有没有变化”。</li><li>节点评估回答“工作流执行中的某个节点是否满足门禁”。</li><li>E2E 回答“把真实产品链路跑一遍，这一版能不能进入发布判断”。</li></ul>
+<p>离线评测可以拦截负向实验，E2E 负责系统级可观察行为和发布准入，线上业务指标负责最终业务效果。相关背景见<a href="evaluation.html">评测功能全流程逻辑</a>和<a href="evaluation-practices.html">其他项目评测经验与实现对照</a>。</p></section>
+      <footer class="page-footer">
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-24</span>
+        <a href="index.html">回到总览</a>
+      </footer>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
