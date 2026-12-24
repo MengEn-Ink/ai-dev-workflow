@@ -30,11 +30,13 @@
 | 目录 | 内容 |
 |---|---|
 | [docs/](docs/README.md) | 对外文档：项目介绍、评测与 E2E、技术架构、智能客服研究、技术背景、名词表 |
+| [docs/reviews/](docs/reviews/README.md) | 年度复盘：工作主线、工作项主题、文档索引与 MR 主题复盘（公开脱敏版） |
+| [context/](context/README.md) | 工作上下文：任务卡、指标口径正本、数据集手册索引、来源清单与过期冲突登记（公开脱敏版） |
 | [site/](site/README.md) | 离线静态知识网站：评测、E2E、技术架构、智能客服、面试速查 |
-| [scripts/](scripts/) | 站点构建脚本 `build_site.py` |
+| [scripts/](scripts/README.md) | 公开脚本：`build_site.py`、`build_task_index.py` |
 | `.staging/` | 本地抓取缓存（gitignore） |
 
-个人任务卡、MR 索引、年度绩效盘点、简历和 TRAE durable memory 仅保存在本机，不进入公开仓库。
+简历、年度复盘、任务卡与指标口径正本都以公开脱敏版维护；仅 TRAE durable memory 与依赖内部平台 CLI 的抓取脚本保留在本机。
 
 ## 文档导航
 
@@ -42,6 +44,9 @@
 |---|---|
 | 打开本地知识网站 | [site/index.html](site/index.html)：按主题阅读评测、E2E、技术架构、智能客服和面试速查 |
 | 看项目介绍 | [docs/projects/README.md](docs/projects/README.md)：看板、DeliveryAI、E2E |
+| 看简历与面试口径 | [docs/projects/resume.md](docs/projects/resume.md) · [resume-analysis.md](docs/projects/resume-analysis.md) |
+| 看年度复盘 | [docs/reviews/README.md](docs/reviews/README.md)：工作主线、工作项主题、文档索引、MR 主题复盘 |
+| 看工作上下文 | [context/README.md](context/README.md)：任务卡、指标口径正本、数据集手册索引、来源清单、过期冲突登记 |
 | 看 DeliveryAI 技术架构 | [docs/architecture/README.md](docs/architecture/README.md)：六仓、控制面 / 执行面、工作流、Agent 执行、模型网关、多租户 |
 | 补背景知识 / 查名词 | [docs/knowledge/README.md](docs/knowledge/README.md)：FaaS、沙箱、Turn、Harness、RAG、Lease、Outbox 等 |
 | 看智能客服资料 | [docs/research/README.md](docs/research/README.md) |
@@ -52,13 +57,16 @@
 
 ```text
 docs/                     公开文档
-  projects/               项目介绍：看板、DeliveryAI、E2E
+  projects/               项目介绍：看板、DeliveryAI、E2E、简历与简历分析
+  reviews/                年度复盘：工作主线、工作项主题、文档索引、MR 主题复盘
   research/               研究资料：智能客服实践、RAG 链路、平台退潮、产品格局
   interview/              面试准备：评测 / E2E 全流程逻辑 + 实现细节问答 + 其他项目经验
   architecture/           技术架构：六仓、控制面 / 执行面、工作流、Agent 执行、多租户
   knowledge/              知识库：技术名词表 + FaaS / 沙箱 / Turn / RAG 等背景技术
   glossary.md             术语表
+context/                  工作上下文：任务卡、指标口径正本、来源清单、过期冲突登记
 scripts/build_site.py     静态知识站生成器
+scripts/build_task_index.py  任务索引生成器
 site/                     静态知识网站（由 build_site.py 生成）
 ```
 
@@ -72,6 +80,7 @@ site/                     静态知识网站（由 build_site.py 生成）
 
 ```bash
 python3 work-context/scripts/build_site.py   # 重建静态知识网站
+python3 work-context/scripts/build_task_index.py   # 打印任务索引，加 --write 才覆盖 README
 ```
 
 ## 规模

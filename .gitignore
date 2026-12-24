@@ -19,9 +19,9 @@ node_modules/
 
 # 仅本机使用的私有资料，不进入公开仓库
 trae/memory/
-work-context/context/
-work-context/docs/reviews/
-work-context/docs/projects/resume.md
-work-context/docs/projects/resume-analysis.md
+
+# 依赖内部平台 CLI 与本地暂存的抓取/汇总脚本，不进入公开仓库
 work-context/scripts/*
 !work-context/scripts/build_site.py
+!work-context/scripts/build_task_index.py
+!work-context/scripts/README.md

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "description": "公开脱敏版来源概览；不包含原始标题、链接、token、消息 ID 和人名",
+  "folders": [
+    {"label": "效率周会 / 指标口径", "documents": "100+", "themes": ["指标定义", "月结", "过程数据", "异常核对", "看板规则"]},
+    {"label": "Agent 平台 / 质量保障", "documents": "数十", "themes": ["评测优化", "E2E", "工作流集成", "安全稳定性", "平台架构"]},
+    {"label": "平台看板 / 需求交付", "documents": "100+", "themes": ["特性使用", "客户经营", "数据质量", "组件风险", "巡检"]},
+    {"label": "数据集手册", "documents": "数十", "themes": ["粒度", "字段", "上游", "保留期", "常见坑"]}
+  ],
+  "governance": {
+    "raw_links_public": false,
+    "raw_titles_public": false,
+    "conflicts_registry": "work-context/context/obsolete.md"
+  }
+}
