@@ -43,7 +43,7 @@ flowchart TD
 
 核心能力为 dev-agentnative-delivery、dev-plan、dev-tdd、dev-debug、dev-handoff、dev-agent-docs。`agentnative` 默认流程由 `dev-agentnative-delivery` 编排，图表由 `dev-charts-delivery` 编排；dev-plan 按需处理未决需求、重要技术取舍或 MVP 设计，不因列入核心就每次强制调用。
 
-DevX 与 Meego 契约收在主流程 references，官方 CLI/Skill 提供执行，不重复建立平台入口。图表工作使用一个领域 Skill；AI Hero 主题使用一个按需专题入口。所有 8 个 Skill 保持扁平结构，本地加载链接指向唯一源目录。未注册的新 Skill 默认不进入核心计划，必须说明与核心目标的关系后才能准入。
+DevX 与 Meego 契约收在主流程 references，官方 CLI/Skill 提供执行，不重复建立平台入口。图表工作使用一个领域 Skill；AI Hero 主题与漫画图解使用按需专题入口。所有 9 个 Skill 保持扁平结构，本地加载链接指向唯一源目录。未注册的新 Skill 默认不进入核心计划，必须说明与核心目标的关系后才能准入。
 
 ## 单一事实源
 

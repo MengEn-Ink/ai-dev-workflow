@@ -18,6 +18,7 @@ metadata:
 - 润色或点评指定草稿：按下方中文收尾规则和[中文写作与保真](references/natural-writing.md)处理。只点评时不重写全文；已有刊物或项目规范时，以其为准。
 - 把资料整理成书稿、手册、文档或演示：读[资料编排与导出](references/materials-to-publication.md)。项目介绍、源码入门、长篇培训 PPT 或开源补齐，另读[项目课程与开源参考](references/project-learning-decks.md)。
 - 生成配图、画流程或架构图、做数据图表，或需要可编辑画布：读[配图、图表与画布](references/visual-assets.md)。既可单独交付，也可嵌入资料成品。
+- 要把文档或源码做成漫画、条漫或漫画风图解：加载 [dev-comic-guide](../dev-comic-guide/SKILL.md)，按分镜、角色、提示词、出图的顺序走。
 
 只做原格式修改或格式转换时，直接用对应的文件 Skill。
 

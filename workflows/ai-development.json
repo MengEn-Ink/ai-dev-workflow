@@ -77,7 +77,8 @@
     "dev-handoff": {"role": "core", "path": "skills/dev-handoff/SKILL.md"},
     "dev-agent-docs": {"role": "core", "path": "skills/dev-agent-docs/SKILL.md"},
     "dev-charts-delivery": {"role": "domain", "path": "skills/dev-charts-delivery/SKILL.md"},
-    "dev-aihero-theme": {"role": "extension", "path": "skills/dev-aihero-theme/SKILL.md"}
+    "dev-aihero-theme": {"role": "extension", "path": "skills/dev-aihero-theme/SKILL.md"},
+    "dev-comic-guide": {"role": "extension", "path": "skills/dev-comic-guide/SKILL.md"}
   },
   "stages": [
     {

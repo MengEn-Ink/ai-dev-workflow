@@ -40,8 +40,9 @@
 | Skill | 用途 |
 |---|---|
 | [dev-aihero-theme](dev-aihero-theme/SKILL.md) | AI Hero 主题：墨黑与琥珀金亮暗令牌、字体、组件配方、起始页与复核脚本 |
+| [dev-comic-guide](dev-comic-guide/SKILL.md) | 漫画风格图解：内容分析、分镜脚本、角色设定、图像提示词与 AI 出图，支持 10 种画风 |
 
-总计 8 个入口：6 核心、1 领域、1 专题。专题不自动进入核心计划，平台方法由对应入口按需引用，不再维护重复 Skill。
+总计 9 个入口：6 核心、1 领域、2 专题。专题不自动进入核心计划，平台方法由对应入口按需引用，不再维护重复 Skill。
 
 未注册的开发中目录仍由结构校验和全量 catalog 发现；准入规则见 [CONTRIBUTING.md](../CONTRIBUTING.md)。不宜入库的本地专用 Skill（例如带内网入口地址的授权管理）放在已忽略的 `local-skills/`，不注册、不进索引，本地加载链接指向该目录。
 

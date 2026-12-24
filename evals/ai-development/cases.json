@@ -9,7 +9,7 @@
         "required_stages": ["design", "implement", "local-verify", "audit", "mr", "environment", "close"],
         "required_skills": ["dev-agentnative-delivery", "dev-tdd"],
         "optional_skills": ["dev-plan"],
-        "forbidden_skills": ["dev-aihero-theme"],
+        "forbidden_skills": ["dev-aihero-theme", "dev-comic-guide"],
         "forbidden_stages": ["release"]
       }
     },

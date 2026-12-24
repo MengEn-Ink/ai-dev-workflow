@@ -56,7 +56,7 @@ class CategoryTest(unittest.TestCase):
             self.assertIn("dev-plan", plan["optional_skills"])
             self.assertIn("dev-agent-docs", plan["optional_skills"])
             self.assertFalse(retired.intersection(plan["skill_paths"]))
-            self.assertFalse({"dev-aihero-theme"}
+            self.assertFalse({"dev-aihero-theme", "dev-comic-guide"}
                              .intersection(plan["skill_paths"]))
         bugfix = self.plan("--mode", "bugfix")
         self.assertIn("dev-debug", bugfix["skills"])

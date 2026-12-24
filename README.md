@@ -6,7 +6,7 @@ AI 开发工作流：从需求与方案，到实现、独立审核、MR、环境
 
 工作请求按分类进入各自入口：`agentnative`（DeliveryAI / AgentNative）用 [dev-agentnative-delivery](skills/dev-agentnative-delivery/SKILL.md)，`charts`（图表、指标、数仓与 BI）用 [dev-charts-delivery](skills/dev-charts-delivery/SKILL.md)。两个入口各自裁决本分类的授权、状态与交付结论，互不依赖；其他能力统一登记并按需加载。所有 Skill 保持扁平目录和唯一维护源。
 
-[Skill 导航](skills/README.md)共有 8 个入口：6 个核心、1 个领域、1 个专题。DevX/Meego 等平台方法由对应入口按需引用，专题只在对应场景加载。
+[Skill 导航](skills/README.md)共有 9 个入口：6 个核心、1 个领域、2 个专题。DevX/Meego 等平台方法由对应入口按需引用，专题只在对应场景加载。
 
 ## 开始使用
 

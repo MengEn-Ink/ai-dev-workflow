@@ -6,7 +6,7 @@
 - 先读 [README.md](README.md)；分类只有 `agentnative`（DeliveryAI / AgentNative）和 `charts`（图表、指标、数仓与 BI）。`agentnative` 用 [dev-agentnative-delivery](skills/dev-agentnative-delivery/SKILL.md)，`charts` 用 [dev-charts-delivery](skills/dev-charts-delivery/SKILL.md)，各自负责本分类的授权、状态与终态，互不加载对方。
 - `make workflow CATEGORY=<分类> MODE=<模式> ADAPTER=<平台> SCOPE=<范围>` 输出能力与契约；省略分类仅输出共享计划，执行前补齐分类依据。CLI 不调用模型、执行平台动作或授予权限。
 - 核心、领域、平台与专题角色及官方 CLI 能力以 `workflows/ai-development.json` 为准；共用能力按阶段或触发加载，专题统一按需调用，不自动进入主线。普通问答不强制跑工程流程。
-- 项目保持 8 个 Skill 入口（6 核心、1 领域、1 专题），导航见 `skills/README.md`；DevX/Meego 规则收在 AgentNative 入口 references。相似需求优先扩展现有分支，不恢复已合并的重复入口。
+- 项目保持 9 个 Skill 入口（6 核心、1 领域、2 专题），导航见 `skills/README.md`；DevX/Meego 规则收在 AgentNative 入口 references。相似需求优先扩展现有分支，不恢复已合并的重复入口。
 - 拆任务、安排并行工作和任务收尾复盘时，按[工作项模板](templates/work-item.md)补齐前置依赖、验收证据和人工介入点，并把实际返工转成可验证的导航、检查或规则改进。
 - 日常平台操作先读 [CLI 优先与平台工具](docs/cli-first.md)：CLI 优先，原始 API 次之，浏览器兜底；安装与认证检查用 `make cli-check`。
 - 需求确认时一次列清全链路权限、账号、审批和资源归属，确认必要后集中申请最小权限；方案优先复用已验证的成熟案例，先写清适用边界、踩坑点、阻塞点和替代路径，再定实现。
