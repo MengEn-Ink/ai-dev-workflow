@@ -17,19 +17,20 @@
 
 | 方向 | 入口 | 一句话 |
 |---|---|---|
+| Agent 工程体系（全书） | [全书目录](docs/book/README.md) · [全书总览](site/book.html) | 按 Agent 体系学习地图重排的七篇三十章：模型接口、上下文、运行时、编排、评测与 E2E、项目实战、面试复盘；含封面、篇首漫画和 17 张新图示 |
 | 看板建设与度量 | [数据看板项目介绍](docs/projects/dashboard.md) | 平台特性、客户经营、研发效能三条看板线，以及指标口径、数仓建模与数据质量 |
 | Agent 端到端测试 | [项目资料](docs/projects/e2e.md) · [全流程逻辑](docs/interview/e2e-flow.md) · [实现细节问答](docs/interview/e2e-qa.md) | API / UI E2E、两段式 Agent 执行、固定质量门禁、测试事实与发布判断分离 |
 | 评测功能 | [全流程逻辑](docs/interview/evaluation-flow.md) · [实现细节问答](docs/interview/evaluation-qa.md) · [其他项目评测经验](docs/interview/agent-evaluation-practices.md) · [评测公开资料补编](docs/interview/agent-eval-public-update-2026-12.md) | 问题池 → 优化任务 → 评测集 → 评测报告 → 回放 → 工作流优化采纳；EDD、Judge 元评估、轨迹与 RAG 路由评测 |
 | DeliveryAI 技术架构 | [技术架构与实现细节](docs/architecture/deliveryai-architecture.md) · [项目介绍](docs/projects/deliveryai.md) | 六仓地图、控制面 / 执行面、Workflow、AgentSession / Turn、Daemon、模型网关、多租户、Artifact、评测与 E2E 接入 |
 | 智能客服资料 | [智能客服实践](docs/research/ai-customer-service-practice.md) · [RAG 链路拆解](docs/research/rag-knowledge-retrieval-dialogue.md) · [AI 工作流平台退潮](docs/research/ai-workflow-platform-shift.md) · [2026 智能客服格局](docs/research/customer-service-landscape-2026.md) | 四阶段演进、RAG → 生产级 Harness、电商与本地生活差异、记忆 / 评测 / 沙箱；RAG 对话入口、三索引、Rerank、角标溯源、缓存与降级 |
 | 技术背景与名词 | [背景技术讲解](docs/knowledge/tech-background.md) · [技术名词表](docs/knowledge/tech-glossary.md) | FaaS、沙箱、Turn、Harness、RAG、Lease、Outbox、Artifact 等概念与项目用法 |
-| 页面体系 | [页面体系与知识地图](docs/knowledge/knowledge-system.md) · [知识站总览](site/index.html) | 25 个功能页的分组、图示约定、阅读路径、生成流水线与维护清单 |
+| 页面体系 | [页面体系与知识地图](docs/knowledge/knowledge-system.md) · [知识站总览](site/index.html) | 34 个功能页的分组、图示约定、阅读路径、生成流水线与维护清单 |
 
 ## 目录
 
 | 目录 | 内容 |
 |---|---|
-| [docs/](docs/README.md) | 对外文档：项目介绍、评测与 E2E、技术架构、智能客服研究、技术背景、名词表 |
+| [docs/](docs/README.md) | 对外文档：全书、项目介绍、评测与 E2E、技术架构、智能客服研究、技术背景、名词表 |
 | [docs/reviews/](docs/reviews/README.md) | 年度复盘：工作主线、工作项主题、文档索引与 MR 主题复盘（公开脱敏版） |
 | [context/](context/README.md) | 工作上下文：任务卡、指标口径正本、数据集手册索引、来源清单与过期冲突登记（公开脱敏版） |
 | [site/](site/README.md) | 离线静态知识网站：评测、E2E、技术架构、智能客服、面试速查 |
@@ -85,4 +86,4 @@ python3 work-context/scripts/build_task_index.py   # 打印任务索引，加 --
 
 ## 规模
 
-公开知识网站 25 页、64 张图示、约 11 万中文字符；更新于 2026-12-24。
+公开知识网站 34 页、81 张图示、约 12.8 万中文字符；更新于 2026-12-24。

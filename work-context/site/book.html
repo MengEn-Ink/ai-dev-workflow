@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="按 Agent 体系学习地图重排的全书：六阶段主线、七篇三十章，从模型接口到评测、端到端测试与 DeliveryAI 实战。">
+  <title>Agent 工程体系 · DeliveryAI 知识体系</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/aihero-theme.css">
+</head>
+<body data-page="book">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="回到总览">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text"><strong>DeliveryAI</strong><span>/knowledge</span></span>
+      </a>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
+      <nav class="nav-links" aria-label="主导航"><a class="nav-link active" href="book.html">全书</a><a class="nav-link" href="index.html">总览</a><a class="nav-link" href="evaluation.html">Agent 评测</a><a class="nav-link" href="e2e.html">端到端测试</a><a class="nav-link" href="architecture.html">技术架构</a><a class="nav-link" href="customer-service.html">智能客服</a><a class="nav-link" href="tech-background.html">知识库</a><a class="nav-link" href="interview.html">面试</a></nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索页面、章节、关键词…" autocomplete="off" aria-label="搜索资料">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="切换主题">◐</button>
+        <button class="icon-button" id="printButton" type="button" aria-label="打印本页">⎙</button>
+      </div>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">全书</div><a class="side-link active" aria-current="page" href="book.html">全书目录</a><a class="side-link" href="book-01-foundations.html">01 基础</a><a class="side-link" href="book-02-context.html">02 上下文</a><a class="side-link" href="book-03-runtime.html">03 运行时</a><a class="side-link" href="book-04-orchestration.html">04 编排</a><a class="side-link" href="book-05-quality.html">05 评测与 E2E</a><a class="side-link" href="book-06-deliveryai.html">06 项目实战</a><a class="side-link" href="book-07-interview.html">07 面试与复盘</a><a class="side-link" href="book-appendix.html">附录</a></div><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a><a class="side-link" href="knowledge-map.html">页面体系</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a></div></nav>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">前言</a></li><li class="toc-l2"><a href="#sec-2">怎么读这本书</a></li><li class="toc-l2"><a href="#sec-3">目录</a></li><li class="toc-l3"><a href="#sec-4">第一篇 基础：模型接口与单 Agent</a></li><li class="toc-l3"><a href="#sec-5">第二篇 上下文、记忆与检索</a></li><li class="toc-l3"><a href="#sec-6">第三篇 运行时与 Harness</a></li><li class="toc-l3"><a href="#sec-7">第四篇 编排与多 Agent</a></li><li class="toc-l3"><a href="#sec-8">第五篇 评测与端到端测试</a></li><li class="toc-l3"><a href="#sec-9">第六篇 项目实战：DeliveryAI</a></li><li class="toc-l3"><a href="#sec-10">第七篇 面试与复盘</a></li><li class="toc-l3"><a href="#sec-11">附录</a></li><li class="toc-l2"><a href="#sec-12">这本书的约定</a></li><li class="toc-l2"><a href="#sec-13">学习地图</a></li><li class="toc-l2"><a href="#sec-14">插图说明</a></li></ul></nav></div>
+      </div>
+    </aside>
+    <main class="content" id="mainContent">
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">BOOK / AGENT ENGINEERING</span><h1>Agent 工程体系</h1><p class="page-lead">按 Agent 体系学习地图重排的全书：六阶段主线、七篇三十章，从模型接口到评测、端到端测试与 DeliveryAI 实战。</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>7</strong><span>篇</span></div><div><strong>30</strong><span>章</span></div><div><strong>6</strong><span>阶段</span></div><div><strong>3</strong><span>条阅读路线</span></div></div></aside></header><figure class="book-figure"><a href="assets/book/cover.webp"><img src="assets/book/cover.webp" alt="封面：Agent 工程体系 · 六阶段学习地图" loading="eager"></a><figcaption>封面：Agent 工程体系 · 六阶段学习地图</figcaption></figure><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图 01</span><h2>学习地图：六阶段主线</h2></div><span class="diagram-badge">路线</span></div><div class="diagram-body"><div class="flow-wrap"><div class="flow-row"><div class="flow-node accent-amber"><span class="node-kicker">L0</span><strong>模型接口</strong><span class="node-desc">消息 · Token · Structured Output · Function Calling</span></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node accent-amber"><span class="node-kicker">L1</span><strong>单 Agent 与工具</strong><span class="node-desc">ReAct · 工具 Schema · 预算 · 停止条件</span></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node accent-teal"><span class="node-kicker">L2</span><strong>上下文与记忆</strong><span class="node-desc">工作集 · 压缩 · 记忆分层 · RAG · Cache</span></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node accent-teal"><span class="node-kicker">L3</span><strong>运行时与 Harness</strong><span class="node-desc">Workspace · Checkpoint · 幂等 · 审批 · 沙箱</span></div></div><div class="flow-row"><div class="flow-node accent-blue"><span class="node-kicker">L4</span><strong>编排与多 Agent</strong><span class="node-desc">五种 Workflow · Handoff · MCP / A2A / AG-UI</span></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node accent-blue"><span class="node-kicker">L5</span><strong>评测与端到端测试</strong><span class="node-desc">评测五层 · 评分器 · Judge 校准 · E2E 门禁</span></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node accent-rose"><span class="node-kicker">+</span><strong>前沿专题</strong><span class="node-desc">Agent RL · Self-Harness · Dynamic Workflow · CUA</span></div></div></div></div><p class="diagram-caption">按能力依赖排序；每一层都对应书里的章节和可以动手的练习。前沿专题是方向，不是必修。</p></section><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图 02</span><h2>全书结构：七篇加附录</h2></div><span class="diagram-badge">目录</span></div><div class="diagram-body"><div class="stack"><div class="stack-layer accent-amber"><span class="layer-index">01</span><div><strong>第一篇 基础：模型接口与单 Agent</strong><p>L0–L1 · 第 1–4 章 · 边界、模型接口、ReAct 循环、工具设计</p></div></div><div class="stack-layer accent-teal"><span class="layer-index">02</span><div><strong>第二篇 上下文、记忆与检索</strong><p>L2 · 第 5–8 章 · 工作集、压缩、长期记忆、RAG、成本与 Prompt Cache</p></div></div><div class="stack-layer accent-teal"><span class="layer-index">03</span><div><strong>第三篇 运行时与 Harness</strong><p>L3 · 第 9–12 章 · Runtime、Workspace、沙箱、长任务、模型网关</p></div></div><div class="stack-layer accent-blue"><span class="layer-index">04</span><div><strong>第四篇 编排与多 Agent</strong><p>L4 · 第 13–16 章 · Workflow 五模式、多 Agent、协议、研发工作流</p></div></div><div class="stack-layer accent-blue"><span class="layer-index">05</span><div><strong>第五篇 评测与端到端测试</strong><p>L5 · 第 17–22 章 · 评测体系、评分器、EDD、E2E、归因、Trace</p></div></div><div class="stack-layer accent-rose"><span class="layer-index">06</span><div><strong>第六篇 项目实战：DeliveryAI</strong><p>第 23–27 章 · 架构、评测优化、E2E、智能客服、数据看板</p></div></div><div class="stack-layer accent-amber"><span class="layer-index">07</span><div><strong>第七篇 面试与复盘 + 附录</strong><p>第 28–30 章 · 答题框架、面试题库、STAR+E；名词、背景、学习地图、研究索引</p></div></div></div></div><p class="diagram-caption">先读第一篇到第五篇建立体系，再用第六篇回到项目，最后用第七篇准备面试。</p></section><section class="doc-part"><blockquote><p>从模型接口到评测、端到端测试与 DeliveryAI 实战2026-12 版 · 按 Agent 体系学习地图重排</p></blockquote>
+<h2 id="sec-1">前言</h2>
+<p>这套资料原来按主题分散在评测、端到端测试、技术架构、智能客服、知识库和面试几个栏目里。查具体问题很方便，但想从头学一遍时，缺一条线。</p>
+<p>这本书按「Agent 体系学习地图」的六阶段主线重新编排：先讲模型接口和单 Agent，再讲上下文、运行时和编排，然后讲评测与端到端测试，最后落到 DeliveryAI 的项目实战和面试复盘。每一章都按「导读 → 正文 → 小结 → 面试自测 → 延伸阅读」组织，正文尽量短，深入细节留给链接的专题页。</p>
+<p>读者有三类：准备 Agent 方向面试的研发、想系统补 Agent 工程能力的人、需要快速查 DeliveryAI 实现细节的人。三类人不用从头读到尾，按下面的路线挑着读。</p>
+<h2 id="sec-2">怎么读这本书</h2>
+<div class="table-wrap"><table><thead><tr><th>读法</th><th>时间</th><th>路线</th></tr></thead><tbody><tr><th>面试前速览</th><td>30 分钟</td><td>第 1 章 → 第 17 章 → 第 20 章 → 第 28 章 → 第 29 章</td></tr><tr><th>系统学一遍</th><td>3 小时</td><td>第一篇到第五篇按顺序读，每章做完面试自测，再读第六篇的项目章节</td></tr><tr><th>项目深挖</th><td>1 小时</td><td>第 23 章 → 第 24 章 → 第 25 章 → 第 26 章，配合 <a href="interview.html">面试速查</a></td></tr><tr><th>补背景概念</th><td>20 分钟</td><td><a href="book-appendix.html">附录 B 技术背景</a> → <a href="glossary.html">技术名词表</a></td></tr></tbody></table></div>
+<h2 id="sec-3">目录</h2>
+<h3 id="sec-4">第一篇 基础：模型接口与单 Agent</h3>
+<p>对应学习地图 L0、L1。先讲清 Agent 的边界和分层，再讲模型接口、最小 Agent Loop 和工具设计。</p>
+<p><a href="book-01-foundations.html">进入第一篇 →</a></p>
+<ol class="md-list"><li>第 1 章 从 Chatbot 到 Agent：边界与分层</li><li>第 2 章 模型接口：把生成文本变成程序接口</li><li>第 3 章 单 Agent 与工具调用：ReAct 循环</li><li>第 4 章 工具设计：模型提议，宿主裁决</li></ol>
+<h3 id="sec-5">第二篇 上下文、记忆与检索</h3>
+<p>对应学习地图 L2。上下文是有限的工作集，这一篇讲怎么组装、怎么压缩、怎么检索、怎么省钱。</p>
+<p><a href="book-02-context.html">进入第二篇 →</a></p>
+<ol class="md-list"><li>第 5 章 Context Engineering：上下文是工作集</li><li>第 6 章 压缩、交接与长期记忆</li><li>第 7 章 RAG 与知识检索</li><li>第 8 章 成本、Token 与 Prompt Cache</li></ol>
+<h3 id="sec-6">第三篇 运行时与 Harness</h3>
+<p>对应学习地图 L3。模型只是决策器，长任务能不能跑住，看外围运行时。</p>
+<p><a href="book-03-runtime.html">进入第三篇 →</a></p>
+<ol class="md-list"><li>第 9 章 Agent Runtime：循环、状态与恢复</li><li>第 10 章 Workspace、沙箱与权限</li><li>第 11 章 长任务：Checkpoint、Lease 与幂等</li><li>第 12 章 模型网关与多模型路由</li></ol>
+<h3 id="sec-7">第四篇 编排与多 Agent</h3>
+<p>对应学习地图 L4。固定路径用 Workflow，动态决策才用 Agent；多 Agent 是组织问题，不是银弹。</p>
+<p><a href="book-04-orchestration.html">进入第四篇 →</a></p>
+<ol class="md-list"><li>第 13 章 Workflow 的五个模式</li><li>第 14 章 多 Agent 与 Dynamic Workflow</li><li>第 15 章 协议：MCP、A2A、AG-UI</li><li>第 16 章 研发工作流与平台集成</li></ol>
+<h3 id="sec-8">第五篇 评测与端到端测试</h3>
+<p>对应学习地图 L5。没有评测和 E2E，就没有可持续的迭代；这一篇也是面试追问最多的地方。</p>
+<p><a href="book-05-quality.html">进入第五篇 →</a></p>
+<ol class="md-list"><li>第 17 章 评测体系：三套系统与闭环</li><li>第 18 章 评分器、Judge 与评测统计</li><li>第 19 章 评测驱动开发与公开基准</li><li>第 20 章 端到端测试：API、UI 与质量门禁</li><li>第 21 章 失败归因、证据链与发布判断</li><li>第 22 章 可观测性与 Trace</li></ol>
+<h3 id="sec-9">第六篇 项目实战：DeliveryAI</h3>
+<p>把前五篇的能力放回真实项目：架构、评测优化、E2E、智能客服和数据看板。</p>
+<p><a href="book-06-deliveryai.html">进入第六篇 →</a></p>
+<ol class="md-list"><li>第 23 章 DeliveryAI 技术架构</li><li>第 24 章 评测优化系统实现</li><li>第 25 章 端到端测试体系实现</li><li>第 26 章 智能客服：从 RAG 到 Harness</li><li>第 27 章 研发效能看板与数据质量</li></ol>
+<h3 id="sec-10">第七篇 面试与复盘</h3>
+<p>把书里的知识变成能讲出来的答案：答题框架、面试题库和项目复盘。</p>
+<p><a href="book-07-interview.html">进入第七篇 →</a></p>
+<ol class="md-list"><li>第 28 章 面试答题框架与高频题</li><li>第 29 章 Agent 体系面试题库</li><li>第 30 章 项目复盘与 STAR+E</li></ol>
+<h3 id="sec-11">附录</h3>
+<p>名词、背景技术、学习地图、研究索引和页面维护说明。</p>
+<p><a href="book-appendix.html">进入附录 →</a></p>
+<ul class="md-list"><li>附录 A 技术名词表</li><li>附录 B 技术背景</li><li>附录 C 学习地图与课程清单</li><li>附录 D 研究资料索引</li><li>附录 E 页面体系与维护</li></ul>
+<h2 id="sec-12">这本书的约定</h2>
+<ol class="md-list"><li><strong>一份事实源。</strong> 书里的每章是导读和骨架，细节以链接的专题页为准；改内容先改专题页，再回来改导读。</li><li><strong>数字带日期。</strong> 评测题量、延迟、成本、模型价格都是 2026-12 前后的口径，引用前回读最新报告。</li><li><strong>公开脱敏。</strong> 不写内部链接、系统 ID、工单号、人名和账号；内部文章只保留标题和结论。</li><li><strong>能验证。</strong> 每章的小结是「能讲出来的结论」，面试自测是「能当场回答的问题」，两者都能拿来自查。</li></ol>
+<h2 id="sec-13">学习地图</h2>
+<p>全书按六阶段主线组织，前沿专题放在第三篇和第五篇的延伸阅读里：</p>
+<ul class="md-list"><li><strong>L0 模型接口</strong>：消息、Token、Structured Output、Function Calling。</li><li><strong>L1 单 Agent 与工具</strong>：ReAct 循环、工具 Schema、预算与停止条件。</li><li><strong>L2 上下文与记忆</strong>：工作集、压缩、长期记忆、RAG、Prompt Cache。</li><li><strong>L3 运行时与 Harness</strong>：Workspace、Checkpoint、幂等、Lease、审批、沙箱。</li><li><strong>L4 编排与多 Agent</strong>：五种 Workflow 模式、Handoff、Dynamic Workflow、MCP / A2A / AG-UI。</li><li><strong>L5 评测与端到端测试</strong>：评测五层、评分器、Judge 校准、E2E 门禁、可观测性。</li></ul>
+<p>相关：<a href="../../docs/research/agent-learning-roadmap.md">Agent 体系学习地图</a> · <a href="../../docs/research/agent-development-knowledge-map.md">Agent 开发知识地图</a> · <a href="interview.html">面试速查</a></p>
+<h2 id="sec-14">插图说明</h2>
+<p>这本书混用三种插图，按「要说明什么」来选：</p>
+<div class="table-wrap"><table><thead><tr><th>插图</th><th>用在哪</th><th>效果</th></tr></thead><tbody><tr><th>哆啦A梦漫画（dev-comic-guide）</th><td>封面、第 1 篇和第 5 篇开篇</td><td>有角色、有情绪，适合引入话题和建立记忆点；不适合承载精确的技术关系</td></tr><tr><th>HTML / CSS 流程图与结构图</th><td>每篇开头的学习地图、循环、状态机、五层结构</td><td>精确、可搜索、可切换主题、离线可用；适合讲结构和流程</td></tr><tr><th>Mermaid 时序图（seq）</th><td>需要讲「谁先谁后、请求与返回」的页面</td><td>文本可维护、自动渲染</td></tr></tbody></table></div>
+<p>结论：漫画做「篇首引入」，流程图做「技术图解」，两者不互相替代。</p></section>
+      <footer class="page-footer">
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-24</span>
+        <a href="index.html">回到总览</a>
+      </footer>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

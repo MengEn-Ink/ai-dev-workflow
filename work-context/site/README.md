@@ -10,8 +10,17 @@
 
 | 分类 | 页面 | 内容 |
 |---|---|---|
+| 全书 | `book.html` | 全书目录：封面、前言、七篇三十章、阅读路线、插图说明 |
+| 全书 | `book-01-foundations.html` | 第一篇 基础：模型接口与单 Agent（L0–L1） |
+| 全书 | `book-02-context.html` | 第二篇 上下文、记忆与检索（L2） |
+| 全书 | `book-03-runtime.html` | 第三篇 运行时与 Harness（L3） |
+| 全书 | `book-04-orchestration.html` | 第四篇 编排与多 Agent（L4） |
+| 全书 | `book-05-quality.html` | 第五篇 评测与端到端测试（L5） |
+| 全书 | `book-06-deliveryai.html` | 第六篇 项目实战：DeliveryAI |
+| 全书 | `book-07-interview.html` | 第七篇 面试与复盘 |
+| 全书 | `book-appendix.html` | 附录：名词、背景、学习地图、研究索引、页面维护 |
 | 总览 | `index.html` | 知识体系、功能入口、阅读路径、最近更新 |
-| 总览 | `knowledge-map.html` | 页面体系、7 个导航组、图示读法、阅读路径、生成流水线与维护清单 |
+| 总览 | `knowledge-map.html` | 页面体系、8 个导航组、图示读法、阅读路径、生成流水线与维护清单 |
 | Agent 评测 | `evaluation.html` | 三套评测系统、优化链路、状态与接口 |
 | Agent 评测 | `evaluation-optimization.html` | 优化任务、四阶段工作流、报告、采纳 |
 | Agent 评测 | `evaluation-qa.html` | 44 个实现问答 |
@@ -55,4 +64,4 @@ GitHub Pages 的部署步骤与访问地址见 [PUBLISH.md](PUBLISH.md)。
 - 全部资料已脱敏，不写内部链接、系统 ID、工单号、人名和内部代号。
 - 数字和状态带日期；动态数量以仓库最新命令或报告为准。
 - 站点不依赖外部 CDN、字体或脚本，断网也能打开。
-- 页面总数 25 页，按 7 个导航组组织，含 64 张 HTML / CSS 图示；页面关系与维护流程见 `knowledge-map.html`。
+- 页面总数 34 页，按 8 个导航组组织，含 81 张 HTML / CSS 图示；页面关系与维护流程见 `knowledge-map.html`。

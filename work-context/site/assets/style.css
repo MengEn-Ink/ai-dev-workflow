@@ -1439,6 +1439,33 @@ tbody tr:hover {
   opacity: 1;
 }
 
+.book-figure {
+  margin: 18px 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.book-figure a {
+  display: block;
+}
+
+.book-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.book-figure figcaption {
+  padding: 8px 12px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
 @media (max-width: 1180px) {
   .topbar-inner {
     padding: 10px 16px;

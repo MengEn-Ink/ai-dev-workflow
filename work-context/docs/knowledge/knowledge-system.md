@@ -14,10 +14,11 @@
 
 ## 2. 页面分组与职责
 
-站点按 7 个导航组组织，共 25 个功能页面：
+站点按 8 个导航组组织，共 34 个功能页面：
 
 | 导航组 | 页面数 | 主要回答的问题 | 入口 |
 |---|---:|---|---|
+| 全书 | 9 | 按学习地图重排的整本书：封面、前言、七篇三十章与附录 | [全书目录](../../site/book.html) |
 | 总览 | 2 | 站点有哪些内容、页面怎么组织、从哪里开始读 | [知识总览](../../site/index.html) · [页面体系](knowledge-system.md) |
 | Agent 评测 | 5 | 评测系统怎么分工、优化闭环怎么走、实现细节和公开实践是什么 | [评测全景](../interview/evaluation-flow.md) |
 | 端到端测试 | 5 | E2E 怎么验证真实链路、UI 两段式协议和发布门禁怎么设计 | [E2E 全景](../interview/e2e-flow.md) |
@@ -28,12 +29,21 @@
 
 ### 2.1 页面与图示索引
 
-当前站点共有 25 个页面，其中 24 个功能页配有 HTML / CSS 图示，合计 64 张（含 3 张由 Mermaid 时序图渲染的 `seq` 图）；总览页用入口列表和阅读路径代替图卡。
+当前站点共有 34 个页面，其中 32 个页面配有 HTML / CSS 图示，合计 81 张（含 3 张由 Mermaid 时序图渲染的 `seq` 图）；总览页和附录页用文字与链接代替图卡。
 
 | 页面 | 导航组 | 图示数 | 这页主要回答 |
 |---|---|---:|---|
 | [知识总览](../../site/index.html) | 总览 | 0 | 站点有哪些内容，从哪里开始读 |
 | [页面体系](../../site/knowledge-map.html) | 总览 | 5 | 页面怎么分组、图示怎么读、如何维护 |
+| [全书目录](../../site/book.html) | 全书 | 2 | 六阶段主线、七篇结构、三条阅读路线与插图说明 |
+| [第一篇 基础](../../site/book-01-foundations.html) | 全书 | 2 | L0–L1：边界、模型接口、ReAct 循环、工具设计 |
+| [第二篇 上下文](../../site/book-02-context.html) | 全书 | 2 | L2：工作集、压缩、记忆、RAG、成本与缓存 |
+| [第三篇 运行时](../../site/book-03-runtime.html) | 全书 | 2 | L3：Harness 七部件、Workspace、沙箱、长任务、网关 |
+| [第四篇 编排](../../site/book-04-orchestration.html) | 全书 | 2 | L4：五种 Workflow、多 Agent、协议、研发工作流 |
+| [第五篇 评测与 E2E](../../site/book-05-quality.html) | 全书 | 3 | L5：评测五层、评分器、EDD、E2E 门禁、归因、Trace |
+| [第六篇 项目实战](../../site/book-06-deliveryai.html) | 全书 | 2 | DeliveryAI 架构、评测优化、E2E、客服、看板 |
+| [第七篇 面试与复盘](../../site/book-07-interview.html) | 全书 | 2 | 答题框架、面试题库、STAR+E 复盘 |
+| [附录](../../site/book-appendix.html) | 全书 | 0 | 名词、背景技术、学习地图、课程清单、研究索引 |
 | [评测全景](../../site/evaluation.html) | Agent 评测 | 3 | 三套评测系统怎么分工，优化链路怎么走 |
 | [优化与报告](../../site/evaluation-optimization.html) | Agent 评测 | 3 | 优化任务、四阶段、报告可比性和采纳 |
 | [评测问答](../../site/evaluation-qa.html) | Agent 评测 | 2 | 评测优化的实现细节和边界 |
@@ -199,11 +209,11 @@ HTML / CSS 图可以随主题切换、适配窄屏、支持搜索文本，也不
 
 | 项 | 当前值 |
 |---|---|
-| 功能页面 | 25 页 |
-| 导航组 | 7 组 |
-| 中文字符 | 约 10.9 万 |
+| 功能页面 | 34 页 |
+| 导航组 | 8 组 |
+| 中文字符 | 约 12.8 万 |
 | 图示类型 | 流程 / 分层 / 对比 / 状态 / 时间线 / DAG / 时序 |
-| HTML / CSS 图示 | 64 张 |
+| HTML / CSS 图示 | 81 张 |
 | 发布方式 | GitHub Actions → GitHub Pages |
 | 公开地址 | `https://mengen-ink.github.io/ai-dev-workflow/` |
 

@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import html
 import json
+import os
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -39,6 +40,15 @@ def join_lines(lines: list[str]) -> str:
 
 
 DOC_TO_PAGE = {
+    "docs/book/README.md": "book.html",
+    "docs/book/part-01-foundations.md": "book-01-foundations.html",
+    "docs/book/part-02-context.md": "book-02-context.html",
+    "docs/book/part-03-runtime.md": "book-03-runtime.html",
+    "docs/book/part-04-orchestration.md": "book-04-orchestration.html",
+    "docs/book/part-05-quality.md": "book-05-quality.html",
+    "docs/book/part-06-deliveryai.md": "book-06-deliveryai.html",
+    "docs/book/part-07-interview.md": "book-07-interview.html",
+    "docs/book/appendix.md": "book-appendix.html",
     "docs/interview/evaluation-flow.md": "evaluation.html",
     "docs/interview/evaluation-qa.md": "evaluation-qa.html",
     "docs/interview/agent-evaluation-practices.md": "evaluation-practices.html",
@@ -72,10 +82,11 @@ def resolve_link(url: str, source_path: Path) -> tuple[str, bool]:
     try:
         rel = target.relative_to(ROOT.resolve()).as_posix()
     except ValueError:
-        return url, False
-    page = DOC_TO_PAGE.get(rel)
-    if page:
-        return page + (("#" + anchor) if anchor else ""), False
+        rel = None
+    if rel is not None:
+        page = DOC_TO_PAGE.get(rel)
+        if page:
+            return page + (("#" + anchor) if anchor else ""), False
     try:
         site_rel = target.relative_to(SITE.resolve()).as_posix()
         return site_rel + (("#" + anchor) if anchor else ""), False
@@ -83,8 +94,8 @@ def resolve_link(url: str, source_path: Path) -> tuple[str, bool]:
         pass
     # Local source files that are not part of the site remain reachable.
     try:
-        rel_from_site = Path("..") / target.relative_to(ROOT.resolve())
-        return rel_from_site.as_posix() + (("#" + anchor) if anchor else ""), False
+        rel_from_site = Path(os.path.relpath(target, SITE.resolve())).as_posix()
+        return rel_from_site + (("#" + anchor) if anchor else ""), False
     except ValueError:
         return url, False
 
@@ -143,6 +154,8 @@ def is_block_start(lines: list[str], i: int) -> bool:
     if re.match(r"^\s*(-{3,}|\*{3,})\s*$", line):
         return True
     if line.lstrip().startswith(">"):
+        return True
+    if re.match(r"^!\[[^\]]*\]\([^)]+\)\s*$", line.strip()):
         return True
     if line.startswith("|") and i + 1 < len(lines) and re.match(r"^\s*\|?[\s:|-]+\|?\s*$", lines[i + 1]):
         return True
@@ -406,6 +419,21 @@ def render_markdown(
             )
             out.append(f"<blockquote>{quote_html}</blockquote>")
             toc.extend(quote_toc)
+            continue
+        image = re.match(r"^!\[([^\]]*)\]\(([^)]+)\)\s*$", line.strip())
+        if image:
+            alt, src = image.group(1).strip(), image.group(2).strip()
+            href, external = resolve_link(src, source_path)
+            target = ' target="_blank" rel="noreferrer"' if external else ""
+            caption = f"<figcaption>{esc(alt)}</figcaption>" if alt else ""
+            out.append(
+                '<figure class="book-figure">'
+                f'<a href="{html.escape(href, quote=True)}"{target}>'
+                f'<img src="{html.escape(href, quote=True)}" alt="{html.escape(alt, quote=True)}" loading="lazy">'
+                "</a>"
+                f"{caption}</figure>"
+            )
+            i += 1
             continue
         if re.match(r"^\s*([-*]|\d+\.)\s+", line):
             items, i = parse_list_items(lines, i)
@@ -1133,13 +1161,14 @@ def cs_shift_diagrams() -> str:
 def knowledge_system_diagrams() -> str:
     groups = (
         '<div class="stack">'
-        '<div class="stack-layer accent-teal"><span class="layer-index">01</span><div><strong>总览 · 2 页</strong><p>知识总览、页面体系；负责导航、阅读路径和维护说明。</p></div></div>'
-        '<div class="stack-layer accent-amber"><span class="layer-index">02</span><div><strong>Agent 评测 · 5 页</strong><p>全景、优化与报告、实现问答、项目经验、公开资料补编。</p></div></div>'
-        '<div class="stack-layer accent-blue"><span class="layer-index">03</span><div><strong>端到端测试 · 5 页</strong><p>全景、UI 协议、门禁与报告、实现问答、项目资料。</p></div></div>'
-        '<div class="stack-layer accent-rose"><span class="layer-index">04</span><div><strong>技术架构 · 5 页</strong><p>全景、执行链路、平台与数据、架构问答、项目介绍。</p></div></div>'
-        '<div class="stack-layer accent-green"><span class="layer-index">05</span><div><strong>智能客服 · 5 页</strong><p>全景、业务与底座、RAG 链路、产品格局、平台退潮。</p></div></div>'
-        '<div class="stack-layer accent-teal"><span class="layer-index">06</span><div><strong>知识库 · 2 页</strong><p>背景技术、技术名词表；解释概念和项目用法。</p></div></div>'
-        '<div class="stack-layer accent-amber"><span class="layer-index">07</span><div><strong>面试 · 1 页</strong><p>30 秒 / 2 分钟介绍、答题模板和 105 个问答索引。</p></div></div>'
+        '<div class="stack-layer accent-amber"><span class="layer-index">01</span><div><strong>全书 · 9 页</strong><p>全书目录 + 七篇三十章 + 附录；按 Agent 体系学习地图重排。</p></div></div>'
+        '<div class="stack-layer accent-teal"><span class="layer-index">02</span><div><strong>总览 · 2 页</strong><p>知识总览、页面体系；负责导航、阅读路径和维护说明。</p></div></div>'
+        '<div class="stack-layer accent-amber"><span class="layer-index">03</span><div><strong>Agent 评测 · 5 页</strong><p>全景、优化与报告、实现问答、项目经验、公开资料补编。</p></div></div>'
+        '<div class="stack-layer accent-blue"><span class="layer-index">04</span><div><strong>端到端测试 · 5 页</strong><p>全景、UI 协议、门禁与报告、实现问答、项目资料。</p></div></div>'
+        '<div class="stack-layer accent-rose"><span class="layer-index">05</span><div><strong>技术架构 · 5 页</strong><p>全景、执行链路、平台与数据、架构问答、项目介绍。</p></div></div>'
+        '<div class="stack-layer accent-green"><span class="layer-index">06</span><div><strong>智能客服 · 5 页</strong><p>全景、业务与底座、RAG 链路、产品格局、平台退潮。</p></div></div>'
+        '<div class="stack-layer accent-teal"><span class="layer-index">07</span><div><strong>知识库 · 2 页</strong><p>背景技术、技术名词表；解释概念和项目用法。</p></div></div>'
+        '<div class="stack-layer accent-amber"><span class="layer-index">08</span><div><strong>面试 · 1 页</strong><p>30 秒 / 2 分钟介绍、答题模板和 105 个问答索引。</p></div></div>'
         "</div>"
     )
     pipeline = (
@@ -1149,7 +1178,7 @@ def knowledge_system_diagrams() -> str:
         + arrow("right")
         + node("生成", "build_site.py", "解析章节 / 表格 / 列表 / Mermaid", "blue")
         + arrow("right")
-        + node("产物", "25 个 HTML 页面", "页头 · 图示 · 正文 · 目录", "amber")
+        + node("产物", "34 个 HTML 页面", "页头 · 图示 · 正文 · 目录", "amber")
         + "</div>"
         + '<div class="flow-row">'
         + node("门禁", "make catalog && make check", "结构 · 测试 · 敏感信息", "rose")
@@ -1189,7 +1218,7 @@ def knowledge_system_diagrams() -> str:
         + "</div></div>"
     )
     return (
-        diagram("页面体系：7 个导航组、25 个页面", "图 01", groups, "从总览进入，按主题全景、实现细节、问答和实践逐层展开；知识库和面试负责跨主题连接。", "地图")
+        diagram("页面体系：8 个导航组、34 个页面", "图 01", groups, "从全书进入，按学习地图读一遍；也可以按主题全景、实现细节、问答和实践逐层展开。", "地图")
         + diagram("内容生产与发布流水线", "图 02", pipeline, "Markdown 是唯一源文档，HTML 和搜索索引由脚本生成；发布前跑门禁，Pages 只托管静态产物。", "流水线")
         + diagram("三条阅读路径", "图 03", paths, "时间不同，顺序不同；面试速览先背主线，项目深挖看状态机，架构评审先补背景。", "路径")
         + diagram("图示类型与颜色约定", "图 04", legend, "颜色只做辅助，不替代文字；每张图都应有标题、编号、短标签和图注。", "图例")
@@ -1531,9 +1560,10 @@ def build_home_v2() -> tuple[str, list[tuple[int, str, str]]]:
   <div class="hero-copy">
     <span class="eyebrow">WORK CONTEXT / 2026-12-24</span>
     <h1>DeliveryAI 知识体系</h1>
-    <p>把最近的项目内容拆成可检索、可面试、可复盘的功能页面：Agent 评测、端到端测试、DeliveryAI 技术架构、智能客服、背景技术和名词表。</p>
+    <p>按 Agent 体系学习地图重排的全书，加上可检索、可面试、可复盘的功能页面：Agent 评测、端到端测试、DeliveryAI 技术架构、智能客服、背景技术和名词表。</p>
     <div class="hero-actions">
-      <a class="cta-gold" href="evaluation.html">从评测开始 →</a>
+      <a class="cta-gold" href="book.html">从全书开始读 →</a>
+      <a class="text-link" href="evaluation.html">从评测开始</a>
       <a class="text-link" href="tech-background.html">先补背景技术</a>
       <a class="text-link" href="knowledge-map.html">查看页面体系</a>
     </div>
@@ -1541,10 +1571,10 @@ def build_home_v2() -> tuple[str, list[tuple[int, str, str]]]:
   <aside class="quick-panel">
     <span class="mono-label">KNOWLEDGE SYSTEM</span>
     <div class="quick-stats">
-      <div><strong>25</strong><span>功能页面</span></div>
-      <div><strong>100,000+</strong><span>中文字符</span></div>
+      <div><strong>34</strong><span>功能页面</span></div>
+      <div><strong>127,000+</strong><span>中文字符</span></div>
       <div><strong>105</strong><span>专题问答</span></div>
-      <div><strong>64</strong><span>HTML / CSS 图示</span></div>
+      <div><strong>81</strong><span>HTML / CSS 图示</span></div>
     </div>
   </aside>
 </section>
@@ -1557,14 +1587,15 @@ def build_home_v2() -> tuple[str, list[tuple[int, str, str]]]:
     <span class="mono-note">Start with /evaluation</span>
   </div>
   <div class="index-list">
-    <a class="index-row" href="evaluation.html"><span class="row-num">01</span><span class="row-main"><strong>Agent 评测</strong><span>评测全景 · 优化与报告 · 44 个问答 · 项目经验 · 公开资料补编</span></span><span class="row-arrow">→</span></a>
-    <a class="index-row" href="e2e.html"><span class="row-num">02</span><span class="row-main"><strong>端到端测试</strong><span>E2E 全景 · UI 两段式协议 · 门禁与报告 · 61 个问答 · 项目资料</span></span><span class="row-arrow">→</span></a>
-    <a class="index-row" href="architecture.html"><span class="row-num">03</span><span class="row-main"><strong>DeliveryAI 技术架构</strong><span>架构全景 · 执行链路 · 平台与数据 · 架构问答 · 项目介绍</span></span><span class="row-arrow">→</span></a>
-    <a class="index-row" href="customer-service.html"><span class="row-num">04</span><span class="row-main"><strong>智能客服</strong><span>演进 · RAG 链路 · 产品格局 · 平台退潮 · 业务与底座</span></span><span class="row-arrow">→</span></a>
-    <a class="index-row" href="tech-background.html"><span class="row-num">05</span><span class="row-main"><strong>知识库</strong><span>背景技术：FaaS、沙箱、Turn、Lease、Outbox、RAG 等</span></span><span class="row-arrow">→</span></a>
-    <a class="index-row" href="glossary.html"><span class="row-num">06</span><span class="row-main"><strong>技术名词表</strong><span>按平台、Agent、评测、可靠性、智能客服分类的 50+ 名词</span></span><span class="row-arrow">→</span></a>
-    <a class="index-row" href="interview.html"><span class="row-num">07</span><span class="row-main"><strong>面试速查</strong><span>30 秒 / 2 分钟介绍、四步答题法、105 个问答索引</span></span><span class="row-arrow">→</span></a>
-    <a class="index-row" href="knowledge-map.html"><span class="row-num">08</span><span class="row-main"><strong>页面体系</strong><span>7 个导航组、25 个页面、图示读法、阅读路径和维护闭环</span></span><span class="row-arrow">→</span></a>
+    <a class="index-row" href="book.html"><span class="row-num">01</span><span class="row-main"><strong>Agent 工程体系（全书）</strong><span>六阶段主线 · 七篇三十章 · 封面与篇首漫画 · 学习地图</span></span><span class="row-arrow">→</span></a>
+    <a class="index-row" href="evaluation.html"><span class="row-num">02</span><span class="row-main"><strong>Agent 评测</strong><span>评测全景 · 优化与报告 · 44 个问答 · 项目经验 · 公开资料补编</span></span><span class="row-arrow">→</span></a>
+    <a class="index-row" href="e2e.html"><span class="row-num">03</span><span class="row-main"><strong>端到端测试</strong><span>E2E 全景 · UI 两段式协议 · 门禁与报告 · 61 个问答 · 项目资料</span></span><span class="row-arrow">→</span></a>
+    <a class="index-row" href="architecture.html"><span class="row-num">04</span><span class="row-main"><strong>DeliveryAI 技术架构</strong><span>架构全景 · 执行链路 · 平台与数据 · 架构问答 · 项目介绍</span></span><span class="row-arrow">→</span></a>
+    <a class="index-row" href="customer-service.html"><span class="row-num">05</span><span class="row-main"><strong>智能客服</strong><span>演进 · RAG 链路 · 产品格局 · 平台退潮 · 业务与底座</span></span><span class="row-arrow">→</span></a>
+    <a class="index-row" href="tech-background.html"><span class="row-num">06</span><span class="row-main"><strong>知识库</strong><span>背景技术：FaaS、沙箱、Turn、Lease、Outbox、RAG 等</span></span><span class="row-arrow">→</span></a>
+    <a class="index-row" href="glossary.html"><span class="row-num">07</span><span class="row-main"><strong>技术名词表</strong><span>按平台、Agent、评测、可靠性、智能客服分类的 50+ 名词</span></span><span class="row-arrow">→</span></a>
+    <a class="index-row" href="interview.html"><span class="row-num">08</span><span class="row-main"><strong>面试速查</strong><span>30 秒 / 2 分钟介绍、四步答题法、105 个问答索引</span></span><span class="row-arrow">→</span></a>
+    <a class="index-row" href="knowledge-map.html"><span class="row-num">09</span><span class="row-main"><strong>页面体系</strong><span>8 个导航组、34 个页面、图示读法、阅读路径和维护闭环</span></span><span class="row-arrow">→</span></a>
   </div>
 </section>
 
@@ -1588,6 +1619,7 @@ def build_home_v2() -> tuple[str, list[tuple[int, str, str]]]:
     <p>截至 2026-12-24。</p>
   </div>
   <div class="timeline compact">
+    <div class="timeline-item accent-amber"><span class="timeline-dot"></span><div><span class="col-kicker">2026-12-24</span><h3>《Agent 工程体系》全书上线</h3><p>按 Agent 体系学习地图重排七篇三十章：新增全书目录、七个篇章页和附录；封面与第 1、5 篇用哆啦A梦漫画，技术图用 HTML / CSS 流程图，新增 17 张图示。</p></div></div>
     <div class="timeline-item accent-blue"><span class="timeline-dot"></span><div><span class="col-kicker">2026-12-24</span><h3>页面体系与图示补充</h3><p>新增页面体系与知识地图，补齐评测实践、架构问答、RAG、客服格局和平台退潮等页面的图示与图注。</p></div></div>
     <div class="timeline-item accent-teal"><span class="timeline-dot"></span><div><span class="col-kicker">2026-12-24</span><h3>评测与智能客服补编</h3><p>补充 RAG 检索链路、2026 智能客服产品格局、AI 工作流平台退潮和评测公开资料补编，新增 4 个功能页。</p></div></div>
     <div class="timeline-item accent-teal"><span class="timeline-dot"></span><div><span class="col-kicker">2026-12-23</span><h3>评测与 E2E 分功能拆分</h3><p>把评测、E2E 和架构拆成独立功能页，补充背景技术和 50+ 名词解释。</p></div></div>
@@ -1667,6 +1699,21 @@ def toc_html_v2(toc: Iterable[tuple[int, str, str]]) -> str:
 
 
 NAV_GROUPS = [
+    {
+        "key": "book",
+        "label": "全书",
+        "pages": [
+            ("book.html", "全书目录"),
+            ("book-01-foundations.html", "01 基础"),
+            ("book-02-context.html", "02 上下文"),
+            ("book-03-runtime.html", "03 运行时"),
+            ("book-04-orchestration.html", "04 编排"),
+            ("book-05-quality.html", "05 评测与 E2E"),
+            ("book-06-deliveryai.html", "06 项目实战"),
+            ("book-07-interview.html", "07 面试与复盘"),
+            ("book-appendix.html", "附录"),
+        ],
+    },
     {
         "key": "home",
         "label": "总览",
@@ -1823,6 +1870,295 @@ def page_shell_v2(
 """
 
 
+def book_diagrams() -> str:
+    cover = (
+        '<figure class="book-figure">'
+        '<a href="assets/book/cover.webp">'
+        '<img src="assets/book/cover.webp" alt="封面：Agent 工程体系 · 六阶段学习地图" loading="eager">'
+        '</a>'
+        '<figcaption>封面：Agent 工程体系 · 六阶段学习地图</figcaption>'
+        '</figure>'
+    )
+    roadmap = (
+        '<div class="flow-wrap">'
+        + '<div class="flow-row">'
+        + node("L0", "模型接口", "消息 · Token · Structured Output · Function Calling", "amber")
+        + arrow("right")
+        + node("L1", "单 Agent 与工具", "ReAct · 工具 Schema · 预算 · 停止条件", "amber")
+        + arrow("right")
+        + node("L2", "上下文与记忆", "工作集 · 压缩 · 记忆分层 · RAG · Cache", "teal")
+        + arrow("right")
+        + node("L3", "运行时与 Harness", "Workspace · Checkpoint · 幂等 · 审批 · 沙箱", "teal")
+        + "</div>"
+        + '<div class="flow-row">'
+        + node("L4", "编排与多 Agent", "五种 Workflow · Handoff · MCP / A2A / AG-UI", "blue")
+        + arrow("right")
+        + node("L5", "评测与端到端测试", "评测五层 · 评分器 · Judge 校准 · E2E 门禁", "blue")
+        + arrow("right")
+        + node("+", "前沿专题", "Agent RL · Self-Harness · Dynamic Workflow · CUA", "rose")
+        + "</div>"
+        + "</div>"
+    )
+    structure = (
+        '<div class="stack">'
+        + '<div class="stack-layer accent-amber"><span class="layer-index">01</span><div><strong>第一篇 基础：模型接口与单 Agent</strong><p>L0–L1 · 第 1–4 章 · 边界、模型接口、ReAct 循环、工具设计</p></div></div>'
+        + '<div class="stack-layer accent-teal"><span class="layer-index">02</span><div><strong>第二篇 上下文、记忆与检索</strong><p>L2 · 第 5–8 章 · 工作集、压缩、长期记忆、RAG、成本与 Prompt Cache</p></div></div>'
+        + '<div class="stack-layer accent-teal"><span class="layer-index">03</span><div><strong>第三篇 运行时与 Harness</strong><p>L3 · 第 9–12 章 · Runtime、Workspace、沙箱、长任务、模型网关</p></div></div>'
+        + '<div class="stack-layer accent-blue"><span class="layer-index">04</span><div><strong>第四篇 编排与多 Agent</strong><p>L4 · 第 13–16 章 · Workflow 五模式、多 Agent、协议、研发工作流</p></div></div>'
+        + '<div class="stack-layer accent-blue"><span class="layer-index">05</span><div><strong>第五篇 评测与端到端测试</strong><p>L5 · 第 17–22 章 · 评测体系、评分器、EDD、E2E、归因、Trace</p></div></div>'
+        + '<div class="stack-layer accent-rose"><span class="layer-index">06</span><div><strong>第六篇 项目实战：DeliveryAI</strong><p>第 23–27 章 · 架构、评测优化、E2E、智能客服、数据看板</p></div></div>'
+        + '<div class="stack-layer accent-amber"><span class="layer-index">07</span><div><strong>第七篇 面试与复盘 + 附录</strong><p>第 28–30 章 · 答题框架、面试题库、STAR+E；名词、背景、学习地图、研究索引</p></div></div>'
+        + "</div>"
+    )
+    return (
+        cover
+        + diagram("学习地图：六阶段主线", "图 01", roadmap, "按能力依赖排序；每一层都对应书里的章节和可以动手的练习。前沿专题是方向，不是必修。", "路线")
+        + diagram("全书结构：七篇加附录", "图 02", structure, "先读第一篇到第五篇建立体系，再用第六篇回到项目，最后用第七篇准备面试。", "目录")
+    )
+
+
+def book_foundations_diagrams() -> str:
+    comic = (
+        '<figure class="book-figure">'
+        '<a href="assets/book/part-01-comic.webp">'
+        '<img src="assets/book/part-01-comic.webp" alt="第 1 篇开篇漫画：Agent 到底特别在哪？" loading="lazy">'
+        '</a>'
+        '<figcaption>第 1 篇开篇漫画：Agent 到底特别在哪？</figcaption>'
+        '</figure>'
+    )
+    patterns = (
+        '<div class="stack">'
+        + '<div class="stack-layer accent-amber"><span class="layer-index">01</span><div><strong>Prompt Engineering</strong><p>一切交给模型，一次性输出；简单场景够用，长任务容易超上下文、效果不稳。</p></div></div>'
+        + '<div class="stack-layer accent-teal"><span class="layer-index">02</span><div><strong>Workflow</strong><p>代码决定路径，模型只在节点里干活；边界清晰，能覆盖八到九成固定场景。</p></div></div>'
+        + '<div class="stack-layer accent-blue"><span class="layer-index">03</span><div><strong>Single Agent</strong><p>模型决定下一步，有记忆、工具和目标；核心是 ReAct 循环，要管上下文和预算。</p></div></div>'
+        + '<div class="stack-layer accent-rose"><span class="layer-index">04</span><div><strong>Multi-Agent</strong><p>用分工给模型减负，上下文隔离、工具各管一摊；协调成本和评测组合上升。</p></div></div>'
+        + '<div class="stack-layer accent-green"><span class="layer-index">+</span><div><strong>Harness（更高一层）</strong><p>决定用哪种模式、怎么管上下文和状态、怎么接工具和权限；换框架不清零。</p></div></div>'
+        + "</div>"
+    )
+    loop = (
+        '<div class="flow-wrap">'
+        + '<div class="flow-row">'
+        + node("1", "build_context", "按预算组装当前工作集", "amber")
+        + arrow("right")
+        + node("2", "model.decide", "输出工具调用或最终答案", "teal")
+        + arrow("right")
+        + node("3", "validate", "Schema、权限、预算、重复检测", "teal")
+        + arrow("right")
+        + node("4", "execute", "带超时执行工具", "blue")
+        + arrow("right")
+        + node("5", "reduce", "把观察写回 state", "blue")
+        + "</div>"
+        + '<div class="branch-note"><span>最终答案 → verify_final → 结束</span><span>步数 / Token / 超时 → 显式退出</span><span>重复调用 → 中断或换策略</span><span>失败分类 → 重试 / 改参 / 转人工</span></div>'
+        + "</div>"
+    )
+    return (
+        comic
+        + diagram("四种设计模式与 Harness", "图 01", patterns, "自主性和复杂度从低到高；Harness 不是第五种模式，而是决定用哪种模式的运行时。", "分层")
+        + diagram("最小 Agent Loop", "图 02", loop, "循环很短，难的是控制项：步数、Token、耗时、超时、重复检测、取消、失败分类、最终校验。", "循环")
+    )
+
+
+def book_context_diagrams() -> str:
+    window = (
+        '<div class="stack">'
+        + '<div class="stack-layer accent-amber"><span class="layer-index">01</span><div><strong>系统指令</strong><p>角色、规则、禁止边界；稳定、简洁、可缓存。</p></div></div>'
+        + '<div class="stack-layer accent-amber"><span class="layer-index">02</span><div><strong>工具定义</strong><p>工具名、描述、Schema；顺序稳定，别中途改。</p></div></div>'
+        + '<div class="stack-layer accent-teal"><span class="layer-index">03</span><div><strong>当前任务</strong><p>目标、验收标准、输入；写清楚，别只给一句愿望。</p></div></div>'
+        + '<div class="stack-layer accent-teal"><span class="layer-index">04</span><div><strong>检索与记忆</strong><p>相关文档、历史结论；只放相关片段，带来源。</p></div></div>'
+        + '<div class="stack-layer accent-blue"><span class="layer-index">05</span><div><strong>最近对话</strong><p>最近几轮消息与工具结果；过长要裁剪或压缩。</p></div></div>'
+        + '<div class="stack-layer accent-blue"><span class="layer-index">06</span><div><strong>摘要与草稿</strong><p>压缩后的结论、中间产出；带版本和可回查引用。</p></div></div>'
+        + "</div>"
+    )
+    compress = (
+        '<div class="compare-grid three">'
+        + '<div class="compare-col accent-teal"><span class="col-kicker">窗口内</span><h3>工作集</h3><p>目标、验收标准、关键事实、当前结论、可回查引用。下一步判断要用的，留在这里。</p></div>'
+        + '<div class="compare-col accent-blue"><span class="col-kicker">窗口外</span><h3>快照与明细</h3><p>完整日志、源码、文件、中间产物；放文件、对象存储或快照，只给模型一个指针。</p></div>'
+        + '<div class="compare-col accent-amber"><span class="col-kicker">跨会话</span><h3>长期记忆</h3><p>偏好、经验、知识；写入前判断价值、置信度、隐私和过期时间，允许用户更正与删除。</p></div>'
+        + "</div>"
+    )
+    return (
+        diagram("上下文窗口的组成", "图 01", window, "顺序尽量稳定，方便 Prompt Cache 命中；外部内容当作数据，不当指令。", "工作集")
+        + diagram("压缩：窗口内与窗口外", "图 02", compress, "压缩是状态重建：保留事实、摘要过程、外置知识给指针；摘要要带来源和版本。", "压缩")
+    )
+
+
+def book_runtime_diagrams() -> str:
+    harness = (
+        '<div class="stack">'
+        + '<div class="stack-layer accent-amber"><span class="layer-index">01</span><div><strong>Loop 控制器</strong><p>驱动思考、行动、观察；显式状态机、预算、取消、失败分类。</p></div></div>'
+        + '<div class="stack-layer accent-amber"><span class="layer-index">02</span><div><strong>上下文管理</strong><p>工作集、压缩、检索、缓存；每步决定给模型看什么。</p></div></div>'
+        + '<div class="stack-layer accent-teal"><span class="layer-index">03</span><div><strong>工具注册与执行</strong><p>Schema 校验、权限、超时、幂等、审计；把提议变成动作。</p></div></div>'
+        + '<div class="stack-layer accent-teal"><span class="layer-index">04</span><div><strong>状态存储</strong><p>数据库、版本化、checkpoint；让长任务可恢复。</p></div></div>'
+        + '<div class="stack-layer accent-blue"><span class="layer-index">05</span><div><strong>沙箱</strong><p>容器 / microVM、配额、网络白名单；隔离执行环境。</p></div></div>'
+        + '<div class="stack-layer accent-blue"><span class="layer-index">06</span><div><strong>审批与策略</strong><p>服务端审批状态、一次性提交、可恢复；高风险动作人审。</p></div></div>'
+        + '<div class="stack-layer accent-rose"><span class="layer-index">07</span><div><strong>Trace 与评测钩子</strong><p>结构化 trace、回放、离线评测、告警。</p></div></div>'
+        + "</div>"
+    )
+    state = (
+        '<div class="state-flow">'
+        '<span class="state-pill accent-amber">pending</span><span class="state-arrow">→</span>'
+        '<span class="state-pill accent-teal">written</span><span class="state-arrow">→</span>'
+        '<span class="state-pill accent-green">verified</span><span class="state-arrow">↔</span>'
+        '<span class="state-pill accent-rose">stale</span>'
+        '<div class="state-branch"><span>↳ 原子落盘：临时文件 + fsync + os.replace</span><span>↳ 唤醒前哈希审计：不一致自动降级 stale</span><span>↳ finish() 触发全量确定性校验</span></div>'
+        "</div>"
+    )
+    return (
+        diagram("Harness 的七个部件", "图 01", harness, "模型只是决策器；长任务能不能跑住，看的是外围运行时。", "运行时")
+        + diagram("长任务外置状态机", "图 02", state, "状态要外置、版本化、能审计；只在末尾加门禁救不了开局走偏。", "状态")
+    )
+
+
+def book_orchestration_diagrams() -> str:
+    workflows = (
+        '<div class="compare-grid three">'
+        + '<div class="compare-col accent-amber"><span class="col-kicker">顺序</span><h3>Prompt chaining</h3><p>固定串行，中间加校验门；适合步骤清晰、可分解的任务。</p></div>'
+        + '<div class="compare-col accent-amber"><span class="col-kicker">分类</span><h3>Routing</h3><p>先分类，再分发到专门的提示、工具或模型。</p></div>'
+        + '<div class="compare-col accent-teal"><span class="col-kicker">并行</span><h3>Parallelization</h3><p>拆独立子任务并行（sectioning），或同一任务多跑几次投票（voting）。</p></div>'
+        + "</div>"
+        + '<div class="compare-grid three" style="margin-top:10px">'
+        + '<div class="compare-col accent-blue"><span class="col-kicker">动态</span><h3>Orchestrator-workers</h3><p>中心模型动态拆任务，分给 worker，再汇总；子任务数量不确定时用。</p></div>'
+        + '<div class="compare-col accent-rose"><span class="col-kicker">迭代</span><h3>Evaluator-optimizer</h3><p>一个模型生成，另一个按标准评价并反馈；评价标准要清楚。</p></div>'
+        + '<div class="compare-col accent-green"><span class="col-kicker">选择</span><h3>先简单，后复杂</h3><p>能一次生成就一次生成；能固定路径就 Workflow；子任务不确定才上编排。</p></div>'
+        + "</div>"
+    )
+    protocols = (
+        '<div class="compare-grid three">'
+        + '<div class="compare-col accent-teal"><span class="col-kicker">MCP</span><h3>连工具</h3><p>Host 管体验与策略，Client 维护连接，Server 暴露工具 / 资源 / 提示模板。</p></div>'
+        + '<div class="compare-col accent-blue"><span class="col-kicker">A2A</span><h3>连 Agent</h3><p>Agent Card 做能力发现，支持长任务、流式与异步通知。</p></div>'
+        + '<div class="compare-col accent-amber"><span class="col-kicker">AG-UI</span><h3>连前端</h3><p>Agent 与前端应用的实时双向事件流。</p></div>'
+        + "</div>"
+    )
+    return (
+        diagram("五种 Workflow 模式", "图 01", workflows, "五种模式是积木，可以组合；能用简单方案解决，就不要上复杂编排。", "编排")
+        + diagram("三个协议，各管一段", "图 02", protocols, "MCP 连工具，A2A 连 Agent，AG-UI 连前端；协议不自动解决安全与质量。", "协议")
+    )
+
+
+def book_quality_diagrams() -> str:
+    comic = (
+        '<figure class="book-figure">'
+        '<a href="assets/book/part-05-comic.webp">'
+        '<img src="assets/book/part-05-comic.webp" alt="第 5 篇开篇漫画：分数高了，为什么还不能上线？" loading="lazy">'
+        '</a>'
+        '<figcaption>第 5 篇开篇漫画：分数高了，为什么还不能上线？</figcaption>'
+        '</figure>'
+    )
+    levels = (
+        '<div class="stack">'
+        + '<div class="stack-layer accent-amber"><span class="layer-index">01</span><div><strong>组件</strong><p>Schema 合法率、检索 Recall@K、工具成功率 → 确定性断言。</p></div></div>'
+        + '<div class="stack-layer accent-teal"><span class="layer-index">02</span><div><strong>轨迹</strong><p>工具选择、参数、顺序、重复调用、步数 → 规则 + 轨迹 Judge。</p></div></div>'
+        + '<div class="stack-layer accent-blue"><span class="layer-index">03</span><div><strong>结果</strong><p>正确性、完整性、忠实度、任务成功率 → Golden set、人工、LLM Judge。</p></div></div>'
+        + '<div class="stack-layer accent-blue"><span class="layer-index">04</span><div><strong>系统</strong><p>P50 / P95 延迟、Token、成本、超时率 → 线上观测与 A/B。</p></div></div>'
+        + '<div class="stack-layer accent-rose"><span class="layer-index">05</span><div><strong>安全</strong><p>越权率、注入成功率、敏感数据泄露率 → 红队用例。</p></div></div>'
+        + "</div>"
+    )
+    e2e = (
+        '<div class="stack">'
+        + '<div class="stack-layer accent-teal"><span class="layer-index">01</span><div><strong>事实源</strong><p>环境登记、API 契约、执行范围、UI manifest / profile。</p></div></div>'
+        + '<div class="stack-layer accent-blue"><span class="layer-index">02</span><div><strong>执行</strong><p>API 测试、UI 浏览器 Agent、质量门禁 DAG、探针。</p></div></div>'
+        + '<div class="stack-layer accent-amber"><span class="layer-index">03</span><div><strong>证据</strong><p>JUnit / JSON、截图、日志、fixture / cleanup 账本。</p></div></div>'
+        + '<div class="stack-layer accent-rose"><span class="layer-index">04</span><div><strong>判定</strong><p>FINAL_VERDICT、失败归因、RELEASE_DECISION、固定报告。</p></div></div>'
+        + "</div>"
+    )
+    verdict = (
+        '<div class="verdict-grid">'
+        '<div class="verdict-box accent-teal"><span class="col-kicker">测试事实</span><h3>FINAL_VERDICT</h3><p>PASS / FAIL / BLOCKED / FLAKY / SKIPPED + 覆盖完整度</p></div>'
+        '<div class="verdict-arrow">→</div>'
+        '<div class="verdict-box accent-amber"><span class="col-kicker">异常归因</span><h3>release_assessment</h3><p>product / environment / test_issue / unconfirmed</p></div>'
+        '<div class="verdict-arrow">→</div>'
+        '<div class="verdict-box accent-rose"><span class="col-kicker">发布判断</span><h3>RELEASE_DECISION</h3><p>只有带本轮证据的 confirmed_product_bug 阻塞发布</p></div>'
+        "</div>"
+    )
+    return (
+        comic
+        + diagram("评测的五个层级", "图 01", levels, "只看最终文本会掩盖「碰巧答对」的危险轨迹；五层要分开看。", "五层")
+        + diagram("E2E 的四层结构", "图 02", e2e, "测试不是「跑一下」，而是事实源、执行、证据和判定的完整链路。", "四层")
+        + diagram("测试事实与发布判断分离", "图 03", verdict, "环境问题、测试问题和待核查项保留原始异常；只有确认产品缺陷阻塞发布。", "双层")
+    )
+
+
+def book_deliveryai_diagrams() -> str:
+    architecture = (
+        '<div class="flow-wrap">'
+        + '<div class="flow-row">'
+        + node("入口", "Manager / EndUser", "Web · 桌面端", "amber")
+        + arrow("right")
+        + node("控制面", "API Server", "鉴权 · 领域状态 · 查询 · 幂等", "teal")
+        + arrow("right")
+        + node("控制面", "Orchestrator", "工作流推进 · 调度 · 事件 · 评估", "teal")
+        + arrow("right")
+        + node("执行面", "CLI / Daemon", "领取 Turn · 心跳 · 回传", "blue")
+        + arrow("right")
+        + node("执行面", "Sandbox / 代理服务", "Agent 进程 · Skill · 工具", "blue")
+        + arrow("right")
+        + node("模型", "模型网关", "协议 · 配额 · 缓存 · 路由", "rose")
+        + "</div>"
+        + '<div class="branch-note"><span>MySQL · 对象存储 · 队列 / 缓存</span><span>Workflow 保存 agent_session_id / agent_turn_id</span><span>Agent 领域不反向依赖 Workflow</span><span>lease + fencing 防重复提交</span></div>'
+        + "</div>"
+    )
+    eval_loop = (
+        '<div class="flow-wrap">'
+        + '<div class="flow-row">'
+        + node("1", "问题池", "人工录入 · 节点反馈 · 对话添加", "amber")
+        + arrow("right")
+        + node("2", "优化任务", "冻结题目 · 模板版本 · 仓库上下文", "amber")
+        + arrow("right")
+        + node("3", "评测集", "Harbor zip · 校验 · 导入", "teal")
+        + arrow("right")
+        + node("4", "基线评测", "baseline-evaluation", "teal")
+        + "</div>"
+        + '<div class="flow-row">'
+        + node("5", "诊断报告", "analyze-report · findings", "blue")
+        + arrow("right")
+        + node("6", "优化候选", "optimize-candidate · 独立候选", "blue")
+        + arrow("right")
+        + node("7", "候选复评", "evaluate-candidate", "teal")
+        + arrow("right")
+        + node("8", "最终报告", "comparison · gate_pass_rate · patch", "teal")
+        + arrow("right")
+        + node("9", "人工采纳", "改名 · eval→custom · 写回 ID", "rose")
+        + "</div>"
+        + "</div>"
+    )
+    return (
+        diagram("DeliveryAI 控制面与执行面", "图 01", architecture, "控制面负责状态与编排，执行面负责 Daemon、Sandbox 和模型调用；所有状态变化都要有幂等和恢复路径。", "架构")
+        + diagram("评测优化闭环", "图 02", eval_loop, "每一步都有冻结输入和状态；报告由后端生成，最后由人决定是否采纳。", "闭环")
+    )
+
+
+def book_interview_diagrams() -> str:
+    steps = (
+        '<div class="flow-wrap">'
+        + '<div class="flow-row">'
+        + node("1", "结论", "一句话回答是什么 / 为什么", "amber")
+        + arrow("right")
+        + node("2", "背景", "边界、参与方、约束", "teal")
+        + arrow("right")
+        + node("3", "实现", "一个状态机、接口或数据流", "blue")
+        + arrow("right")
+        + node("4", "验证与取舍", "怎么验收、失败怎么恢复、还有什么风险", "rose")
+        + "</div>"
+        + "</div>"
+    )
+    lines = (
+        '<div class="compare-grid three">'
+        + '<div class="compare-col accent-amber"><span class="col-kicker">01</span><h3>Agent 评测</h3><p>判断 Agent / 工作流有没有变好：问题池 → 评测集 → 基线 / 候选 → 报告 → 采纳。</p></div>'
+        + '<div class="compare-col accent-teal"><span class="col-kicker">02</span><h3>端到端测试</h3><p>判断真实产品链路能不能发布：API / UI 分层、固定 DAG、双层判定、证据。</p></div>'
+        + '<div class="compare-col accent-blue"><span class="col-kicker">03</span><h3>DeliveryAI 架构</h3><p>多 Agent 平台怎么组织、怎么恢复：控制面 / 执行面、Session / Turn、Daemon、租户隔离。</p></div>'
+        + "</div>"
+        + '<div class="compare-grid three" style="margin-top:10px">'
+        + '<div class="compare-col accent-rose"><span class="col-kicker">04</span><h3>智能客服</h3><p>生成式服务怎么从 RAG 走到生产：知识治理、Harness、工具、评测、沙箱。</p></div>'
+        + '<div class="compare-col accent-green"><span class="col-kicker">方法</span><h3>四步答题法</h3><p>结论 → 背景 → 实现 → 验证与取舍；被追问时先讲目标、约束和代价。</p></div>'
+        + '<div class="compare-col accent-amber"><span class="col-kicker">陷阱</span><h3>七个常见坑</h3><p>混三套评测、把 BLOCKED 说成通过、把测试事实当发布判断、把模型自报当证据。</p></div>'
+        + "</div>"
+    )
+    return (
+        diagram("四步答题法", "图 01", steps, "先给结论，再讲取舍，最后给证据；不要一上来堆接口名。", "方法")
+        + diagram("四条主题线与常见陷阱", "图 02", lines, "四条线各有一句话定位；被问到时先定位主题，再展开。", "地图")
+    )
+
+
 def main_v2() -> None:
     SITE.mkdir(parents=True, exist_ok=True)
     ASSETS.mkdir(parents=True, exist_ok=True)
@@ -1846,14 +2182,105 @@ def main_v2() -> None:
     records.append(("index", "home", "DeliveryAI 知识体系", home_body, home_toc, "DeliveryAI 知识体系总览：评测、E2E、架构、智能客服、背景技术和面试速查。"))
 
     add(
+        "book",
+        "book",
+        "Agent 工程体系",
+        "BOOK / AGENT ENGINEERING",
+        "按 Agent 体系学习地图重排的全书：六阶段主线、七篇三十章，从模型接口到评测、端到端测试与 DeliveryAI 实战。",
+        [SourcePart(DOCS / "book/README.md")],
+        book_diagrams(),
+        [("7", "篇"), ("30", "章"), ("6", "阶段"), ("3", "条阅读路线")],
+    )
+    add(
+        "book-01-foundations",
+        "book",
+        "第一篇 基础：模型接口与单 Agent",
+        "BOOK / PART 01",
+        "L0–L1：Agent 的边界与分层、模型接口、ReAct 循环、工具设计与 ACI。",
+        [SourcePart(DOCS / "book/part-01-foundations.md")],
+        book_foundations_diagrams(),
+        [("4", "章"), ("L0–L1", "阶段"), ("2", "张图示"), ("12", "个自测")],
+    )
+    add(
+        "book-02-context",
+        "book",
+        "第二篇 上下文、记忆与检索",
+        "BOOK / PART 02",
+        "L2：上下文是工作集，讲清压缩、长期记忆、RAG 与 Prompt Cache。",
+        [SourcePart(DOCS / "book/part-02-context.md")],
+        book_context_diagrams(),
+        [("4", "章"), ("L2", "阶段"), ("2", "张图示"), ("12", "个自测")],
+    )
+    add(
+        "book-03-runtime",
+        "book",
+        "第三篇 运行时与 Harness",
+        "BOOK / PART 03",
+        "L3：Harness 的七个部件、Workspace 与沙箱、长任务状态机、模型网关与路由。",
+        [SourcePart(DOCS / "book/part-03-runtime.md")],
+        book_runtime_diagrams(),
+        [("4", "章"), ("L3", "阶段"), ("2", "张图示"), ("12", "个自测")],
+    )
+    add(
+        "book-04-orchestration",
+        "book",
+        "第四篇 编排与多 Agent",
+        "BOOK / PART 04",
+        "L4：五种 Workflow 模式、多 Agent 与 Dynamic Workflow、MCP / A2A / AG-UI、研发工作流。",
+        [SourcePart(DOCS / "book/part-04-orchestration.md")],
+        book_orchestration_diagrams(),
+        [("4", "章"), ("L4", "阶段"), ("2", "张图示"), ("12", "个自测")],
+    )
+    add(
+        "book-05-quality",
+        "book",
+        "第五篇 评测与端到端测试",
+        "BOOK / PART 05",
+        "L5：评测五层、评分器与 Judge 校准、EDD、E2E 与质量门禁、失败归因、可观测性。",
+        [SourcePart(DOCS / "book/part-05-quality.md")],
+        book_quality_diagrams(),
+        [("6", "章"), ("L5", "阶段"), ("3", "张图示"), ("18", "个自测")],
+    )
+    add(
+        "book-06-deliveryai",
+        "book",
+        "第六篇 项目实战：DeliveryAI",
+        "BOOK / PART 06",
+        "把前五篇放回真实项目：DeliveryAI 架构、评测优化、E2E、智能客服与数据看板。",
+        [SourcePart(DOCS / "book/part-06-deliveryai.md")],
+        book_deliveryai_diagrams(),
+        [("5", "章"), ("项目", "实战"), ("2", "张图示"), ("15", "个自测")],
+    )
+    add(
+        "book-07-interview",
+        "book",
+        "第七篇 面试与复盘",
+        "BOOK / PART 07",
+        "答题框架、Agent 体系面试题库和 STAR+E 项目复盘，把书里的知识变成能讲出来的答案。",
+        [SourcePart(DOCS / "book/part-07-interview.md")],
+        book_interview_diagrams(),
+        [("3", "章"), ("面试", "场景"), ("2", "张图示"), ("60+", "道题")],
+    )
+    add(
+        "book-appendix",
+        "book",
+        "附录：名词、背景与学习资料",
+        "BOOK / APPENDIX",
+        "技术名词摘选、背景技术、六阶段学习地图、课程清单、研究索引和页面维护说明。",
+        [SourcePart(DOCS / "book/appendix.md")],
+        "",
+        [("5", "个附录"), ("12", "个名词"), ("6", "个阶段"), ("13", "份资料")],
+    )
+
+    add(
         "knowledge-map",
         "home",
         "页面体系与知识地图",
         "SYSTEM / PAGE MAP",
-        "7 个导航组、25 个页面的分组、图示读法、阅读路径、内容生产流水线和维护清单。",
+        "8 个导航组、34 个页面的分组、图示读法、阅读路径、内容生产流水线和维护清单。",
         [SourcePart(DOCS / "knowledge/knowledge-system.md")],
         knowledge_system_diagrams(),
-        [("25", "功能页面"), ("7", "导航组"), ("7", "图示类型"), ("1", "唯一源文档")],
+        [("34", "功能页面"), ("8", "导航组"), ("7", "图示类型"), ("1", "唯一源文档")],
     )
 
     add(

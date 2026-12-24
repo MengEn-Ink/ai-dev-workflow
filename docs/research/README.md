@@ -47,6 +47,7 @@ ByteTech 文章话题的存量分布，解释了为什么先翻这几个话题�
 | [agent-plan-cost-and-model-eval.md](agent-plan-cost-and-model-eval.md) | Agent Plan 成本控制、模型评测与上下文工程：三因子公式、模型分层、评测口径、Token 计费与缓存规则 | 2026-12-24 |
 | [agent-workflow-practice-2026-12.md](agent-workflow-practice-2026-12.md) | 第二轮学习补编：账单实测、272K 悬崖线、上下文瘦身、长任务续跑、多模型协作、评审偏差与知识库归因 | 2026-12-24 |
 | [agent-development-knowledge-map.md](agent-development-knowledge-map.md) | Agent 开发知识地图：七层能力、生产架构、故障排查、安全边界与 30 个高频问题 | 2026-12-24 |
+| [agent-learning-roadmap.md](agent-learning-roadmap.md) | Agent 体系学习地图：六阶段路线、外部课程与开源资料、评测与 E2E 速查、社区题库、四周学习计划 | 2026-12-24 |
 | [ai-development-workflows.md](ai-development-workflows.md) | AI 开发工作流开源参考：Superpowers、Spec Kit、OpenSpec、Codex、OpenHands、mini-swe-agent 等 | 2026-11-20 |
 | [ai-coding-standards.md](ai-coding-standards.md) | AI 编程规范参考：仓库级 Agent 指令、行为纪律、依赖与供应链、内部规范摘要 | 2026-11-25 |
 | [local-reference-checks.md](local-reference-checks.md) | 本地引用门禁的开源对照与实现取舍 | 2026-11-24 |
@@ -188,6 +189,7 @@ ByteTech 文章话题的存量分布，解释了为什么先翻这几个话题�
 | 代码评审、E2E、验证门禁、上线判断 | E 类文章；[第二轮补编](agent-workflow-practice-2026-12.md) |
 | 评测集、评分器、评测统计、归因 | F 类文章；[第二轮补编](agent-workflow-practice-2026-12.md) |
 | 团队推广、合规、知识库、规模化 | G 类文章 |
+| 系统学 Agent、准备面试 | [Agent 体系学习地图](agent-learning-roadmap.md)；[《Agent 工程体系》全书](../../work-context/docs/book/README.md) |
 
 ## 五、维护方式
 

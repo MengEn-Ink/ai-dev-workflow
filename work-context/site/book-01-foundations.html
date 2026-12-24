@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="L0–L1：Agent 的边界与分层、模型接口、ReAct 循环、工具设计与 ACI。">
+  <title>第一篇 基础：模型接口与单 Agent · DeliveryAI 知识体系</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/aihero-theme.css">
+</head>
+<body data-page="book-01-foundations">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="回到总览">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text"><strong>DeliveryAI</strong><span>/knowledge</span></span>
+      </a>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
+      <nav class="nav-links" aria-label="主导航"><a class="nav-link active" href="book.html">全书</a><a class="nav-link" href="index.html">总览</a><a class="nav-link" href="evaluation.html">Agent 评测</a><a class="nav-link" href="e2e.html">端到端测试</a><a class="nav-link" href="architecture.html">技术架构</a><a class="nav-link" href="customer-service.html">智能客服</a><a class="nav-link" href="tech-background.html">知识库</a><a class="nav-link" href="interview.html">面试</a></nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索页面、章节、关键词…" autocomplete="off" aria-label="搜索资料">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="切换主题">◐</button>
+        <button class="icon-button" id="printButton" type="button" aria-label="打印本页">⎙</button>
+      </div>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">全书</div><a class="side-link" href="book.html">全书目录</a><a class="side-link active" aria-current="page" href="book-01-foundations.html">01 基础</a><a class="side-link" href="book-02-context.html">02 上下文</a><a class="side-link" href="book-03-runtime.html">03 运行时</a><a class="side-link" href="book-04-orchestration.html">04 编排</a><a class="side-link" href="book-05-quality.html">05 评测与 E2E</a><a class="side-link" href="book-06-deliveryai.html">06 项目实战</a><a class="side-link" href="book-07-interview.html">07 面试与复盘</a><a class="side-link" href="book-appendix.html">附录</a></div><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a><a class="side-link" href="knowledge-map.html">页面体系</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a></div></nav>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">第 1 章 从 Chatbot 到 Agent：边界与分层</a></li><li class="toc-l3"><a href="#sec-2">1.1 三个概念</a></li><li class="toc-l3"><a href="#sec-3">1.2 四种设计模式</a></li><li class="toc-l3"><a href="#sec-4">1.3 七层能力</a></li><li class="toc-l2"><a href="#sec-5">第 2 章 模型接口：把生成文本变成程序接口</a></li><li class="toc-l3"><a href="#sec-6">2.1 消息、Token 与采样</a></li><li class="toc-l3"><a href="#sec-7">2.2 三种结构化手段</a></li><li class="toc-l3"><a href="#sec-8">2.3 Prompt 模板与上下文构建</a></li><li class="toc-l2"><a href="#sec-9">第 3 章 单 Agent 与工具调用：ReAct 循环</a></li><li class="toc-l3"><a href="#sec-10">3.1 ReAct 循环</a></li><li class="toc-l3"><a href="#sec-11">3.2 循环必须写明的七个控制项</a></li><li class="toc-l3"><a href="#sec-12">3.3 CodeAct：让模型写代码来调工具</a></li><li class="toc-l2"><a href="#sec-13">第 4 章 工具设计：模型提议，宿主裁决</a></li><li class="toc-l3"><a href="#sec-14">4.1 工具契约</a></li><li class="toc-l3"><a href="#sec-15">4.2 结果治理</a></li><li class="toc-l3"><a href="#sec-16">4.3 有副作用的工具</a></li><li class="toc-l3"><a href="#sec-17">4.4 Agent-Computer Interface</a></li><li class="toc-l3"><a href="#sec-18">4.5 MCP 速览</a></li></ul></nav></div>
+      </div>
+    </aside>
+    <main class="content" id="mainContent">
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">BOOK / PART 01</span><h1>第一篇 基础：模型接口与单 Agent</h1><p class="page-lead">L0–L1：Agent 的边界与分层、模型接口、ReAct 循环、工具设计与 ACI。</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>4</strong><span>章</span></div><div><strong>L0–L1</strong><span>阶段</span></div><div><strong>2</strong><span>张图示</span></div><div><strong>12</strong><span>个自测</span></div></div></aside></header><figure class="book-figure"><a href="assets/book/part-01-comic.webp"><img src="assets/book/part-01-comic.webp" alt="第 1 篇开篇漫画：Agent 到底特别在哪？" loading="lazy"></a><figcaption>第 1 篇开篇漫画：Agent 到底特别在哪？</figcaption></figure><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图 01</span><h2>四种设计模式与 Harness</h2></div><span class="diagram-badge">分层</span></div><div class="diagram-body"><div class="stack"><div class="stack-layer accent-amber"><span class="layer-index">01</span><div><strong>Prompt Engineering</strong><p>一切交给模型，一次性输出；简单场景够用，长任务容易超上下文、效果不稳。</p></div></div><div class="stack-layer accent-teal"><span class="layer-index">02</span><div><strong>Workflow</strong><p>代码决定路径，模型只在节点里干活；边界清晰，能覆盖八到九成固定场景。</p></div></div><div class="stack-layer accent-blue"><span class="layer-index">03</span><div><strong>Single Agent</strong><p>模型决定下一步，有记忆、工具和目标；核心是 ReAct 循环，要管上下文和预算。</p></div></div><div class="stack-layer accent-rose"><span class="layer-index">04</span><div><strong>Multi-Agent</strong><p>用分工给模型减负，上下文隔离、工具各管一摊；协调成本和评测组合上升。</p></div></div><div class="stack-layer accent-green"><span class="layer-index">+</span><div><strong>Harness（更高一层）</strong><p>决定用哪种模式、怎么管上下文和状态、怎么接工具和权限；换框架不清零。</p></div></div></div></div><p class="diagram-caption">自主性和复杂度从低到高；Harness 不是第五种模式，而是决定用哪种模式的运行时。</p></section><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图 02</span><h2>最小 Agent Loop</h2></div><span class="diagram-badge">循环</span></div><div class="diagram-body"><div class="flow-wrap"><div class="flow-row"><div class="flow-node accent-amber"><span class="node-kicker">1</span><strong>build_context</strong><span class="node-desc">按预算组装当前工作集</span></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node accent-teal"><span class="node-kicker">2</span><strong>model.decide</strong><span class="node-desc">输出工具调用或最终答案</span></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node accent-teal"><span class="node-kicker">3</span><strong>validate</strong><span class="node-desc">Schema、权限、预算、重复检测</span></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node accent-blue"><span class="node-kicker">4</span><strong>execute</strong><span class="node-desc">带超时执行工具</span></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node accent-blue"><span class="node-kicker">5</span><strong>reduce</strong><span class="node-desc">把观察写回 state</span></div></div><div class="branch-note"><span>最终答案 → verify_final → 结束</span><span>步数 / Token / 超时 → 显式退出</span><span>重复调用 → 中断或换策略</span><span>失败分类 → 重试 / 改参 / 转人工</span></div></div></div><p class="diagram-caption">循环很短，难的是控制项：步数、Token、耗时、超时、重复检测、取消、失败分类、最终校验。</p></section><section class="doc-part"><blockquote><p>对应学习地图 L0 与 L1。这一篇回答三个问题：Agent 和 Workflow 的边界在哪；模型接口怎样从「生成文本」变成「程序接口」；一个能跑的单 Agent 最小实现长什么样。</p></blockquote>
+<h2 id="sec-1">第 1 章 从 Chatbot 到 Agent：边界与分层</h2>
+<p><strong>本章导读</strong>：先把概念摆正。Agent 不是「会调模型的程序」，也不是「把 Workflow 做得更复杂」。它是把概率性的模型放进一套确定性的运行时里，让它能持续做事。</p>
+<h3 id="sec-2">1.1 三个概念</h3>
+<div class="table-wrap"><table><thead><tr><th>概念</th><th>谁决定下一步</th><th>优势</th><th>风险</th></tr></thead><tbody><tr><th>Chatbot</th><td>用户</td><td>简单、成本低</td><td>只输出文本，不改变外部状态</td></tr><tr><th>Workflow</th><td>代码预先编排</td><td>稳定、可测试、成本可预测</td><td>覆盖不了长尾分支</td></tr><tr><th>Agent</th><td>模型根据当前状态决定</td><td>能处理开放任务、动态调整路径</td><td>循环、误调用、错误复合、成本失控</td></tr></tbody></table></div>
+<p>生产里的常见做法不是二选一：确定性骨架承载关键流程，只在确实需要判断的节点引入模型。很多高质量 Agent，大部分其实是普通软件。</p>
+<h3 id="sec-3">1.2 四种设计模式</h3>
+<p>按「自主性 × 复杂度」从低到高排：</p>
+<ol class="md-list"><li><strong>Prompt Engineering</strong>：一切都交给模型，一次性输出。简单场景够用，长任务容易超上下文、效果不稳。</li><li><strong>Workflow</strong>：代码决定路径，模型只在节点里干活。边界清晰，能覆盖八成到九成的固定场景；遇到步骤不确定、分支极复杂的任务会卡住。</li><li><strong>Single Agent</strong>：模型决定下一步，有记忆、工具和目标。核心是 ReAct 循环；上下文会随着步数膨胀，需要压缩和管理。</li><li><strong>Multi-Agent</strong>：用分工给模型减负，上下文互相隔离、工具各管一摊。代价是消息传递、状态同步、错误归因、Token、延迟和评测组合都会上升。</li></ol>
+<p><strong>Harness 比这四种模式更高一层。</strong> 它决定用哪种模式、怎么管上下文和状态、怎么接工具和权限。换一个 Agent 框架不该把前面的知识清零，因为 Harness 的部件是稳定的。</p>
+<h3 id="sec-4">1.3 七层能力</h3>
+<div class="table-wrap"><table><thead><tr><th>能力层</th><th>高频考点</th><th>关键设计</th></tr></thead><tbody><tr><th>模型接口</th><td>Prompt、消息角色、Structured Output、采样与 Token</td><td>模板版本化；上下文构建归应用；Schema 之后做语义校验和鉴权</td></tr><tr><th>运行时</th><td>Agent Loop、工具调用、停止条件、错误处理</td><td>显式状态机；步数、Token、耗时、超时、重复检测、取消、失败分类、最终校验</td></tr><tr><th>上下文</th><td>RAG、记忆、压缩、上下文工程</td><td>工作集而非完整历史；RAG 分段定位；记忆分层；摘要带来源和版本</td></tr><tr><th>编排</th><td>Planning、图工作流、持久化、HITL、多 Agent</td><td>短计划、执行、检查、局部重规划；checkpoint；幂等；handoff 与 agent-as-tool 分清</td></tr><tr><th>质量</th><td>Evals、Tracing、回归、成本与延迟</td><td>五层评测；轨迹断言；trace 字段；P50 / P95 / P99</td></tr><tr><th>安全</th><td>Prompt Injection、权限、审批、沙箱、脱敏</td><td>分层控制；最小权限；allowlist；人审；沙箱配额；硬边界用确定性代码</td></tr><tr><th>专项</th><td>Coding Agent、MCP、A2A</td><td>ACI；MCP 的 Host / Client / Server；A2A 的 Agent Card；协议互补</td></tr></tbody></table></div>
+<p><strong>本章小结</strong></p>
+<ul class="md-list"><li>Agent = 模型决策 + 上下文 + 工具 + 状态机 + 约束 + 反馈闭环；模型只是决策器，生产可用靠外围运行时。</li><li>Workflow 与 Agent 不是二选一：确定性骨架承载关键流程，只在需要判断的节点引入模型。</li><li>多 Agent 是组织问题，不是银弹；每多一个 Agent，都会多一份状态同步、错误归因和评测成本。</li></ul>
+<p><strong>面试自测</strong></p>
+<ol class="md-list"><li>Agent 与 Chatbot、Workflow 的区别是什么？</li><li>为什么说很多高质量 Agent 大部分是普通软件？</li><li>什么时候该从单 Agent 走到多 Agent？</li></ol>
+<p><strong>延伸阅读</strong>：<a href="../../docs/research/agent-development-knowledge-map.md">Agent 开发知识地图</a> · <a href="tech-background.html">背景技术</a> · <a href="glossary.html">技术名词表</a></p>
+<h2 id="sec-5">第 2 章 模型接口：把生成文本变成程序接口</h2>
+<p><strong>本章导读</strong>：模型输出的是概率性文本。工程要做的，是把它约束成程序能校验、能执行、能拒绝的接口。</p>
+<h3 id="sec-6">2.1 消息、Token 与采样</h3>
+<ul class="md-list"><li><strong>消息角色</strong>：system 放稳定规则，user 放任务和输入，assistant 放模型输出，tool 放工具结果。角色决定优先级，也决定 Prompt Cache 的前缀结构。</li><li><strong>Token</strong>：输入、输出、缓存读、缓存写是四个价格桶。多轮对话的输入是「每轮重放的全部历史」，不是只算新增部分。</li><li><strong>采样</strong>：温度、top-p 决定随机性；结构化任务通常用低温度，但低温度不等于确定性。</li></ul>
+<h3 id="sec-7">2.2 三种结构化手段</h3>
+<div class="table-wrap"><table><thead><tr><th>手段</th><th>保证什么</th><th>不保证什么</th></tr></thead><tbody><tr><th>JSON Mode</th><td>输出是合法 JSON</td><td>不保证字段、类型和枚举</td></tr><tr><th>Structured Output</th><td>按 Schema 约束字段、类型、枚举</td><td>不保证业务合法</td></tr><tr><th>Function Calling</th><td>在结构化输出之上增加「调用哪个能力」的语义</td><td>执行与否、是否安全由宿主决定</td></tr></tbody></table></div>
+<p>Schema 校验通过不代表业务安全：<code>amount: 1000000</code> 是合法整数，却可能超过额度；<code>path: "/etc/passwd"</code> 是合法字符串，却不应被文件工具接受。类型校验之后还要做语义校验与授权。</p>
+<h3 id="sec-8">2.3 Prompt 模板与上下文构建</h3>
+<p>Prompt 至少区分四类信息：稳定规则、用户目标、动态业务上下文、工具执行结果。把它们拼成一个长字符串也能跑，但会导致权限边界不清、模板难测试、历史消息膨胀。</p>
+<p>更成熟的做法是：应用拥有 Prompt 模板和上下文构建逻辑，对输入来源、优先级、预算和脱敏负责。模板要版本化，线上 trace 要能回放当时用的是哪一版。</p>
+<p><strong>本章小结</strong></p>
+<ul class="md-list"><li>模型接口的关键，是把不稳定文本约束成可验证的程序接口。</li><li>JSON Mode 管「像 JSON」，Structured Output 管字段，Function Calling 管能力选择；三者可以叠加。</li><li>Schema 之后还有语义校验、权限校验和审批。</li></ul>
+<p><strong>面试自测</strong></p>
+<ol class="md-list"><li>JSON Mode、Structured Output、Function Calling 有什么区别？</li><li>为什么 Prompt 模板要版本化？</li><li>工具参数过了 Schema，为什么还要业务校验？</li></ol>
+<p><strong>延伸阅读</strong>：<a href="../../docs/research/agent-development-knowledge-map.md">Agent 开发知识地图</a> · <a href="glossary.html">技术名词表</a></p>
+<h2 id="sec-9">第 3 章 单 Agent 与工具调用：ReAct 循环</h2>
+<p><strong>本章导读</strong>：所有 Agent 架构几乎都是 ReAct 的变体。Tool Calling、MCP、Memory、Guardrails 这些新概念，大多是在给「思考 → 行动 → 观察」的循环加工程外壳。</p>
+<h3 id="sec-10">3.1 ReAct 循环</h3>
+<div class="code-wrap"><pre><code class="language-text">state = build_initial_state(request)
+while state.step_count &lt; MAX_STEPS:
+    action = model.decide(build_context(state))
+    validate(action, policy, budget)
+    if action.type == "final":
+        return verify_final(action.output)
+    observation = execute_with_timeout(action)
+    state = reduce(state, action, observation)
+raise StepLimitExceeded()</code></pre></div>
+<p>循环本身很短，难的是让它可控：模型随时可能选错工具、传错参数、重复调用，或者自认为做完了。</p>
+<h3 id="sec-11">3.2 循环必须写明的七个控制项</h3>
+<ol class="md-list"><li><strong>最大步数</strong>：防止在错误路径上一直花钱。</li><li><strong>总 Token 预算</strong>：按模型和会话分别记账。</li><li><strong>总耗时与单工具超时</strong>：慢工具不能拖死整条链路。</li><li><strong>重复调用检测</strong>：相同工具 + 相同参数重复出现就中断或换策略。</li><li><strong>取消信号</strong>：用户取消、超时、系统关闭都要能停下。</li><li><strong>失败分类</strong>：可重试、需改参、需人工、永久失败，四类走不同处理。</li><li><strong>最终答案校验</strong>：模型说「完成」不等于任务完成，要验证终态。</li></ol>
+<p>结束、失败、暂停、超预算都应是显式状态，不能依赖模型「自己觉得做完了」。</p>
+<h3 id="sec-12">3.3 CodeAct：让模型写代码来调工具</h3>
+<p>CodeAct 让模型直接生成可执行代码来编排工具调用，表达力强，能一次组合多个动作。代价是沙箱、安全和可观测要求更高。它不是 Tool Calling 的替代品：常见做法是「结构化工具调用 + 受限代码执行」。</p>
+<p><strong>本章小结</strong></p>
+<ul class="md-list"><li>ReAct = 思考 → 行动 → 观察；现代 Agent 框架的差异主要在外壳，不在循环本身。</li><li>循环要显式控制：步数、Token、耗时、超时、重复、取消、失败分类、最终校验。</li><li>不依赖模型自报完成，用终态验证收口。</li></ul>
+<p><strong>面试自测</strong></p>
+<ol class="md-list"><li>ReAct 的核心循环是什么？什么时候不适合用？</li><li>工具调用失败后，怎样决定重试、改参、降级还是转人工？</li><li>如何定义 Agent 的结束条件？</li></ol>
+<p><strong>延伸阅读</strong>：<a href="../../docs/research/agent-development-knowledge-map.md">Agent 开发知识地图</a> · <a href="../../docs/research/agent-learning-roadmap.md">Agent 体系学习地图</a></p>
+<h2 id="sec-13">第 4 章 工具设计：模型提议，宿主裁决</h2>
+<p><strong>本章导读</strong>：工具是模型和真实世界之间的接口。模型只负责「提议」，宿主负责「裁决」——能不能做、以什么权限做、做完怎么记录。</p>
+<h3 id="sec-14">4.1 工具契约</h3>
+<div class="table-wrap"><table><thead><tr><th>维度</th><th>好的做法</th><th>反例</th></tr></thead><tbody><tr><th>粒度</th><td>一个工具完成一个清晰业务动作</td><td><code>do_everything(command: str)</code></td></tr><tr><th>命名与描述</th><td>写清什么时候用、什么时候不用</td><td>描述重叠，模型只能猜</td></tr><tr><th>参数</th><td>给约束、枚举和例子</td><td>只有字段名，没有边界</td></tr><tr><th>返回</th><td>结构化、有限长度、带状态码</td><td>把几万行日志原样塞回上下文</td></tr><tr><th>错误</th><td>区分可重试、需改参、需人工、永久失败</td><td>统一返回「执行失败」</td></tr><tr><th>副作用</th><td>鉴权、审批、幂等、审计</td><td>模型一决定就直接提交</td></tr></tbody></table></div>
+<h3 id="sec-15">4.2 结果治理</h3>
+<p>工具结果太长时，用「截断 + 摘要 + 引用」：保留状态码、关键字段、错误类型和可回查的引用；把明细放到窗口外（文件、对象存储、日志），给模型一个可读取的指针。不要把所有日志原样塞回上下文。</p>
+<h3 id="sec-16">4.3 有副作用的工具</h3>
+<p>创建、支付、删除、发信、上线这类动作，要有幂等键、审批、审计和补偿。幂等键由调用方生成，服务端按幂等键去重；先写意图再执行；外部结果不明时不盲目重试，记录意图并对账。</p>
+<h3 id="sec-17">4.4 Agent-Computer Interface</h3>
+<p>ACI 是给模型用的接口：命令、文件格式、错误信息、反馈长度、补丁表达方式。好的 ACI 让模型更容易搜索、阅读、修改和验证；差的 ACI 会让模型在无关细节上浪费步数。Coding Agent 的搜索命令、行号显示、diff 格式、测试失败摘要，都是 ACI 的一部分。</p>
+<h3 id="sec-18">4.5 MCP 速览</h3>
+<p>MCP 用 Host / Client / Server 三个角色把工具和数据源标准化：Host 承载用户体验与策略，Client 维护协议连接，Server 暴露具体能力。MCP 解决连接和发现问题，不自动解决工具质量、租户隔离、权限、Prompt Injection 或审计；它也不是安全边界。敏感工具在 Host 侧做 allowlist、租户鉴权和审批，返回内容视为不可信数据。</p>
+<p><strong>本章小结</strong></p>
+<ul class="md-list"><li>工具描述决定模型何时想到它，Schema 决定怎么表达，执行器决定是否真的允许做。</li><li>有副作用的动作要有幂等键、审批、审计和补偿。</li><li>MCP 是协议标准，不是安全边界。</li></ul>
+<p><strong>面试自测</strong></p>
+<ol class="md-list"><li>工具描述怎么写，才能让模型选对工具？</li><li>有副作用的工具怎样保证幂等？</li><li>MCP 的 Host、Client、Server 分别做什么？它和普通 REST API 是什么关系？</li></ol>
+<p><strong>延伸阅读</strong>：<a href="../../docs/research/agent-development-knowledge-map.md">Agent 开发知识地图</a> · <a href="glossary.html">技术名词表</a> · <a href="customer-service-rag.html">智能客服 RAG 链路</a></p></section>
+      <footer class="page-footer">
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-24</span>
+        <a href="index.html">回到总览</a>
+      </footer>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

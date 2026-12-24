@@ -7,6 +7,1231 @@ window.SEARCH_INDEX = [
     "level": "0"
   },
   {
+    "page": "book",
+    "title": "Agent 工程体系",
+    "heading": "Agent 工程体系",
+    "href": "book.html",
+    "level": "0"
+  },
+  {
+    "page": "book",
+    "title": "Agent 工程体系",
+    "heading": "前言",
+    "href": "book.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "book",
+    "title": "Agent 工程体系",
+    "heading": "怎么读这本书",
+    "href": "book.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "book",
+    "title": "Agent 工程体系",
+    "heading": "目录",
+    "href": "book.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "book",
+    "title": "Agent 工程体系",
+    "heading": "第一篇 基础：模型接口与单 Agent",
+    "href": "book.html#sec-4",
+    "level": "3"
+  },
+  {
+    "page": "book",
+    "title": "Agent 工程体系",
+    "heading": "第二篇 上下文、记忆与检索",
+    "href": "book.html#sec-5",
+    "level": "3"
+  },
+  {
+    "page": "book",
+    "title": "Agent 工程体系",
+    "heading": "第三篇 运行时与 Harness",
+    "href": "book.html#sec-6",
+    "level": "3"
+  },
+  {
+    "page": "book",
+    "title": "Agent 工程体系",
+    "heading": "第四篇 编排与多 Agent",
+    "href": "book.html#sec-7",
+    "level": "3"
+  },
+  {
+    "page": "book",
+    "title": "Agent 工程体系",
+    "heading": "第五篇 评测与端到端测试",
+    "href": "book.html#sec-8",
+    "level": "3"
+  },
+  {
+    "page": "book",
+    "title": "Agent 工程体系",
+    "heading": "第六篇 项目实战：DeliveryAI",
+    "href": "book.html#sec-9",
+    "level": "3"
+  },
+  {
+    "page": "book",
+    "title": "Agent 工程体系",
+    "heading": "第七篇 面试与复盘",
+    "href": "book.html#sec-10",
+    "level": "3"
+  },
+  {
+    "page": "book",
+    "title": "Agent 工程体系",
+    "heading": "附录",
+    "href": "book.html#sec-11",
+    "level": "3"
+  },
+  {
+    "page": "book",
+    "title": "Agent 工程体系",
+    "heading": "这本书的约定",
+    "href": "book.html#sec-12",
+    "level": "2"
+  },
+  {
+    "page": "book",
+    "title": "Agent 工程体系",
+    "heading": "学习地图",
+    "href": "book.html#sec-13",
+    "level": "2"
+  },
+  {
+    "page": "book",
+    "title": "Agent 工程体系",
+    "heading": "插图说明",
+    "href": "book.html#sec-14",
+    "level": "2"
+  },
+  {
+    "page": "book-01-foundations",
+    "title": "第一篇 基础：模型接口与单 Agent",
+    "heading": "第一篇 基础：模型接口与单 Agent",
+    "href": "book-01-foundations.html",
+    "level": "0"
+  },
+  {
+    "page": "book-01-foundations",
+    "title": "第一篇 基础：模型接口与单 Agent",
+    "heading": "第 1 章 从 Chatbot 到 Agent：边界与分层",
+    "href": "book-01-foundations.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "book-01-foundations",
+    "title": "第一篇 基础：模型接口与单 Agent",
+    "heading": "1.1 三个概念",
+    "href": "book-01-foundations.html#sec-2",
+    "level": "3"
+  },
+  {
+    "page": "book-01-foundations",
+    "title": "第一篇 基础：模型接口与单 Agent",
+    "heading": "1.2 四种设计模式",
+    "href": "book-01-foundations.html#sec-3",
+    "level": "3"
+  },
+  {
+    "page": "book-01-foundations",
+    "title": "第一篇 基础：模型接口与单 Agent",
+    "heading": "1.3 七层能力",
+    "href": "book-01-foundations.html#sec-4",
+    "level": "3"
+  },
+  {
+    "page": "book-01-foundations",
+    "title": "第一篇 基础：模型接口与单 Agent",
+    "heading": "第 2 章 模型接口：把生成文本变成程序接口",
+    "href": "book-01-foundations.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "book-01-foundations",
+    "title": "第一篇 基础：模型接口与单 Agent",
+    "heading": "2.1 消息、Token 与采样",
+    "href": "book-01-foundations.html#sec-6",
+    "level": "3"
+  },
+  {
+    "page": "book-01-foundations",
+    "title": "第一篇 基础：模型接口与单 Agent",
+    "heading": "2.2 三种结构化手段",
+    "href": "book-01-foundations.html#sec-7",
+    "level": "3"
+  },
+  {
+    "page": "book-01-foundations",
+    "title": "第一篇 基础：模型接口与单 Agent",
+    "heading": "2.3 Prompt 模板与上下文构建",
+    "href": "book-01-foundations.html#sec-8",
+    "level": "3"
+  },
+  {
+    "page": "book-01-foundations",
+    "title": "第一篇 基础：模型接口与单 Agent",
+    "heading": "第 3 章 单 Agent 与工具调用：ReAct 循环",
+    "href": "book-01-foundations.html#sec-9",
+    "level": "2"
+  },
+  {
+    "page": "book-01-foundations",
+    "title": "第一篇 基础：模型接口与单 Agent",
+    "heading": "3.1 ReAct 循环",
+    "href": "book-01-foundations.html#sec-10",
+    "level": "3"
+  },
+  {
+    "page": "book-01-foundations",
+    "title": "第一篇 基础：模型接口与单 Agent",
+    "heading": "3.2 循环必须写明的七个控制项",
+    "href": "book-01-foundations.html#sec-11",
+    "level": "3"
+  },
+  {
+    "page": "book-01-foundations",
+    "title": "第一篇 基础：模型接口与单 Agent",
+    "heading": "3.3 CodeAct：让模型写代码来调工具",
+    "href": "book-01-foundations.html#sec-12",
+    "level": "3"
+  },
+  {
+    "page": "book-01-foundations",
+    "title": "第一篇 基础：模型接口与单 Agent",
+    "heading": "第 4 章 工具设计：模型提议，宿主裁决",
+    "href": "book-01-foundations.html#sec-13",
+    "level": "2"
+  },
+  {
+    "page": "book-01-foundations",
+    "title": "第一篇 基础：模型接口与单 Agent",
+    "heading": "4.1 工具契约",
+    "href": "book-01-foundations.html#sec-14",
+    "level": "3"
+  },
+  {
+    "page": "book-01-foundations",
+    "title": "第一篇 基础：模型接口与单 Agent",
+    "heading": "4.2 结果治理",
+    "href": "book-01-foundations.html#sec-15",
+    "level": "3"
+  },
+  {
+    "page": "book-01-foundations",
+    "title": "第一篇 基础：模型接口与单 Agent",
+    "heading": "4.3 有副作用的工具",
+    "href": "book-01-foundations.html#sec-16",
+    "level": "3"
+  },
+  {
+    "page": "book-01-foundations",
+    "title": "第一篇 基础：模型接口与单 Agent",
+    "heading": "4.4 Agent-Computer Interface",
+    "href": "book-01-foundations.html#sec-17",
+    "level": "3"
+  },
+  {
+    "page": "book-01-foundations",
+    "title": "第一篇 基础：模型接口与单 Agent",
+    "heading": "4.5 MCP 速览",
+    "href": "book-01-foundations.html#sec-18",
+    "level": "3"
+  },
+  {
+    "page": "book-02-context",
+    "title": "第二篇 上下文、记忆与检索",
+    "heading": "第二篇 上下文、记忆与检索",
+    "href": "book-02-context.html",
+    "level": "0"
+  },
+  {
+    "page": "book-02-context",
+    "title": "第二篇 上下文、记忆与检索",
+    "heading": "第 5 章 Context Engineering：上下文是工作集",
+    "href": "book-02-context.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "book-02-context",
+    "title": "第二篇 上下文、记忆与检索",
+    "heading": "5.1 为什么上下文会「腐烂」",
+    "href": "book-02-context.html#sec-2",
+    "level": "3"
+  },
+  {
+    "page": "book-02-context",
+    "title": "第二篇 上下文、记忆与检索",
+    "heading": "5.2 上下文的组成",
+    "href": "book-02-context.html#sec-3",
+    "level": "3"
+  },
+  {
+    "page": "book-02-context",
+    "title": "第二篇 上下文、记忆与检索",
+    "heading": "5.3 上下文构建归应用",
+    "href": "book-02-context.html#sec-4",
+    "level": "3"
+  },
+  {
+    "page": "book-02-context",
+    "title": "第二篇 上下文、记忆与检索",
+    "heading": "第 6 章 压缩、交接与长期记忆",
+    "href": "book-02-context.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "book-02-context",
+    "title": "第二篇 上下文、记忆与检索",
+    "heading": "6.1 压缩要保留什么",
+    "href": "book-02-context.html#sec-6",
+    "level": "3"
+  },
+  {
+    "page": "book-02-context",
+    "title": "第二篇 上下文、记忆与检索",
+    "heading": "6.2 压缩的五类失败",
+    "href": "book-02-context.html#sec-7",
+    "level": "3"
+  },
+  {
+    "page": "book-02-context",
+    "title": "第二篇 上下文、记忆与检索",
+    "heading": "6.3 长任务续跑：状态比摘要可靠",
+    "href": "book-02-context.html#sec-8",
+    "level": "3"
+  },
+  {
+    "page": "book-02-context",
+    "title": "第二篇 上下文、记忆与检索",
+    "heading": "6.4 记忆的分层",
+    "href": "book-02-context.html#sec-9",
+    "level": "3"
+  },
+  {
+    "page": "book-02-context",
+    "title": "第二篇 上下文、记忆与检索",
+    "heading": "第 7 章 RAG 与知识检索",
+    "href": "book-02-context.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "book-02-context",
+    "title": "第二篇 上下文、记忆与检索",
+    "heading": "7.1 RAG 的完整链路",
+    "href": "book-02-context.html#sec-11",
+    "level": "3"
+  },
+  {
+    "page": "book-02-context",
+    "title": "第二篇 上下文、记忆与检索",
+    "heading": "7.2 效果差怎么分层定位",
+    "href": "book-02-context.html#sec-12",
+    "level": "3"
+  },
+  {
+    "page": "book-02-context",
+    "title": "第二篇 上下文、记忆与检索",
+    "heading": "7.3 三索引与 Rerank",
+    "href": "book-02-context.html#sec-13",
+    "level": "3"
+  },
+  {
+    "page": "book-02-context",
+    "title": "第二篇 上下文、记忆与检索",
+    "heading": "7.4 向量检索不能替代权限过滤",
+    "href": "book-02-context.html#sec-14",
+    "level": "3"
+  },
+  {
+    "page": "book-02-context",
+    "title": "第二篇 上下文、记忆与检索",
+    "heading": "7.5 Agentic RAG",
+    "href": "book-02-context.html#sec-15",
+    "level": "3"
+  },
+  {
+    "page": "book-02-context",
+    "title": "第二篇 上下文、记忆与检索",
+    "heading": "第 8 章 成本、Token 与 Prompt Cache",
+    "href": "book-02-context.html#sec-16",
+    "level": "2"
+  },
+  {
+    "page": "book-02-context",
+    "title": "第二篇 上下文、记忆与检索",
+    "heading": "8.1 三个因子",
+    "href": "book-02-context.html#sec-17",
+    "level": "3"
+  },
+  {
+    "page": "book-02-context",
+    "title": "第二篇 上下文、记忆与检索",
+    "heading": "8.2 Prompt Cache",
+    "href": "book-02-context.html#sec-18",
+    "level": "3"
+  },
+  {
+    "page": "book-02-context",
+    "title": "第二篇 上下文、记忆与检索",
+    "heading": "8.3 实测里的几个坑",
+    "href": "book-02-context.html#sec-19",
+    "level": "3"
+  },
+  {
+    "page": "book-02-context",
+    "title": "第二篇 上下文、记忆与检索",
+    "heading": "8.4 四层降本",
+    "href": "book-02-context.html#sec-20",
+    "level": "3"
+  },
+  {
+    "page": "book-03-runtime",
+    "title": "第三篇 运行时与 Harness",
+    "heading": "第三篇 运行时与 Harness",
+    "href": "book-03-runtime.html",
+    "level": "0"
+  },
+  {
+    "page": "book-03-runtime",
+    "title": "第三篇 运行时与 Harness",
+    "heading": "第 9 章 Agent Runtime：循环、状态与恢复",
+    "href": "book-03-runtime.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "book-03-runtime",
+    "title": "第三篇 运行时与 Harness",
+    "heading": "9.1 Harness 的七个部件",
+    "href": "book-03-runtime.html#sec-2",
+    "level": "3"
+  },
+  {
+    "page": "book-03-runtime",
+    "title": "第三篇 运行时与 Harness",
+    "heading": "9.2 Session、Turn 与 Daemon",
+    "href": "book-03-runtime.html#sec-3",
+    "level": "3"
+  },
+  {
+    "page": "book-03-runtime",
+    "title": "第三篇 运行时与 Harness",
+    "heading": "9.3 状态机",
+    "href": "book-03-runtime.html#sec-4",
+    "level": "3"
+  },
+  {
+    "page": "book-03-runtime",
+    "title": "第三篇 运行时与 Harness",
+    "heading": "第 10 章 Workspace、沙箱与权限",
+    "href": "book-03-runtime.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "book-03-runtime",
+    "title": "第三篇 运行时与 Harness",
+    "heading": "10.1 Workspace Runtime",
+    "href": "book-03-runtime.html#sec-6",
+    "level": "3"
+  },
+  {
+    "page": "book-03-runtime",
+    "title": "第三篇 运行时与 Harness",
+    "heading": "10.2 沙箱",
+    "href": "book-03-runtime.html#sec-7",
+    "level": "3"
+  },
+  {
+    "page": "book-03-runtime",
+    "title": "第三篇 运行时与 Harness",
+    "heading": "10.3 权限与安全边界",
+    "href": "book-03-runtime.html#sec-8",
+    "level": "3"
+  },
+  {
+    "page": "book-03-runtime",
+    "title": "第三篇 运行时与 Harness",
+    "heading": "10.4 Human-in-the-loop",
+    "href": "book-03-runtime.html#sec-9",
+    "level": "3"
+  },
+  {
+    "page": "book-03-runtime",
+    "title": "第三篇 运行时与 Harness",
+    "heading": "第 11 章 长任务：Checkpoint、Lease 与幂等",
+    "href": "book-03-runtime.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "book-03-runtime",
+    "title": "第三篇 运行时与 Harness",
+    "heading": "11.1 三大约束",
+    "href": "book-03-runtime.html#sec-11",
+    "level": "3"
+  },
+  {
+    "page": "book-03-runtime",
+    "title": "第三篇 运行时与 Harness",
+    "heading": "11.2 外置状态机",
+    "href": "book-03-runtime.html#sec-12",
+    "level": "3"
+  },
+  {
+    "page": "book-03-runtime",
+    "title": "第三篇 运行时与 Harness",
+    "heading": "11.3 幂等",
+    "href": "book-03-runtime.html#sec-13",
+    "level": "3"
+  },
+  {
+    "page": "book-03-runtime",
+    "title": "第三篇 运行时与 Harness",
+    "heading": "11.4 Lease 与 fencing",
+    "href": "book-03-runtime.html#sec-14",
+    "level": "3"
+  },
+  {
+    "page": "book-03-runtime",
+    "title": "第三篇 运行时与 Harness",
+    "heading": "第 12 章 模型网关与多模型路由",
+    "href": "book-03-runtime.html#sec-15",
+    "level": "2"
+  },
+  {
+    "page": "book-03-runtime",
+    "title": "第三篇 运行时与 Harness",
+    "heading": "12.1 模型网关的职责",
+    "href": "book-03-runtime.html#sec-16",
+    "level": "3"
+  },
+  {
+    "page": "book-03-runtime",
+    "title": "第三篇 运行时与 Harness",
+    "heading": "12.2 分层路由",
+    "href": "book-03-runtime.html#sec-17",
+    "level": "3"
+  },
+  {
+    "page": "book-03-runtime",
+    "title": "第三篇 运行时与 Harness",
+    "heading": "12.3 水位与节流",
+    "href": "book-03-runtime.html#sec-18",
+    "level": "3"
+  },
+  {
+    "page": "book-04-orchestration",
+    "title": "第四篇 编排与多 Agent",
+    "heading": "第四篇 编排与多 Agent",
+    "href": "book-04-orchestration.html",
+    "level": "0"
+  },
+  {
+    "page": "book-04-orchestration",
+    "title": "第四篇 编排与多 Agent",
+    "heading": "第 13 章 Workflow 的五个模式",
+    "href": "book-04-orchestration.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "book-04-orchestration",
+    "title": "第四篇 编排与多 Agent",
+    "heading": "第 14 章 多 Agent 与 Dynamic Workflow",
+    "href": "book-04-orchestration.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "book-04-orchestration",
+    "title": "第四篇 编排与多 Agent",
+    "heading": "14.1 什么时候值得多 Agent",
+    "href": "book-04-orchestration.html#sec-3",
+    "level": "3"
+  },
+  {
+    "page": "book-04-orchestration",
+    "title": "第四篇 编排与多 Agent",
+    "heading": "14.2 Handoff 与 Agent-as-tool",
+    "href": "book-04-orchestration.html#sec-4",
+    "level": "3"
+  },
+  {
+    "page": "book-04-orchestration",
+    "title": "第四篇 编排与多 Agent",
+    "heading": "14.3 多 Agent 的坑",
+    "href": "book-04-orchestration.html#sec-5",
+    "level": "3"
+  },
+  {
+    "page": "book-04-orchestration",
+    "title": "第四篇 编排与多 Agent",
+    "heading": "14.4 Dynamic Workflow",
+    "href": "book-04-orchestration.html#sec-6",
+    "level": "3"
+  },
+  {
+    "page": "book-04-orchestration",
+    "title": "第四篇 编排与多 Agent",
+    "heading": "第 15 章 协议：MCP、A2A、AG-UI",
+    "href": "book-04-orchestration.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "book-04-orchestration",
+    "title": "第四篇 编排与多 Agent",
+    "heading": "第 16 章 研发工作流与平台集成",
+    "href": "book-04-orchestration.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "book-04-orchestration",
+    "title": "第四篇 编排与多 Agent",
+    "heading": "16.1 从需求到发布的主线",
+    "href": "book-04-orchestration.html#sec-9",
+    "level": "3"
+  },
+  {
+    "page": "book-04-orchestration",
+    "title": "第四篇 编排与多 Agent",
+    "heading": "16.2 阶段门禁",
+    "href": "book-04-orchestration.html#sec-10",
+    "level": "3"
+  },
+  {
+    "page": "book-04-orchestration",
+    "title": "第四篇 编排与多 Agent",
+    "heading": "16.3 Skill、CLI 与平台适配",
+    "href": "book-04-orchestration.html#sec-11",
+    "level": "3"
+  },
+  {
+    "page": "book-04-orchestration",
+    "title": "第四篇 编排与多 Agent",
+    "heading": "16.4 多 Agent 分工",
+    "href": "book-04-orchestration.html#sec-12",
+    "level": "3"
+  },
+  {
+    "page": "book-05-quality",
+    "title": "第五篇 评测与端到端测试",
+    "heading": "第五篇 评测与端到端测试",
+    "href": "book-05-quality.html",
+    "level": "0"
+  },
+  {
+    "page": "book-05-quality",
+    "title": "第五篇 评测与端到端测试",
+    "heading": "第 17 章 评测体系：三套系统与闭环",
+    "href": "book-05-quality.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "book-05-quality",
+    "title": "第五篇 评测与端到端测试",
+    "heading": "第 18 章 评分器、Judge 与评测统计",
+    "href": "book-05-quality.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "book-05-quality",
+    "title": "第五篇 评测与端到端测试",
+    "heading": "18.1 三类评分器",
+    "href": "book-05-quality.html#sec-3",
+    "level": "3"
+  },
+  {
+    "page": "book-05-quality",
+    "title": "第五篇 评测与端到端测试",
+    "heading": "18.2 LLM-as-a-judge 的偏差",
+    "href": "book-05-quality.html#sec-4",
+    "level": "3"
+  },
+  {
+    "page": "book-05-quality",
+    "title": "第五篇 评测与端到端测试",
+    "heading": "18.3 一致率不等于置信区间",
+    "href": "book-05-quality.html#sec-5",
+    "level": "3"
+  },
+  {
+    "page": "book-05-quality",
+    "title": "第五篇 评测与端到端测试",
+    "heading": "18.4 pass@k 与 pass^k",
+    "href": "book-05-quality.html#sec-6",
+    "level": "3"
+  },
+  {
+    "page": "book-05-quality",
+    "title": "第五篇 评测与端到端测试",
+    "heading": "第 19 章 评测驱动开发与公开基准",
+    "href": "book-05-quality.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "book-05-quality",
+    "title": "第五篇 评测与端到端测试",
+    "heading": "19.1 EDD：先写 eval，再改 Agent",
+    "href": "book-05-quality.html#sec-8",
+    "level": "3"
+  },
+  {
+    "page": "book-05-quality",
+    "title": "第五篇 评测与端到端测试",
+    "heading": "19.2 评测集怎么建",
+    "href": "book-05-quality.html#sec-9",
+    "level": "3"
+  },
+  {
+    "page": "book-05-quality",
+    "title": "第五篇 评测与端到端测试",
+    "heading": "19.3 公开基准",
+    "href": "book-05-quality.html#sec-10",
+    "level": "3"
+  },
+  {
+    "page": "book-05-quality",
+    "title": "第五篇 评测与端到端测试",
+    "heading": "第 20 章 端到端测试：API、UI 与质量门禁",
+    "href": "book-05-quality.html#sec-11",
+    "level": "2"
+  },
+  {
+    "page": "book-05-quality",
+    "title": "第五篇 评测与端到端测试",
+    "heading": "20.1 测试金字塔",
+    "href": "book-05-quality.html#sec-12",
+    "level": "3"
+  },
+  {
+    "page": "book-05-quality",
+    "title": "第五篇 评测与端到端测试",
+    "heading": "20.2 E2E 的四层结构",
+    "href": "book-05-quality.html#sec-13",
+    "level": "3"
+  },
+  {
+    "page": "book-05-quality",
+    "title": "第五篇 评测与端到端测试",
+    "heading": "20.3 API E2E 与 UI E2E",
+    "href": "book-05-quality.html#sec-14",
+    "level": "3"
+  },
+  {
+    "page": "book-05-quality",
+    "title": "第五篇 评测与端到端测试",
+    "heading": "20.4 固定质量门禁",
+    "href": "book-05-quality.html#sec-15",
+    "level": "3"
+  },
+  {
+    "page": "book-05-quality",
+    "title": "第五篇 评测与端到端测试",
+    "heading": "20.5 固定四件事",
+    "href": "book-05-quality.html#sec-16",
+    "level": "3"
+  },
+  {
+    "page": "book-05-quality",
+    "title": "第五篇 评测与端到端测试",
+    "heading": "第 21 章 失败归因、证据链与发布判断",
+    "href": "book-05-quality.html#sec-17",
+    "level": "2"
+  },
+  {
+    "page": "book-05-quality",
+    "title": "第五篇 评测与端到端测试",
+    "heading": "21.1 两个概念",
+    "href": "book-05-quality.html#sec-18",
+    "level": "3"
+  },
+  {
+    "page": "book-05-quality",
+    "title": "第五篇 评测与端到端测试",
+    "heading": "21.2 四类归因",
+    "href": "book-05-quality.html#sec-19",
+    "level": "3"
+  },
+  {
+    "page": "book-05-quality",
+    "title": "第五篇 评测与端到端测试",
+    "heading": "21.3 证据链",
+    "href": "book-05-quality.html#sec-20",
+    "level": "3"
+  },
+  {
+    "page": "book-05-quality",
+    "title": "第五篇 评测与端到端测试",
+    "heading": "21.4 探针与 SLO",
+    "href": "book-05-quality.html#sec-21",
+    "level": "3"
+  },
+  {
+    "page": "book-05-quality",
+    "title": "第五篇 评测与端到端测试",
+    "heading": "第 22 章 可观测性与 Trace",
+    "href": "book-05-quality.html#sec-22",
+    "level": "2"
+  },
+  {
+    "page": "book-05-quality",
+    "title": "第五篇 评测与端到端测试",
+    "heading": "22.1 评测五层",
+    "href": "book-05-quality.html#sec-23",
+    "level": "3"
+  },
+  {
+    "page": "book-05-quality",
+    "title": "第五篇 评测与端到端测试",
+    "heading": "22.2 一条 Trace 要记什么",
+    "href": "book-05-quality.html#sec-24",
+    "level": "3"
+  },
+  {
+    "page": "book-05-quality",
+    "title": "第五篇 评测与端到端测试",
+    "heading": "22.3 脱敏",
+    "href": "book-05-quality.html#sec-25",
+    "level": "3"
+  },
+  {
+    "page": "book-05-quality",
+    "title": "第五篇 评测与端到端测试",
+    "heading": "22.4 用 Trace 排查",
+    "href": "book-05-quality.html#sec-26",
+    "level": "3"
+  },
+  {
+    "page": "book-06-deliveryai",
+    "title": "第六篇 项目实战：DeliveryAI",
+    "heading": "第六篇 项目实战：DeliveryAI",
+    "href": "book-06-deliveryai.html",
+    "level": "0"
+  },
+  {
+    "page": "book-06-deliveryai",
+    "title": "第六篇 项目实战：DeliveryAI",
+    "heading": "第 23 章 DeliveryAI 技术架构",
+    "href": "book-06-deliveryai.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "book-06-deliveryai",
+    "title": "第六篇 项目实战：DeliveryAI",
+    "heading": "23.1 五个关键判断",
+    "href": "book-06-deliveryai.html#sec-2",
+    "level": "3"
+  },
+  {
+    "page": "book-06-deliveryai",
+    "title": "第六篇 项目实战：DeliveryAI",
+    "heading": "23.2 六仓地图",
+    "href": "book-06-deliveryai.html#sec-3",
+    "level": "3"
+  },
+  {
+    "page": "book-06-deliveryai",
+    "title": "第六篇 项目实战：DeliveryAI",
+    "heading": "23.3 核心领域模型",
+    "href": "book-06-deliveryai.html#sec-4",
+    "level": "3"
+  },
+  {
+    "page": "book-06-deliveryai",
+    "title": "第六篇 项目实战：DeliveryAI",
+    "heading": "23.4 关键不变量",
+    "href": "book-06-deliveryai.html#sec-5",
+    "level": "3"
+  },
+  {
+    "page": "book-06-deliveryai",
+    "title": "第六篇 项目实战：DeliveryAI",
+    "heading": "第 24 章 评测优化系统实现",
+    "href": "book-06-deliveryai.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "book-06-deliveryai",
+    "title": "第六篇 项目实战：DeliveryAI",
+    "heading": "24.1 问题池",
+    "href": "book-06-deliveryai.html#sec-7",
+    "level": "3"
+  },
+  {
+    "page": "book-06-deliveryai",
+    "title": "第六篇 项目实战：DeliveryAI",
+    "heading": "24.2 优化任务",
+    "href": "book-06-deliveryai.html#sec-8",
+    "level": "3"
+  },
+  {
+    "page": "book-06-deliveryai",
+    "title": "第六篇 项目实战：DeliveryAI",
+    "heading": "24.3 工作流优化四阶段",
+    "href": "book-06-deliveryai.html#sec-9",
+    "level": "3"
+  },
+  {
+    "page": "book-06-deliveryai",
+    "title": "第六篇 项目实战：DeliveryAI",
+    "heading": "24.4 门禁一次通过率",
+    "href": "book-06-deliveryai.html#sec-10",
+    "level": "3"
+  },
+  {
+    "page": "book-06-deliveryai",
+    "title": "第六篇 项目实战：DeliveryAI",
+    "heading": "第 25 章 端到端测试体系实现",
+    "href": "book-06-deliveryai.html#sec-11",
+    "level": "2"
+  },
+  {
+    "page": "book-06-deliveryai",
+    "title": "第六篇 项目实战：DeliveryAI",
+    "heading": "25.1 分层",
+    "href": "book-06-deliveryai.html#sec-12",
+    "level": "3"
+  },
+  {
+    "page": "book-06-deliveryai",
+    "title": "第六篇 项目实战：DeliveryAI",
+    "heading": "25.2 事实源",
+    "href": "book-06-deliveryai.html#sec-13",
+    "level": "3"
+  },
+  {
+    "page": "book-06-deliveryai",
+    "title": "第六篇 项目实战：DeliveryAI",
+    "heading": "25.3 执行与门禁",
+    "href": "book-06-deliveryai.html#sec-14",
+    "level": "3"
+  },
+  {
+    "page": "book-06-deliveryai",
+    "title": "第六篇 项目实战：DeliveryAI",
+    "heading": "25.4 环境与认证",
+    "href": "book-06-deliveryai.html#sec-15",
+    "level": "3"
+  },
+  {
+    "page": "book-06-deliveryai",
+    "title": "第六篇 项目实战：DeliveryAI",
+    "heading": "25.5 当前状态",
+    "href": "book-06-deliveryai.html#sec-16",
+    "level": "3"
+  },
+  {
+    "page": "book-06-deliveryai",
+    "title": "第六篇 项目实战：DeliveryAI",
+    "heading": "第 26 章 智能客服：从 RAG 到 Harness",
+    "href": "book-06-deliveryai.html#sec-17",
+    "level": "2"
+  },
+  {
+    "page": "book-06-deliveryai",
+    "title": "第六篇 项目实战：DeliveryAI",
+    "heading": "26.1 四个演进阶段",
+    "href": "book-06-deliveryai.html#sec-18",
+    "level": "3"
+  },
+  {
+    "page": "book-06-deliveryai",
+    "title": "第六篇 项目实战：DeliveryAI",
+    "heading": "26.2 RAG → 生产级 Harness",
+    "href": "book-06-deliveryai.html#sec-19",
+    "level": "3"
+  },
+  {
+    "page": "book-06-deliveryai",
+    "title": "第六篇 项目实战：DeliveryAI",
+    "heading": "26.3 业务差异",
+    "href": "book-06-deliveryai.html#sec-20",
+    "level": "3"
+  },
+  {
+    "page": "book-06-deliveryai",
+    "title": "第六篇 项目实战：DeliveryAI",
+    "heading": "26.4 评测、记忆与沙箱",
+    "href": "book-06-deliveryai.html#sec-21",
+    "level": "3"
+  },
+  {
+    "page": "book-06-deliveryai",
+    "title": "第六篇 项目实战：DeliveryAI",
+    "heading": "26.5 平台格局",
+    "href": "book-06-deliveryai.html#sec-22",
+    "level": "3"
+  },
+  {
+    "page": "book-06-deliveryai",
+    "title": "第六篇 项目实战：DeliveryAI",
+    "heading": "第 27 章 研发效能看板与数据质量",
+    "href": "book-06-deliveryai.html#sec-23",
+    "level": "2"
+  },
+  {
+    "page": "book-06-deliveryai",
+    "title": "第六篇 项目实战：DeliveryAI",
+    "heading": "27.1 三条看板线",
+    "href": "book-06-deliveryai.html#sec-24",
+    "level": "3"
+  },
+  {
+    "page": "book-06-deliveryai",
+    "title": "第六篇 项目实战：DeliveryAI",
+    "heading": "27.2 指标口径",
+    "href": "book-06-deliveryai.html#sec-25",
+    "level": "3"
+  },
+  {
+    "page": "book-06-deliveryai",
+    "title": "第六篇 项目实战：DeliveryAI",
+    "heading": "27.3 数仓与数据质量",
+    "href": "book-06-deliveryai.html#sec-26",
+    "level": "3"
+  },
+  {
+    "page": "book-06-deliveryai",
+    "title": "第六篇 项目实战：DeliveryAI",
+    "heading": "27.4 排查顺序",
+    "href": "book-06-deliveryai.html#sec-27",
+    "level": "3"
+  },
+  {
+    "page": "book-07-interview",
+    "title": "第七篇 面试与复盘",
+    "heading": "第七篇 面试与复盘",
+    "href": "book-07-interview.html",
+    "level": "0"
+  },
+  {
+    "page": "book-07-interview",
+    "title": "第七篇 面试与复盘",
+    "heading": "第 28 章 面试答题框架与高频题",
+    "href": "book-07-interview.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "book-07-interview",
+    "title": "第七篇 面试与复盘",
+    "heading": "28.1 四步答题法",
+    "href": "book-07-interview.html#sec-2",
+    "level": "3"
+  },
+  {
+    "page": "book-07-interview",
+    "title": "第七篇 面试与复盘",
+    "heading": "28.2 30 秒与 2 分钟介绍",
+    "href": "book-07-interview.html#sec-3",
+    "level": "3"
+  },
+  {
+    "page": "book-07-interview",
+    "title": "第七篇 面试与复盘",
+    "heading": "28.3 四条主题线",
+    "href": "book-07-interview.html#sec-4",
+    "level": "3"
+  },
+  {
+    "page": "book-07-interview",
+    "title": "第七篇 面试与复盘",
+    "heading": "28.4 常见陷阱",
+    "href": "book-07-interview.html#sec-5",
+    "level": "3"
+  },
+  {
+    "page": "book-07-interview",
+    "title": "第七篇 面试与复盘",
+    "heading": "第 29 章 Agent 体系面试题库",
+    "href": "book-07-interview.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "book-07-interview",
+    "title": "第七篇 面试与复盘",
+    "heading": "29.1 基础概念",
+    "href": "book-07-interview.html#sec-7",
+    "level": "3"
+  },
+  {
+    "page": "book-07-interview",
+    "title": "第七篇 面试与复盘",
+    "heading": "29.2 工具与协议",
+    "href": "book-07-interview.html#sec-8",
+    "level": "3"
+  },
+  {
+    "page": "book-07-interview",
+    "title": "第七篇 面试与复盘",
+    "heading": "29.3 上下文、记忆与 RAG",
+    "href": "book-07-interview.html#sec-9",
+    "level": "3"
+  },
+  {
+    "page": "book-07-interview",
+    "title": "第七篇 面试与复盘",
+    "heading": "29.4 运行时、状态与编排",
+    "href": "book-07-interview.html#sec-10",
+    "level": "3"
+  },
+  {
+    "page": "book-07-interview",
+    "title": "第七篇 面试与复盘",
+    "heading": "29.5 评测",
+    "href": "book-07-interview.html#sec-11",
+    "level": "3"
+  },
+  {
+    "page": "book-07-interview",
+    "title": "第七篇 面试与复盘",
+    "heading": "29.6 端到端测试",
+    "href": "book-07-interview.html#sec-12",
+    "level": "3"
+  },
+  {
+    "page": "book-07-interview",
+    "title": "第七篇 面试与复盘",
+    "heading": "29.7 安全与权限",
+    "href": "book-07-interview.html#sec-13",
+    "level": "3"
+  },
+  {
+    "page": "book-07-interview",
+    "title": "第七篇 面试与复盘",
+    "heading": "29.8 系统设计题",
+    "href": "book-07-interview.html#sec-14",
+    "level": "3"
+  },
+  {
+    "page": "book-07-interview",
+    "title": "第七篇 面试与复盘",
+    "heading": "29.9 手写 / 白板题",
+    "href": "book-07-interview.html#sec-15",
+    "level": "3"
+  },
+  {
+    "page": "book-07-interview",
+    "title": "第七篇 面试与复盘",
+    "heading": "第 30 章 项目复盘与 STAR+E",
+    "href": "book-07-interview.html#sec-16",
+    "level": "2"
+  },
+  {
+    "page": "book-07-interview",
+    "title": "第七篇 面试与复盘",
+    "heading": "30.1 STAR+E",
+    "href": "book-07-interview.html#sec-17",
+    "level": "3"
+  },
+  {
+    "page": "book-07-interview",
+    "title": "第七篇 面试与复盘",
+    "heading": "30.2 项目数字速查",
+    "href": "book-07-interview.html#sec-18",
+    "level": "3"
+  },
+  {
+    "page": "book-07-interview",
+    "title": "第七篇 面试与复盘",
+    "heading": "30.3 复盘清单",
+    "href": "book-07-interview.html#sec-19",
+    "level": "3"
+  },
+  {
+    "page": "book-appendix",
+    "title": "附录：名词、背景与学习资料",
+    "heading": "附录：名词、背景与学习资料",
+    "href": "book-appendix.html",
+    "level": "0"
+  },
+  {
+    "page": "book-appendix",
+    "title": "附录：名词、背景与学习资料",
+    "heading": "附录 A 技术名词表（摘选）",
+    "href": "book-appendix.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "book-appendix",
+    "title": "附录：名词、背景与学习资料",
+    "heading": "附录 B 技术背景",
+    "href": "book-appendix.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "book-appendix",
+    "title": "附录：名词、背景与学习资料",
+    "heading": "B.1 FaaS 与沙箱",
+    "href": "book-appendix.html#sec-3",
+    "level": "3"
+  },
+  {
+    "page": "book-appendix",
+    "title": "附录：名词、背景与学习资料",
+    "heading": "B.2 Turn、Lease、Outbox",
+    "href": "book-appendix.html#sec-4",
+    "level": "3"
+  },
+  {
+    "page": "book-appendix",
+    "title": "附录：名词、背景与学习资料",
+    "heading": "B.3 评测相关概念",
+    "href": "book-appendix.html#sec-5",
+    "level": "3"
+  },
+  {
+    "page": "book-appendix",
+    "title": "附录：名词、背景与学习资料",
+    "heading": "B.4 安全概念",
+    "href": "book-appendix.html#sec-6",
+    "level": "3"
+  },
+  {
+    "page": "book-appendix",
+    "title": "附录：名词、背景与学习资料",
+    "heading": "附录 C 学习地图与课程清单",
+    "href": "book-appendix.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "book-appendix",
+    "title": "附录：名词、背景与学习资料",
+    "heading": "C.1 六阶段主线",
+    "href": "book-appendix.html#sec-8",
+    "level": "3"
+  },
+  {
+    "page": "book-appendix",
+    "title": "附录：名词、背景与学习资料",
+    "heading": "C.2 外部课程与资料",
+    "href": "book-appendix.html#sec-9",
+    "level": "3"
+  },
+  {
+    "page": "book-appendix",
+    "title": "附录：名词、背景与学习资料",
+    "heading": "C.3 开源代码阅读顺序",
+    "href": "book-appendix.html#sec-10",
+    "level": "3"
+  },
+  {
+    "page": "book-appendix",
+    "title": "附录：名词、背景与学习资料",
+    "heading": "附录 D 研究资料索引",
+    "href": "book-appendix.html#sec-11",
+    "level": "2"
+  },
+  {
+    "page": "book-appendix",
+    "title": "附录：名词、背景与学习资料",
+    "heading": "附录 E 页面体系与维护",
+    "href": "book-appendix.html#sec-12",
+    "level": "2"
+  },
+  {
     "page": "knowledge-map",
     "title": "页面体系与知识地图",
     "heading": "页面体系与知识地图",

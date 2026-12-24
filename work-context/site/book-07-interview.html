@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="答题框架、Agent 体系面试题库和 STAR+E 项目复盘，把书里的知识变成能讲出来的答案。">
+  <title>第七篇 面试与复盘 · DeliveryAI 知识体系</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/aihero-theme.css">
+</head>
+<body data-page="book-07-interview">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="回到总览">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text"><strong>DeliveryAI</strong><span>/knowledge</span></span>
+      </a>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
+      <nav class="nav-links" aria-label="主导航"><a class="nav-link active" href="book.html">全书</a><a class="nav-link" href="index.html">总览</a><a class="nav-link" href="evaluation.html">Agent 评测</a><a class="nav-link" href="e2e.html">端到端测试</a><a class="nav-link" href="architecture.html">技术架构</a><a class="nav-link" href="customer-service.html">智能客服</a><a class="nav-link" href="tech-background.html">知识库</a><a class="nav-link" href="interview.html">面试</a></nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索页面、章节、关键词…" autocomplete="off" aria-label="搜索资料">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="切换主题">◐</button>
+        <button class="icon-button" id="printButton" type="button" aria-label="打印本页">⎙</button>
+      </div>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">全书</div><a class="side-link" href="book.html">全书目录</a><a class="side-link" href="book-01-foundations.html">01 基础</a><a class="side-link" href="book-02-context.html">02 上下文</a><a class="side-link" href="book-03-runtime.html">03 运行时</a><a class="side-link" href="book-04-orchestration.html">04 编排</a><a class="side-link" href="book-05-quality.html">05 评测与 E2E</a><a class="side-link" href="book-06-deliveryai.html">06 项目实战</a><a class="side-link active" aria-current="page" href="book-07-interview.html">07 面试与复盘</a><a class="side-link" href="book-appendix.html">附录</a></div><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a><a class="side-link" href="knowledge-map.html">页面体系</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a></div></nav>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">第 28 章 面试答题框架与高频题</a></li><li class="toc-l3"><a href="#sec-2">28.1 四步答题法</a></li><li class="toc-l3"><a href="#sec-3">28.2 30 秒与 2 分钟介绍</a></li><li class="toc-l3"><a href="#sec-4">28.3 四条主题线</a></li><li class="toc-l3"><a href="#sec-5">28.4 常见陷阱</a></li><li class="toc-l2"><a href="#sec-6">第 29 章 Agent 体系面试题库</a></li><li class="toc-l3"><a href="#sec-7">29.1 基础概念</a></li><li class="toc-l3"><a href="#sec-8">29.2 工具与协议</a></li><li class="toc-l3"><a href="#sec-9">29.3 上下文、记忆与 RAG</a></li><li class="toc-l3"><a href="#sec-10">29.4 运行时、状态与编排</a></li><li class="toc-l3"><a href="#sec-11">29.5 评测</a></li><li class="toc-l3"><a href="#sec-12">29.6 端到端测试</a></li><li class="toc-l3"><a href="#sec-13">29.7 安全与权限</a></li><li class="toc-l3"><a href="#sec-14">29.8 系统设计题</a></li><li class="toc-l3"><a href="#sec-15">29.9 手写 / 白板题</a></li><li class="toc-l2"><a href="#sec-16">第 30 章 项目复盘与 STAR+E</a></li><li class="toc-l3"><a href="#sec-17">30.1 STAR+E</a></li><li class="toc-l3"><a href="#sec-18">30.2 项目数字速查</a></li><li class="toc-l3"><a href="#sec-19">30.3 复盘清单</a></li></ul></nav></div>
+      </div>
+    </aside>
+    <main class="content" id="mainContent">
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">BOOK / PART 07</span><h1>第七篇 面试与复盘</h1><p class="page-lead">答题框架、Agent 体系面试题库和 STAR+E 项目复盘，把书里的知识变成能讲出来的答案。</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>3</strong><span>章</span></div><div><strong>面试</strong><span>场景</span></div><div><strong>2</strong><span>张图示</span></div><div><strong>60+</strong><span>道题</span></div></div></aside></header><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图 01</span><h2>四步答题法</h2></div><span class="diagram-badge">方法</span></div><div class="diagram-body"><div class="flow-wrap"><div class="flow-row"><div class="flow-node accent-amber"><span class="node-kicker">1</span><strong>结论</strong><span class="node-desc">一句话回答是什么 / 为什么</span></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node accent-teal"><span class="node-kicker">2</span><strong>背景</strong><span class="node-desc">边界、参与方、约束</span></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node accent-blue"><span class="node-kicker">3</span><strong>实现</strong><span class="node-desc">一个状态机、接口或数据流</span></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node accent-rose"><span class="node-kicker">4</span><strong>验证与取舍</strong><span class="node-desc">怎么验收、失败怎么恢复、还有什么风险</span></div></div></div></div><p class="diagram-caption">先给结论，再讲取舍，最后给证据；不要一上来堆接口名。</p></section><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图 02</span><h2>四条主题线与常见陷阱</h2></div><span class="diagram-badge">地图</span></div><div class="diagram-body"><div class="compare-grid three"><div class="compare-col accent-amber"><span class="col-kicker">01</span><h3>Agent 评测</h3><p>判断 Agent / 工作流有没有变好：问题池 → 评测集 → 基线 / 候选 → 报告 → 采纳。</p></div><div class="compare-col accent-teal"><span class="col-kicker">02</span><h3>端到端测试</h3><p>判断真实产品链路能不能发布：API / UI 分层、固定 DAG、双层判定、证据。</p></div><div class="compare-col accent-blue"><span class="col-kicker">03</span><h3>DeliveryAI 架构</h3><p>多 Agent 平台怎么组织、怎么恢复：控制面 / 执行面、Session / Turn、Daemon、租户隔离。</p></div></div><div class="compare-grid three" style="margin-top:10px"><div class="compare-col accent-rose"><span class="col-kicker">04</span><h3>智能客服</h3><p>生成式服务怎么从 RAG 走到生产：知识治理、Harness、工具、评测、沙箱。</p></div><div class="compare-col accent-green"><span class="col-kicker">方法</span><h3>四步答题法</h3><p>结论 → 背景 → 实现 → 验证与取舍；被追问时先讲目标、约束和代价。</p></div><div class="compare-col accent-amber"><span class="col-kicker">陷阱</span><h3>七个常见坑</h3><p>混三套评测、把 BLOCKED 说成通过、把测试事实当发布判断、把模型自报当证据。</p></div></div></div><p class="diagram-caption">四条线各有一句话定位；被问到时先定位主题，再展开。</p></section><section class="doc-part"><blockquote><p>把书里的知识变成能讲出来的答案。这一篇给答题框架、通用面试题库和项目复盘方法；项目专属的 44 个评测问答和 61 个 E2E 问答在专题页里。</p></blockquote>
+<h2 id="sec-1">第 28 章 面试答题框架与高频题</h2>
+<p><strong>本章导读</strong>：面试不是背答案，是让对方在有限时间里相信你能把事做成。先给结论，再讲取舍，最后给证据。</p>
+<h3 id="sec-2">28.1 四步答题法</h3>
+<ol class="md-list"><li><strong>结论</strong>：先用一句话回答「是什么 / 为什么」。</li><li><strong>背景</strong>：说明系统边界、参与方和约束。</li><li><strong>实现</strong>：讲一个关键状态机、接口或数据流，最好带一个具体例子。</li><li><strong>验证与取舍</strong>：怎么验收、失败怎么恢复、还有什么风险。</li></ol>
+<p>被追问「为什么不用另一种方案」时，不要否定对方，直接说清楚当时的目标、约束和代价。</p>
+<h3 id="sec-3">28.2 30 秒与 2 分钟介绍</h3>
+<p><strong>30 秒版</strong>：我主要做 DeliveryAI 的评测优化、端到端测试和平台架构相关工作。评测侧把问题池、评测集、基线 / 候选对比、报告和采纳串成闭环；E2E 侧用公开 API、真实浏览器、固定质量门禁和报告做发布准入；架构上参与工作流、Agent 执行、评测接入和稳定性治理。核心思路是把长链路拆成可恢复的状态，用证据和幂等保证结论可信。</p>
+<p><strong>2 分钟版</strong>：在 30 秒版基础上加三段——评测优化怎么从问题池走到采纳；E2E 怎么用两段式协议和固定 DAG 做发布判断；架构上控制面 / 执行面怎么分工、Session / Turn 怎么恢复。每段给一个具体设计（比如创建与启动分离、FINAL_VERDICT 与 RELEASE_DECISION 分离、lease 与 fencing）。</p>
+<h3 id="sec-4">28.3 四条主题线</h3>
+<div class="table-wrap"><table><thead><tr><th>主题</th><th>一句话定位</th><th>先讲什么</th></tr></thead><tbody><tr><th>Agent 评测</th><td>判断 Agent / 工作流有没有变好</td><td>问题池 → 评测集 → 基线 / 候选 → 报告 → 采纳</td></tr><tr><th>端到端测试</th><td>判断真实产品链路能不能发布</td><td>API / UI 分层、固定 DAG、双层判定、证据</td></tr><tr><th>DeliveryAI 架构</th><td>多 Agent 平台怎么组织、怎么恢复</td><td>控制面 / 执行面、工作流、Session / Turn、Daemon、租户隔离</td></tr><tr><th>智能客服</th><td>生成式服务怎么从 RAG 走到生产</td><td>知识治理、Harness、工具、评测、沙箱</td></tr></tbody></table></div>
+<h3 id="sec-5">28.4 常见陷阱</h3>
+<ol class="md-list"><li>把评测、节点评估和 E2E 混在一起。</li><li>把 BLOCKED 说成失败或通过。</li><li>把 FINAL_VERDICT 和 RELEASE_DECISION 说成一件事。</li><li>把「接口能调通」说成「业务闭环」。</li><li>把模型自报结果当证据。</li><li>把历史数字当当前值。</li><li>把旧技术栈说成现行实现。</li></ol>
+<p><strong>本章小结</strong></p>
+<ul class="md-list"><li>四步答题法：结论 → 背景 → 实现 → 验证与取舍。</li><li>四条主题线各有一句话定位和入口。</li><li>七个常见陷阱，面试前过一遍。</li></ul>
+<p><strong>面试自测</strong></p>
+<ol class="md-list"><li>用 30 秒介绍你最近做的 Agent 项目。</li><li>你负责的系统里，最难的一个取舍是什么？</li><li>如果让你重做，你会改什么？</li></ol>
+<p><strong>延伸阅读</strong>：<a href="interview.html">面试速查</a> · <a href="evaluation-qa.html">评测实现细节问答</a> · <a href="e2e-qa.html">E2E 实现细节问答</a></p>
+<h2 id="sec-6">第 29 章 Agent 体系面试题库</h2>
+<p><strong>本章导读</strong>：这一章练「没做过也会被问」的通用题。每题先自己答一遍，再看要点；要点是工程共识，不是标准答案。</p>
+<h3 id="sec-7">29.1 基础概念</h3>
+<div class="table-wrap"><table><thead><tr><th>问题</th><th>答题要点</th></tr></thead><tbody><tr><th>Agent 与 Chatbot、Workflow 的区别？</th><td>Chatbot 输出文本；Workflow 路径由代码编排；Agent 由模型根据状态决定下一步。生产常用确定性骨架 + 需要判断的节点引入模型。</td></tr><tr><th>什么是 ReAct？什么时候不适合？</th><td>思考 → 行动 → 观察循环。步骤固定、强一致写操作、延迟敏感时不适合。</td></tr><tr><th>Plan-and-Execute 与 ReAct 的区别？</th><td>先规划再执行，异常再重规划；计划可检查、可审批、可并行；风险是计划过时。</td></tr><tr><th>Reflection / Evaluator-Optimizer 适合什么？</th><td>有清晰评价标准、迭代能提升的任务；没有稳定标准或反馈不收敛时不适合。</td></tr><tr><th>什么是 CodeAct？</th><td>模型生成可执行代码来编排工具；表达力强，但沙箱和安全要求更高。</td></tr><tr><th>五种 Workflow 模式？</th><td>Prompt chaining、Routing、Parallelization、Orchestrator-workers、Evaluator-optimizer。</td></tr><tr><th>什么是 Harness？</th><td>让模型持续做事的运行时：循环、上下文、工具、状态、沙箱、审批、观测。</td></tr><tr><th>单 Agent 与多 Agent 怎么选？</th><td>先单 Agent；多 Agent 适合角色差异大、可并行、权限隔离；代价是协调、Token、延迟和评测组合。</td></tr><tr><th>什么是 Dynamic Workflow？</th><td>在 Workflow 和 Agent 之间：让模型生成执行结构，再按结构执行。</td></tr><tr><th>Context Engineering 与 Prompt Engineering 的区别？</th><td>前者管每一步上下文里放什么，后者管怎么写指令。</td></tr><tr><th>什么是 Agentic RAG？</th><td>检索变成 Agent 的工具，模型决定查不查、查什么、查几轮；评测要加路径和工具指标。</td></tr><tr><th>什么是 ACI？</th><td>Agent-Computer Interface：命令、格式、错误信息、反馈长度、补丁表达方式。</td></tr></tbody></table></div>
+<h3 id="sec-8">29.2 工具与协议</h3>
+<div class="table-wrap"><table><thead><tr><th>问题</th><th>答题要点</th></tr></thead><tbody><tr><th>JSON Mode、Structured Output、Function Calling 的区别？</th><td>前者保证合法 JSON；中者约束 Schema；后者增加能力选择语义。</td></tr><tr><th>Schema 通过为什么还要校验？</th><td>类型合法不等于业务合法：金额可能超额度，路径可能越权；还要语义校验和授权。</td></tr><tr><th>工具描述怎么写？</th><td>名称清晰、职责单一、写清何时用何时不用；参数给约束和例子；返回结构化、有限长度。</td></tr><tr><th>工具调用失败怎么处理？</th><td>分四类：可重试、需改参、需人工、永久失败；有副作用的操作不能盲目重试。</td></tr><tr><th>有副作用的工具怎么保证幂等？</th><td>幂等键 + 意图落盘 + 对账 + 补偿。</td></tr><tr><th>工具结果太长怎么办？</th><td>截断 + 摘要 + 引用，明细放窗口外，给模型可读取的指针。</td></tr><tr><th>MCP 的 Host、Client、Server 是什么？</th><td>Host 管体验与策略；Client 维护连接；Server 暴露工具 / 资源 / 提示模板。</td></tr><tr><th>MCP 和 REST API、Skill 的关系？</th><td>MCP 是协议标准；Skill 是方法说明书；两者可以配合。</td></tr><tr><th>A2A、MCP、AG-UI 的边界？</th><td>MCP 连工具，A2A 连 Agent，AG-UI 连前端；互补不替代。</td></tr><tr><th>MCP 是安全边界吗？</th><td>不是；要校验来源、allowlist、租户鉴权、审批，返回内容当不可信数据。</td></tr></tbody></table></div>
+<h3 id="sec-9">29.3 上下文、记忆与 RAG</h3>
+<div class="table-wrap"><table><thead><tr><th>问题</th><th>答题要点</th></tr></thead><tbody><tr><th>什么是 context rot？</th><td>上下文越长，模型召回和长程推理越容易下降；上下文是有限资源。</td></tr><tr><th>上下文怎么组装？</th><td>稳定规则 → 工具 → 任务 → 检索 / 记忆 → 最近对话 → 摘要 → 草稿；顺序稳定利于缓存。</td></tr><tr><th>长对话怎么压缩？</th><td>保留事实、摘要过程、外置知识给指针；带来源和版本；验证关键事实还在。</td></tr><tr><th>短期、长期、业务状态的区别？</th><td>短期是当前会话工作集；长期是跨会话偏好经验；业务状态以业务系统为准。</td></tr><tr><th>长期记忆怎么写、怎么读、怎么删？</th><td>写入前判断价值、置信度、隐私、过期时间；按需检索；允许用户更正和删除。</td></tr><tr><th>Prompt Cache 怎么用？</th><td>稳定前缀放前面：tools → system → 固定上下文 → 变化消息；改 tools 或顺序会失效。</td></tr><tr><th>RAG 效果差怎么分层定位？</th><td>没召回看解析、切分、Embedding、改写；召回靠后看混合检索、过滤、Rerank；证据对但答错看上下文和生成。</td></tr><tr><th>向量检索为什么不能替代权限过滤？</th><td>相似度不回答能不能看；权限过滤要在检索前 / 检索时做。</td></tr><tr><th>知识库接了效果反而差，怎么归因？</th><td>先排除辛普森悖论和反向因果；再看知识过时、召回噪声、上下文污染、Prompt 挤占。</td></tr></tbody></table></div>
+<h3 id="sec-10">29.4 运行时、状态与编排</h3>
+<div class="table-wrap"><table><thead><tr><th>问题</th><th>答题要点</th></tr></thead><tbody><tr><th>Agent Loop 必须有哪些控制项？</th><td>步数、Token、耗时、单工具超时、重复检测、取消、失败分类、最终校验。</td></tr><tr><th>怎么定义结束条件？</th><td>显式终止动作 + 结果校验 + 预算兜底 + 重复检测 + 人工取消。</td></tr><tr><th>长任务怎么暂停、恢复、迁移？</th><td>稳定 run/thread ID、每步 checkpoint、版本化状态、幂等工具、恢复时校验版本。</td></tr><tr><th>checkpoint 存在哪？</th><td>状态存数据库，大文件放对象存储，按 ID 读取；恢复时校验版本并迁移。</td></tr><tr><th>HITL 插在哪？</th><td>高风险动作前、模型不确定时、需要业务判断的分支、阶段验收；要支持中断和恢复。</td></tr><tr><th>Handoff 与 Agent-as-tool 的区别？</th><td>前者转交控制权；后者主 Agent 保持控制，子 Agent 只交回结果。</td></tr><tr><th>多 Agent 为什么可能更差？</th><td>上下文撕裂、职责模糊、状态不同步、错误归因难、Token 和延迟上升。</td></tr><tr><th>怎么防止多 Agent 高频轮询烧 Token？</th><td>改成事件流或阻塞调用；子 Agent 完成后推送结果。</td></tr><tr><th>durable execution 和普通重试的区别？</th><td>从上次成功步骤继续，而不是从头重跑；需要幂等和状态版本。</td></tr><tr><th>沙箱要限制什么？</th><td>CPU、内存、磁盘、时间、网络、文件系统、命令。</td></tr><tr><th>为什么需要 workspace / 文件系统？</th><td>保存中间状态、组织上下文、记录计划、patch 修改、作为现场长期存在。</td></tr><tr><th>lease / fencing 是什么？</th><td>lease 是带过期时间的执行权；fencing 让旧 lease 的写操作失效。</td></tr></tbody></table></div>
+<h3 id="sec-11">29.5 评测</h3>
+<div class="table-wrap"><table><thead><tr><th>问题</th><th>答题要点</th></tr></thead><tbody><tr><th>评测的五个层级？</th><td>组件、轨迹、结果、系统、安全。</td></tr><tr><th>capability eval 与 regression eval？</th><td>前者问能做好什么，起始通过率低；后者问还能不能做好原来会的，接近 100%。</td></tr><tr><th>pass@k 与 pass^k？</th><td>跑 k 次至少成功一次 vs k 次全部成功。</td></tr><tr><th>三类评分器怎么分工？</th><td>代码优先、模型补主观、人工做校准。</td></tr><tr><th>LLM-as-a-judge 的偏差？</th><td>位置、长度、格式、自我偏好、评测意识、宽松 / 严格；用 rubric、交换顺序、多家族投票、人工对齐校准。</td></tr><tr><th>什么是 EDD？</th><td>先定义好、先写 eval、再改 Agent；改完逐项对比。</td></tr><tr><th>评测集怎么建？</th><td>从真实失败出发，20–50 条起步；题目无歧义、有参考解、正反例平衡。</td></tr><tr><th>轨迹评测和结果评测的区别？</th><td>结果看终态；轨迹看工具选择、参数、步数、是否守约束；别锁死工具顺序。</td></tr><tr><th>为什么不能只看均分？</th><td>配比、难度、极端值都会影响；要看逐项翻转、分层均值、配对差值和区间。</td></tr><tr><th>什么是 Judge 元评估？</th><td>用人工标注评估评分器本身：一致率、混淆矩阵、分歧样本、按维度拆解。</td></tr><tr><th>评测集饱和怎么办？</th><td>补更难、更长、更真实的题，或换能力维度。</td></tr><tr><th>线上和离线评测怎么配合？</th><td>同一套任务分类对齐；线上失败回流成离线用例；线上指标验证离线结论。</td></tr><tr><th>RAG / 路由型 Agent 怎么评？</th><td>按路线分型：知识库看召回和忠实度，数据库看查询准确率，Agent 加路径和工具指标。</td></tr><tr><th>常见 Agent benchmark？</th><td>SWE-bench、Terminal-Bench、τ-bench、GAIA、WebArena、OSWorld、AgentBench、Harbor。</td></tr></tbody></table></div>
+<h3 id="sec-12">29.6 端到端测试</h3>
+<div class="table-wrap"><table><thead><tr><th>问题</th><th>答题要点</th></tr></thead><tbody><tr><th>Agent 测试金字塔？</th><td>组件 → 轨迹 → 沙箱 E2E → 线上探针。</td></tr><tr><th>E2E 与单元、集成的边界？</th><td>从入口到终态走真实链路；Agent 还要验证工具真调用、状态真改变、结果真落盘。</td></tr><tr><th>为什么固定环境、数据、版本？</th><td>任何漂移都不可比；共享状态会让失败互相关联。</td></tr><tr><th>test harness 与 Agent harness 的区别？</th><td>前者跑评测，提供任务、环境、执行、评分、聚合；后者让模型当 Agent 干活。</td></tr><tr><th>怎么做隔离与清理？</th><td>固定测试空间 / 租户、独立资源、写操作门禁、结束后清理、凭据不入日志。</td></tr><tr><th>Agent 的断言怎么写？</th><td>终态断言优先；轨迹断言只查必要条件；不要断言「Agent 说完成」。</td></tr><tr><th>E2E 为什么 flaky？怎么治理？</th><td>环境、网络、时序、共享状态、模型非确定性；固定环境、隔离、多 Trial、分开归因、shadow → warn → block。</td></tr><tr><th>什么是 record / replay？</th><td>录下请求响应、工具结果、环境状态，回放做确定性测试；注意脱敏和时效。</td></tr><tr><th>两段式 UI E2E 协议？</th><td>emit-plan 预检派发 → Agent 执行 → emit-result → collect；emit-plan 不产出 PASSED，缺结果 BLOCKED。</td></tr><tr><th>测试事实和发布判断为什么分开？</th><td>只有带本轮证据的确认产品缺陷阻塞发布；环境、测试问题不能改写成 PASS 或自动阻塞。</td></tr><tr><th>质量门禁怎么设计？</th><td>固定 DAG，required 只有 PASSED 放行；缺证据 fail-closed；新规则先 shadow。</td></tr><tr><th>怎么做 E2E 的成本与耗时优化？</th><td>持久化语义信息、避开截图读图、并行、只跑变更相关、重任务放夜间。</td></tr></tbody></table></div>
+<h3 id="sec-13">29.7 安全与权限</h3>
+<div class="table-wrap"><table><thead><tr><th>问题</th><th>答题要点</th></tr></thead><tbody><tr><th>Prompt Injection 为什么不能只靠 Prompt 解决？</th><td>不可信内容会影响高权限决策；要缩小能力、隔离数据与指令、执行前重新鉴权、硬边界用代码。</td></tr><tr><th>怎么设计最小权限的工具系统？</th><td>只暴露当前任务需要的能力；凭证按用户和租户隔离；读写分离；危险动作审批；allowlist；配额。</td></tr><tr><th>什么是硬护栏？</th><td>权限、金额、租户、路径、状态迁移、审批由确定性代码执行。</td></tr><tr><th>高风险动作怎么审批？</th><td>服务端持有审批状态、绑定所有者、一次性提交、可中断恢复、可审计。</td></tr><tr><th>敏感数据怎么脱敏和审计？</th><td>allowlist 脱敏，失败宁可丢整批；凭据不进日志报告截图；审计谁在何时做了什么。</td></tr><tr><th>如何做红队测试？</th><td>覆盖注入、越权、泄露、工具滥用、拒绝服务；安全指标做乘性门控。</td></tr><tr><th>多租户 Agent 平台怎么隔离？</th><td>AccountID + ProductID 两级；统一 SecurityContext；Repository 强制带租户条件；沙箱、凭证、记忆、索引按租户隔离。</td></tr><tr><th>模型输出怎么防止越权调用？</th><td>模型只提议，宿主按 Schema、权限、租户、审批裁决；执行前重新鉴权。</td></tr></tbody></table></div>
+<h3 id="sec-14">29.8 系统设计题</h3>
+<p><strong>设计一个 Coding Agent</strong>：澄清语言、仓库规模、是否跑测试、权限和沙箱；先做「读代码 + 改代码 + 跑测试 + 出 diff」；上下文构建（仓库结构、搜索、文件）、工具（搜索、读文件、patch、shell、测试）、沙箱、checkpoint、trace、评测（SWE-bench 类 + 真仓回归）；关键在 ACI、预算、权限和失败恢复。</p>
+<p><strong>设计一个客服 Agent</strong>：澄清业务域、知识来源、可执行动作、人工接管、合规；路由 → 检索 → 工具（查询、退款、工单）→ 审批 → 回复 → 记忆；关键在事实核验、虚拟 / 实体工具、引用溯源、澄清、转人工；评测用多轮模拟 + 终态检查 + rubric + 人工抽检。</p>
+<p><strong>设计一个 Deep Research Agent</strong>：澄清主题范围、来源要求、时效、输出格式、预算；规划 → 搜索 / 抓取 → 证据池 → 交叉验证 → 撰写 → 引用检查 → 评审；关键在来源可信度、证据链、引用核证、去重、预算和降级。</p>
+<p><strong>设计一个 Agent 评测平台</strong>：数据集管理 → 执行器（沙箱、并发、重试）→ 评分器（代码 / 模型 / 人工）→ 报告 → 回归门禁 → 线上回流；关键在版本冻结、可比性、Judge 校准、统计区间、权限与脱敏。</p>
+<p><strong>设计一个 Agent E2E 平台</strong>：用例源 → 调度 → 执行（API / 浏览器 / 真机）→ 证据 → 归因 → 报告 → 门禁 → 探针；关键在环境隔离、写操作门禁、两段式协议、固定 DAG、测试事实与发布判断分离。</p>
+<h3 id="sec-15">29.9 手写 / 白板题</h3>
+<p><strong>带预算的 Agent Loop</strong>：显式 state（messages、steps、tokens）；<code>while steps &lt; max_steps and tokens &lt; max_tokens</code>；<code>decide</code> → 校验 → 执行 → 记录 → 终态校验；超预算抛异常。追问：重复检测、取消、失败分类。</p>
+<p><strong>工具注册表与 Schema 校验</strong>：名称唯一、Schema 校验、错误分类、超时、结果截断、权限钩子。追问：描述重叠怎么发现，校验失败怎么反馈给模型。</p>
+<p><strong>带幂等键的重试</strong>：调用方生成 key；服务端去重表查询；无结果才执行并写结果；超时不盲目重试，查状态 / 对账。追问：并发同 key、失败是否清 key。</p>
+<p><strong>LLM-as-judge 评分器</strong>：固定 rubric、结构化输出（pass / fail + 理由 + 证据）、交换 A/B 顺序、多模型投票、人工对齐、报告一致率与分歧。追问：位置偏差、长度偏差。</p>
+<p><strong>Trace 表设计</strong>：run_id、task_id、step、timestamp、model、prompt_version、tokens、tool_name、tool_args、tool_result、latency、error_type、state_hash、parent_step。追问：脱敏、关联、回放。</p>
+<p><strong>本章小结</strong></p>
+<ul class="md-list"><li>通用题按「基础 → 工具 → 上下文 → 运行时 → 评测 → E2E → 安全 → 设计 → 手写」九组准备。</li><li>每题先说结论，再给一两个要点和一个例子。</li><li>答不顺的题回到对应章节补课。</li></ul>
+<p><strong>面试自测</strong>：用 3 分钟讲清楚「设计一个评测平台」和「设计一个 E2E 平台」的差别。</p>
+<p><strong>延伸阅读</strong>：<a href="interview.html">面试速查</a> · <a href="evaluation-qa.html">评测实现细节问答</a> · <a href="e2e-qa.html">E2E 实现细节问答</a> · <a href="../../docs/research/agent-development-knowledge-map.md">Agent 开发知识地图</a></p>
+<h2 id="sec-16">第 30 章 项目复盘与 STAR+E</h2>
+<p><strong>本章导读</strong>：项目复盘不是流水账。用 STAR+E 把「做了什么」讲成「解决了什么问题、怎么验证、还有什么风险」。</p>
+<h3 id="sec-17">30.1 STAR+E</h3>
+<div class="table-wrap"><table><thead><tr><th>元素</th><th>回答什么</th></tr></thead><tbody><tr><th>Situation</th><td>真实用户任务和失败代价是什么</td></tr><tr><th>Task</th><td>为什么需要 Agent，哪些步骤不能用普通 Workflow 完成</td></tr><tr><th>Action</th><td>上下文、工具、状态、控制流、安全和评测怎样设计</td></tr><tr><th>Result</th><td>成功率、延迟、成本、人工接管率分别改善多少</td></tr><tr><th>Evidence</th><td>数据集、trace、线上案例和回归结果是什么</td></tr></tbody></table></div>
+<h3 id="sec-18">30.2 项目数字速查</h3>
+<div class="table-wrap"><table><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><th>评测三套系统</th><td>离线评测中心 / 工作流节点评估 / 评测优化系统</td></tr><tr><th>评测优化阶段</th><td>baseline-evaluation → analyze-report → optimize-candidate → evaluate-candidate</td></tr><tr><th>评测 QA</th><td>44 个问答</td></tr><tr><th>E2E 四层</th><td>事实源 / 执行 / 证据 / 判定</td></tr><tr><th>E2E 固定 DAG</th><td>gate-static-readonly → (gate-write ∥ gate-l3) → gate-journey → gate-aggregate</td></tr><tr><th>E2E 发布归因</th><td>confirmed_product_bug / confirmed_environment / test_issue / unconfirmed</td></tr><tr><th>E2E QA</th><td>61 个问答</td></tr></tbody></table></div>
+<h3 id="sec-19">30.3 复盘清单</h3>
+<ol class="md-list"><li>这个项目解决什么问题？不做什么？</li><li>你负责哪一部分？边界在哪？</li><li>最难的一个技术点是什么？为什么难？</li><li>你怎么验证它是对的？</li><li>如果重做，你会改什么？</li><li>还有什么没闭环？</li></ol>
+<p><strong>本章小结</strong></p>
+<ul class="md-list"><li>用 STAR+E 讲项目：情境、任务、行动、结果、证据。</li><li>数字带日期，口径说清楚。</li><li>主动讲未闭环项，比被问出来更加分。</li></ul>
+<p><strong>面试自测</strong></p>
+<ol class="md-list"><li>挑一个你最有把握的项目，用 2 分钟讲完。</li><li>这个项目里你踩过的最大的坑是什么？</li><li>如果重做，你会怎么改？</li></ol>
+<p><strong>延伸阅读</strong>：<a href="interview.html">面试速查</a> · <a href="../docs/projects/resume-analysis.md">简历复盘与面试准备</a> · <a href="architecture-project.html">DeliveryAI 项目介绍</a></p></section>
+      <footer class="page-footer">
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-24</span>
+        <a href="index.html">回到总览</a>
+      </footer>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

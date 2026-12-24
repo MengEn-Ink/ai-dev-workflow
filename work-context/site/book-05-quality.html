@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="L5：评测五层、评分器与 Judge 校准、EDD、E2E 与质量门禁、失败归因、可观测性。">
+  <title>第五篇 评测与端到端测试 · DeliveryAI 知识体系</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/aihero-theme.css">
+</head>
+<body data-page="book-05-quality">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="回到总览">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text"><strong>DeliveryAI</strong><span>/knowledge</span></span>
+      </a>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
+      <nav class="nav-links" aria-label="主导航"><a class="nav-link active" href="book.html">全书</a><a class="nav-link" href="index.html">总览</a><a class="nav-link" href="evaluation.html">Agent 评测</a><a class="nav-link" href="e2e.html">端到端测试</a><a class="nav-link" href="architecture.html">技术架构</a><a class="nav-link" href="customer-service.html">智能客服</a><a class="nav-link" href="tech-background.html">知识库</a><a class="nav-link" href="interview.html">面试</a></nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索页面、章节、关键词…" autocomplete="off" aria-label="搜索资料">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="切换主题">◐</button>
+        <button class="icon-button" id="printButton" type="button" aria-label="打印本页">⎙</button>
+      </div>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">全书</div><a class="side-link" href="book.html">全书目录</a><a class="side-link" href="book-01-foundations.html">01 基础</a><a class="side-link" href="book-02-context.html">02 上下文</a><a class="side-link" href="book-03-runtime.html">03 运行时</a><a class="side-link" href="book-04-orchestration.html">04 编排</a><a class="side-link active" aria-current="page" href="book-05-quality.html">05 评测与 E2E</a><a class="side-link" href="book-06-deliveryai.html">06 项目实战</a><a class="side-link" href="book-07-interview.html">07 面试与复盘</a><a class="side-link" href="book-appendix.html">附录</a></div><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a><a class="side-link" href="knowledge-map.html">页面体系</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a></div></nav>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">第 17 章 评测体系：三套系统与闭环</a></li><li class="toc-l2"><a href="#sec-2">第 18 章 评分器、Judge 与评测统计</a></li><li class="toc-l3"><a href="#sec-3">18.1 三类评分器</a></li><li class="toc-l3"><a href="#sec-4">18.2 LLM-as-a-judge 的偏差</a></li><li class="toc-l3"><a href="#sec-5">18.3 一致率不等于置信区间</a></li><li class="toc-l3"><a href="#sec-6">18.4 pass@k 与 pass^k</a></li><li class="toc-l2"><a href="#sec-7">第 19 章 评测驱动开发与公开基准</a></li><li class="toc-l3"><a href="#sec-8">19.1 EDD：先写 eval，再改 Agent</a></li><li class="toc-l3"><a href="#sec-9">19.2 评测集怎么建</a></li><li class="toc-l3"><a href="#sec-10">19.3 公开基准</a></li><li class="toc-l2"><a href="#sec-11">第 20 章 端到端测试：API、UI 与质量门禁</a></li><li class="toc-l3"><a href="#sec-12">20.1 测试金字塔</a></li><li class="toc-l3"><a href="#sec-13">20.2 E2E 的四层结构</a></li><li class="toc-l3"><a href="#sec-14">20.3 API E2E 与 UI E2E</a></li><li class="toc-l3"><a href="#sec-15">20.4 固定质量门禁</a></li><li class="toc-l3"><a href="#sec-16">20.5 固定四件事</a></li><li class="toc-l2"><a href="#sec-17">第 21 章 失败归因、证据链与发布判断</a></li><li class="toc-l3"><a href="#sec-18">21.1 两个概念</a></li><li class="toc-l3"><a href="#sec-19">21.2 四类归因</a></li><li class="toc-l3"><a href="#sec-20">21.3 证据链</a></li><li class="toc-l3"><a href="#sec-21">21.4 探针与 SLO</a></li><li class="toc-l2"><a href="#sec-22">第 22 章 可观测性与 Trace</a></li><li class="toc-l3"><a href="#sec-23">22.1 评测五层</a></li><li class="toc-l3"><a href="#sec-24">22.2 一条 Trace 要记什么</a></li><li class="toc-l3"><a href="#sec-25">22.3 脱敏</a></li><li class="toc-l3"><a href="#sec-26">22.4 用 Trace 排查</a></li></ul></nav></div>
+      </div>
+    </aside>
+    <main class="content" id="mainContent">
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">BOOK / PART 05</span><h1>第五篇 评测与端到端测试</h1><p class="page-lead">L5：评测五层、评分器与 Judge 校准、EDD、E2E 与质量门禁、失败归因、可观测性。</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>6</strong><span>章</span></div><div><strong>L5</strong><span>阶段</span></div><div><strong>3</strong><span>张图示</span></div><div><strong>18</strong><span>个自测</span></div></div></aside></header><figure class="book-figure"><a href="assets/book/part-05-comic.webp"><img src="assets/book/part-05-comic.webp" alt="第 5 篇开篇漫画：分数高了，为什么还不能上线？" loading="lazy"></a><figcaption>第 5 篇开篇漫画：分数高了，为什么还不能上线？</figcaption></figure><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图 01</span><h2>评测的五个层级</h2></div><span class="diagram-badge">五层</span></div><div class="diagram-body"><div class="stack"><div class="stack-layer accent-amber"><span class="layer-index">01</span><div><strong>组件</strong><p>Schema 合法率、检索 Recall@K、工具成功率 → 确定性断言。</p></div></div><div class="stack-layer accent-teal"><span class="layer-index">02</span><div><strong>轨迹</strong><p>工具选择、参数、顺序、重复调用、步数 → 规则 + 轨迹 Judge。</p></div></div><div class="stack-layer accent-blue"><span class="layer-index">03</span><div><strong>结果</strong><p>正确性、完整性、忠实度、任务成功率 → Golden set、人工、LLM Judge。</p></div></div><div class="stack-layer accent-blue"><span class="layer-index">04</span><div><strong>系统</strong><p>P50 / P95 延迟、Token、成本、超时率 → 线上观测与 A/B。</p></div></div><div class="stack-layer accent-rose"><span class="layer-index">05</span><div><strong>安全</strong><p>越权率、注入成功率、敏感数据泄露率 → 红队用例。</p></div></div></div></div><p class="diagram-caption">只看最终文本会掩盖「碰巧答对」的危险轨迹；五层要分开看。</p></section><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图 02</span><h2>E2E 的四层结构</h2></div><span class="diagram-badge">四层</span></div><div class="diagram-body"><div class="stack"><div class="stack-layer accent-teal"><span class="layer-index">01</span><div><strong>事实源</strong><p>环境登记、API 契约、执行范围、UI manifest / profile。</p></div></div><div class="stack-layer accent-blue"><span class="layer-index">02</span><div><strong>执行</strong><p>API 测试、UI 浏览器 Agent、质量门禁 DAG、探针。</p></div></div><div class="stack-layer accent-amber"><span class="layer-index">03</span><div><strong>证据</strong><p>JUnit / JSON、截图、日志、fixture / cleanup 账本。</p></div></div><div class="stack-layer accent-rose"><span class="layer-index">04</span><div><strong>判定</strong><p>FINAL_VERDICT、失败归因、RELEASE_DECISION、固定报告。</p></div></div></div></div><p class="diagram-caption">测试不是「跑一下」，而是事实源、执行、证据和判定的完整链路。</p></section><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图 03</span><h2>测试事实与发布判断分离</h2></div><span class="diagram-badge">双层</span></div><div class="diagram-body"><div class="verdict-grid"><div class="verdict-box accent-teal"><span class="col-kicker">测试事实</span><h3>FINAL_VERDICT</h3><p>PASS / FAIL / BLOCKED / FLAKY / SKIPPED + 覆盖完整度</p></div><div class="verdict-arrow">→</div><div class="verdict-box accent-amber"><span class="col-kicker">异常归因</span><h3>release_assessment</h3><p>product / environment / test_issue / unconfirmed</p></div><div class="verdict-arrow">→</div><div class="verdict-box accent-rose"><span class="col-kicker">发布判断</span><h3>RELEASE_DECISION</h3><p>只有带本轮证据的 confirmed_product_bug 阻塞发布</p></div></div></div><p class="diagram-caption">环境问题、测试问题和待核查项保留原始异常；只有确认产品缺陷阻塞发布。</p></section><section class="doc-part"><blockquote><p>对应学习地图 L5。没有评测和 E2E，就没有可持续的迭代。这一篇也是面试追问最多的地方：评测回答「有没有变好」，E2E 回答「真实链路能不能发布」。</p></blockquote>
+<h2 id="sec-1">第 17 章 评测体系：三套系统与闭环</h2>
+<p><strong>本章导读</strong>：先把三套系统分清。它们回答不同问题，不能互相替代。</p>
+<div class="table-wrap"><table><thead><tr><th>系统</th><th>做什么</th><th>何时发生</th><th>关键区别</th></tr></thead><tbody><tr><th>离线评测（评测中心）</th><td>评测集 + 评估器提交成实验，跑分并聚合报告</td><td>事后</td><td>批量打分，回答「这次得多少分」</td></tr><tr><th>工作流节点评估（门禁）</th><td>节点级 gate 评估，产出 passed / failed</td><td>工作流执行中</td><td>是工作流的一部分</td></tr><tr><th>评测优化系统</th><td>问题池 → 评测集 → 基线 / 候选 → 报告 → 采纳</td><td>人工发起</td><td>最上层闭环，回答「哪里不好、怎么改、改完有没有变好」</td></tr></tbody></table></div>
+<p>评测优化的五段链路：</p>
+<div class="code-wrap"><pre><code class="language-text">问题池 → 优化任务（冻结输入）→ 生成评测集 → 导入 → 基线评测
+      → 诊断报告 → 优化候选 → 候选复评 → 最终报告 → 人工采纳</code></pre></div>
+<p>几个关键设计：</p>
+<ul class="md-list"><li><strong>创建与启动分开</strong>：创建只冻结输入，便宜且可重试；启动才触发模型和外部副作用。</li><li><strong>报告由后端生成</strong>：comparison 和 gate_pass_rate 要可复算，不能由 Agent 自由写。</li><li><strong>comparison 只给 delta</strong>：指标方向、阈值和业务容忍度没统一前，后端不替用户下结论。</li><li><strong>采纳是事务</strong>：改名、eval → custom、写回 adopted_workflow_id，幂等。</li></ul>
+<p><strong>本章小结</strong></p>
+<ul class="md-list"><li>离线评测、节点评估、评测优化是三套系统。</li><li>评测优化是闭环：问题 → 评测集 → 基线 / 候选 → 报告 → 采纳。</li><li>报告由后端生成，指标可复算；采纳要幂等。</li></ul>
+<p><strong>面试自测</strong></p>
+<ol class="md-list"><li>评测中心、节点评估、评测优化有什么区别？</li><li>为什么创建和启动要分开？</li><li>为什么报告由后端生成，comparison 只给 delta？</li></ol>
+<p><strong>延伸阅读</strong>：<a href="evaluation.html">评测功能全流程逻辑</a> · <a href="evaluation-qa.html">评测实现细节问答</a></p>
+<h2 id="sec-2">第 18 章 评分器、Judge 与评测统计</h2>
+<p><strong>本章导读</strong>：评测的可信度来自三件事：评分器选得对、Judge 校准过、统计口径站得住。</p>
+<h3 id="sec-3">18.1 三类评分器</h3>
+<div class="table-wrap"><table><thead><tr><th>类型</th><th>适合</th><th>优点</th><th>局限</th></tr></thead><tbody><tr><th>代码评分器</th><td>测试、状态检查、格式、工具参数、静态分析</td><td>快、便宜、客观、可复现</td><td>对合法变体脆弱</td></tr><tr><th>模型评分器</th><td>开放式、主观质量</td><td>灵活、可扩展</td><td>非确定性，需要校准</td></tr><tr><th>人工评分器</th><td>金标准、争议仲裁</td><td>最接近真实判断</td><td>慢、贵</td></tr></tbody></table></div>
+<p>组合原则：代码优先，模型补主观，人工做校准。</p>
+<h3 id="sec-4">18.2 LLM-as-a-judge 的偏差</h3>
+<p>常见偏差：位置、长度、格式、自我偏好、评测意识、宽松或严格。校准手段：固定 rubric、结构化理由、交换 A/B 顺序、多家族投票、长度控制、人工标注对齐、持续监控一致率与分歧样本。</p>
+<h3 id="sec-5">18.3 一致率不等于置信区间</h3>
+<p>90% 的人机一致率只说明评分器在这批已审样本上判定接近，不是平均分的置信区间，也不能直接支撑 A/B 结论。要看：</p>
+<ul class="md-list"><li>逐项翻转：哪些题 B 更好、哪些题 A 更好。</li><li>分层均值：常规题和复杂题可能排序相反（配比反转）。</li><li>配对差值：同一道题上比较两版，不能把多轮交互拆成独立样本。</li><li>区间估计：用配对 bootstrap 看分差区间，再对照事先约定的业务门槛。</li></ul>
+<h3 id="sec-6">18.4 pass@k 与 pass^k</h3>
+<ul class="md-list"><li>pass@k：跑 k 次至少成功一次，看能力上限。</li><li>pass^k：k 次全部成功，看稳定性。</li></ul>
+<p>非确定性系统要跑多次看分布，单次结果不能当结论。</p>
+<p><strong>本章小结</strong></p>
+<ul class="md-list"><li>代码评分器优先，模型评分器补主观，人工评分器做校准。</li><li>Judge 有偏差，要校准、要拆解、要监控分歧。</li><li>均分不够，要看逐项翻转、分层均值、配对差值和区间。</li></ul>
+<p><strong>面试自测</strong></p>
+<ol class="md-list"><li>代码评分器、模型评分器、人工评分器各自适合什么？</li><li>LLM-as-a-judge 有哪些偏差？怎么校准？</li><li>90% 人机一致率为什么不能支撑上线？</li></ol>
+<p><strong>延伸阅读</strong>：<a href="evaluation-practices.html">其他项目评测经验与实现对照</a> · <a href="evaluation-practices-2026.html">评测公开资料补编</a> · <a href="evaluation-qa.html">评测实现细节问答</a></p>
+<h2 id="sec-7">第 19 章 评测驱动开发与公开基准</h2>
+<p><strong>本章导读</strong>：评测不是上线前跑一次的仪式，而是开发过程的一部分。</p>
+<h3 id="sec-8">19.1 EDD：先写 eval，再改 Agent</h3>
+<ol class="md-list"><li><strong>定义「好」</strong>：写行为 spec——什么时机发生、该做什么、不该做什么、哪些已有行为必须保持。</li><li><strong>先写 eval</strong>：数据集 + 评分器 + 基线实验；改之前先记录基线。</li><li><strong>改完对比</strong>：同一数据集跑新版本，与基线逐项比，看翻转而不是只看均分。</li></ol>
+<p>几个常被忽略的规则：先写 eval 再修问题；留一份隐藏集；一次只加对应的 eval；跑多次看分布；只拦重复且明确的回归。</p>
+<h3 id="sec-9">19.2 评测集怎么建</h3>
+<ul class="md-list"><li>从真实失败、手动检查、用户反馈里收集；20–50 条就能起步。</li><li>题目要无歧义：两个专家能独立判出同样的 pass / fail，有参考解。</li><li>正反例平衡：既测「该做时做了」，也测「不该做时没做」。</li><li>结构：固定回归集 + 动态新题；正常、边界、对抗、历史失败都要有。</li></ul>
+<h3 id="sec-10">19.3 公开基准</h3>
+<div class="table-wrap"><table><thead><tr><th>基准</th><th>评什么</th><th>判分方式</th></tr></thead><tbody><tr><th>SWE-bench Verified</th><td>真实 GitHub issue 修复</td><td>fail-to-pass / pass-to-pass 测试</td></tr><tr><th>Terminal-Bench</th><td>终端端到端技术任务</td><td>容器内测试</td></tr><tr><th>τ-bench / τ²-bench</th><td>多轮对话 + 工具使用</td><td>模拟用户 + 终态检查 + 领域规则</td></tr><tr><th>GAIA</th><td>真实世界多步问答</td><td>答案比对</td></tr><tr><th>WebArena / OSWorld</th><td>浏览器 / 桌面操作</td><td>环境终态</td></tr><tr><th>AgentBench</th><td>多环境综合</td><td>各环境任务指标</td></tr><tr><th>Harbor</th><td>容器化评测执行框架</td><td>统一任务 / 评分器格式，批量 Trial</td></tr></tbody></table></div>
+<p>评测集会饱和：当所有任务都能通过，它只能防回退，没有提升信号。这时要补更难、更长、更真实的任务，或者换新的能力维度。</p>
+<p><strong>本章小结</strong></p>
+<ul class="md-list"><li>EDD：先定义好、先写 eval、再改 Agent。</li><li>评测集从真实失败出发，题目无歧义，正反例平衡。</li><li>公开基准有各自的适用面，环境稳定性和题目清晰度决定公平性。</li></ul>
+<p><strong>面试自测</strong></p>
+<ol class="md-list"><li>什么是 EDD？它和普通测试驱动开发有什么不同？</li><li>评测集怎么构建？多少题够？</li><li>评测集饱和了怎么办？</li></ol>
+<p><strong>延伸阅读</strong>：<a href="evaluation-practices-2026.html">评测公开资料补编</a> · <a href="../../docs/research/agent-development-knowledge-map.md">Agent 开发知识地图</a></p>
+<h2 id="sec-11">第 20 章 端到端测试：API、UI 与质量门禁</h2>
+<p><strong>本章导读</strong>：E2E 不是「跑一下」。它是一条从事实源到证据、再到判定的链路。</p>
+<h3 id="sec-12">20.1 测试金字塔</h3>
+<div class="code-wrap"><pre><code class="language-text">组件测试（Schema、检索、工具）
+  → 轨迹测试（步数、工具选择、重复调用）
+    → 沙箱 E2E（固定环境、终态断言）
+      → 线上探针（shadow → warn → block）</code></pre></div>
+<h3 id="sec-13">20.2 E2E 的四层结构</h3>
+<div class="table-wrap"><table><thead><tr><th>层</th><th>负责什么</th></tr></thead><tbody><tr><th>事实源</th><td>环境登记、API 契约、执行范围、UI manifest / profile</td></tr><tr><th>执行</th><td>API 测试、UI 浏览器 Agent、质量门禁 DAG、探针</td></tr><tr><th>证据</th><td>JUnit / JSON、截图、日志、fixture / cleanup 账本</td></tr><tr><th>判定</th><td>FINAL_VERDICT、失败归因、RELEASE_DECISION、固定报告</td></tr></tbody></table></div>
+<h3 id="sec-14">20.3 API E2E 与 UI E2E</h3>
+<ul class="md-list"><li><strong>API E2E</strong>：用公开接口验证资源创建、状态、关联、执行、产物和清理；验证公开契约，不验证页面交互。</li><li><strong>UI E2E</strong>：用真实浏览器验证用户入口、页面反馈、刷新回显、HITL 和可见产物。</li><li><strong>两段式 UI 协议</strong>：调度器不能同步 exec 一个 Agent，所以用 emit-plan / emit-result / collect 文件交接。emit-plan 只做预检和派发，不允许产出 PASSED；缺结果记 BLOCKED。</li></ul>
+<h3 id="sec-15">20.4 固定质量门禁</h3>
+<div class="code-wrap"><pre><code class="language-text">gate-static-readonly → (gate-write ∥ gate-l3) → gate-journey → gate-aggregate</code></pre></div>
+<p>required 节点只有 PASSED 放行；gate-aggregate 无条件执行并保留上游失败原因。</p>
+<h3 id="sec-16">20.5 固定四件事</h3>
+<p>环境快照、数据与物料、版本（模型 / Prompt / 工具 / 代码）、评分口径。任何一项漂移，结论都不可比。每个 Trial 从干净环境开始；共享状态会让失败互相关联。</p>
+<p><strong>本章小结</strong></p>
+<ul class="md-list"><li>E2E 分 API、UI、CLI 等层，各自记录结论，不能互相替代。</li><li>两段式 UI 协议用文件交接，emit-plan 不产出 PASSED。</li><li>固定环境、固定数据、固定版本、固定口径。</li></ul>
+<p><strong>面试自测</strong></p>
+<ol class="md-list"><li>E2E 和单元测试、集成测试的边界是什么？</li><li>为什么 UI E2E 要用两段式 Agent 协议？</li><li>为什么 E2E 要固定环境、数据、版本？</li></ol>
+<p><strong>延伸阅读</strong>：<a href="e2e.html">端到端测试全流程</a> · <a href="e2e-qa.html">E2E 实现细节问答</a> · <a href="e2e-project.html">E2E 项目资料</a></p>
+<h2 id="sec-17">第 21 章 失败归因、证据链与发布判断</h2>
+<p><strong>本章导读</strong>：测试事实和发布判断是两件事。把两者分开，才不会为了「让流水线绿」把环境问题写成通过，或把测试问题当成产品缺陷。</p>
+<h3 id="sec-18">21.1 两个概念</h3>
+<div class="table-wrap"><table><thead><tr><th>概念</th><th>回答什么</th><th>取值</th></tr></thead><tbody><tr><th>FINAL_VERDICT（测试事实）</th><td>这一轮测试发生了什么</td><td>PASS / FAIL / BLOCKED / FLAKY / SKIPPED</td></tr><tr><th>RELEASE_DECISION（发布判断）</th><td>这次能不能发布</td><td>由归因结果决定</td></tr></tbody></table></div>
+<h3 id="sec-19">21.2 四类归因</h3>
+<ul class="md-list"><li><code>confirmed_product_bug</code>：带本轮证据的确认产品缺陷 → 阻塞发布。</li><li><code>confirmed_environment</code>：环境问题 → 保留原始异常，不阻塞。</li><li><code>test_issue</code>：测试本身的问题 → 修测试。</li><li><code>unconfirmed</code>：证据不足 → 保留待核查。</li></ul>
+<p>只有带本轮证据的 <code>confirmed_product_bug</code> 才阻塞发布。</p>
+<h3 id="sec-20">21.3 证据链</h3>
+<p>报告、日志、Trace、截图、校验和都要能回查。缺结果记 BLOCKED，不能伪造 PASS；模型自报的「已通过」不算证据。</p>
+<h3 id="sec-21">21.4 探针与 SLO</h3>
+<p>探针按 <code>shadow → warn → block</code> 三阶段晋级：先在影子模式观察，样本足够再告警，最后才阻断。新规则一上来就 blocking，误报会直接伤发布。</p>
+<p><strong>本章小结</strong></p>
+<ul class="md-list"><li>测试事实（PASS / FAIL / BLOCKED）和发布判断分开。</li><li>只有带本轮证据的确认产品缺陷阻塞发布。</li><li>新规则先 shadow，再 warn，再 block。</li></ul>
+<p><strong>面试自测</strong></p>
+<ol class="md-list"><li>为什么 <code>FINAL_VERDICT</code> 和 <code>RELEASE_DECISION</code> 要分开？</li><li>缺结果为什么记 BLOCKED，而不是 FAIL 或 PASS？</li><li>探针为什么要分 shadow → warn → block？</li></ol>
+<p><strong>延伸阅读</strong>：<a href="e2e.html">端到端测试全流程</a> · <a href="e2e-qa.html">E2E 实现细节问答</a></p>
+<h2 id="sec-22">第 22 章 可观测性与 Trace</h2>
+<p><strong>本章导读</strong>：没有 trace，就没有可持续的迭代。出了问题要能回答：哪一步、哪个模型、哪版 Prompt、花了多少 Token。</p>
+<h3 id="sec-23">22.1 评测五层</h3>
+<div class="table-wrap"><table><thead><tr><th>层级</th><th>示例指标</th><th>方法</th></tr></thead><tbody><tr><th>组件</th><td>Schema 合法率、检索 Recall@K、工具成功率</td><td>确定性断言</td></tr><tr><th>轨迹</th><td>工具选择、参数、顺序、重复调用、步数</td><td>规则 + 轨迹 Judge</td></tr><tr><th>结果</th><td>正确性、完整性、忠实度、任务成功率</td><td>Golden set、人工、LLM Judge</td></tr><tr><th>系统</th><td>P50 / P95 延迟、Token、成本、超时率</td><td>线上观测与 A/B</td></tr><tr><th>安全</th><td>越权率、注入成功率、敏感数据泄露率</td><td>红队用例</td></tr></tbody></table></div>
+<h3 id="sec-24">22.2 一条 Trace 要记什么</h3>
+<p>run_id、task_id、step、时间戳、模型、Prompt 版本、输入 / 输出 Token、工具名与参数、工具结果（截断）、延迟、错误类型、state_hash、parent_step。</p>
+<h3 id="sec-25">22.3 脱敏</h3>
+<p>Trace 可能含用户数据和密钥。导出前按 allowlist 脱敏；脱敏失败宁可丢弃整批。凭据不进日志、报告和截图。</p>
+<h3 id="sec-26">22.4 用 Trace 排查</h3>
+<div class="table-wrap"><table><thead><tr><th>现象</th><th>排查顺序</th></tr></thead><tbody><tr><th>答非所问</th><td>输入与 Prompt 版本 → 上下文相关性 → 检索 → 模型输出</td></tr><tr><th>工具选错</th><td>工具名称或描述重叠 → Schema → 上下文噪声 → 路由策略</td></tr><tr><th>参数错误</th><td>字段描述 → 枚举与约束 → 业务校验 → 错误反馈是否可修正</td></tr><tr><th>循环不结束</th><td>完成定义 → 重复检测 → 工具错误 → 最大步数和预算</td></tr><tr><th>偶发失败</th><td>按 trace 聚类 → 模型 / Prompt / 数据版本 → 并发与依赖 → 重放</td></tr></tbody></table></div>
+<p><strong>本章小结</strong></p>
+<ul class="md-list"><li>评测分五层：组件、轨迹、结果、系统、安全。</li><li>一条 trace 要能回答「用了什么、从哪来、做了什么、花了多少、错在哪」。</li><li>脱敏失败宁可丢整批，不泄露。</li></ul>
+<p><strong>面试自测</strong></p>
+<ol class="md-list"><li>一次 Agent Trace 应记录哪些字段？</li><li>日志和 Trace 怎样防止敏感数据泄露？</li><li>Agent 出现偶发失败，你怎么排查？</li></ol>
+<p><strong>延伸阅读</strong>：<a href="../../docs/research/agent-development-knowledge-map.md">Agent 开发知识地图</a> · <a href="../../docs/research/agent-workflow-practice-2026-12.md">Agent 工作流实践补编</a> · <a href="tech-background.html">背景技术</a></p></section>
+      <footer class="page-footer">
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-24</span>
+        <a href="index.html">回到总览</a>
+      </footer>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

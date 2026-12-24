@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="L2：上下文是工作集，讲清压缩、长期记忆、RAG 与 Prompt Cache。">
+  <title>第二篇 上下文、记忆与检索 · DeliveryAI 知识体系</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/aihero-theme.css">
+</head>
+<body data-page="book-02-context">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="回到总览">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text"><strong>DeliveryAI</strong><span>/knowledge</span></span>
+      </a>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
+      <nav class="nav-links" aria-label="主导航"><a class="nav-link active" href="book.html">全书</a><a class="nav-link" href="index.html">总览</a><a class="nav-link" href="evaluation.html">Agent 评测</a><a class="nav-link" href="e2e.html">端到端测试</a><a class="nav-link" href="architecture.html">技术架构</a><a class="nav-link" href="customer-service.html">智能客服</a><a class="nav-link" href="tech-background.html">知识库</a><a class="nav-link" href="interview.html">面试</a></nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索页面、章节、关键词…" autocomplete="off" aria-label="搜索资料">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="切换主题">◐</button>
+        <button class="icon-button" id="printButton" type="button" aria-label="打印本页">⎙</button>
+      </div>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">全书</div><a class="side-link" href="book.html">全书目录</a><a class="side-link" href="book-01-foundations.html">01 基础</a><a class="side-link active" aria-current="page" href="book-02-context.html">02 上下文</a><a class="side-link" href="book-03-runtime.html">03 运行时</a><a class="side-link" href="book-04-orchestration.html">04 编排</a><a class="side-link" href="book-05-quality.html">05 评测与 E2E</a><a class="side-link" href="book-06-deliveryai.html">06 项目实战</a><a class="side-link" href="book-07-interview.html">07 面试与复盘</a><a class="side-link" href="book-appendix.html">附录</a></div><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a><a class="side-link" href="knowledge-map.html">页面体系</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a></div></nav>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">第 5 章 Context Engineering：上下文是工作集</a></li><li class="toc-l3"><a href="#sec-2">5.1 为什么上下文会「腐烂」</a></li><li class="toc-l3"><a href="#sec-3">5.2 上下文的组成</a></li><li class="toc-l3"><a href="#sec-4">5.3 上下文构建归应用</a></li><li class="toc-l2"><a href="#sec-5">第 6 章 压缩、交接与长期记忆</a></li><li class="toc-l3"><a href="#sec-6">6.1 压缩要保留什么</a></li><li class="toc-l3"><a href="#sec-7">6.2 压缩的五类失败</a></li><li class="toc-l3"><a href="#sec-8">6.3 长任务续跑：状态比摘要可靠</a></li><li class="toc-l3"><a href="#sec-9">6.4 记忆的分层</a></li><li class="toc-l2"><a href="#sec-10">第 7 章 RAG 与知识检索</a></li><li class="toc-l3"><a href="#sec-11">7.1 RAG 的完整链路</a></li><li class="toc-l3"><a href="#sec-12">7.2 效果差怎么分层定位</a></li><li class="toc-l3"><a href="#sec-13">7.3 三索引与 Rerank</a></li><li class="toc-l3"><a href="#sec-14">7.4 向量检索不能替代权限过滤</a></li><li class="toc-l3"><a href="#sec-15">7.5 Agentic RAG</a></li><li class="toc-l2"><a href="#sec-16">第 8 章 成本、Token 与 Prompt Cache</a></li><li class="toc-l3"><a href="#sec-17">8.1 三个因子</a></li><li class="toc-l3"><a href="#sec-18">8.2 Prompt Cache</a></li><li class="toc-l3"><a href="#sec-19">8.3 实测里的几个坑</a></li><li class="toc-l3"><a href="#sec-20">8.4 四层降本</a></li></ul></nav></div>
+      </div>
+    </aside>
+    <main class="content" id="mainContent">
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">BOOK / PART 02</span><h1>第二篇 上下文、记忆与检索</h1><p class="page-lead">L2：上下文是工作集，讲清压缩、长期记忆、RAG 与 Prompt Cache。</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>4</strong><span>章</span></div><div><strong>L2</strong><span>阶段</span></div><div><strong>2</strong><span>张图示</span></div><div><strong>12</strong><span>个自测</span></div></div></aside></header><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图 01</span><h2>上下文窗口的组成</h2></div><span class="diagram-badge">工作集</span></div><div class="diagram-body"><div class="stack"><div class="stack-layer accent-amber"><span class="layer-index">01</span><div><strong>系统指令</strong><p>角色、规则、禁止边界；稳定、简洁、可缓存。</p></div></div><div class="stack-layer accent-amber"><span class="layer-index">02</span><div><strong>工具定义</strong><p>工具名、描述、Schema；顺序稳定，别中途改。</p></div></div><div class="stack-layer accent-teal"><span class="layer-index">03</span><div><strong>当前任务</strong><p>目标、验收标准、输入；写清楚，别只给一句愿望。</p></div></div><div class="stack-layer accent-teal"><span class="layer-index">04</span><div><strong>检索与记忆</strong><p>相关文档、历史结论；只放相关片段，带来源。</p></div></div><div class="stack-layer accent-blue"><span class="layer-index">05</span><div><strong>最近对话</strong><p>最近几轮消息与工具结果；过长要裁剪或压缩。</p></div></div><div class="stack-layer accent-blue"><span class="layer-index">06</span><div><strong>摘要与草稿</strong><p>压缩后的结论、中间产出；带版本和可回查引用。</p></div></div></div></div><p class="diagram-caption">顺序尽量稳定，方便 Prompt Cache 命中；外部内容当作数据，不当指令。</p></section><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图 02</span><h2>压缩：窗口内与窗口外</h2></div><span class="diagram-badge">压缩</span></div><div class="diagram-body"><div class="compare-grid three"><div class="compare-col accent-teal"><span class="col-kicker">窗口内</span><h3>工作集</h3><p>目标、验收标准、关键事实、当前结论、可回查引用。下一步判断要用的，留在这里。</p></div><div class="compare-col accent-blue"><span class="col-kicker">窗口外</span><h3>快照与明细</h3><p>完整日志、源码、文件、中间产物；放文件、对象存储或快照，只给模型一个指针。</p></div><div class="compare-col accent-amber"><span class="col-kicker">跨会话</span><h3>长期记忆</h3><p>偏好、经验、知识；写入前判断价值、置信度、隐私和过期时间，允许用户更正与删除。</p></div></div></div><p class="diagram-caption">压缩是状态重建：保留事实、摘要过程、外置知识给指针；摘要要带来源和版本。</p></section><section class="doc-part"><blockquote><p>对应学习地图 L2。上下文是有限资源：每多一个 Token，模型就少一分注意力。这一篇讲怎么组装上下文、怎么压缩、怎么检索、怎么把成本降下来。</p></blockquote>
+<h2 id="sec-1">第 5 章 Context Engineering：上下文是工作集</h2>
+<p><strong>本章导读</strong>：Prompt Engineering 关心「怎么写指令」，Context Engineering 关心「每一步推理时，上下文窗口里放什么」。</p>
+<h3 id="sec-2">5.1 为什么上下文会「腐烂」</h3>
+<p>上下文越长，模型准确召回和长程推理的能力越容易下降，这就是 context rot。Transformer 的注意力是 n² 的成对关系，Token 越多，每一对关系分到的注意力越少；训练数据里短序列又比长序列常见。</p>
+<p>所以上下文要当作有限资源来花：只放当前决策需要的工作集，稳定内容放前面，长内容外置并保留引用。</p>
+<h3 id="sec-3">5.2 上下文的组成</h3>
+<div class="table-wrap"><table><thead><tr><th>位置</th><th>放什么</th><th>注意</th></tr></thead><tbody><tr><th>系统指令</th><td>角色、规则、禁止边界</td><td>稳定、简洁、可缓存</td></tr><tr><th>工具定义</th><td>工具名、描述、Schema</td><td>顺序稳定，别中途改</td></tr><tr><th>当前任务</th><td>目标、验收标准、输入</td><td>写清楚，别只给一句愿望</td></tr><tr><th>检索与记忆</th><td>相关文档、历史结论</td><td>只放相关片段，带来源</td></tr><tr><th>最近对话</th><td>最近几轮消息与工具结果</td><td>过长要裁剪或压缩</td></tr><tr><th>摘要与草稿</th><td>压缩后的结论、中间产出</td><td>带版本和可回查引用</td></tr></tbody></table></div>
+<p>顺序尽量稳定，方便 Prompt Cache 命中；外部内容当作数据，不当指令。</p>
+<h3 id="sec-4">5.3 上下文构建归应用</h3>
+<p>不要把上下文拼装交给模型自己猜。应用负责决定：每一步取哪些来源、优先级怎么排、预算怎么分、敏感字段怎么脱敏、旧内容什么时候丢。上下文构建逻辑和 Prompt 模板一样，要版本化、可回放。</p>
+<p><strong>本章小结</strong></p>
+<ul class="md-list"><li>上下文不是完整历史，而是当前决策的工作集。</li><li>上下文越长注意力越稀释；稳定前缀、按需检索、外置明细是三件套。</li><li>上下文构建是应用的责任，要版本化、可回放。</li></ul>
+<p><strong>面试自测</strong></p>
+<ol class="md-list"><li>什么是 context rot？它对上下文组装有什么影响？</li><li>一次推理的上下文应该按什么顺序组织？</li><li>为什么说「上下文工程」比「提示词工程」更接近 Agent 工程？</li></ol>
+<p><strong>延伸阅读</strong>：<a href="../../docs/research/agent-development-knowledge-map.md">Agent 开发知识地图</a> · <a href="../../docs/research/agent-workflow-practice-2026-12.md">Agent 工作流实践补编</a> · <a href="tech-background.html">背景技术</a></p>
+<h2 id="sec-5">第 6 章 压缩、交接与长期记忆</h2>
+<p><strong>本章导读</strong>：长对话一定会超窗口。压缩不是「把历史写短」，而是「重建一份能让下一轮接着干的状态」。</p>
+<h3 id="sec-6">6.1 压缩要保留什么</h3>
+<div class="table-wrap"><table><thead><tr><th>类型</th><th>处理方式</th></tr></thead><tbody><tr><th>必须原样保留的事实</th><td>数字、ID、约束、用户确认、验收标准</td></tr><tr><th>可摘要的过程</th><td>做了什么、结论是什么、失败在哪里</td></tr><tr><th>可重新检索的知识</th><td>只留指针：文件路径、文档 ID、可回查引用</td></tr></tbody></table></div>
+<p>摘要会丢细节和来源。压缩后要验证关键事实还在；更稳的做法是外置状态机加文件、笔记，摘要只做导航。</p>
+<h3 id="sec-7">6.2 压缩的五类失败</h3>
+<p>常见失败包括：把过时锚点写进新上下文、把失败方案写成结论、丢掉约束、丢掉证据、把未完成说成完成。最典型的是旧哈希被写进摘要，模型看到摘要和磁盘不一致，反而追着旧哈希跑偏。</p>
+<h3 id="sec-8">6.3 长任务续跑：状态比摘要可靠</h3>
+<p>一组 35 轮实测里，普通会话压缩恢复在磁盘静默漂移的场景只有 40% 成功，加末端门禁降到 20%；改成版本化检查点、哈希审计加独立门禁后到 80%。结论：只在末尾加门禁救不了开局走偏，状态要外置、要版本化、要能审计。</p>
+<h3 id="sec-9">6.4 记忆的分层</h3>
+<div class="table-wrap"><table><thead><tr><th>层</th><th>存什么</th><th>谁负责</th></tr></thead><tbody><tr><th>短期记忆</th><td>当前会话的消息与工作集</td><td>会话上下文</td></tr><tr><th>长期记忆</th><td>跨会话的偏好、经验、知识</td><td>记忆存储，按需检索</td></tr><tr><th>业务状态</th><td>任务、订单、工单、流程的真实状态</td><td>业务系统，模型不「记」</td></tr></tbody></table></div>
+<p>长期记忆写入前判断价值、置信度、隐私和过期时间；读取时允许用户查看、更正、删除。聊天历史、业务状态和用户画像不要混成一个字段。</p>
+<p><strong>本章小结</strong></p>
+<ul class="md-list"><li>压缩是状态重建，不是普通摘要；要带来源、版本和可回查引用。</li><li>长任务靠状态，不靠摘要；checkpoint、哈希审计、独立门禁三件套。</li><li>短期记忆、长期记忆、业务状态要分开存、分开管。</li></ul>
+<p><strong>面试自测</strong></p>
+<ol class="md-list"><li>长对话怎么压缩，压缩会丢什么？</li><li>短期记忆、长期记忆、业务状态有什么区别？</li><li>为什么「压缩加末端门禁」不一定能救回长任务？</li></ol>
+<p><strong>延伸阅读</strong>：<a href="../../docs/research/agent-workflow-practice-2026-12.md">Agent 工作流实践补编</a> · <a href="../../docs/research/agent-plan-cost-and-model-eval.md">Agent Plan 成本与模型评测</a> · <a href="glossary.html">技术名词表</a></p>
+<h2 id="sec-10">第 7 章 RAG 与知识检索</h2>
+<p><strong>本章导读</strong>：RAG 不是「接个向量库」。它是一条从采集到引用核验的链路，任何一段出问题，最终答案都会错。</p>
+<h3 id="sec-11">7.1 RAG 的完整链路</h3>
+<div class="code-wrap"><pre><code class="language-text">采集 → 解析 → 切分 → 索引 → 召回 → 过滤 / 重排 → 上下文组装 → 生成 → 引用核验</code></pre></div>
+<h3 id="sec-12">7.2 效果差怎么分层定位</h3>
+<div class="table-wrap"><table><thead><tr><th>现象</th><th>先查哪一段</th></tr></thead><tbody><tr><th>没召回</th><td>解析、切分、Embedding、查询改写、索引覆盖</td></tr><tr><th>召回但排序靠后</th><td>混合检索、元数据过滤、Rerank</td></tr><tr><th>证据对但回答错</th><td>上下文组织、指令、引用与生成模型</td></tr><tr><th>旧文档覆盖新文档</th><td>版本、时间、权限和元数据过滤</td></tr></tbody></table></div>
+<h3 id="sec-13">7.3 三索引与 Rerank</h3>
+<p>生产里的检索服务通常不止一个索引：文档索引、QA 对索引、结构化字段索引各自负责一类问题；查询先做意图识别和改写，再多路召回、融合、Rerank，最后组装成带角标的上下文。角标不是装饰，它让用户能点回原文，也让评测能核对「这句话有没有证据」。</p>
+<h3 id="sec-14">7.4 向量检索不能替代权限过滤</h3>
+<p>向量相似度只回答「像不像」，不回答「能不能看」。权限过滤必须在检索前或检索时做：先按租户、角色、数据范围过滤，再做相似度检索；敏感数据不能进未授权的索引。</p>
+<h3 id="sec-15">7.5 Agentic RAG</h3>
+<p>Agentic RAG 把检索变成 Agent 的工具，由模型决定查不查、查什么、查几轮。评测也要跟着变：除了召回、忠实度，还要看路径选择、工具调用准确性、轮数和成本。</p>
+<p><strong>本章小结</strong></p>
+<ul class="md-list"><li>RAG 质量差先定位是哪一段丢了答案，不要先换模型。</li><li>向量检索不能替代权限过滤。</li><li>Agentic RAG 更灵活，但路径不确定、评测更难、成本更高。</li></ul>
+<p><strong>面试自测</strong></p>
+<ol class="md-list"><li>RAG 效果差时，你怎么分层定位？</li><li>为什么向量检索不能替代权限过滤？</li><li>Agentic RAG 和普通 RAG 的评测有什么不同？</li></ol>
+<p><strong>延伸阅读</strong>：<a href="customer-service-rag.html">智能客服 RAG 链路拆解</a> · <a href="customer-service.html">智能客服实践</a> · <a href="evaluation-practices-2026.html">Agent 评测公开资料补编</a></p>
+<h2 id="sec-16">第 8 章 成本、Token 与 Prompt Cache</h2>
+<p><strong>本章导读</strong>：Agent 的成本约等于「每步 Token × 步数 + 工具成本 + 重试」。省钱的顺序是：先少花，再花得巧，最后才谈单价。</p>
+<h3 id="sec-17">8.1 三个因子</h3>
+<p>总消耗 ≈ 平均上下文长度 × 对话轮数 × 模型倍率。三个因子彼此独立，只压一个，另外两个会把它抵消掉。</p>
+<div class="table-wrap"><table><thead><tr><th>因子</th><th>抓手</th></tr></thead><tbody><tr><th>平均上下文长度</th><td>主会话只留摘要；重活隔离到子任务；交接后开新会话</td></tr><tr><th>对话轮数</th><td>派单写清目标、验收、禁止边界、交付格式；小步并行；偏离即停</td></tr><tr><th>模型倍率</th><td>强模型守主脑与盲审，常规重活下沉低倍率模型，按需升级</td></tr></tbody></table></div>
+<h3 id="sec-18">8.2 Prompt Cache</h3>
+<p>缓存只认逐字节相同的前缀：tools → system → 固定上下文 → 变化的消息。改 tools、改 system、改上下文顺序，都会让缓存失效；时间戳、随机 ID、键序不稳定的 JSON 也会破坏前缀。</p>
+<p>长会话里九成以上的输入往往命中缓存，真实成本主要由缓存读单价决定。看名义倍率不如看缓存命中率和真实折算成本。</p>
+<h3 id="sec-19">8.3 实测里的几个坑</h3>
+<ul class="md-list"><li><strong>272K 悬崖线</strong>：部分模型单次请求总输入超过 272K（含命中缓存的 Token），整单按 2 倍计费；自动压缩线要压在 250K 以内。</li><li><strong>缓存没透传</strong>：自建代理没透传 <code>prompt_cache_key</code> / <code>session_id</code> 时，<code>cached_tokens</code> 可能为 0，长会话等效费用放大数倍。</li><li><strong>唯倍率论</strong>：低倍率模型可能因为碎步试错把输入烧到很大，单题实付反而更贵。</li><li><strong>后台审批的隐性税</strong>：后台自动审批请求占比不高，却因为缓存命中率低、输入长，吃掉不少新增 Token；把常用只读命令写进白名单能省 20% 至 30%。</li></ul>
+<h3 id="sec-20">8.4 四层降本</h3>
+<ol class="md-list"><li>砍常驻固定税：收敛平铺的 Skill 和 CLI，瘦身 AGENTS.md，清掉空转的定时任务。</li><li>关掉默认自动记忆：避免「弱模型写坏记忆、新会话读坏记忆」的负反馈。</li><li>按真实折算成本分层路由：不按标称倍率选模型。</li><li>运行时控噪降轮：确定性脚本、子上下文隔离、工具输出裁剪。</li></ol>
+<p><strong>本章小结</strong></p>
+<ul class="md-list"><li>成本是三个因子的乘积：上下文长度、轮数、模型倍率。</li><li>Prompt Cache 只认稳定前缀；改 tools 或顺序会让缓存整段失效。</li><li>先减少不必要步骤和上下文，再谈模型路由和单价。</li></ul>
+<p><strong>面试自测</strong></p>
+<ol class="md-list"><li>怎样优化 Agent 的 Token、成本和 P95 延迟？</li><li>Prompt Cache 怎么用？什么会破坏缓存？</li><li>为什么低倍率模型有时反而更贵？</li></ol>
+<p><strong>延伸阅读</strong>：<a href="../../docs/research/agent-plan-cost-and-model-eval.md">Agent Plan 成本与模型评测</a> · <a href="../../docs/research/agent-workflow-practice-2026-12.md">Agent 工作流实践补编</a></p></section>
+      <footer class="page-footer">
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-24</span>
+        <a href="index.html">回到总览</a>
+      </footer>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
