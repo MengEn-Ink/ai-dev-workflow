@@ -44,7 +44,7 @@
 python3 work-context/scripts/build_site.py
 ```
 
-生成器只使用 Python 标准库。页面正文来自 Markdown，按 H2 分节提取后组成独立功能页；顶部图示由生成器输出为 HTML/CSS 组件，原始 Mermaid 源码折叠保留在正文里。主题令牌来自 `skills/dev-aihero-theme/references/tokens.css`，站点样式在 `assets/aihero-theme.css`。
+生成器只使用 Python 标准库。页面正文来自 Markdown，按 H2 分节提取后组成独立功能页；顶部图示由生成器输出为 HTML/CSS 组件，正文里的 Mermaid 时序图（`sequenceDiagram`）渲染成 HTML/CSS 时序图组件，源码折叠保留，其它 Mermaid 类型只保留折叠源码。主题令牌来自 `skills/dev-aihero-theme/references/tokens.css`，站点样式在 `assets/aihero-theme.css`。
 
 ## 发布
 
@@ -55,4 +55,4 @@ GitHub Pages 的部署步骤与访问地址见 [PUBLISH.md](PUBLISH.md)。
 - 全部资料已脱敏，不写内部链接、系统 ID、工单号、人名和内部代号。
 - 数字和状态带日期；动态数量以仓库最新命令或报告为准。
 - 站点不依赖外部 CDN、字体或脚本，断网也能打开。
-- 页面总数 25 页，按 7 个导航组组织，含 61 张 HTML / CSS 图示；页面关系与维护流程见 `knowledge-map.html`。
+- 页面总数 25 页，按 7 个导航组组织，含 64 张 HTML / CSS 图示；页面关系与维护流程见 `knowledge-map.html`。

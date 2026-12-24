@@ -28,19 +28,19 @@
 
 ### 2.1 页面与图示索引
 
-当前站点共有 25 个页面，其中 24 个功能页配有 HTML / CSS 图示，合计 61 张；总览页用入口列表和阅读路径代替图卡。
+当前站点共有 25 个页面，其中 24 个功能页配有 HTML / CSS 图示，合计 64 张（含 3 张由 Mermaid 时序图渲染的 `seq` 图）；总览页用入口列表和阅读路径代替图卡。
 
 | 页面 | 导航组 | 图示数 | 这页主要回答 |
 |---|---|---:|---|
 | [知识总览](../../site/index.html) | 总览 | 0 | 站点有哪些内容，从哪里开始读 |
 | [页面体系](../../site/knowledge-map.html) | 总览 | 5 | 页面怎么分组、图示怎么读、如何维护 |
 | [评测全景](../../site/evaluation.html) | Agent 评测 | 3 | 三套评测系统怎么分工，优化链路怎么走 |
-| [优化与报告](../../site/evaluation-optimization.html) | Agent 评测 | 2 | 优化任务、四阶段、报告可比性和采纳 |
+| [优化与报告](../../site/evaluation-optimization.html) | Agent 评测 | 3 | 优化任务、四阶段、报告可比性和采纳 |
 | [评测问答](../../site/evaluation-qa.html) | Agent 评测 | 2 | 评测优化的实现细节和边界 |
 | [项目经验](../../site/evaluation-practices.html) | Agent 评测 | 3 | 其他项目的评测做法和公开实践 |
 | [评测资料补编](../../site/evaluation-practices-2026.html) | Agent 评测 | 4 | EDD、Judge 校准、轨迹基准和 RAG 路由评测 |
 | [E2E 全景](../../site/e2e.html) | 端到端测试 | 4 | E2E 分层、API 链路、环境与核心业务 |
-| [UI 两段式协议](../../site/e2e-ui.html) | 端到端测试 | 1 | emit-plan / emit-result / collect 怎么交接 |
+| [UI 两段式协议](../../site/e2e-ui.html) | 端到端测试 | 2 | emit-plan / emit-result / collect 怎么交接 |
 | [门禁与报告](../../site/e2e-gate.html) | 端到端测试 | 2 | 固定 DAG、归因、报告、探针与 SLO |
 | [E2E 问答](../../site/e2e-qa.html) | 端到端测试 | 1 | 端到端测试的实现细节和追问 |
 | [E2E 项目资料](../../site/e2e-project.html) | 端到端测试 | 2 | 项目背景、难点、状态和缺口 |
@@ -49,7 +49,7 @@
 | [平台与数据](../../site/architecture-platform.html) | 技术架构 | 2 | 多租户、Artifact、可靠性和前端 |
 | [架构问答](../../site/architecture-qa.html) | 技术架构 | 2 | 架构取舍、风险和 12 个高频问题 |
 | [架构项目介绍](../../site/architecture-project.html) | 技术架构 | 2 | 产品两端、角色和模块地图 |
-| [客服全景](../../site/customer-service.html) | 智能客服 | 3 | 演进、RAG 到 Harness、工具和评测 |
+| [客服全景](../../site/customer-service.html) | 智能客服 | 4 | 演进、RAG 到 Harness、工具和评测 |
 | [业务与底座](../../site/customer-service-practice.html) | 智能客服 | 2 | 电商 / 本地生活差异、记忆、评测和沙箱 |
 | [RAG 链路](../../site/customer-service-rag.html) | 智能客服 | 4 | 检索、Rerank、角标溯源、缓存和降级 |
 | [产品格局](../../site/customer-service-landscape.html) | 智能客服 | 3 | 四类玩家、选型四问和 12 周落地节奏 |
@@ -98,9 +98,9 @@ flowchart TB
 
 页面上的「快速统计」只做阅读导航，不是业务指标；动态数量以源文档和仓库最新命令为准。
 
-## 5. 图示体系：六类图和三种读法
+## 5. 图示体系：七类图和三种读法
 
-站点的图示由 `build_site.py` 生成，使用统一的 HTML / CSS 组件，不依赖外部图片或 CDN。常见六类图：
+站点的图示由 `build_site.py` 生成，使用统一的 HTML / CSS 组件，不依赖外部图片或 CDN。常见七类图：
 
 | 图示类型 | 适合回答 | 读法 |
 |---|---|---|
@@ -110,6 +110,9 @@ flowchart TB
 | 状态图 `state` | 对象如何流转、失败后去哪里 | 先看主链路，再看 `↳` 分支和退出条件 |
 | 时间线 `timeline` | 演进、里程碑、落地节奏 | 从上到下看时间顺序，注意每项的「变化 / 结果」 |
 | DAG `dag` | 固定依赖、并行节点和汇聚点 | 先看入口，再看并行分支，最后看聚合节点 |
+| 时序图 `seq` | 谁和谁按什么顺序交互、请求与返回 | 顶部是参与方，从上往下按编号读；实线是调用，虚线是返回 |
+
+正文里的 Mermaid `sequenceDiagram` 由 `build_site.py` 解析后转成 `seq` 组件渲染，源码仍折叠保留；`flowchart`、`stateDiagram` 等其它 Mermaid 类型目前只保留折叠源码。
 
 三种读法：
 
@@ -152,7 +155,7 @@ flowchart LR
 
 1. 在 `work-context/docs/` 下找到对应主题文档；没有合适文档时先补源文档，不直接写 HTML。
 2. 在 `work-context/scripts/build_site.py` 的 `main_v2()` 中登记页面：slug、导航组、标题、描述、源文档章节、图示和快速统计。
-3. 需要新图时，在对应 `*_diagrams()` 函数中用现有组件组合；每张图写清标题、编号、短标签和图注。
+3. 需要新图时，在对应 `*_diagrams()` 函数中用现有组件组合（时序图用 `seq()`）；每张图写清标题、编号、短标签和图注。
 4. 在 `NAV_GROUPS` 中把页面放进正确的导航组；如果是新主题组，同时更新顶部导航、首页入口和阅读路径。
 5. 运行 `python3 work-context/scripts/build_site.py` 生成站点。
 6. 检查站内链接、移动端布局、深色模式和搜索索引；确认没有内部链接、真实 ID、人名、账号或安全细节。
@@ -178,7 +181,7 @@ HTML 是生成物。直接改会在下次运行 `build_site.py` 时被覆盖，�
 
 ### Q2. 为什么有些页面的 Mermaid 只显示源码？
 
-页面顶部的 HTML / CSS 图承担主要解释；正文里的 Mermaid 作为可复制的源图保留，方便后续改图或导出。这样离线打开不依赖 Mermaid CDN。
+正文里的 `sequenceDiagram` 会渲染成 `seq` 时序图组件，源码折叠保留方便复制；`flowchart`、`stateDiagram` 等其它类型目前只保留折叠源码，页面顶部的 HTML / CSS 图承担主要解释。这样离线打开不依赖 Mermaid CDN。
 
 ### Q3. 为什么图示要用 HTML / CSS，不用图片？
 
@@ -199,8 +202,8 @@ HTML / CSS 图可以随主题切换、适配窄屏、支持搜索文本，也不
 | 功能页面 | 25 页 |
 | 导航组 | 7 组 |
 | 中文字符 | 约 10.9 万 |
-| 图示类型 | 流程 / 分层 / 对比 / 状态 / 时间线 / DAG |
-| HTML / CSS 图示 | 61 张 |
+| 图示类型 | 流程 / 分层 / 对比 / 状态 / 时间线 / DAG / 时序 |
+| HTML / CSS 图示 | 64 张 |
 | 发布方式 | GitHub Actions → GitHub Pages |
 | 公开地址 | `https://mengen-ink.github.io/ai-dev-workflow/` |
 

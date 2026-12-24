@@ -51,7 +51,7 @@ window.SEARCH_INDEX = [
   {
     "page": "knowledge-map",
     "title": "页面体系与知识地图",
-    "heading": "5. 图示体系：六类图和三种读法",
+    "heading": "5. 图示体系：七类图和三种读法",
     "href": "knowledge-map.html#sec-6",
     "level": "2"
   },

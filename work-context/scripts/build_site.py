@@ -213,12 +213,138 @@ def build_list_html(items: list[tuple[int, bool, str]], start: int, source_path:
     return "".join(out), i
 
 
+SEQ_PARTICIPANT_RE = re.compile(r"^(?:participant|actor)\s+([A-Za-z0-9_]+)(?:\s+as\s+(.+))?$")
+SEQ_MSG_RE = re.compile(r"^([A-Za-z0-9_]+)\s*(->>|-->>|->|-->)\s*([A-Za-z0-9_]+)\s*:\s*(.+)$")
+
+
+def parse_sequence(code: str) -> tuple[list[str], list[tuple], bool] | None:
+    """Parse the Mermaid sequence subset used in docs; return None when unsupported."""
+    lines = [line.strip() for line in code.splitlines() if line.strip()]
+    if not lines or lines[0] != "sequenceDiagram":
+        return None
+    participants: list[str] = []
+    ids: dict[str, int] = {}
+    steps: list[tuple] = []
+    autonumber = False
+    depth = 0
+    for line in lines[1:]:
+        if line.startswith("%%"):
+            continue
+        if line == "autonumber":
+            autonumber = True
+            continue
+        part = SEQ_PARTICIPANT_RE.match(line)
+        if part:
+            pid = part.group(1)
+            if pid not in ids:
+                ids[pid] = len(participants)
+                participants.append((part.group(2) or pid).strip())
+            continue
+        if line == "alt" or line.startswith("alt "):
+            steps.append(("alt", line[3:].strip()))
+            depth += 1
+            continue
+        if line == "else" or line.startswith("else "):
+            if depth == 0:
+                return None
+            steps.append(("else", line[4:].strip()))
+            continue
+        if line == "end":
+            if depth == 0:
+                return None
+            steps.append(("end",))
+            depth -= 1
+            continue
+        msg = SEQ_MSG_RE.match(line)
+        if msg:
+            src, arrow, dst, text = msg.groups()
+            for pid in (src, dst):
+                if pid not in ids:
+                    ids[pid] = len(participants)
+                    participants.append(pid)
+            kind = "reply" if arrow.startswith("--") else "call"
+            steps.append((kind, ids[src], ids[dst], text.strip()))
+            continue
+        return None
+    if depth or not participants or not any(step[0] in ("call", "reply") for step in steps):
+        return None
+    return participants, steps, autonumber
+
+
+def seq(participants: list[str], steps: list[tuple], autonumber: bool = True) -> str:
+    """Render an HTML/CSS sequence diagram: columns are participants, rows are steps."""
+    cols = len(participants)
+    out = [f'<div class="seq" style="--seq-cols:{cols}">', '<div class="seq-actors">']
+    for label in participants:
+        out.append(f'<div class="seq-actor">{esc(label)}</div>')
+    out.append("</div>")
+    out.append('<div class="seq-body">')
+    for idx in range(cols):
+        left = (idx + 0.5) / cols * 100
+        out.append(f'<span class="seq-rail" aria-hidden="true" style="left:{left:.4f}%"></span>')
+    number = 0
+    open_branches = 0
+    for step in steps:
+        kind = step[0]
+        if kind in ("alt", "else"):
+            if kind == "else":
+                out.append("</div>")
+            else:
+                open_branches += 1
+            out.append('<div class="seq-branch">')
+            out.append(
+                f'<div class="seq-branch-head"><span class="seq-tag">{kind}</span>'
+                f"<span>{esc(step[1])}</span></div>"
+            )
+            continue
+        if kind == "end":
+            out.append("</div>")
+            open_branches -= 1
+            continue
+        _, src, dst, text = step
+        if autonumber:
+            number += 1
+        if src == dst:
+            cls = "seq-step is-self"
+            style = f"grid-column:{src + 1} / {src + 2}"
+        else:
+            lo, hi = (src, dst) if src < dst else (dst, src)
+            span = hi - lo + 1
+            style = f"grid-column:{lo + 1} / {hi + 2};--seq-inset:{50 / span:.4f}%"
+            cls = "seq-step"
+            if kind == "reply":
+                cls += " is-reply"
+            if src > dst:
+                cls += " is-left"
+        no = f'<span class="seq-no">{number}</span>' if autonumber else ""
+        loop = '<span class="seq-loop" aria-hidden="true">↻</span>' if src == dst else ""
+        out.append(
+            f'<div class="{cls}" style="{style}"><span class="seq-msg">'
+            f'{no}{loop}<span class="seq-text">{esc(text)}</span></span></div>'
+        )
+    out.extend("</div>" for _ in range(open_branches))
+    out.append("</div></div>")
+    return "".join(out)
+
+
+def seq_figure(participants: list[str], steps: list[tuple], autonumber: bool = True) -> str:
+    return (
+        '<div class="diagram-card seq-card"><div class="diagram-body">'
+        f"{seq(participants, steps, autonumber)}"
+        "</div></div>"
+    )
+
+
 def render_code(lang: str, code: str) -> str:
     if lang.lower() == "mermaid":
-        return (
+        source = (
             '<details class="mermaid-source"><summary>Mermaid 图示源码</summary>'
             f'<pre><code class="language-mermaid">{esc(code)}</code></pre></details>'
         )
+        parsed = parse_sequence(code)
+        if parsed:
+            return seq_figure(*parsed) + source
+        return source
     cls = f' class="language-{esc(lang)}"' if lang else ""
     return f'<div class="code-wrap"><pre><code{cls}>{esc(code)}</code></pre></div>'
 
@@ -1418,7 +1544,7 @@ def build_home_v2() -> tuple[str, list[tuple[int, str, str]]]:
       <div><strong>25</strong><span>功能页面</span></div>
       <div><strong>100,000+</strong><span>中文字符</span></div>
       <div><strong>105</strong><span>专题问答</span></div>
-      <div><strong>61</strong><span>HTML / CSS 图示</span></div>
+      <div><strong>64</strong><span>HTML / CSS 图示</span></div>
     </div>
   </aside>
 </section>
@@ -1727,7 +1853,7 @@ def main_v2() -> None:
         "7 个导航组、25 个页面的分组、图示读法、阅读路径、内容生产流水线和维护清单。",
         [SourcePart(DOCS / "knowledge/knowledge-system.md")],
         knowledge_system_diagrams(),
-        [("25", "功能页面"), ("7", "导航组"), ("6", "图示类型"), ("1", "唯一源文档")],
+        [("25", "功能页面"), ("7", "导航组"), ("7", "图示类型"), ("1", "唯一源文档")],
     )
 
     add(
