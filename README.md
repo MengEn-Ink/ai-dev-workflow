@@ -129,4 +129,4 @@ make check
 
 优先借鉴 [Superpowers](https://github.com/obra/superpowers) 的能力组合、[Spec Kit](https://github.com/github/spec-kit) 的多流程与集成分离、[OpenSpec](https://github.com/Fission-AI/OpenSpec) 的变更产物。执行器参考 [Codex](https://github.com/openai/codex)、[OpenHands SDK](https://github.com/OpenHands/software-agent-sdk) 和 [mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent)。
 
-已核对的能力、许可证、维护状态与采用边界见 [开源研究](docs/research/ai-development-workflows.md)；本地引用门禁的实现取舍见[开源案例对照](docs/research/local-reference-checks.md)；AI 编程规范类来源与映射见 [AI 编程规范参考](docs/research/ai-coding-standards.md)；Agent Plan 的成本控制、模型评测与上下文工程实践见 [Agent Plan 成本与模型评测研究](docs/research/agent-plan-cost-and-model-eval.md)。研究资料按需人工更新，不自动定时提交。
+研究资料按工作流环节分为 7 类，入口见 [AI 开发工作流研究索引](docs/research/README.md)。已核对的能力、许可证、维护状态与采用边界见 [开源研究](docs/research/ai-development-workflows.md)；本地引用门禁的实现取舍见[开源案例对照](docs/research/local-reference-checks.md)；AI 编程规范类来源与映射见 [AI 编程规范参考](docs/research/ai-coding-standards.md)；Agent Plan 的成本控制、模型评测与上下文工程实践见 [Agent Plan 成本与模型评测研究](docs/research/agent-plan-cost-and-model-eval.md) 与 [第二轮实践补编](docs/research/agent-workflow-practice-2026-12.md)。研究资料按需人工更新，不自动定时提交。

@@ -285,4 +285,4 @@
 - Token 成本、Prompt Cache 与上下文工程：《八成 token，上一轮已经付过》（2026-12-05）、《Coding Agent 怎样用好 Prompt Cache》（2026-10-14）、《各家Coding Agent 的上下文压缩策略：从 /compact 到 Handoff、RAG Memory》（2026-09-11）、《Coding Agent 是如何吃掉你的 Token 的？》（2026-04-02）、《蹭完 Coding 基模红利之后：B 端 Agent 架构在 C 端高并发下的上下文工程改造》（2026-12-04）、《DS-V4.1-Flash的token为什么便宜》（2026-12-22）、《方舟与 ModelHub Prompt Cache 抖音最佳实践》（2026-12-10）、《从压缩历史到按需恢复：Codex 上下文压缩的新实验》（2026-10-10）。
 - 模型评测方法：《TTADK客户端 Harness模型评测：Gemini 4 Neon 超越 Opus 5.5》（2026-11-24）、《开源评测集到底评的是什么：主流大模型评测集调研》（2026-12-02）。
 
-相关：[AI 开发工作流开源参考](ai-development-workflows.md)、[AI 编程规范参考](ai-coding-standards.md)、[本地引用门禁对照](local-reference-checks.md)。
+相关：[AI 开发工作流研究索引与分类体系](README.md)、[第二轮实践补编](agent-workflow-practice-2026-12.md)、[AI 开发工作流开源参考](ai-development-workflows.md)、[AI 编程规范参考](ai-coding-standards.md)、[本地引用门禁对照](local-reference-checks.md)。
