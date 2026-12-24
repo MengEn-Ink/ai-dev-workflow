@@ -46,6 +46,7 @@ ByteTech 文章话题的存量分布，解释了为什么先翻这几个话题�
 |---|---|---|
 | [agent-plan-cost-and-model-eval.md](agent-plan-cost-and-model-eval.md) | Agent Plan 成本控制、模型评测与上下文工程：三因子公式、模型分层、评测口径、Token 计费与缓存规则 | 2026-12-24 |
 | [agent-workflow-practice-2026-12.md](agent-workflow-practice-2026-12.md) | 第二轮学习补编：账单实测、272K 悬崖线、上下文瘦身、长任务续跑、多模型协作、评审偏差与知识库归因 | 2026-12-24 |
+| [agent-development-knowledge-map.md](agent-development-knowledge-map.md) | Agent 开发知识地图：七层能力、生产架构、故障排查、安全边界与 30 个高频问题 | 2026-12-24 |
 | [ai-development-workflows.md](ai-development-workflows.md) | AI 开发工作流开源参考：Superpowers、Spec Kit、OpenSpec、Codex、OpenHands、mini-swe-agent 等 | 2026-11-20 |
 | [ai-coding-standards.md](ai-coding-standards.md) | AI 编程规范参考：仓库级 Agent 指令、行为纪律、依赖与供应链、内部规范摘要 | 2026-11-25 |
 | [local-reference-checks.md](local-reference-checks.md) | 本地引用门禁的开源对照与实现取舍 | 2026-11-24 |
@@ -65,6 +66,7 @@ ByteTech 文章话题的存量分布，解释了为什么先翻这几个话题�
 | 从 PRD 到四端验收｜AgentBox Dynamic Brain Workflow 实践（12-22） | 从需求到多端验收的完整工作流 | A1、E4 |
 | 告别手动拉数与逐条催办：工作台 + Agent 接管 15 条业务线端到端迭代管理（12-23） | 多业务线并行时，把拉看板、盯节点、追异常交给 Agent | A5 |
 | Session 越开越多之后，我换了一种开发范式（11-16） | 人的注意力只能维持 3 至 5 个 session；按需求粒度管理，用 router agent 路由消息 | A3、A5 |
+| 多 Agent 编排优化：从高频轮询到事件流，总体 token 消耗实测降低 65%（08-25） | 主模型等待子 Agent 不要高频轮询；改成事件流或本地阻塞调用 | A4、C5 |
 | 我们真的需要 AI 工作流么？（12-16） | 反方观点：SOTA 模型能力上来后，不一定为每个需求定制全链路工作流 | A1、G2 |
 
 ### B 上下文与记忆
@@ -105,6 +107,14 @@ ByteTech 文章话题的存量分布，解释了为什么先翻这几个话题�
 
 | 文章（日期） | 结论 | 关联 |
 |---|---|---|
+| 聊一聊Agent开发常见问题（10-07） | Agent 开发知识地图：七层能力、生产架构、故障排查与 30 个高频问题 | A、B、D、E、F |
+| 从零开始的Agent之旅：初识Agent（10-07） | Agent 生命周期四层：模型 API、Agent 引擎、Tools、协作层，外加评测、CI、监控与迭代 | D1 |
+| Agent 开发核心概念：从聊天机器人到自主智能体（03-25） | Agent = LLM + Tools + Loop；覆盖 Function Calling、Structured Output、Agent Loop 与记忆 | D1、B3 |
+| Agent智能体：从概念到实践的思考（09-05） | Workflow 与 Agent 的边界；错误复合与成本指数增长；工程化配合比单靠模型更重要 | A1、D1 |
+| AI Agent 研发接入实践（i18n 地区）（09-08） | 模型选型、开发框架、MCP 接入、知识注入与样板间建设 | D2、G4 |
+| 编码智能体Harness研究全景与研究路线（11-16） | 分清运行 Harness、工程环境与评测 Harness；第一阶段主线是可验证完成、可恢复状态、可归因评测 | D1、B2、F1 |
+| AI 智能体协议全景解析：AG-UI、A2A 与 MCP（04-01） | 三大协议互补：AG-UI 连前端、A2A 连 Agent、MCP 连工具与数据 | D2 |
+| Hard Guardrails：AI Agent 在 POI状态中的落地实践（12-14） | Search Smuggling：模型先猜答案再凑证据；隐式过滤、幸存者归因要靠确定性硬护栏 | D3、E3 |
 | Codex 运行机制与工程实践指南（12-16） | Thread、Turn、Item；上下文三段；压缩有损；AGENTS.md、Skill、MCP、Plugin 四层 | D1、B2 |
 | Skill + CLI Considered Harmful：Agent 集成的版本控制灾难（11-05） | Skill 加 CLI 的集成模式有版本控制与兼容性痛点 | D2、G2 |
 | 聊一聊 MCP 和工具调用怎样做权限隔离（11-26） | MCP 标准化接入后的权限隔离与安全边界 | D3 |
@@ -147,6 +157,7 @@ ByteTech 文章话题的存量分布，解释了为什么先翻这几个话题�
 | 开源评测集到底评的是什么：主流大模型评测集调研（12-02） | 38 个主流评测集的分类、判分与盲区 | F1 |
 | Coding Benchmark 构建经验分享（12-01） | 面向 Coding 场景的评测基准构建 | F1 |
 | 机评可信度验证方法与定级标准（MOS / GSB）（12-24） | 机评可信度的验证与定级 | F2 |
+| Evals评测助力Lila智能分析Agent能力提升（01-06） | 从真实业务场景建评测集，把自动评测嵌入迭代流程，形成能力提升飞轮 | F1、F5 |
 | LLM 实验分析实践：豆包搜索如何把抽数、打标、报告收进一个实验（12-14） | 把评测实验流程收进一个可复用的实验 | F5 |
 | 用 SOTA 模型增强合规模型：207 次受控实验的方法与复盘（12-23） | 用 SOTA 模型做标尺、诊断师和调优教练 | F4 |
 
