@@ -11,6 +11,8 @@
 
 通用方法参考 [How the Claude Code team does code review](https://claude.dev/blog/solving-code-review-at-anthropic/)（2026-10-15）。以下风险、预算与授权规则是本 Skill 的适配，不代表 Anthropic 的原始配置。公司仓库继续要求最终 head 的非作者明确 Approve，不能套用其他团队的零人工合并策略；合并审批时机见主 Skill 第 1 节合并强门禁与阶段 6。
 
+作为评审方只读评审他人 MR（含自动评审）的流程、线程复核与写操作规则见 [mr-review-automation.md](mr-review-automation.md)。
+
 ## 2. PR 前：先运行，再独立检查
 
 1. 按验收矩阵给实现 Agent 可运行的入口与失败信号，例如命令、测试、必要的浏览器视觉核验（仅兜底）或设计对照；要求实际输出和最终副作用，不能只返回“已验证”。验证动作仍服从授权和数据边界。

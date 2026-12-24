@@ -147,6 +147,8 @@ metadata:
 
 每个 MR 执行代码审核和独立安全审核，required CI 是阻断门禁；CI 失败固定最终 head，先读第一处错误，区分代码、依赖、权限、workflow 与 flaky。已有 MR 先同步目标分支，落后或冲突按安全 Rebase 更新；按根 thread 处理评论并把跨轮问题按根因聚类。详见 [github-ci-triage.md](references/github-ci-triage.md)、[ai-review-and-risk.md](references/ai-review-and-risk.md)。
 
+作为评审方（自动评审或人工只读评审他人 MR）时，按 [mr-review-automation.md](references/mr-review-automation.md) 执行：只读评审、历史线程复核、评论分级与 `disapprove` / 撤销、CI 归因和专项场景都在其中。
+
 MR 全生命周期操作优先用 CLI（命令与兜底顺序见第 1 节第 9 条和 [CLI 优先与平台工具](../../docs/cli-first.md)）。
 
 部署前默认事件复核：完成前后身份一致、分页完整的快照，进入制品/部署动作前再无缓存复核最新 target/source、评论、review 与最终 head checks，水位一致、open 为零、无冲突及有效审核阻断；仓库或用户要求时才用严格三循环。使用以下脚本校验：
@@ -215,6 +217,7 @@ PRE 不提供需求泳道，泳道 Header 不构成有效路由；只有已进�
 | 实现与本地验证 | [change-scope-and-artifacts.md](references/change-scope-and-artifacts.md) | [execution-efficiency-checklist.md](references/execution-efficiency-checklist.md) |
 | MR 数据与描述 | [mr-data-preflight.md](references/mr-data-preflight.md) | [MR 模板](templates/mr-description-template.md)、[提交模板](templates/commit-message-template.txt) |
 | 审核与风险 | [ai-review-and-risk.md](references/ai-review-and-risk.md) | [runtime-control-and-security.md](references/runtime-control-and-security.md) |
+| MR 评审（评审方） | [mr-review-automation.md](references/mr-review-automation.md) | [review-checklist.md](references/review-checklist.md) |
 | 评论闭环与 CI | [comment-closure-control.md](references/comment-closure-control.md) | [github-ci-triage.md](references/github-ci-triage.md) |
 | 分支与合并 | [branch-and-release.md](references/branch-and-release.md) | [verify_commits.sh](scripts/verify_commits.sh) |
 | 制品、发布与 E2E | [delivery-evidence-package.md](references/delivery-evidence-package.md) | [DevX 泳道](references/devx-lane-release-retest.md)、[ByteCli 轨道](references/bytecli-lane-release.md) |

@@ -274,4 +274,4 @@ MR 评论闭环与“允许合并 `main`”是两道不同门禁。`CLOSED` 只�
 5. 最终回复新增“评审防复发要点”，每条使用 `问题模式 → 首次漏检原因 → 新门禁/验证`，并列出新增或更新的测试、脚本、规范等载体。
 6. 仅将跨项目可复用且已验证的经验按 `SKILL.md` 的持续改进规则沉淀到 Skill；项目私有口径、敏感信息和未经验证推断只留在当前任务证据中。
 
-自动审核发现的复核、噪声控制、风险与收敛预算按主流程的 `ai-review-and-risk.md` 执行。次数和等待来自已选模式，不额外叠加；任何模式都不得跳过已存在的 open thread、有效 Disapprove 或 required checks。
+自动审核发现的复核、噪声控制、风险与收敛预算按主流程的 `ai-review-and-risk.md` 执行；评审方（只读评审他人 MR）的完整规则见 [mr-review-automation.md](mr-review-automation.md)。次数和等待来自已选模式，不额外叠加；任何模式都不得跳过已存在的 open thread、有效 Disapprove 或 required checks。

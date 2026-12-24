@@ -5,7 +5,7 @@
 | 目录 / 文件 | 内容 |
 |---|---|
 | [current-work.md](current-work.md) | 当前工作总览：看板建设与度量、Agent 端到端测试、评测功能、智能客服资料 |
-| [tasks/](tasks/README.md) | 25 张任务卡 + 索引 |
+| [tasks/](tasks/README.md) | 26 张任务卡 + 索引 |
 | [facts/](facts/) | 7 份事实正本：指标口径、数据集目录、MR 清单等 |
 | [sources/](sources/inventory.md) | 来源清单、任务分组 |
 | [obsolete.md](obsolete.md) | 过期与冲突登记 |

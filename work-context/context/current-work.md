@@ -87,6 +87,7 @@
 | 架构资料 | [六仓架构地图](tasks/agent-platform-architecture.md) | 文档可用 |
 | 待推进 MR | [多仓待推进 MR](tasks/pending-mrs.md) | 待合并 / 已归档 |
 | 规范 | [MR 评论闭环与描述规范](tasks/work-methods.md) | 可用 |
+| 规范 | [MR 评审自动化](tasks/mr-review-automation.md) | 可用（经验未采纳） |
 
 ## 相关入口
 
