@@ -162,3 +162,7 @@ Lease 是带过期时间的执行权，Daemon 领取任务后持有 lease 并定
 3. 怎样按额度水位做节流？
 
 **延伸阅读**：[Agent Plan 成本与模型评测](../../../docs/research/agent-plan-cost-and-model-eval.md) · [DeliveryAI 技术架构](../architecture/deliveryai-architecture.md)
+
+---
+
+> **上一篇**：[第二篇 上下文、记忆与检索](part-02-context.md) · **下一篇**：[第四篇 编排与多 Agent](part-04-orchestration.md) · [目录](README.md)

@@ -109,3 +109,7 @@
 - 维护流程：改源文档 → 改生成器里的页面登记 → 运行 `build_site.py` → 检查链接、移动端、深色模式和搜索索引 → 脱敏检查。
 
 **延伸阅读**：[页面体系与知识地图](../knowledge/knowledge-system.md) · [知识站总览](../../site/index.html)
+
+---
+
+> **上一篇**：[第七篇 面试与复盘](part-07-interview.md) · [回到全书目录](README.md)

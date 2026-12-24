@@ -50,18 +50,31 @@
   const menuButton = document.getElementById("menuButton");
   const sidebar = document.getElementById("sidebar");
   if (menuButton && sidebar) {
+    const setMenu = function (open) {
+      sidebar.classList.toggle("open", open);
+      document.body.classList.toggle("menu-open", open);
+      menuButton.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+    menuButton.setAttribute("aria-controls", "sidebar");
+    menuButton.setAttribute("aria-expanded", "false");
     menuButton.addEventListener("click", function (event) {
       event.stopPropagation();
-      sidebar.classList.toggle("open");
+      setMenu(!sidebar.classList.contains("open"));
     });
     document.addEventListener("click", function (event) {
       if (window.innerWidth > 980) return;
       if (!sidebar.classList.contains("open")) return;
       if (sidebar.contains(event.target) || menuButton.contains(event.target)) return;
-      sidebar.classList.remove("open");
+      setMenu(false);
     });
     sidebar.addEventListener("click", function (event) {
-      if (event.target.tagName === "A") sidebar.classList.remove("open");
+      if (event.target.tagName === "A") setMenu(false);
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && sidebar.classList.contains("open")) setMenu(false);
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 980 && sidebar.classList.contains("open")) setMenu(false);
     });
   }
 
@@ -237,4 +250,22 @@
       /* ignore */
     }
   }
+
+  // Wide tables and diagrams scroll horizontally on narrow screens; show a hint when they do.
+  function updateScrollHints() {
+    document.querySelectorAll(".table-wrap, .diagram-body, .code-wrap").forEach(function (el) {
+      const inner = el.classList.contains("code-wrap") ? el.querySelector("pre") : el;
+      const scrollable = inner ? inner.scrollWidth > inner.clientWidth + 4 : false;
+      let hint = el.nextElementSibling;
+      if (!hint || !hint.classList || !hint.classList.contains("scroll-hint")) {
+        hint = document.createElement("div");
+        hint.className = "scroll-hint";
+        hint.textContent = "左右滑动查看 →";
+        el.insertAdjacentElement("afterend", hint);
+      }
+      hint.classList.toggle("visible", scrollable);
+    });
+  }
+  updateScrollHints();
+  window.addEventListener("resize", updateScrollHints);
 })();

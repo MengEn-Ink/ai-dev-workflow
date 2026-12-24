@@ -181,3 +181,7 @@ Agentic RAG 把检索变成 Agent 的工具，由模型决定查不查、查什�
 3. 为什么低倍率模型有时反而更贵？
 
 **延伸阅读**：[Agent Plan 成本与模型评测](../../../docs/research/agent-plan-cost-and-model-eval.md) · [Agent 工作流实践补编](../../../docs/research/agent-workflow-practice-2026-12.md)
+
+---
+
+> **上一篇**：[第一篇 基础](part-01-foundations.md) · **下一篇**：[第三篇 运行时与 Harness](part-03-runtime.md) · [目录](README.md)

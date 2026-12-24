@@ -40,7 +40,7 @@
 <h2 id="sec-1">第 9 章 Agent Runtime：循环、状态与恢复</h2>
 <p><strong>本章导读</strong>：把 Agent 从「一次调用」升级成「能持续做事的系统」，关键不是加工具，而是引入 Runtime。</p>
 <h3 id="sec-2">9.1 Harness 的七个部件</h3>
-<div class="table-wrap"><table><thead><tr><th>部件</th><th>负责什么</th><th>最小实现</th><th>生产化</th></tr></thead><tbody><tr><th>Loop 控制器</th><td>驱动思考、行动、观察</td><td>while + 步数上限</td><td>显式状态机、预算、取消、失败分类</td></tr><tr><th>上下文管理</th><td>每步给模型看什么</td><td>拼接消息</td><td>工作集、压缩、检索、缓存</td></tr><tr><th>工具注册与执行</th><td>把提议变成动作</td><td>函数调用</td><td>Schema 校验、权限、超时、幂等、审计</td></tr><tr><th>状态存储</th><td>保存执行现场</td><td>JSON 文件</td><td>数据库、版本化、checkpoint</td></tr><tr><th>沙箱</th><td>隔离执行环境</td><td>本地进程</td><td>容器 / microVM、配额、网络白名单</td></tr><tr><th>审批与策略</th><td>高风险动作人审</td><td>确认框</td><td>服务端审批状态、一次性提交、可恢复</td></tr><tr><th>Trace 与评测钩子</th><td>记录与评估</td><td>打日志</td><td>结构化 trace、回放、离线评测、告警</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="wide" style="--cols:4"><thead><tr><th>部件</th><th>负责什么</th><th>最小实现</th><th>生产化</th></tr></thead><tbody><tr><th>Loop 控制器</th><td>驱动思考、行动、观察</td><td>while + 步数上限</td><td>显式状态机、预算、取消、失败分类</td></tr><tr><th>上下文管理</th><td>每步给模型看什么</td><td>拼接消息</td><td>工作集、压缩、检索、缓存</td></tr><tr><th>工具注册与执行</th><td>把提议变成动作</td><td>函数调用</td><td>Schema 校验、权限、超时、幂等、审计</td></tr><tr><th>状态存储</th><td>保存执行现场</td><td>JSON 文件</td><td>数据库、版本化、checkpoint</td></tr><tr><th>沙箱</th><td>隔离执行环境</td><td>本地进程</td><td>容器 / microVM、配额、网络白名单</td></tr><tr><th>审批与策略</th><td>高风险动作人审</td><td>确认框</td><td>服务端审批状态、一次性提交、可恢复</td></tr><tr><th>Trace 与评测钩子</th><td>记录与评估</td><td>打日志</td><td>结构化 trace、回放、离线评测、告警</td></tr></tbody></table></div>
 <h3 id="sec-3">9.2 Session、Turn 与 Daemon</h3>
 <p>DeliveryAI 把一次执行拆成三层对象：<strong>AgentSession</strong> 是一次会话，<strong>AgentTurn</strong> 是一轮执行，<strong>Daemon</strong> 负责领取 Turn、执行并回传。Daemon 通过 Claim 拿任务，持有带过期时间的 lease，定期 heartbeat；旧 lease 通过 fencing token 失效，防止失联恢复后重复提交。</p>
 <h3 id="sec-4">9.3 状态机</h3>
@@ -98,7 +98,9 @@
 <ul class="md-list"><li>网关把协议、鉴权、配额、缓存、计费、路由和可观测收在一层。</li><li>路由按真实折算成本，不按标称倍率。</li><li>额度水位要能联动路由和节流。</li></ul>
 <p><strong>面试自测</strong></p>
 <ol class="md-list"><li>模型网关应该负责什么？</li><li>什么是 Plan-Execute 式的分层路由？它适合什么任务？</li><li>怎样按额度水位做节流？</li></ol>
-<p><strong>延伸阅读</strong>：<a href="../../docs/research/agent-plan-cost-and-model-eval.md">Agent Plan 成本与模型评测</a> · <a href="architecture.html">DeliveryAI 技术架构</a></p></section>
+<p><strong>延伸阅读</strong>：<a href="../../docs/research/agent-plan-cost-and-model-eval.md">Agent Plan 成本与模型评测</a> · <a href="architecture.html">DeliveryAI 技术架构</a></p>
+<hr>
+<blockquote><p><strong>上一篇</strong>：<a href="book-02-context.html">第二篇 上下文、记忆与检索</a> · <strong>下一篇</strong>：<a href="book-04-orchestration.html">第四篇 编排与多 Agent</a> · <a href="book.html">目录</a></p></blockquote></section>
       <footer class="page-footer">
         <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-24</span>
         <a href="index.html">回到总览</a>

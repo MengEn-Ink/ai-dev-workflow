@@ -144,3 +144,7 @@ Leader 负责澄清、拆分、验收；角色 Agent 各管一段（方案、实
 3. 多 Agent 分工时，怎样避免职责重叠和状态不一致？
 
 **延伸阅读**：[AI 开发工作流开源参考](../../../docs/research/ai-development-workflows.md) · [CLI 优先与平台工具](../../../docs/cli-first.md) · [DeliveryAI 技术架构](../architecture/deliveryai-architecture.md)
+
+---
+
+> **上一篇**：[第三篇 运行时与 Harness](part-03-runtime.md) · **下一篇**：[第五篇 评测与端到端测试](part-05-quality.md) · [目录](README.md)

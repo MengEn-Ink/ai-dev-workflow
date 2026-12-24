@@ -175,7 +175,9 @@ def render_table(lines: list[str], i: int, source_path: Path) -> tuple[str, int]
         return "", i
     header = rows[0]
     body = [r for r in rows[2:] if any(c.strip() for c in r)]
-    out = ['<div class="table-wrap"><table><thead><tr>']
+    cols = len(header)
+    table_attrs = f' class="wide" style="--cols:{cols}"' if cols >= 4 else ""
+    out = [f'<div class="table-wrap"><table{table_attrs}><thead><tr>']
     for cell in header:
         out.append(f"<th>{inline_md(cell, source_path)}</th>")
     out.append("</tr></thead><tbody>")

@@ -235,3 +235,7 @@ API、UI、质量门禁、固定报告和拨测已形成体系；核心 API 可�
 3. 看板数字对不上，你怎么排查？
 
 **延伸阅读**：[研发效能度量与数据看板体系](../projects/dashboard.md) · [技术背景](../knowledge/tech-background.md)
+
+---
+
+> **上一篇**：[第五篇 评测与端到端测试](part-05-quality.md) · **下一篇**：[第七篇 面试与复盘](part-07-interview.md) · [目录](README.md)

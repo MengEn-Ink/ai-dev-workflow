@@ -56,6 +56,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 88px;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -1571,12 +1572,14 @@ tbody tr:hover {
   }
 
   .flow-node {
+    flex: 0 0 auto;
     max-width: none;
+    padding: 10px 12px;
   }
 
   .flow-arrow {
     transform: rotate(90deg);
-    min-height: 18px;
+    min-height: 0;
   }
 
   .dag-node {
@@ -1598,6 +1601,65 @@ tbody tr:hover {
 
   .page-footer {
     flex-direction: column;
+  }
+
+  .table-wrap {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .table-wrap table.wide {
+    min-width: calc(var(--cols, 4) * 132px);
+  }
+
+  th,
+  td {
+    padding: 8px 10px;
+  }
+
+  .icon-button {
+    width: 38px;
+    height: 38px;
+  }
+
+  #searchInput {
+    height: 38px;
+  }
+
+  .side-link {
+    padding: 10px 10px;
+    font-size: 13.5px;
+  }
+}
+
+.scroll-hint {
+  display: none;
+}
+
+body.menu-open {
+  overflow: hidden;
+}
+
+@media (max-width: 980px) {
+  .scroll-hint.visible {
+    display: block;
+    margin: -6px 0 12px;
+    color: var(--muted);
+    font-size: 11px;
+    text-align: right;
+  }
+
+  body.menu-open::after {
+    content: "";
+    position: fixed;
+    inset: var(--nav-height, 62px) 0 0 0;
+    z-index: 65;
+    background: rgba(10, 14, 18, 0.42);
+  }
+}
+
+@media (hover: none) {
+  .copy-button {
+    opacity: 1;
   }
 }
 

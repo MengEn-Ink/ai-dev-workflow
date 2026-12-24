@@ -252,3 +252,7 @@
 3. 如果重做，你会怎么改？
 
 **延伸阅读**：[面试速查](../interview/interview-cheatsheet.md) · [简历复盘与面试准备](../projects/resume-analysis.md) · [DeliveryAI 项目介绍](../projects/deliveryai.md)
+
+---
+
+> **上一篇**：[第六篇 项目实战：DeliveryAI](part-06-deliveryai.md) · **下一篇**：[附录](appendix.md) · [目录](README.md)

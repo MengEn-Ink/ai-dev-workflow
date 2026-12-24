@@ -276,3 +276,7 @@ Trace 可能含用户数据和密钥。导出前按 allowlist 脱敏；脱敏失
 3. Agent 出现偶发失败，你怎么排查？
 
 **延伸阅读**：[Agent 开发知识地图](../../../docs/research/agent-development-knowledge-map.md) · [Agent 工作流实践补编](../../../docs/research/agent-workflow-practice-2026-12.md) · [背景技术](../knowledge/tech-background.md)
+
+---
+
+> **上一篇**：[第四篇 编排与多 Agent](part-04-orchestration.md) · **下一篇**：[第六篇 项目实战：DeliveryAI](part-06-deliveryai.md) · [目录](README.md)

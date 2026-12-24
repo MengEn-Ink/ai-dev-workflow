@@ -77,7 +77,7 @@
 <ul class="md-list"><li>支持并行：没有依赖的节点可以同时执行；</li><li>支持恢复：每个节点和执行都有持久化状态；</li><li>支持门禁：节点完成前可以暂停、回滚或等待人工；</li><li>支持审计：能回答“哪个节点、哪次执行、用了什么输入和产物”。</li></ul>
 <h2 id="sec-7">7. Session、Turn、Event 和 Snapshot</h2>
 <p>这是 Agent 执行里最容易混的四个词：</p>
-<div class="table-wrap"><table><thead><tr><th>概念</th><th>是什么</th><th>生命周期</th><th>例子</th></tr></thead><tbody><tr><th>AgentSession</th><td>一个连续 Workspace 的会话</td><td>跨多个 Turn</td><td>一个需求节点的 Agent 工作区，保留仓库、Skill、上下文和快照</td></tr><tr><th>AgentTurn</th><td>Session 上的一次调用</td><td>单次执行</td><td>本轮 Prompt、附件、工具调用、lease 和最终结果</td></tr><tr><th>Event</th><td>Turn 执行过程中的事件</td><td>单次 Turn 内递增</td><td>消息增量、工具调用、命令输出、错误、完成</td></tr><tr><th>Snapshot</th><td>某个时间点的状态副本</td><td>可保存多个版本</td><td>Workspace 快照、Session 快照，用于恢复和审计</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="wide" style="--cols:4"><thead><tr><th>概念</th><th>是什么</th><th>生命周期</th><th>例子</th></tr></thead><tbody><tr><th>AgentSession</th><td>一个连续 Workspace 的会话</td><td>跨多个 Turn</td><td>一个需求节点的 Agent 工作区，保留仓库、Skill、上下文和快照</td></tr><tr><th>AgentTurn</th><td>Session 上的一次调用</td><td>单次执行</td><td>本轮 Prompt、附件、工具调用、lease 和最终结果</td></tr><tr><th>Event</th><td>Turn 执行过程中的事件</td><td>单次 Turn 内递增</td><td>消息增量、工具调用、命令输出、错误、完成</td></tr><tr><th>Snapshot</th><td>某个时间点的状态副本</td><td>可保存多个版本</td><td>Workspace 快照、Session 快照，用于恢复和审计</td></tr></tbody></table></div>
 <p>关系可以记成：</p>
 <div class="code-wrap"><pre><code class="language-text">WorkflowNode → AgentSession → AgentTurn → Event
                          └→ Snapshot</code></pre></div>

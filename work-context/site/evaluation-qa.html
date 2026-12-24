@@ -49,7 +49,7 @@
 <p>评测优化系统是 DeliveryAI 里的「评测 → 诊断 → 优化 → 复评 → 采纳」闭环：问题池收集问题，优化任务把问题冻成评测集，工作流优化在独立候选工作流上做基线 / 候选对比，后端生成可比较的报告，最后由人决定是否把候选采纳为新流程。</p>
 <h3 id="sec-4">Q2. 评测相关有哪几套系统？边界是什么？</h3>
 <p>三套，不要混：</p>
-<div class="table-wrap"><table><thead><tr><th>系统</th><th>时机</th><th>做什么</th><th>关键区别</th></tr></thead><tbody><tr><th>离线评测（评测中心）</th><td>事后</td><td>评测集 + 评估器提交成实验，跑分并聚合报告</td><td>使用内部评测平台 API → 评测执行服务；评测集 / 评估器 / 任务 / 报告</td></tr><tr><th>工作流节点评估（门禁）</th><td>工作流执行中</td><td>节点级 gate 评估，产出 passed / failed</td><td>在评测沙箱里跑 Agent；是工作流的一部分</td></tr><tr><th>评测优化系统</th><td>人工发起</td><td>问题池 → 优化任务 → 工作流优化 → 报告 → 采纳</td><td>最上层闭环，复用前两套的能力</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="wide" style="--cols:4"><thead><tr><th>系统</th><th>时机</th><th>做什么</th><th>关键区别</th></tr></thead><tbody><tr><th>离线评测（评测中心）</th><td>事后</td><td>评测集 + 评估器提交成实验，跑分并聚合报告</td><td>使用内部评测平台 API → 评测执行服务；评测集 / 评估器 / 任务 / 报告</td></tr><tr><th>工作流节点评估（门禁）</th><td>工作流执行中</td><td>节点级 gate 评估，产出 passed / failed</td><td>在评测沙箱里跑 Agent；是工作流的一部分</td></tr><tr><th>评测优化系统</th><td>人工发起</td><td>问题池 → 优化任务 → 工作流优化 → 报告 → 采纳</td><td>最上层闭环，复用前两套的能力</td></tr></tbody></table></div>
 <p>代码上分为节点评估服务、离线评测服务和评测优化服务三套边界。</p>
 <h3 id="sec-5">Q3. 整个评测优化链路怎么走？用户看到几步？</h3>
 <p>用户看到五步：评测集设置（setup）→ 评测过程（process）→ 评测与优化建议（suggestions）→ 回放与采纳（replay）→ 合入结果（merged）。</p>

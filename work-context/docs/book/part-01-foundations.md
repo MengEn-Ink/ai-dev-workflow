@@ -187,3 +187,7 @@ MCP 用 Host / Client / Server 三个角色把工具和数据源标准化：Host
 3. MCP 的 Host、Client、Server 分别做什么？它和普通 REST API 是什么关系？
 
 **延伸阅读**：[Agent 开发知识地图](../../../docs/research/agent-development-knowledge-map.md) · [技术名词表](../knowledge/tech-glossary.md) · [智能客服 RAG 链路](../research/rag-knowledge-retrieval-dialogue.md)
+
+---
+
+> **下一篇**：[第二篇 上下文、记忆与检索](part-02-context.md) · [回到全书目录](README.md)
