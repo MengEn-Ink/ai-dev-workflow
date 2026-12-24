@@ -1,18 +1,18 @@
 ---
 name: dev-comic-guide
-description: 把文档、源码或技术主题改写成漫画风格图解：内容分析、分镜脚本、角色设定、图像提示词与 AI 出图。仅在明确要求漫画、条漫或漫画风教程时使用，不自动套用到普通配图。
+description: 用哆啦A梦画风把文档、源码或技术主题改写成漫画图解：内容分析、分镜脚本、角色设定、图像提示词与 AI 出图。仅在明确要求漫画、条漫或漫画风教程时使用，不自动套用到普通配图。
 metadata:
   author: MengEn-Ink
   category: design
 ---
 
-# 漫画风格图解
+# 哆啦A梦画风漫画图解
 
-改编自 [bcefghj/comic-guide-skill](https://github.com/bcefghj/comic-guide-skill)（MIT，见 [NOTICE.md](NOTICE.md)）。把一份文档、一段源码或一个技术主题，变成一组 AI 绘制的漫画 PNG：先出分镜和提示词，再交给图像生成。
+改编自 [bcefghj/comic-guide-skill](https://github.com/bcefghj/comic-guide-skill)（MIT，见 [NOTICE.md](NOTICE.md)）。把一份文档、一段源码或一个技术主题，变成一组 AI 绘制的漫画 PNG：先出分镜和提示词，再交给图像生成。画风固定为哆啦A梦，不提供风格开关。
 
 ## 先判断是否适用
 
-- 用户明确要「漫画」「条漫」「漫画风图解」「动漫风格教程」：走本 Skill。
+- 用户明确要「漫画」「条漫」「漫画风图解」「动漫风格教程」：走本 Skill，画风固定哆啦A梦。
 - 只要普通配图、流程图、架构图或数据图：按 [dev-agent-docs 的配图路由](../dev-agent-docs/references/visual-assets.md) 选工具，不用本 Skill。
 - 只要把技术讲通俗，不要求漫画：按 [dev-agent-docs](../dev-agent-docs/SKILL.md) 写稿。
 
@@ -21,7 +21,6 @@ metadata:
 | 参数 | 说明 | 默认 |
 |---|---|---|
 | `<source>` | 文档路径、URL 或主题描述 | 必填 |
-| `--style` | 画风 ID，见下方风格表 | `doraemon` |
 | `--lang` | 脚本与图中文字的语言 | `zh` |
 | `--chapters` | 话数 | 按内容自动 3–8 话 |
 | `--aspect` | 图片比例 | `16:9` 横版；手机阅读用 `3:4` 竖版 |
@@ -29,23 +28,9 @@ metadata:
 | `--storyboard-only` | 只到分镜脚本 | — |
 | `--prompts-only` | 到图像提示词为止，不生成图片 | — |
 
-## 风格
+## 画风
 
-| ID | 名称 | 适合场景 |
-|---|---|---|
-| `doraemon` | 哆啦A梦（默认） | 技术教程、架构解析 |
-| `naruto` | 火影忍者 | 流程解析、实战教程 |
-| `onepiece` | 海贼王 | 团队协作、系统组件 |
-| `dragonball` | 龙珠 | 性能对比、基准测试 |
-| `spyfamily` | 间谍过家家 | 安全系统、权限解析 |
-| `chibi` | Q版萌系 | 入门教程、快速上手 |
-| `guofeng` | 国风水墨 | 设计模式、哲学概念 |
-| `ghibli` | 吉卜力 | 生态系统、工作流 |
-| `shinchan` | 蜡笔小新 | 避坑指南、常见错误 |
-| `conan` | 名侦探柯南 | Debug 教程、问题排查 |
-| `custom` | 自定义 | 按用户的自然语言描述现写画风提示词和角色 |
-
-画风提示词、角色外观、道具面板与图解描述按所选 ID 从 [styles.md](references/styles.md) 对应小节取用；`custom` 按用户描述现写，格式对齐 `styles.md`。
+固定哆啦A梦画风。画风提示词、角色外观、道具面板、技术图解描述、比喻映射和面板布局描述词都在 [doraemon-style.md](references/doraemon-style.md)。
 
 ## 工作流
 
@@ -58,7 +43,7 @@ metadata:
 3. **定角色。** 写 `characters.md`：名称、外观（可直接进 prompt 的英文描述）、表情变化、气泡颜色、口头禅。导师、学习者、主题吉祥物三类通常够用。
 4. **写图像提示词。** 每话一份 `prompts/NN-chapter-slug.md`，按 [prompt-template.md](references/prompt-template.md) 的五段式写。`--prompts-only` 到此为止。
 5. **生成图片。** 按 [dev-agent-docs 的配图路由](../dev-agent-docs/references/visual-assets.md) 确认当前环境可用的图像生成能力，每话一张 `NN-chapter-slug.png`，命名与提示词文件一致。没有可用的图像生成能力时，交付提示词并说明缺口，由用户用任意图像工具出图。
-6. **汇总输出。** 核对文件齐全、每话一图，汇报文件列表、话数、风格和图片数量。
+6. **汇总输出。** 核对文件齐全、每话一图，汇报文件列表、话数、画风和图片数量。
 
 ### 面板类型与配比
 
@@ -77,21 +62,8 @@ metadata:
 
 - 导师发起话题，用简单比喻引入复杂概念；学习者替读者问出困惑。
 - 每轮对话不超过 2 句，每个气泡中文不超过 15 字。复杂解说留在配套 Markdown 里，图里只放核心要点。
-- 技术术语首次出现时给通俗比喻，同一套漫画里比喻保持一致。
+- 技术术语首次出现时给通俗比喻，同一套漫画里比喻保持一致；常用映射见 [doraemon-style.md](references/doraemon-style.md) 的比喻映射表，表里没有的按哆啦A梦世界观自拟。
 - 每话结尾用学习者的「恍然大悟」收束。
-
-| 技术概念 | 哆啦A梦 | 火影忍者 | 海贼王 |
-|---|---|---|---|
-| API | 任意门 | 通灵术 | 电话虫 |
-| 数据库 | 四次元口袋 | 封印卷轴 | 历史正文 |
-| 缓存 | 记忆面包 | 影分身 | 镜之船 |
-| 多线程 | 缩小灯分身 | 多重影分身 | 路飞的档 |
-| 安全机制 | 独裁者按钮 | 结界术 | 霸气 |
-| 框架 | 百宝袋 | 忍具包 | 海贼船 |
-| 插件/模块 | 道具 | 忍术 | 恶魔果实 |
-| 部署 | 时光机出发 | 出任务 | 出航 |
-
-其他风格按该风格的世界观自拟，写进 `characters.md` 并全篇沿用。
 
 ### 图里的文字
 
@@ -125,6 +97,6 @@ metadata:
 
 ## 资源
 
-- [styles.md](references/styles.md)：10 种画风与自定义的提示词模板、角色外观、道具面板、图解描述、布局描述词。
+- [doraemon-style.md](references/doraemon-style.md)：哆啦A梦画风提示词、角色外观、道具面板、技术图解、比喻映射、布局描述词。
 - [prompt-template.md](references/prompt-template.md)：五段式提示词结构、各面板类型模板、字数控制与一致性规则。
 - 示例：[分镜脚本](examples/openclaw-guide/storyboard.md)、[角色表](examples/openclaw-guide/characters.md)，`examples/openclaw-guide/prompts/` 下是 5 话提示词。

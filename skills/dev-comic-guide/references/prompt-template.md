@@ -12,7 +12,7 @@
 
 ### 1. 全局画风描述
 
-从 [styles.md](styles.md) 中加载对应风格的画风提示词。
+从 [doraemon-style.md](doraemon-style.md) 加载哆啦A梦画风提示词。
 
 示例（哆啦A梦）：
 ```
@@ -147,7 +147,7 @@ Speech bubble from [角色B]: "[对话内容，不超过15字]"
 
 ```
 Panel N (位置, diagram):
-A cute [风格]-style technical diagram showing [图解内容描述].
+A cute cartoon-style technical diagram showing [图解内容描述].
 [层级/流程/对比的具体描述，使用可爱卡通风格].
 Labels in Chinese: "[标签1]", "[标签2]", ...
 [角色] standing beside the diagram [动作：pointing/explaining/reacting].

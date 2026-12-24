@@ -19,7 +19,7 @@ skills:
     path: "skills/dev-charts-delivery"
   - name: "dev-comic-guide"
     category: "design"
-    description: "把文档、源码或技术主题改写成漫画风格图解：内容分析、分镜脚本、角色设定、图像提示词与 AI 出图。仅在明确要求漫画、条漫或漫画风教程时使用，不自动套用到普通配图。"
+    description: "用哆啦A梦画风把文档、源码或技术主题改写成漫画图解：内容分析、分镜脚本、角色设定、图像提示词与 AI 出图。仅在明确要求漫画、条漫或漫画风教程时使用，不自动套用到普通配图。"
     path: "skills/dev-comic-guide"
   - name: "dev-debug"
     category: "development"

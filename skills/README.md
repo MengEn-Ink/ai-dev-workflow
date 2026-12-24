@@ -40,7 +40,7 @@
 | Skill | 用途 |
 |---|---|
 | [dev-aihero-theme](dev-aihero-theme/SKILL.md) | AI Hero 主题：墨黑与琥珀金亮暗令牌、字体、组件配方、起始页与复核脚本 |
-| [dev-comic-guide](dev-comic-guide/SKILL.md) | 漫画风格图解：内容分析、分镜脚本、角色设定、图像提示词与 AI 出图，支持 10 种画风 |
+| [dev-comic-guide](dev-comic-guide/SKILL.md) | 哆啦A梦画风漫画图解：内容分析、分镜脚本、角色设定、图像提示词与 AI 出图 |
 
 总计 9 个入口：6 核心、1 领域、2 专题。专题不自动进入核心计划，平台方法由对应入口按需引用，不再维护重复 Skill。
 
