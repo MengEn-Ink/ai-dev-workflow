@@ -17,33 +17,11 @@ DeliveryAI 有公有云和私有化两种交付形态。公有云基于火山引
 **图 1：公有云总体架构**
 
 ```mermaid
-flowchart TB
-  subgraph MANAGE["管理端"]
-    MGR["Manager 管理端<br/>服务状态 · 用户 · 第三方集成 · 模型配置"]
-  end
-  subgraph CONTROL["控制面（平台侧）"]
-    API["API / 控制面服务<br/>空间 · 任务 · 流程 · 鉴权"]
-    ORCH["Orchestrator<br/>DAG 调度（Temporal）"]
-  end
-  subgraph EXEC["执行面（客户账号 AgentKit）"]
-    SANDBOX["Sandbox 实例<br/>Coding Agent（Codex 等）"]
-    DAEMON["平台 Daemon<br/>管理 Agent 进程 · 与控制面通信"]
-  end
-  subgraph STORE["存储与模型"]
-    MYSQL["RDS MySQL<br/>业务数据 · 配置 · 任务状态"]
-    MONGO["MongoDB<br/>Session 事件 · 事件流水 · 评估事件"]
-    TOS["客户 TOS<br/>Session 冷数据 · Snapshot · 产物"]
-    ARK["火山方舟<br/>模型调用"]
-  end
-  MGR --> API
-  API --> ORCH
-  ORCH --> SANDBOX
-  SANDBOX --> DAEMON
-  API --> MYSQL
-  API --> MONGO
-  SANDBOX --> TOS
-  SANDBOX --> ARK
+flowchart LR
+  MGR["Manager 管理端<br/>租户配置 · 用户 · 集成 · 模型"] --> API["API / 控制面<br/>鉴权 · 空间 · 任务 · 流程"] --> ORCH["Orchestrator<br/>Temporal DAG 调度"] --> SANDBOX["AgentKit Sandbox<br/>Coding Agent · Daemon"]
 ```
+
+平台侧存储（RDS MySQL、MongoDB）、客户侧资源（TOS、CR、APMPlus）和火山方舟作为支撑资源接入，具体见下文各模块。
 
 ## 2. 部署形态与总体架构
 
@@ -66,15 +44,10 @@ flowchart TB
 ```mermaid
 flowchart LR
   subgraph V15["1.5 架构（当前接入）"]
-    A1["DeliveryAI 发起 MA 会话"] --> A2["MA 云端大脑<br/>不做过多规划拆解"]
-    A2 --> A3["整个任务下发队列"]
-    A3 --> A4["Sandbox 内 Coding Agent<br/>完整执行"]
+    A1["DeliveryAI<br/>发起 MA 会话"] --> A2["MA 云端大脑<br/>不做过多规划拆解"] --> A3["整个任务下发队列"] --> A4["Coding Agent<br/>Sandbox 内完整执行"]
   end
   subgraph V20["2.0 架构（远期规划）"]
-    B1["DeliveryAI 发起 MA 会话"] --> B2["MA 云端大脑<br/>规划与拆解"]
-    B2 --> B3["小任务 / 命令下发"]
-    B3 --> B4["Sandbox 执行"]
-    B4 --> B5["云端大脑<br/>检查结果并交付"]
+    B1["DeliveryAI<br/>发起 MA 会话"] --> B2["MA 云端大脑<br/>规划与拆解"] --> B3["小任务下发<br/>Sandbox 执行"] --> B4["云端大脑<br/>检查结果并交付"]
   end
 ```
 
@@ -256,17 +229,19 @@ DeliveryAI 会在客户账号中创建若干资源，并分别设计鉴权链路
 **图 3：客户账号资源与鉴权链路**
 
 ```mermaid
-flowchart LR
-  USER["企业用户"] --> API["DeliveryAI 控制面"]
-  API -->|"校验实例权限后转发"| AK["AgentKit 沙箱 / SkillHub"]
-  API -->|"STS AssumeRole"| STS["客户账号 STS"]
+flowchart TB
+  USER["企业用户"] --> API["DeliveryAI 控制面<br/>校验权限 · 签发短期凭证"]
+  SAK["平台服务 AK/SK"] --> STS["客户账号 STS<br/>AssumeRole 换取临时凭证"]
+  API --> SANDBOX["Sandbox 内 Coding Agent<br/>使用短期 Token 访问资源"]
+  API --> STS
+  SANDBOX --> AK["AgentKit 沙箱 / SkillHub<br/>代理校验后转发"]
+  SANDBOX --> TOS["客户 TOS<br/>短期 Token 上传 / 读取"]
+  SANDBOX --> APM["客户 APMPlus<br/>沙箱内插件上报 Trace"]
   STS --> AK
-  STS --> CR["客户 CR / CP<br/>自定义镜像"]
-  API -->|"短期 Token"| TOS["客户 TOS<br/>Session / Snapshot / 产物"]
-  SANDBOX["Sandbox 内 Coding Agent"] -->|"启动时拉取镜像"| CR
-  SANDBOX -->|"短期访问 Token"| TOS
-  SANDBOX -->|"Trace 上报"| APM["客户 APMPlus"]
+  STS --> CR["客户 CR / CP<br/>沙箱启动时拉取镜像"]
 ```
+
+实例访问由 DeliveryAI 代理一层校验当前用户权限后转发到 AgentKit，不暴露 AgentKit 链接；上传、读取文件使用短期 Token；镜像由沙箱启动时自动拉取；Trace 由沙箱内 APMPlus 插件上报到客户账号。
 
 ## 10. 产品化改造与 1.0 → 2.0 演进
 

@@ -1513,11 +1513,10 @@ def architecture_cloud_diagrams() -> str:
         + arrow("right")
         + node("执行面", "AgentKit Sandbox", "Coding Agent · Daemon · Skill", "amber")
         + "</div>"
+        + '<div class="branch-note"><span>上排：请求与控制流</span><span>下排：支撑资源，不表示先后顺序</span></div>'
         + '<div class="flow-row">'
         + node("平台存储", "RDS MySQL / MongoDB", "业务数据 · Session 事件 · 评估事件", "blue")
-        + arrow("right")
         + node("客户资源", "TOS / CR / APMPlus", "Snapshot · 自定义镜像 · Trace", "amber")
-        + arrow("right")
         + node("模型", "火山方舟", "模型调用与用量统计", "rose")
         + "</div>"
         + '<div class="branch-note"><span>资源跟着客户账号走</span><span>实例访问经代理层校验</span><span>1.5 当前接入 / 2.0 远期规划</span></div>'

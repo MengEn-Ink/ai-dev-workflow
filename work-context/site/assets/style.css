@@ -1715,6 +1715,14 @@ tbody tr:hover {
     max-width: none;
   }
 
+  .mflow-card .flow-node,
+  .mflow-card .mflow-chain .flow-node,
+  .mflow-card .mflow-col .flow-node,
+  .mflow-card .mflow-layer .flow-node,
+  .mflow-card .mflow-group .flow-node {
+    max-width: none;
+  }
+
   .dag-node {
     min-width: 0;
     width: 100%;
