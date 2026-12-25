@@ -4,10 +4,11 @@
 
 | 文档 | 用途 |
 |---|---|
-| [evaluation-flow.md](evaluation-flow.md) | 评测功能全流程逻辑：三套系统边界、端到端链路、状态机、数据模型、接口清单 |
+| [evaluation-flow.md](evaluation-flow.md) | 评测功能全流程逻辑：三套系统边界、端到端链路、状态机、卡点与面试讲法、数据模型、接口清单 |
 | [evaluation-qa.md](evaluation-qa.md) | 评测实现细节问答：分模块一问一答 + 开放题 + 追问速答 + 数字速查 |
 | [agent-evaluation-practices.md](agent-evaluation-practices.md) | 其他项目评测经验与实现对照：客服平台、离线评测中心、节点评分器池、评测优化、E2E 门禁和公开实践 |
 | [agent-eval-public-update-2026-12.md](agent-eval-public-update-2026-12.md) | 评测公开资料补编：EDD、Judge 元评估与偏差、轨迹 / 动态基准、RAG 路由评测、可观测与安全门禁 |
+| [agent-dev-evaluation-a-side.md](agent-dev-evaluation-a-side.md) | Agent 开发 / 评测岗 A 面：四维能力拆解、项目事实核对、原提纲修订建议、面试速记，以及评测 / E2E 问答题原文 |
 | [e2e-flow.md](e2e-flow.md) | 端到端测试体系全流程逻辑：API / UI 执行链路、两段式协议、质量门禁、归因、报告、探针与 SLO |
 | [e2e-qa.md](e2e-qa.md) | 端到端测试实现细节问答：边界、认证隔离、API / UI、质量门禁、归因、当前状态与追问速答 |
 | [interview-cheatsheet.md](interview-cheatsheet.md) | 面试速查与答题地图：30 秒 / 2 分钟介绍、高频问题、答题模板和数字速查 |

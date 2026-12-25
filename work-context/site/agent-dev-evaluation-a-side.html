@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="按项目经历、Agent 基础、Agent 评测和编程语言四个维度核对，附原提纲修订建议、面试速记，以及 44 道评测问答和 61 道 E2E 问答原文。">
+  <title>Agent 开发与评测岗 A 面：四维能力与问答题 · DeliveryAI 知识体系</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/aihero-theme.css">
+</head>
+<body data-page="agent-dev-evaluation-a-side">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="回到总览">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text"><strong>DeliveryAI</strong><span>/knowledge</span></span>
+      </a>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
+      <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="book.html">全书</a><a class="nav-link" href="index.html">总览</a><a class="nav-link" href="evaluation.html">Agent 评测</a><a class="nav-link" href="e2e.html">端到端测试</a><a class="nav-link" href="architecture.html">技术架构</a><a class="nav-link" href="customer-service.html">智能客服</a><a class="nav-link" href="tech-background.html">知识库</a><a class="nav-link active" href="interview.html">面试</a></nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索页面、章节、关键词…" autocomplete="off" aria-label="搜索资料">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="切换主题">◐</button>
+        <button class="icon-button" id="printButton" type="button" aria-label="打印本页">⎙</button>
+      </div>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">全书</div><a class="side-link" href="book.html">全书目录</a><a class="side-link" href="book-01-foundations.html">01 基础</a><a class="side-link" href="book-02-context.html">02 上下文</a><a class="side-link" href="book-03-runtime.html">03 运行时</a><a class="side-link" href="book-04-orchestration.html">04 编排</a><a class="side-link" href="book-05-quality.html">05 评测与 E2E</a><a class="side-link" href="book-06-deliveryai.html">06 项目实战</a><a class="side-link" href="book-07-interview.html">07 面试与复盘</a><a class="side-link" href="book-appendix.html">附录</a></div><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a><a class="side-link" href="knowledge-map.html">页面体系</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a><a class="side-link" href="architecture-cloud.html">公有云与私有化</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a><a class="side-link active" aria-current="page" href="agent-dev-evaluation-a-side.html">A 面四维</a></div></nav>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">1、先看结论：A 面实际在核什么</a></li><li class="toc-l2"><a href="#sec-2">2、维度一：项目经历真实性与个人贡献</a></li><li class="toc-l3"><a href="#sec-3">2.1 挑两个项目讲透，不要铺开十个项目</a></li><li class="toc-l3"><a href="#sec-4">2.2 两分钟讲法</a></li><li class="toc-l3"><a href="#sec-5">2.3 事实核对表</a></li><li class="toc-l3"><a href="#sec-6">2.4 “可量化价值”怎么讲</a></li><li class="toc-l3"><a href="#sec-7">2.5 常见追问</a></li><li class="toc-l2"><a href="#sec-8">3、维度二：Agent 基本概念</a></li><li class="toc-l3"><a href="#sec-9">3.1 Agent 的准确定义</a></li><li class="toc-l3"><a href="#sec-10">3.2 最小 Agent Loop</a></li><li class="toc-l3"><a href="#sec-11">3.3 工具调用：模型提议，宿主裁决</a></li><li class="toc-l3"><a href="#sec-12">3.4 上下文、记忆和 RAG</a></li><li class="toc-l3"><a href="#sec-13">3.5 Harness、运行时和协议</a></li><li class="toc-l3"><a href="#sec-14">3.6 原提纲需要修正的四处</a></li><li class="toc-l2"><a href="#sec-15">4、维度三：Agent 评测基本概念</a></li><li class="toc-l3"><a href="#sec-16">4.1 评测分五层</a></li><li class="toc-l3"><a href="#sec-17">4.2 评测系统的基本对象</a></li><li class="toc-l3"><a href="#sec-18">4.3 一条评测链路</a></li><li class="toc-l3"><a href="#sec-19">4.4 评分器：代码优先，模型补主观，人做校准</a></li><li class="toc-l3"><a href="#sec-20">4.5 指标怎么选</a></li><li class="toc-l3"><a href="#sec-21">4.6 评测和 E2E 的分工</a></li><li class="toc-l3"><a href="#sec-22">4.7 高频追问</a></li><li class="toc-l2"><a href="#sec-23">5、维度四：编程语言基础</a></li><li class="toc-l3"><a href="#sec-24">5.1 面试真正会看的基本功</a></li><li class="toc-l3"><a href="#sec-25">5.2 六类工程题</a></li><li class="toc-l3"><a href="#sec-26">5.3 可能的手写题</a></li><li class="toc-l2"><a href="#sec-27">6、原提纲核对结论</a></li><li class="toc-l2"><a href="#sec-28">7、面试前 10 分钟速记</a></li><li class="toc-l2"><a href="#sec-29">8、评测问答题（原文搬入）</a></li><li class="toc-l3"><a href="#sec-30">8.1 评测功能实现细节问答</a></li><li class="toc-l2"><a href="#sec-82">9、端到端测试问答题（原文搬入）</a></li><li class="toc-l3"><a href="#sec-83">9.1 端到端测试实现细节问答</a></li></ul></nav></div>
+      </div>
+    </aside>
+    <main class="content" id="mainContent">
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">INTERVIEW / A-SIDE</span><h1>Agent 开发与评测岗 A 面：四维能力与问答题</h1><p class="page-lead">按项目经历、Agent 基础、Agent 评测和编程语言四个维度核对，附原提纲修订建议、面试速记，以及 44 道评测问答和 61 道 E2E 问答原文。</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>4</strong><span>个考察维度</span></div><div><strong>105</strong><span>道问答题</span></div><div><strong>4</strong><span>处原提纲修正</span></div><div><strong>10</strong><span>分钟速记</span></div></div></aside></header><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图 01</span><h2>A 面四维考察地图</h2></div><span class="diagram-badge">地图</span></div><div class="diagram-body"><div class="topic-grid four"><div class="topic-card accent-teal"><span class="topic-index">01</span><h3>项目经历</h3><p>背景、架构、个人贡献、量化证据、取舍与边界</p><span class="topic-meta">真实性</span></div><div class="topic-card accent-amber"><span class="topic-index">02</span><h3>Agent 基础</h3><p>模型接口、Loop、工具、上下文、Harness、协议与安全</p><span class="topic-meta">机制</span></div><div class="topic-card accent-blue"><span class="topic-index">03</span><h3>Agent 评测</h3><p>五层评测、评分器、Judge 校准、pass@k / pass^k、E2E</p><span class="topic-meta">证据</span></div><div class="topic-card accent-rose"><span class="topic-index">04</span><h3>编程语言</h3><p>并发、事务、幂等、状态机、SQL 与手写题</p><span class="topic-meta">实现</span></div></div></div><p class="diagram-caption">项目给证据，Agent 与评测给方法，编程语言给实现能力；四条线要能互相印证。</p></section><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图 02</span><h2>问答题怎么用</h2></div><span class="diagram-badge">问答</span></div><div class="diagram-body"><div class="compare-grid three"><div class="compare-col accent-teal"><span class="col-kicker">评测问答</span><h3>44 题</h3><p>问题池、优化任务、评测集、报告、门禁通过率与采纳。</p></div><div class="compare-col accent-amber"><span class="col-kicker">E2E 问答</span><h3>61 题</h3><p>环境认证、API / UI、两段式协议、质量门禁、报告与探针。</p></div><div class="compare-col accent-rose"><span class="col-kicker">面试速记</span><h3>10 分钟</h3><p>四维结论、八句话和五条表述红线。</p></div></div></div><p class="diagram-caption">先按主题读原文，再用四维核对和面试速记收口；未闭环状态和实现边界不能省略。</p></section><section class="doc-part"><blockquote><p>整理日期：2026-12-25。依据一份 Agent 开发 / 评测岗位的 A 面考察提纲，结合项目里的评测流程、E2E 体系、技术架构和面试材料核对。原提纲只有“项目经历”“Agent 基本概念”两块展开了少量内容，“Agent 评测基本概念”和“编程语言基础”还没有正文；下面补齐四维框架，并单独标出原表述里需要修正的地方。第 8、9 节直接并入现有评测与 E2E 问答题原文，便于集中阅读。</p></blockquote>
+<h2 id="sec-1">1、先看结论：A 面实际在核什么</h2>
+<p>这类面试不会只问“会不会调模型”。面试官通常想确认四件事：</p>
+<ol class="md-list"><li>项目是不是亲自做过，能否讲清目标、架构、个人职责、难点、取舍和证据。</li><li>能不能把概率性的模型放进确定性的系统，控制上下文、工具、状态、循环和权限。</li><li>能不能用评测证明“改完真的变好了”，而不是只看一次演示或主观感受。</li><li>编程语言、并发、数据库、幂等和测试这些基本功，能不能落到真实工程实现。</li></ol>
+<p>四维对应关系如下。</p>
+<div class="table-wrap"><table><thead><tr><th>维度</th><th>面试官要确认的</th><th>本稿的处理</th></tr></thead><tbody><tr><th>项目经历真实性与个人贡献</th><td>项目是否真实、职责边界是否清楚、结果是否有证据</td><td>给出两分钟讲法、事实核对表和表述红线</td></tr><tr><th>Agent 基本概念</th><td>是否理解模型、工具、上下文、状态和运行时的关系</td><td>补全 Agent 与 Workflow、Harness、ReAct、记忆、MCP 等核心概念</td></tr><tr><th>Agent 评测基本概念</th><td>是否能设计评测、解释评分器、判断结果是否可信</td><td>补全评测对象、流程、指标、Judge 校准、EDD 和 E2E 边界</td></tr><tr><th>编程语言基础</th><td>是否能把方案写成可靠代码</td><td>按 Java / Go / Python 和通用后端能力列出高频考点</td></tr></tbody></table></div>
+<h2 id="sec-2">2、维度一：项目经历真实性与个人贡献</h2>
+<h3 id="sec-3">2.1 挑两个项目讲透，不要铺开十个项目</h3>
+<p>最值得展开的是两段经历：</p>
+<ol class="md-list"><li><strong>Agent 研发交付平台</strong>：评测优化系统和端到端测试体系。它能同时体现状态机、外部系统集成、报告口径、发布门禁和工程治理。</li><li><strong>个人 AI 开发工作流</strong>：用 Skill、CLI、离线计划和门禁把 AI 编程流程做成可复用工具。它能体现上下文工程、流程设计和可验证性。</li></ol>
+<p>数据看板、智能客服、Java 后端可以作为补充，但第一段项目要先把“我具体负责什么”说清楚，不要把团队成果全部说成个人成果。</p>
+<h3 id="sec-4">2.2 两分钟讲法</h3>
+<p>可以按下面的顺序组织：</p>
+<blockquote><p>我主要做 Agent 研发交付平台里的评测优化和端到端质量门禁。评测侧解决的是“Agent 或工作流哪里不好、怎么改、改完有没有变好、最后由人决定是否采纳”。链路从问题池开始，创建优化任务时冻结题目、模板版本和仓库上下文，启动后才让生成 Agent 产出评测集；评测集经过校验和导入后，依次跑基线评测、诊断报告、优化候选和候选复评，最终报告由后端按固定字段生成，人工采纳时把候选工作流改名、转为用户可见的 custom 流程，并写回采纳结果。</p>
+<p>我负责的核心在后端接口和状态机，包括问题池、优化任务、评测集回执、报告里的门禁一次通过率、原地重置、多需求合并和采纳。工程上处理了几个硬问题：创建与启动分离，外部上传 / 导入超时保留意图并对账，失败任务原地重置而不是裂成两条历史，报告先校验可比性再生成 comparison，采纳用事务和幂等收敛。</p>
+<p>E2E 侧用公开 API、真实浏览器、固定质量门禁和固定报告判断真实产品链路能不能发布。测试事实用 PASS / FAIL / BLOCKED / FLAKY / SKIPPED 记录，发布判断单独读取归因结果，只有带本轮证据的确认产品缺陷才阻塞发布。当前真实评测优化、外部导入和采纳还没有完整验收，所以我会说“主流程跑通、能力已上线”，不会说“完整闭环验收”。</p></blockquote>
+<p>这段话里要保留三个边界：我做了什么、系统怎么工作、哪些还没有验收。</p>
+<h3 id="sec-5">2.3 事实核对表</h3>
+<div class="table-wrap"><table><thead><tr><th>项目</th><th>可以确认的事实</th><th>不能说过头的地方</th></tr></thead><tbody><tr><th>评测优化系统</th><td>问题池、优化任务、评测集导入、基线 / 候选评测、后端报告、采纳；创建与启动分离；外部写入意图与对账；原地重置；报告可比性；门禁一次通过率按全部实例节点计算</td><td>外部评测集导入、真实评测优化和采纳尚未完整验收，不能把“接口跑通”说成“业务闭环已完成”</td></tr><tr><th>E2E 质量门禁</th><td>API / UI 分层；UI 两段式协议；固定门禁 DAG；required 节点只有 PASSED 放行；测试事实和发布判断分开；白名单、看门狗、清理账本和固定报告</td><td>核心 P0 曾处于 BLOCKED，稳定性准入还没有完成；不能把局部通过说成全量稳定</td></tr><tr><th>个人 AI 开发工作流</th><td>9 个 Skill 入口、5 种任务模式、离线 CLI、26 条离线路由评测、目录与敏感信息检查</td><td>离线评测只证明路由和结构正确，不代表真实任务成效；不能用合成样本代替线上效果</td></tr></tbody></table></div>
+<h3 id="sec-6">2.4 “可量化价值”怎么讲</h3>
+<p>原提纲要求讲效率提升、成本降低、稳定性提升等数字，这个方向是对的，但数字必须有来源。没有可靠统计时，不要编百分比。可以按下面三种方式准备：</p>
+<ul class="md-list"><li><strong>已有测量</strong>：给出基线、统计窗口、样本量和口径。例如“某类失败从多少降到多少，统计了多长时间”。</li><li><strong>可复核的过程指标</strong>：例如接口从几个状态收敛到几个状态、需要人工处理的分支减少了哪几步、一次任务要跑哪些固定检查。</li><li><strong>不能量化时讲因果链</strong>：原来会在哪里出错，改后由什么机制挡住，怎么验证，当前验证到哪一步。</li></ul>
+<p>面试官追问“这个数字怎么来的”时，回答“没有做过可信统计，所以我只讲已验证的行为变化”比报一个模糊数字更稳。</p>
+<h3 id="sec-7">2.5 常见追问</h3>
+<div class="table-wrap"><table><thead><tr><th>追问</th><th>回答要点</th></tr></thead><tbody><tr><th>为什么创建和启动分开？</th><td>创建只冻结输入，便宜且可重试；启动才绑定生成对话、调用模型和产生外部副作用，失败、取消和重置更容易收敛。</td></tr><tr><th>为什么重新发起要原地重置？</th><td>新任务会让历史裂成两条，前端要跳转，旧轮次和题目、评测集的关系也难对；原任务保留 ID，旧轮次归档隐藏，用轮次号区分。</td></tr><tr><th>为什么报告由后端生成？</th><td>字段、口径和对比结果要能复算；Agent 只提供诊断和优化素材，不能自由写最终分数。</td></tr><tr><th>为什么门禁通过率的分母是全部实例节点？</th><td>只算有门禁记录的节点会漏掉未执行节点，比例容易虚高；人工、系统、条件分支跳过的节点也属于分母。</td></tr><tr><th>为什么测试结论和发布判断要分开？</th><td>环境问题、测试问题和产品缺陷的处理方式不同；测试事实记录发生了什么，发布判断只认带本轮证据的确认产品缺陷。</td></tr></tbody></table></div>
+<h2 id="sec-8">3、维度二：Agent 基本概念</h2>
+<h3 id="sec-9">3.1 Agent 的准确定义</h3>
+<p>更准确的说法是：</p>
+<blockquote><p>Agent = 模型决策 + Harness。模型负责理解、判断和生成候选动作；Harness 负责上下文、工具、状态、循环控制、权限、观测和评测。</p></blockquote>
+<p>Chatbot、Workflow 和 Agent 的边界可以这样看：</p>
+<div class="table-wrap"><table class="wide" style="--cols:4"><thead><tr><th>形态</th><th>谁决定下一步</th><th>适合什么</th><th>主要风险</th></tr></thead><tbody><tr><th>Chatbot</th><td>用户</td><td>一次问答、文本生成</td><td>只输出文本，不能可靠改变外部状态</td></tr><tr><th>Workflow</th><td>代码预先编排</td><td>路径固定、需要稳定和可审计的任务</td><td>覆盖不了开放分支</td></tr><tr><th>Agent</th><td>模型根据当前状态决定</td><td>路径不固定、需要工具和多轮反馈的任务</td><td>循环、误调用、错误复合、成本和延迟上升</td></tr></tbody></table></div>
+<p>生产系统通常不是二选一：关键流程由确定性代码控制，只在确实需要判断的节点引入模型。多 Agent 也不是默认答案，每增加一个 Agent，都会增加消息传递、状态同步、错误归因、Token、延迟和评测成本。</p>
+<h3 id="sec-10">3.2 最小 Agent Loop</h3>
+<div class="code-wrap"><pre><code class="language-text">state = build_initial_state(request)
+while state.step_count &lt; MAX_STEPS:
+    action = model.decide(build_context(state))
+    validate(action, policy, budget)
+    if action.type == "final":
+        return verify_final(action.output)
+    observation = execute_with_timeout(action)
+    state = reduce(state, action, observation)
+raise StepLimitExceeded()</code></pre></div>
+<p>循环本身很短，难点是控制。至少要显式写明七项：</p>
+<ol class="md-list"><li>最大步数。</li><li>总 Token 预算。</li><li>总耗时和单工具超时。</li><li>重复调用检测。</li><li>取消信号。</li><li>失败分类：可重试、需改参、需人工、永久失败。</li><li>最终结果校验。</li></ol>
+<p>“模型说完成了”不是完成信号。结束、失败、暂停、超预算都应该是显式状态。</p>
+<h3 id="sec-11">3.3 工具调用：模型提议，宿主裁决</h3>
+<p>工具描述决定模型什么时候会想到它，Schema 决定模型怎么表达参数，执行器决定这次调用能不能真正发生。</p>
+<ul class="md-list"><li>JSON Mode 只保证输出是合法 JSON。</li><li>Structured Output 约束字段、类型和枚举。</li><li>Function Calling 在结构化输出之上增加“调用哪个能力”的语义。</li><li>Schema 通过不代表业务合法：金额可能在额度外，路径可能越权，租户可能不匹配，所以还要做语义校验、权限校验和审批。</li></ul>
+<p>有副作用的工具要有幂等键、审批、审计和补偿。外部调用超时不能盲目重试：先记录意图和状态，结果不明时等待对账，只有明确失败或显式重试才重新执行。</p>
+<h3 id="sec-12">3.4 上下文、记忆和 RAG</h3>
+<p>上下文不是“把历史全部塞进去”，而是当前一步决策需要的工作集。稳定规则、工具定义、任务目标、检索结果、最近对话、摘要和草稿要按预算组织，外部内容按数据处理，不能当成高优先级指令。</p>
+<p>记忆至少分三层：</p>
+<div class="table-wrap"><table><thead><tr><th>类型</th><th>存什么</th><th>谁负责</th></tr></thead><tbody><tr><th>短期记忆</th><td>当前会话的消息、工具结果和工作集</td><td>会话上下文</td></tr><tr><th>长期记忆</th><td>跨会话的偏好、经验和知识</td><td>记忆存储，按需检索</td></tr><tr><th>业务状态</th><td>任务、订单、工单、流程的真实状态</td><td>业务系统，模型不负责“记”</td></tr></tbody></table></div>
+<p>压缩不是普通摘要，而是重建下一轮能接着工作的状态。数字、ID、约束、用户确认和验收标准要保留；过程可以摘要；外部知识留可回查的指针。长任务靠 checkpoint、版本化状态和恢复语义，不靠一段摘要。</p>
+<p>RAG 的完整链路是：采集 → 解析 → 切分 → 索引 → 召回 → 过滤 / 重排 → 上下文组装 → 生成 → 引用核验。效果差时按链路定位：没召回先查解析、切分和查询改写；召回但排序靠后查混合检索和 Rerank；证据对但回答错查上下文组织和生成。向量相似度只回答“像不像”，不能替代租户和权限过滤。</p>
+<h3 id="sec-13">3.5 Harness、运行时和协议</h3>
+<p>Harness 需要处理循环、上下文、工具执行、状态存储、沙箱、审批、观测和评测钩子。长任务还会遇到 Session、Turn、checkpoint、lease、fencing 和恢复：</p>
+<ul class="md-list"><li>Session 是一次连续工作区。</li><li>Turn 是一轮具体执行。</li><li>Checkpoint 保存可恢复的状态。</li><li>Lease 是带过期时间的执行权，fencing 用来阻止旧执行者继续写入。</li><li>沙箱限制 CPU、内存、磁盘、时间、网络、文件系统和命令，但它不是 Prompt Injection 的完整解法。</li><li>Human-in-the-loop 要能中断、恢复、校验所有者和一次性提交，不能只在前端弹一个确认框。</li></ul>
+<p>几个常见概念不要混：</p>
+<div class="table-wrap"><table><thead><tr><th>概念</th><th>作用</th></tr></thead><tbody><tr><th>ReAct</th><td>决策 → 行动 → 观察的循环；适合路径需要根据工具结果调整的任务</td></tr><tr><th>Plan-and-Execute</th><td>先形成计划，再执行，异常时重规划；计划可检查、可审批、可并行，但可能过时</td></tr><tr><th>MCP</th><td>连接 Agent 与外部工具、数据源的协议；Host 管策略，Client 管连接，Server 暴露能力</td></tr><tr><th>A2A</th><td>独立 Agent 之间的任务委派和协作</td></tr><tr><th>AG-UI</th><td>Agent 与前端应用之间的事件通信</td></tr><tr><th>Skill</th><td>可复用的业务方法、流程、提示词和资源包，不等于一段 Prompt</td></tr></tbody></table></div>
+<h3 id="sec-14">3.6 原提纲需要修正的四处</h3>
+<div class="table-wrap"><table><thead><tr><th>原提纲表述</th><th>问题</th><th>建议改法</th></tr></thead><tbody><tr><th>普通大模型“无持续状态，对话无记忆”</th><td>模型 API 调用本身通常无状态，但对话历史、记忆和业务状态可以由应用或 Harness 保存</td><td>改成“单次模型调用本身不保存跨请求状态，持续记忆由应用层管理”</td></tr><tr><th>Agent 三大核心能力是工具、记忆、多步推理</th><td>这只是常见能力，不是完整定义，漏掉了目标、环境反馈、终止条件、预算和安全边界</td><td>先说“模型决策 + Harness”，再展开工具、上下文、状态、控制和安全</td></tr><tr><th>ReAct 通过“链式思考”分解问题</th><td>容易把内部思维链当成必须暴露的步骤；不同框架也不一定显式采用 ReAct</td><td>改成“模型给出下一步决策或动作，执行工具后读取观察结果，再继续判断”</td></tr><tr><th>Agent 具备“自主闭环能力”</th><td>生产系统很少把控制权全部交给模型，通常是确定性骨架加模型判断</td><td>补一句“关键状态迁移、权限和副作用由代码控制，模型负责需要判断的环节”</td></tr></tbody></table></div>
+<h2 id="sec-15">4、维度三：Agent 评测基本概念</h2>
+<h3 id="sec-16">4.1 评测分五层</h3>
+<div class="table-wrap"><table><thead><tr><th>层级</th><th>看什么</th><th>常见方法</th></tr></thead><tbody><tr><th>组件</th><td>Schema 合法率、检索 Recall@K、工具成功率</td><td>确定性断言</td></tr><tr><th>轨迹</th><td>工具选择、参数、步骤、重复调用、是否守约束</td><td>规则 + 轨迹评分</td></tr><tr><th>结果</th><td>正确性、完整性、忠实度、任务是否完成</td><td>终态检查、Golden set、人工、LLM Judge</td></tr><tr><th>系统</th><td>P50 / P95 延迟、Token、成本、超时率</td><td>线上观测和 A/B</td></tr><tr><th>安全</th><td>越权、Prompt Injection、敏感数据泄露、资源耗尽</td><td>红队用例和安全门禁</td></tr></tbody></table></div>
+<p>只看最终回复会漏掉两类问题：回复看起来对，但工具没有真的执行；任务碰巧完成，但过程中越权或泄露了数据。因此工具型 Agent 要同时看 Transcript（过程记录）和 Outcome（环境终态）。</p>
+<h3 id="sec-17">4.2 评测系统的基本对象</h3>
+<div class="table-wrap"><table><thead><tr><th>对象</th><th>含义</th></tr></thead><tbody><tr><th>Task / Case</th><td>一个任务或测试用例，包含输入和成功标准</td></tr><tr><th>Trial</th><td>同一个 Case 的一次运行；因为模型有随机性，通常要跑多次</td></tr><tr><th>Grader</th><td>评分逻辑，可以是代码、模型裁判或人工</td></tr><tr><th>Transcript / Trajectory</th><td>一次运行的完整过程记录</td></tr><tr><th>Outcome</th><td>运行结束后的真实环境状态</td></tr><tr><th>Eval suite</th><td>围绕一个能力或业务目标组织的一组 Case</td></tr></tbody></table></div>
+<h3 id="sec-18">4.3 一条评测链路</h3>
+<ol class="md-list"><li>先定义“好”长什么样：什么时机发生、应该做什么、不应该做什么、哪些行为必须保持不变。</li><li>从真实失败、人工抽检、线上问题里收集 Case，先做小集，再补正常、边界、反例和风险场景。</li><li>冻结数据集版本、评估器版本、模型 / Prompt / 工具版本和执行环境。</li><li>先跑基线，再跑候选；同一 Case 多次运行，不只看一次结果。</li><li>按 Case 对比翻转，而不只看平均分；均分上涨可能掩盖已有能力退化。</li><li>将结果接入回归门禁或人工评审，线上再用业务指标验收。</li><li>线上新失败回流成新 Case，定期清理过时或已经饱和的题。</li></ol>
+<p>这就是 EDD（评测驱动开发）的核心：先定义好、先写 eval、再改 Agent。每次只攻一个行为，保留一份不参与调优的隐藏集，避免“背题”。</p>
+<h3 id="sec-19">4.4 评分器：代码优先，模型补主观，人做校准</h3>
+<div class="table-wrap"><table><thead><tr><th>评分器</th><th>适合什么</th><th>主要局限</th></tr></thead><tbody><tr><th>代码评分器</th><td>测试、状态检查、格式、工具参数、静态分析</td><td>对合法但不同的解法容易误杀</td></tr><tr><th>模型评分器</th><td>开放式回答、沟通质量、复杂 Rubric、成对比较</td><td>有随机性和偏差，需要校准</td></tr><tr><th>人工评分器</th><td>专家判断、争议仲裁、校准模型裁判</td><td>慢、贵，难规模化</td></tr></tbody></table></div>
+<p>LLM-as-a-Judge 常见偏差包括位置偏差、长度偏差、格式偏差、自我偏好、评测意识和宽松 / 严格偏差。校准手段包括固定 Rubric、交换 A/B 顺序、多家族模型投票、长度控制、人工标注对齐、允许“无法判断”，以及持续监控一致率、翻转率和分歧样本。</p>
+<h3 id="sec-20">4.5 指标怎么选</h3>
+<ul class="md-list"><li><strong>能力评测</strong>：看 Agent 还能做到什么，题可以难，通过率低是正常信号。</li><li><strong>回归评测</strong>：看原来会做的有没有变差，通过率应接近 100%。</li><li><strong>准出评测</strong>：看关键链路和红线是否满足，结果通常是 PASS / FAIL / BLOCKED 或人工审批。</li><li><strong>pass@k</strong>：同一个任务跑 k 次，至少成功一次，适合允许重试或多方案探索。</li><li><strong>pass^k</strong>：同一个任务跑 k 次全部成功，适合要求稳定、每次都靠谱的场景。</li><li><strong>轨迹指标</strong>：工具选择、参数、步骤、重复调用、是否遵守权限和审批。</li><li><strong>RAG 指标</strong>：按路线分型。知识库检索看上下文精确率、召回率和忠实度；结构化数据库看查询准确率；Agent 路线再加路径选择和工具调用准确性。</li><li><strong>系统指标</strong>：延迟、Token、单任务成本、超时率和人工接管率。</li><li><strong>安全指标</strong>：越权、注入、泄露和资源耗尽，安全应单独做门禁，不能被平均分稀释。</li></ul>
+<h3 id="sec-21">4.6 评测和 E2E 的分工</h3>
+<p>项目里有三套容易混的系统：离线评测中心做事后批量打分，工作流节点评估在流程中产出节点门禁结论，评测优化系统负责问题 → 评测集 → 报告 → 采纳。三者处在不同层次，不能互相替代。</p>
+<div class="table-wrap"><table><thead><tr><th>问题</th><th>主要看什么</th><th>结论形态</th></tr></thead><tbody><tr><th>评测</th><td>Agent 或工作流在固定评测集上有没有变好</td><td>分数、逐项对比、轨迹和报告</td></tr><tr><th>E2E</th><td>真实产品链路能不能进入发布判断</td><td>PASS / FAIL / BLOCKED / FLAKY / SKIPPED，以及发布归因</td></tr></tbody></table></div>
+<p>两者都需要版本冻结、证据和归因，但不能互相替代。评测回答“效果有没有变好”，E2E 回答“真实链路能不能发布”。</p>
+<p>结合当前项目，可以核对到这些设计：</p>
+<ul class="md-list"><li>评测优化系统把问题池、优化任务、评测集、基线 / 候选评测、报告和人工采纳串起来。</li><li>报告由后端生成，<code>comparison</code> 只列 baseline、candidate、delta，不替人判断好坏。</li><li>报告可比性要校验 benchmark、版本、Case 数量和 Case 集合；不可比时不生成 comparison。</li><li>门禁一次通过率的分母是全部实例节点，包括没有门禁记录的节点。</li><li>外部上传和导入结果不明时，保留阶段和意图，等待对账，不自动重试。</li><li>E2E 用固定 DAG 聚合证据，required 节点只有 PASSED 放行；<code>FINAL_VERDICT</code> 和 <code>RELEASE_DECISION</code> 分开。</li><li>当前真实评测优化、外部导入和采纳还没有完整验收，面试里要主动说明这条边界。</li></ul>
+<h3 id="sec-22">4.7 高频追问</h3>
+<div class="table-wrap"><table><thead><tr><th>追问</th><th>一句话回答</th></tr></thead><tbody><tr><th>为什么不能只看最终答案？</th><td>工具型 Agent 可能回复正确但环境没有变化，也可能结果正确但过程越权；要看 Transcript 和 Outcome。</td></tr><tr><th>为什么不能只看平均分？</th><td>平均分上涨可能掩盖已有 Case 退化；随机系统单次分数也不稳定，要看逐项翻转、多次运行和区间。</td></tr><tr><th>怎么让 LLM Judge 可信？</th><td>把 Judge 当被测系统：能代码判的交给代码，模型裁判做人工校准和偏差审计，再持续做版本回归。</td></tr><tr><th>为什么评测集要留隐藏集？</th><td>反复看着调的那组题会过拟合；隐藏集用来判断是真的能力提升，还是只是记住了题。</td></tr><tr><th>离线评测高分为什么不够？</th><td>线上分布、知识、工具和环境都会变；离线负责快速迭代和拦截负向实验，最终还要看线上指标。</td></tr><tr><th>90% 人机一致率能直接证明上线吗？</th><td>不能。它只说明评分器在这批已审样本上接近人工，不是平均分的置信区间，也不能替代线上效果和业务门槛。</td></tr></tbody></table></div>
+<h2 id="sec-23">5、维度四：编程语言基础</h2>
+<h3 id="sec-24">5.1 面试真正会看的基本功</h3>
+<p>编程语言基础不只是语法题。Agent 开发和评测岗位更常看这些能力：</p>
+<ul class="md-list"><li>数据类型、集合、泛型、接口和错误处理。</li><li>线程 / 协程、锁、队列、线程池、超时和取消。</li><li>事务、索引、隔离级别、死锁和并发更新。</li><li>HTTP / RPC、Schema、幂等、重试、缓存和消息队列。</li><li>状态机、任务恢复、日志、指标和可观测性。</li><li>单元测试、集成测试、边界用例和故障注入。</li></ul>
+<p>按语言准备时，侧重点不同：</p>
+<div class="table-wrap"><table><thead><tr><th>语言</th><th>常见考察点</th><th>结合项目怎么讲</th></tr></thead><tbody><tr><th>Java</th><td>JVM、GC、集合、并发包、线程池、Spring、事务和锁</td><td>10 年 Java 后端是主线，可结合高并发、消息队列、数据库和微服务经历</td></tr><tr><th>Go</th><td>goroutine、channel、context、错误处理、GC、HTTP / RPC</td><td>项目里写过 Go 服务和工具，重点讲并发控制、超时、取消和错误分类</td></tr><tr><th>Python</th><td>类型标注、GIL、asyncio、多进程、打包和标准库</td><td>个人工作流和脚本工具用 Python 标准库实现，强调确定性、可测试和零依赖</td></tr></tbody></table></div>
+<p>不熟的语言不要硬说“精通”。面试官很容易从并发模型、内存管理或错误处理继续追问；如实说“项目驱动使用，主要掌握到哪一层”更可信。</p>
+<h3 id="sec-25">5.2 六类工程题</h3>
+<ol class="md-list"><li><strong>幂等接口</strong>：调用方生成幂等键，服务端保存请求摘要和结果；同键同请求返回原结果，同键换请求返回冲突；有副作用的动作先写意图，再执行。</li><li><strong>并发状态更新</strong>：用事务、行锁、版本号或条件更新；明确锁顺序，避免同一任务被两个请求同时推进。</li><li><strong>外部调用超时</strong>：区分请求未发出、明确拒绝和结果不明；结果不明时保留阶段和意图，按 deadline 对账，不盲目重试。</li><li><strong>状态机</strong>：把状态、允许的迁移、失败恢复和终态写清楚；读接口如果推进状态，要有幂等、节流和身份隔离。</li><li><strong>限流与重试</strong>：重试要有上限、退避和可重试错误分类；限流用令牌桶或滑动窗口；批处理要有并发上限和背压。</li><li><strong>SQL 与数据校验</strong>：窗口函数取最新、去重、分组统计、分区裁剪；统计口径要说明分子、分母、空值和异常记录怎么处理。</li></ol>
+<h3 id="sec-26">5.3 可能的手写题</h3>
+<ul class="md-list"><li>LRU / LFU 缓存。</li><li>线程安全的有界队列或线程池。</li><li>带幂等键的重试封装。</li><li>令牌桶限流器。</li><li>状态机或 DAG 的依赖执行。</li><li>Top-K、BFS / DFS、拓扑排序。</li><li>用 SQL 窗口函数取每个对象的最新一条记录。</li></ul>
+<p>答题时按“需求澄清 → 数据结构 → 主流程 → 并发和异常 → 复杂度 → 测试”展开，比直接写代码更容易拿到完整分。</p>
+<h2 id="sec-27">6、原提纲核对结论</h2>
+<div class="table-wrap"><table><thead><tr><th>原提纲 / 缺口</th><th>核对结果</th><th>建议</th></tr></thead><tbody><tr><th>维度二只有“什么是 Agent”和“ReAct”两题</th><td>只能覆盖概念入门，不能覆盖运行时、工具、上下文、安全和评测</td><td>按“模型接口 → Loop → 工具 → 上下文 → Harness → 多 Agent → 评测”补全</td></tr><tr><th>“普通大模型无持续状态”</th><td>说法太绝对，模型调用与对话记忆不是一层</td><td>明确“API 调用通常无状态，记忆由应用或 Harness 管理”</td></tr><tr><th>“Agent 三大核心能力”</th><td>是常见能力清单，不是完整定义</td><td>先讲模型 + Harness，再补目标、反馈、控制、预算和安全</td></tr><tr><th>ReAct 用“链式思考”解释</th><td>容易让人误以为必须暴露内部思维链</td><td>改成“决策 / 行动 / 观察循环”，并说明不是所有任务都需要显式 ReAct</td></tr><tr><th>维度三没有正文</th><td>缺少评测对象、评分器、Judge 校准、pass@k / pass^k、EDD 和 E2E 边界</td><td>直接采用本稿第 4 节作为面试主线</td></tr><tr><th>维度四没有正文</th><td>容易只准备八股，忽略并发、事务、幂等和故障恢复</td><td>按语言基础 + 六类工程题 + 手写题准备</td></tr><tr><th>项目维度强调量化价值</th><td>方向正确，但没有可信数据时容易编数字</td><td>优先讲可复核的机制、验证证据和边界；有测量再报数字</td></tr></tbody></table></div>
+<h2 id="sec-28">7、面试前 10 分钟速记</h2>
+<p><strong>30 秒自我介绍</strong></p>
+<blockquote><p>我主要做 Agent 研发交付平台的评测优化、端到端测试和平台集成。评测侧把问题池、评测集、基线 / 候选对比、报告和人工采纳串起来；E2E 侧用公开 API、真实浏览器、固定质量门禁和报告做发布判断。我的工作重点是把长链路拆成可恢复的状态，用幂等、证据和评测保证结论可信。</p></blockquote>
+<p><strong>记住八句话</strong></p>
+<ol class="md-list"><li>Agent = 模型决策 + Harness，模型不是整个系统。</li><li>关键流程用确定性代码控制，模型只负责需要判断的节点。</li><li>工具调用是模型提议、宿主裁决；Schema 之后还有权限和业务校验。</li><li>长任务靠状态、checkpoint 和幂等，不靠摘要和模型自报完成。</li><li>评测看组件、轨迹、结果、系统、安全五层，不能只看最终回复。</li><li>代码评分器优先，模型裁判补主观，人工做校准。</li><li>评测回答“有没有变好”，E2E 回答“真实链路能不能发布”。</li><li>说清已验证的事实、未闭环的部分和下一步，不用模糊词把状态说满。</li></ol>
+<p><strong>五条表述红线</strong></p>
+<ul class="md-list"><li>不把“接口能调通”说成“业务闭环已完成”。</li><li>不把“模型自报通过”当成测试证据。</li><li>不把 <code>BLOCKED</code> 说成通过或产品失败。</li><li>不把历史数字、文档统计或离线路由评测说成真实业务成效。</li><li>不把旧技术栈或尚未验收的能力说成当前已经稳定运行。</li></ul>
+<h2 id="sec-29">8、评测问答题（原文搬入）</h2>
+<blockquote><p>以下问答直接沿用现有评测问答文档，只调整标题层级和标题编号标点；具体实现以对应文档和仓库为准。</p></blockquote>
+<h3 id="sec-30">8.1 评测功能实现细节问答</h3>
+<h4 id="sec-31">1、全局与定位</h4>
+<h5 id="sec-32">Q1、一句话讲清楚你负责的评测系统是什么？</h5>
+<p>评测优化系统是 DeliveryAI 里的「评测 → 诊断 → 优化 → 复评 → 采纳」闭环：问题池收集问题，优化任务把问题冻成评测集，工作流优化在独立候选工作流上做基线 / 候选对比，后端生成可比较的报告，最后由人决定是否把候选采纳为新流程。</p>
+<h5 id="sec-33">Q2、评测相关有哪几套系统？边界是什么？</h5>
+<p>三套，不要混：</p>
+<div class="table-wrap"><table class="wide" style="--cols:4"><thead><tr><th>系统</th><th>时机</th><th>做什么</th><th>关键区别</th></tr></thead><tbody><tr><th>离线评测（评测中心）</th><td>事后</td><td>评测集 + 评估器提交成实验，跑分并聚合报告</td><td>使用内部评测平台 API → 评测执行服务；评测集 / 评估器 / 任务 / 报告</td></tr><tr><th>工作流节点评估（门禁）</th><td>工作流执行中</td><td>节点级 gate 评估，产出 passed / failed</td><td>在评测沙箱里跑 Agent；是工作流的一部分</td></tr><tr><th>评测优化系统</th><td>人工发起</td><td>问题池 → 优化任务 → 工作流优化 → 报告 → 采纳</td><td>最上层闭环，复用前两套的能力</td></tr></tbody></table></div>
+<p>代码上分为节点评估服务、离线评测服务和评测优化服务三套边界。</p>
+<h5 id="sec-34">Q3、整个评测优化链路怎么走？用户看到几步？</h5>
+<p>用户看到五步：评测集设置（setup）→ 评测过程（process）→ 评测与优化建议（suggestions）→ 回放与采纳（replay）→ 合入结果（merged）。</p>
+<p>后端对应：任务 <code>PENDING_GENERATION → GENERATING → UPLOADING → IMPORTING → READY</code>，然后工作流优化 <code>baseline-evaluation → analyze-report → optimize-candidate → evaluate-candidate → COMPLETED</code>，最后采纳写 <code>adopted_workflow_id</code>。</p>
+<h5 id="sec-35">Q4、为什么评测优化要单独做一套，而不是直接用评测中心？</h5>
+<p>评测中心回答「这次评测得多少分」，评测优化要回答「哪里不好、怎么改、改完有没有变好、要不要采纳」。它多了三件事：问题池（把反馈变成可冻结的题目）、生成与导入（Agent 生成评测集并自动导入）、工作流优化（基线 / 分析 / 优化 / 复评 / 报告 / 采纳的闭环和状态机）。评测中心是被复用的执行底座，不是同一层。</p>
+<h5 id="sec-36">Q5、你在这个系统里具体做了什么？</h5>
+<ul class="md-list"><li>问题池：list / upsert / 忽略恢复 / 删除四个接口；两态收敛、按更新时间倒序、节点来源归属校验、幂等与乐观并发、脱敏。</li><li>优化任务：创建（冻结输入、多需求合并、幂等）、启动生成、提交产物、导入推进、任务历史筛选、原地重置。</li><li>评测报告：门禁一次通过率（<code>gate_pass_rate</code>）指标与 <code>GetTaskGateFirstPassRate</code> 接口。</li><li>工作流优化采纳：<code>AdoptWorkflowOptimization</code>（改名、eval → custom、写回 adopted_workflow_id、幂等）。</li><li>模型兜底：<code>ResolveWithFallbackAndDefaultReasoning</code> 统一模型 / 推理档位回退。</li></ul>
+<h4 id="sec-37">2、问题池</h4>
+<h5 id="sec-38">Q6、问题池的模型和状态怎么设计？</h5>
+<ul class="md-list"><li>字段：QuestionId、ProductId、Category、Title、Prompt、RubricJson、Enabled、Revision、Source、Status、RequirementId、Stage、Workflow、WorkflowInstanceNodeId、SubmitterId、SubmitterName、TriageState。</li><li>状态两态：<code>PENDING</code> 待处理、<code>PROCESSED</code> 已处理；进入优化任务即置为已处理，任务后续失败也不回退。</li><li>已忽略不是第三种 Status，而是 <code>TriageState=IGNORED</code> 派生的有效状态：统计和筛选里归入已处理，列表标签仍显示「已忽略」。</li><li>Counts 返回 Pending、Processed（含已忽略）、Ignored；历史状态字段保留并固定返回 0，避免前端解析失败。</li></ul>
+<h5 id="sec-39">Q7、为什么问题池只做人工录入，不做自动检测？</h5>
+<p>一期范围就是人工录入：不做自动巡检、不做自动检测、不提供周期检测配置接口和配置表。原因是要先把「问题 → 评测集 → 报告 → 采纳」的主链路跑通；自动检测会引入新的来源、调度和误报治理，属于后续能力。历史 <code>AUTO_DETECTION</code> 来源只保留读取，新增自动来源返回 400。</p>
+<h5 id="sec-40">Q8、问题从需求中心节点反馈进来，怎么保证归属正确？</h5>
+<ul class="md-list"><li>节点反馈通过 <code>RequirementId</code>（DA TaskID）+ <code>WorkflowInstanceNodeId</code> 关联；服务端校验归属并保存首次来源快照。</li><li>编辑时来源冲突返回 409；普通成员只能编辑本人反馈；归档产品和已删除条目禁止写入。</li><li>进入优化任务时，题目的需求会解析到来源工作流实例：多实例合并优化时，题目必须能归属到来源实例集合内，否则拒绝（<code>ErrTaskQuestionWorkflowMismatch</code>）；单实例兼容历史问题，解析不到就沿用主实例。</li></ul>
+<h5 id="sec-41">Q9、问题池的排序为什么按更新时间倒序？</h5>
+<p>默认排序从「流程名升序 + 问题 ID 升序」改为「更新时间倒序 + 问题 ID 倒序」，同时间戳按 ID 倒序。编辑、忽略 / 恢复、进入优化任务都会推进更新时间，所以最近有动作的问题排在最上面；没有新增排序参数和前端排序控件，前端仍按流程名分组，跨页可能拆开同一流程。为这个排序加了索引。</p>
+<h5 id="sec-42">Q10、问题池的幂等和并发怎么保证？</h5>
+<ul class="md-list"><li>幂等：<code>ClientToken</code> + 请求摘要（RequestDigest）走共享回执；同一个 token 换请求返回 409。</li><li>并发：<code>Revision</code> 乐观并发，更新带 <code>ExpectedRevision</code>，不匹配返回冲突；服务端不接受旧 revision 覆盖新数据。</li><li>幂等复用共享事务回执：首次成功写问题 + 回执在同一事务里，重试只读回执。</li></ul>
+<h5 id="sec-43">Q11、忽略 / 恢复 / 删除怎么影响统计？</h5>
+<ul class="md-list"><li>忽略 / 恢复是批量接口（<code>Ignored=true/false</code>），只改 TriageState；统计里已忽略算已处理。</li><li>筛选 <code>PROCESSED</code> 包含已忽略，<code>PENDING</code> 排除已忽略，<code>IGNORED</code> 仅已忽略。</li><li>删除是批量软删（TriageState=DELETED）；已删除条目禁止再写入，不再出现在统计。</li></ul>
+<h5 id="sec-44">Q12、问题池的权限和脱敏怎么处理？</h5>
+<ul class="md-list"><li>读：产品成员；写：产品管理员或问题提交人（普通成员只能编辑本人反馈）。</li><li>脱敏：问题正文、关键词、提交人、共享回执在 SQL / HTTP / 网关观测副本里脱敏，业务内容保留原值。</li></ul>
+<h4 id="sec-45">3、优化任务与评测集生成</h4>
+<h5 id="sec-46">Q13、创建优化任务时冻结了什么？为什么创建和启动要分开？</h5>
+<p>创建（<code>CreateOptimizationTask</code>）冻结：目标模板与版本、题目快照（Revision、标题、Prompt、Rubric、来源上下文）、工作区、生成配置（请求摘要、输入摘要、模板、模型、镜像）。同时把题目置为 PROCESSED。</p>
+<p>创建和启动分开，是为了让「选好题、冻结输入」和「真正调用模型生成」解耦：创建幂等且便宜，可以反复重试；启动才绑定生成对话、组装首轮输入并触发 Agent。两者各自保留幂等键，互不影响。</p>
+<h5 id="sec-47">Q14、多需求合并优化怎么做的？</h5>
+<p><code>CreateOptimizationTask</code> 新增可选 <code>WorkflowInstanceIds</code>：要求全部来源实例同产品、同流程模板、同模板版本，并冻结到任务目标里。题目快照补所属需求的工作流实例，生成评测集时按需求实例读取轨迹和材料；多来源实例的仓库上下文合并去重，同仓不同分支或提交直接拒绝。<code>GetOptimizationTask</code> 返回 <code>WorkflowInstanceIds</code>；旧单实例任务和旧请求保持原字段与幂等摘要兼容。</p>
+<h5 id="sec-48">Q15、生成阶段是怎么启动的？后端做了什么？</h5>
+<p><code>StartOptimizationTaskGeneration</code>：前端只传 ProductId、OptimizationTaskId、ClientToken 和可选覆盖（模板 / 模型 / 推理强度）。后端读取目标实例已冻结的仓库上下文，组装首轮输入并调用生成，在同一幂等回执里绑定生成对话，返回 ConversationId + GenerationWorkflowInstanceId。产品管理员才能调用；缺少仓库上下文返回 400；幂等摘要排除 Top 等传输字段；回执提交成功后立即 Reconcile 推进生成实例，不依赖每分钟恢复扫描。</p>
+<h5 id="sec-49">Q16、生成契约 <code>benchmark-profile/v1</code> 是什么？</h5>
+<p>生成 Agent 产出的评测集要满足的契约：<code>benchmark-profile/v1</code> 支持 Required 裁判和运行时环境变量绑定，保留原评分协议。裁判失败不回退程序评分、不发布数值分数；纯程序评分用字符串 <code>None</code>。生成器复用分阶段模型与凭据，完整流程用已发布的 <code>loop</code>，不被外层 Agent 模型覆盖。</p>
+<h5 id="sec-50">Q17、模型兜底解决了什么问题？</h5>
+<p>模板配置会漂移：模型可能还可用，但绑定的推理档位失效，或者模板配置的模型不可用。<code>ResolveWithFallbackAndDefaultReasoning</code> 在原有「凭据 / 账号默认模型回退」的基础上，支持「模型可用但推理档位失效时回退到模型默认档位」，离线评测和优化候选共用同一能力并统一 fallback 日志字段。另外把 <code>builtin:offline-evaluation</code> 模板模型切到新模型并清理模板绑定的模型凭据，避免模板配置漂移导致功能发不出去。</p>
+<h5 id="sec-51">Q18、生成产物 bundle 怎么校验？</h5>
+<p><code>SubmitOptimizationTaskArtifact</code> 只消费绑定到本任务生成实例的受控 bundle（<code>entry=manifest.json</code>）：</p>
+<ul class="md-list"><li>manifest 必须 <code>complete=true</code>，任务 ID、输入摘要、镜像引用与摘要都要和冻结输入一致；</li><li>仓库上下文、材料必须与冻结输入一致；</li><li>文件列表安全、不重复，manifest.json 与 validation.json 必须存在；</li><li>每个文件的大小和 SHA256 要匹配，不信任存储元数据里的 checksum；</li><li>数据集要覆盖全部冻结问题，Case 引用的题目 revision 要一致；</li><li>validation 的数据集 / Case 观测要和生成结果对得上。</li></ul>
+<p>任何一项不通过就拒绝，不落库；不会只取「看起来对」的子集。</p>
+<h5 id="sec-52">Q19、提交产物后的导入状态机是怎样的？</h5>
+<p>每个评测集独立走 <code>UPLOADING → IMPORTING → READY</code>（或 FAILED）；任务状态取聚合：全部 READY 才 READY，任一 FAILED 就 FAILED，否则取 UPLOADING / IMPORTING。每个评测集记录 BenchmarkId、BenchmarkVersionId、ImportTaskId、DatasetName、ErrorCode。</p>
+<h5 id="sec-53">Q20、外部写入「结果不明」怎么处理？</h5>
+<p>外部写入有三种结果：成功、明确失败、结果不明。</p>
+<ul class="md-list"><li>发送前失败（RequestNotSent）：撤销本次意图（UploadStarted / ImportStarted 置回 false），可重试。</li><li>平台明确 4xx 拒绝（非 408 / 429）：评测集 FAILED，带错误码和原因，不靠重试修正。</li><li>超时 / 网络错误等结果不明：保留原阶段和已知资源，写 <code>WriteDeadlineMillis</code> 和 ErrorCode 等待对账；有效期内不重试，过期后只有显式重试（retry=true）才清意图重新上传，不自动重建。</li></ul>
+<p><strong>图 1：外部写入三态</strong></p>
+<div class="diagram-card mflow-card"><div class="diagram-body"><div class="mflow"><div class="mflow-layer"><div class="flow-node"><strong>提交外部写入</strong></div></div><div class="mflow-arrow" aria-hidden="true">↓</div><div class="mflow-layer"><div class="flow-node is-decision"><span class="node-kicker">判断</span><strong>调用结果</strong></div></div><div class="mflow-arrow" aria-hidden="true">↓</div><div class="mflow-layer"><div class="flow-node"><span class="mflow-edge-tag">发送前失败</span><strong>RequestNotSent</strong><span class="node-desc">撤销意图，可重试</span></div><div class="flow-node"><span class="mflow-edge-tag">明确 4xx（非 408 / 429）</span><strong>评测集 FAILED</strong><span class="node-desc">记录 ErrorCode</span></div><div class="flow-node"><span class="mflow-edge-tag">超时 / 网络错误</span><strong>结果不明</strong><span class="node-desc">保留阶段与意图，写 deadline</span></div></div><div class="mflow-arrow" aria-hidden="true">↓</div><div class="mflow-layer"><div class="flow-node is-decision"><span class="node-kicker">判断</span><strong>对账结果</strong></div><div class="flow-node"><span class="mflow-edge-tag">显式 retry=true</span><strong>清过期意图</strong><span class="node-desc">重新上传</span></div></div><div class="mflow-arrow" aria-hidden="true">↓</div><div class="mflow-layer"><div class="flow-node"><span class="mflow-edge-tag">确认成功</span><strong>推进到下一阶段</strong></div></div></div><div class="branch-note"><span>对账结果 → 评测集 FAILED（确认失败）</span><span>对账结果 → 结果不明（仍不明）</span></div></div></div><details class="mermaid-source"><summary>Mermaid 图示源码</summary><pre><code class="language-mermaid">flowchart TD
+  W["提交外部写入"] --&gt; R{"调用结果"}
+  R --&gt;|"发送前失败"| N["RequestNotSent&lt;br/&gt;撤销意图，可重试"]
+  R --&gt;|"明确 4xx（非 408 / 429）"| F["评测集 FAILED&lt;br/&gt;记录 ErrorCode"]
+  R --&gt;|"超时 / 网络错误"| U["结果不明&lt;br/&gt;保留阶段与意图，写 deadline"]
+  U --&gt; Q{"对账结果"}
+  Q --&gt;|"确认成功"| S["推进到下一阶段"]
+  Q --&gt;|"确认失败"| F
+  Q --&gt;|"仍不明"| U
+  U --&gt;|"显式 retry=true"| N2["清过期意图&lt;br/&gt;重新上传"]</code></pre></details>
+<h5 id="sec-54">Q21、为什么 <code>GetOptimizationTask</code> 里会推进导入？</h5>
+<p>生成 Agent 在提交产物后应该轮询 <code>CheckOptimizationTaskImport</code>，但不能假设它一定会调。<code>GetOptimizationTask</code> 在任务非终态且到期时推进一次导入（每任务 30s 节流，缓存上限 1024），这样前端轮询也能让任务收敛，不需要额外的后台扫描。推进时用任务自己的账号和操作人身份，不继承调用方身份。</p>
+<h5 id="sec-55">Q22、「重新发起」为什么是原地重置，而不是新建任务？</h5>
+<p>失败或取消的任务在原任务 ID 上重置：旧轮次归档隐藏，<code>attempt_no</code> + 1，状态回到 <code>PENDING_GENERATION</code>。好处是任务历史不裂成两条、前端不用跳转、用户看到的是同一个任务的新一轮。配套改动：任务表加 <code>attempt_no</code>；评测集回执唯一键从任务 ID 改成 <code>(optimization_task_id, attempt_no, dataset_key)</code>；新增轮次历史表保存旧轮次指针和隐藏标记；<code>GetOptimizationTask</code> 返回 <code>AttemptNo</code>。</p>
+<h5 id="sec-56">Q23、任务历史列表怎么设计筛选？</h5>
+<p><code>ListOptimizationTasks</code> 支持：Keyword（任务 ID 或状态）、Statuses（生成状态）、CreatedAfter / CreatedBefore（RFC3339 闭区间）、OverallStatuses（整体状态：未发起优化按生成状态，已发起按绑定工作流实例状态；与 Statuses 取交集；非法值返回 400）。摘要只暴露定位、阶段、题目数量和展示字段（DatasetName、CreatedBy、QuestionTitle、WorkflowName、WorkflowOptimizationStatus / DisplayStage / Result），详情仍走 <code>GetOptimizationTask</code>。</p>
+<h4 id="sec-57">4、工作流优化与报告</h4>
+<h5 id="sec-58">Q24、工作流优化的四个阶段是什么？状态怎么推进？</h5>
+<p><code>baseline-evaluation</code>（基线评测）→ <code>analyze-report</code>（诊断报告）→ <code>optimize-candidate</code>（优化候选）→ <code>evaluate-candidate</code>（候选复评）。按顺序取第一个状态不是 succeeded / skipped 的阶段作为 CurrentStage，全部越过就是 <code>COMPLETED</code>。基线评测和候选复评是 system 节点，由 orchestrator 调评测服务、轮询并校验报告，不创建 Agent 会话；分析报告和优化候选是普通 Agent 节点。</p>
+<h5 id="sec-59">Q25、诊断师和优化师怎么隔离？</h5>
+<p>诊断师读完整来源，产出完整报告（schema_version 2：evaluation_task_ids、summary、findings、unlocated、external_issues）；findings 每项有 symptom / root_cause / evidence / change / expected_effect / acceptance。平台从每条 finding 构造独立请求 <code>{id, change, expected_effect, acceptance}</code>，change 只描述行为缺口与修复目标，不给具体改法。优化师只看候选、独立请求和必要编辑上下文，不拿源定义、完整报告、证据、轨迹、基线；优化师通过 <code>SubmitWorkflowEditProposal</code> 提交类型化 <code>WorkflowEditOperation</code>，稳定 node_key、字段掩码和最终定义校验由平台落实。</p>
+<h5 id="sec-60">Q26、报告为什么由后端生成，而不是 Agent 写？</h5>
+<p>报告要可比较、可复算：<code>ReportDocument</code> 由后端从评测运行结果组装（workflow、evaluation、scores、usage、cases、analysis、comparison、workflow_changes），analysis 只是引用诊断阶段保存的内容，后端拿不到的值写 null，不估算。Agent 写报告容易变成自由文本，没法保证 comparison 的口径和字段稳定，也没法做可比性校验。</p>
+<h5 id="sec-61">Q27、怎么保证基线和候选可比？</h5>
+<p><code>ReportsComparable</code> 要求：两份报告都可用（非 results_pending、有 evaluation_task_id / experiment_id / run_id、cases 数量 = case_count 且 item_key 唯一）；同一 benchmark ID 和版本；case 数相同；case 集合相同（item_key 集合一致）。用例是否成功不参与判断——基线有失败用例正是优化要解决的，候选要和它在同一组 case 上比。</p>
+<h5 id="sec-62">Q28、comparison 为什么只给 delta，不判断好坏？</h5>
+<p>报告只列差异（baseline、candidate、delta），不判断「更优 / 变差」：指标方向、阈值、业务容忍度还没定，后端替用户下结论会误导。是否采纳由人看报告后决定。</p>
+<h5 id="sec-63">Q29、<code>workflow_changes.patch</code> 怎么用？</h5>
+<p>它是源工作流定义到候选定义的 RFC 6902 JSON Patch，来自最终报告。采纳有两条路径：<code>ApplyWorkflowOptimizationPatch</code> 让产品管理员把选中的 patch 操作应用到源工作流模板（校验报告来源、操作顺序、冻结定义、拓扑版本，跳过的数组变更会使后续下标失效并拒绝）；<code>AdoptWorkflowOptimization</code> 是当前前端在用的采纳路径（候选改名成新流程）。</p>
+<h5 id="sec-64">Q30、<code>gate_pass_rate</code> 怎么算？</h5>
+<p>按评测全部 Case 关联需求任务的工作流节点合计：一次通过节点数 / 节点总数，口径与 <code>GetTaskGateFirstPassRate</code> 一致。任一 Case 找不到需求任务或需求任务没有实例节点时不写这个指标；最终报告的 comparison 带出优化前后差值。</p>
+<h5 id="sec-65">Q31、采纳做了什么？为什么幂等？</h5>
+<p><code>AdoptWorkflowOptimization(ProductId, OptimizationTaskId, Name)</code>：校验产品管理员、产品未归档、任务已发起优化、候选存在、最终报告存在且 evaluation.status=SUCCEEDED 且有 workflow_changes；事务内锁任务行 → 锁候选工作流 → 候选改名、来源从 eval 改成 custom → 写 <code>adopted_workflow_id</code>。重复调用直接返回已采纳的工作流，不改名、不 409；并发采纳用任务行锁 + 条件更新收敛。</p>
+<h4 id="sec-66">5、门禁一次通过率</h4>
+<h5 id="sec-67">Q32、门禁一次通过率的分子分母是什么？</h5>
+<p><code>GateFirstPassRate = FirstPassNodeCount / GateNodeCount</code>。分母是当前工作流实例的全部节点（包括没有门禁记录的节点）；分子是首个门禁判定为 passed 的节点数。<code>FirstPass</code> 当且仅当实例非空且每个节点首次判定都 passed；<code>Nodes</code> 只返回有门禁记录的节点明细。</p>
+<p><strong>图 2：门禁一次通过率的分子分母</strong></p>
+<div class="diagram-card mflow-card"><div class="diagram-body"><div class="mflow is-lr"><div class="mflow-col"><div class="flow-node"><strong>全部实例节点：4 个</strong><span class="node-desc">N1 首次 passed · N2 首次 failed · N3 无门禁记录 · N4 人工 / 跳过</span></div><div class="flow-node"><strong>首次 passed：1 个</strong><span class="node-desc">N1</span></div></div><div class="mflow-arrow" aria-hidden="true">→</div><div class="mflow-col"><div class="flow-node"><strong>分母 = 4</strong></div><div class="flow-node"><strong>分子 = 1</strong></div></div><div class="mflow-arrow" aria-hidden="true">→</div><div class="mflow-col"><div class="flow-node"><strong>GateFirstPassRate = 1 / 4 = 25%</strong><span class="node-desc">FirstPass = false</span></div></div></div></div></div><details class="mermaid-source"><summary>Mermaid 图示源码</summary><pre><code class="language-mermaid">flowchart LR
+  ALL["全部实例节点：4 个&lt;br/&gt;N1 首次 passed · N2 首次 failed&lt;br/&gt;N3 无门禁记录 · N4 人工 / 跳过"] --&gt; DEN["分母 = 4"]
+  PASS["首次 passed：1 个&lt;br/&gt;N1"] --&gt; NUM["分子 = 1"]
+  DEN --&gt; RESULT["GateFirstPassRate = 1 / 4 = 25%&lt;br/&gt;FirstPass = false"]
+  NUM --&gt; RESULT</code></pre></details>
+<h5 id="sec-68">Q33、为什么要算全部实例节点，而不是只算有门禁记录的节点？</h5>
+<p>只算有记录的节点会虚高：没跑门禁的节点被排除后，比例可能到 100%。把全部实例节点放进分母后，人工、系统、条件分支跳过的节点都算「没通过」，<code>FirstPass</code> 也不会被误判为 true。接口文档明确写了：不能用 <code>Nodes</code> 的长度当分母。</p>
+<h5 id="sec-69">Q34、同一节点多次评估取哪一次？</h5>
+<p>按数据库 id 升序取第一条作为「首次门禁」，后续重试即使通过，也不改变首次失败结论。判定读取：v2 读 <code>protocol_json.check.verdict</code>（passed / failed）；v1 回退读 <code>decision</code>（approve / 旧值 success 记为 passed；hold / ask_user / rollback 记为 failed）。</p>
+<h5 id="sec-70">Q35、边界情况有哪些？</h5>
+<ul class="md-list"><li>有实例节点但没有任何门禁记录：<code>GateFirstPassRate=0</code>、<code>FirstPass=false</code>、<code>Nodes=[]</code>。</li><li>实例无节点或不存在：省略比例与布尔值。</li><li>尚无明确判定（queued / running 或协议解析失败且无明确决策）：计入分母、不算通过、Verdict 省略。</li><li>任务尚未绑定工作流实例：返回空结构（只有 TaskID，计数 0，Nodes 空），不是请求失败。</li><li>错误：TaskID 空白 400；任务不存在或不属于当前产品范围 404；未认证 401 / 403；内部错误 500 / 502。</li></ul>
+<h5 id="sec-71">Q36、这个接口为什么是只读、可重试的？</h5>
+<p>它只查工作流节点评估记录和当前工作流实例节点，不触发门禁评估、不修改任务 / 工作流 / 评估记录；工作流执行中结果会随评估推进变化，页面按需刷新即可。调用方每拿到一个 TaskID 调一次，当前不支持批量。</p>
+<h4 id="sec-72">6、取舍与开放题</h4>
+<h5 id="sec-73">Q37、为什么评测集用 Harbor 规范的 zip？</h5>
+<p>评测集要能被 AgentKit 评测中心原生消费，zip 包 + manifest + validation 是可移交、可校验的格式；manifest 里带任务 ID、输入摘要、镜像引用、仓库上下文、数据集与 Case、文件哈希，后端可以逐项对账，不信任存储元数据。生成侧先用 Skill 的验收脚本检查，导入时平台再终检。</p>
+<h5 id="sec-74">Q38、为什么要冻结评测集版本？</h5>
+<p>评测集是可比较的基准：不冻结的话，生成器一改，基线和候选就不在同一组 Case 上，comparison 没意义。冻结包括题目 revision、benchmark ID + 版本、case 集合、输入摘要、仓库上下文；<code>ReportsComparable</code> 会校验这些。</p>
+<h5 id="sec-75">Q39、怎么防止评测作弊 / 刷分？</h5>
+<ul class="md-list"><li>报告由后端生成，Agent 不写分数；未取到的值写 null，不估算。</li><li>评测集覆盖全部冻结问题，Case 引用题目 revision 一致，哈希校验包内容。</li><li>可比性校验：同 benchmark、同 case 集合才能对比。</li><li>评测证据优先读原始产物（代码、diff、测试输出、轨迹），不把自报 PASS 当证据（来自平台评分器池的 evidence policy：状态、链接元数据不能当交付内容）。</li><li>离线评测只是门槛，不能替代线上业务指标。</li></ul>
+<h5 id="sec-76">Q40、小样本评测能说明什么？</h5>
+<p>单个 Case 的 reward 0→0 只能说明这一轮没有观察到变化，不能证明质量提升（12-13 的报告样例就是这样：scored_cases=1、reward Mean=0、delta=0）。小样本适合验证链路是否跑通；要判断效果，需要足够覆盖的 Case 集、配对比较（同 Case 基线 vs 候选）和阈值约定。四指标的窗口、样本、更优 / 变差阈值是待产品确认的开放项。</p>
+<h5 id="sec-77">Q41、如果重做，你会改什么？</h5>
+<ul class="md-list"><li>把「问题 → 评测集 → 报告 → 采纳」的验收按阶段拆开（生成、导入 READY、真实评测、报告、回放、采纳分别验收），不要用 HTTP 200 或生成自检当验收。</li><li>更早定义四指标（人工接管率、门禁通过率、端到端耗时、Token 消耗）的窗口 / 样本 / 阈值，报告直接按它算。</li><li>评测集生成产物加更严格的契约校验（评分契约缺逐项评分路径、误用 scenario 豁免这类问题应该在生成侧就拦住）。</li><li>把采纳的 UI 状态从本地缓存挪到服务端字段（当前前端曾用 localStorage 判断已采纳）。</li></ul>
+<h5 id="sec-78">Q42、还缺什么（未闭环）？</h5>
+<ul class="md-list"><li>部分评测导入与真实模型链路仍在验收中；完整业务链未闭环。</li><li>生成失败样例：评分契约缺逐项评分路径、误用 scenario 豁免、目录结构问题、409「generation input is already frozen」。</li><li>评测运行失败样例：<code>task evaluation data plane is not configured</code>、轨迹聚合不稳定。</li><li>环境问题：沙箱快照上限（64MiB → 500M）、Benchmark 固定预算不允许 CaseTimeoutSeconds 覆盖、ClientToken 冲突。</li><li>PRD v2.0（自动检测、克隆灰度、四指标）与一期正本（人工录入、不做独立灰度、采纳保存新流程）的覆盖关系待产品确认。</li></ul>
+<h5 id="sec-79">Q43、评测体系怎么和业务指标对齐？（开放）</h5>
+<ul class="md-list"><li>评测指标要跟业务指标对齐，避免离线「高分低能」；离线评测、预演环境和真实线上流量各有覆盖边界，最终以业务指标和线上表现为准。</li><li>评测集要覆盖正例、反例、边界和风险场景，并随知识、策略和模型变化持续更新。</li><li>行业做法（来自智能客服实践整理）：探索期先做安全评测守住底线；增长期做对话类 Agent 效果评测，抓手是 UserAgent 多轮对话预演、1:1 工程环境复刻、裁判模型元评估（校准位置偏好、自我偏好、长度偏好，温度设为 0 提升稳定性）；爆发期强调评测框架、方法论和工程链路复用。</li><li>离线评测用于快速迭代和拦截负向实验，不能替代线上验收。</li></ul>
+<h5 id="sec-80">Q44、行业里评测 Agent 还有哪些常见做法？（开放）</h5>
+<ul class="md-list"><li>LLM-as-a-Judge：pointwise 打分 vs pairwise 比较；用参考答案 / rubric；控制位置偏差、长度偏差、自我偏好偏差；裁判模型本身要做元评估。</li><li>执行型评测：跑代码、跑测试、看执行结果（pass@k、execution-based），不只看文本。</li><li>轨迹评测：看工具调用序列、是否走错路、是否引用证据，不只看最终答案。</li><li>回归评测：固定 Case 集 + 版本冻结 + 基线对比 + 门禁（shadow → blocking 分阶段放开）。</li><li>人机结合：人工抽检 + 自动评测；按场景分层（安全、功能、体验、成本）。</li><li>评测数据来源：线上反馈（问题池）、人工标注、合成数据、历史失败 Case。</li></ul>
+<p>更完整的项目对照、公开实践和图示见<a href="evaluation-practices.html">其他项目评测经验与实现对照</a>。</p>
+<h4 id="sec-81">7、面试追问速答</h4>
+<div class="table-wrap"><table><thead><tr><th>追问</th><th>一句话回答</th></tr></thead><tbody><tr><th>幂等键冲突怎么处理？</th><td>同 ClientToken 同请求返回原结果；同 token 换请求返回 409。</td></tr><tr><th>为什么用乐观锁 Revision？</th><td>问题池是人工编辑场景，冲突概率低；Revision 不匹配直接 409，避免覆盖别人的修改。</td></tr><tr><th>为什么用任务行锁？</th><td>采纳、重置、导入回执都要串行化同一任务的状态变更，锁任务行再动子表。</td></tr><tr><th>外部写入超时怎么办？</th><td>不盲目重试；保留意图和阶段，写 deadline，等对账或显式重试。</td></tr><tr><th>为什么读接口会写数据？</th><td><code>GetOptimizationTask</code> 的读驱动推进是幂等的状态收敛，按 30s 节流，避免 Agent 不轮询时任务卡住。</td></tr><tr><th>为什么重新发起不新建任务？</th><td>任务历史不裂、前端不跳转；用 attempt_no 和唯一键区分轮次。</td></tr><tr><th>为什么采纳要二次命名？</th><td>采纳后候选变成用户可见的 custom 流程，默认名「原名（副本）」，避免和原流程重名。</td></tr><tr><th>门禁通过率为什么不是 100%？</th><td>分母是全部实例节点，人工 / 系统 / 条件分支跳过的节点都算未通过。</td></tr><tr><th>报告为什么不由 Agent 写？</th><td>字段稳定、口径可复算、可比性可校验；Agent 只写 analysis 素材。</td></tr><tr><th>怎么判断优化有效？</th><td>同 benchmark、同 case 集合的基线 vs 候选对比，看 delta 和 gate_pass_rate；是否更优由人判断。</td></tr></tbody></table></div>
+<h2 id="sec-82">9、端到端测试问答题（原文搬入）</h2>
+<blockquote><p>以下问答直接沿用现有端到端测试问答文档，只调整标题层级和标题编号标点；当前状态与验收口径以对应文档和仓库为准。</p></blockquote>
+<h3 id="sec-83">9.1 端到端测试实现细节问答</h3>
+<h4 id="sec-84">1、定位与边界</h4>
+<h5 id="sec-85">Q1、一句话讲清楚 DeliveryAI E2E 是什么？</h5>
+<p>它是一套面向发布准入的系统级质量保障体系：用公开 API、真实浏览器和固定质量门禁验证核心用户链路，把每条结论绑定到明确的提交、用例、运行结果、证据和归因。</p>
+<h5 id="sec-86">Q2、E2E 和单元测试、集成测试是什么关系？</h5>
+<p>三者解决不同层的问题，不能互相替代：</p>
+<div class="table-wrap"><table><thead><tr><th>层级</th><th>主要验证</th><th>在 E2E 里的边界</th></tr></thead><tbody><tr><th>单元测试</th><td>函数、状态机、纯逻辑</td><td>E2E 不重复测内部实现</td></tr><tr><th>集成测试</th><td>服务、数据库、队列、外部依赖</td><td>E2E 只从公开入口观察结果</td></tr><tr><th>E2E</th><td>真实产品链路的用户可观察行为</td><td>关注创建、执行、状态、产物和清理的完整闭环</td></tr></tbody></table></div>
+<h5 id="sec-87">Q3、为什么 API E2E、UI E2E、Manager API、CLI Bot 要分开？</h5>
+<p>它们的入口、身份和可观察行为不同。EndUser API 验证公开接口契约，Manager API 验证管理控制面，EndUser UI 验证真实页面交互和刷新回显，CLI Bot 验证公开 Bot 入口受理和对象关联。API 通过不能替代 UI 通过，UI 通过也不能证明内部接口契约完整。</p>
+<h5 id="sec-88">Q4、为什么不在生产环境跑 E2E？</h5>
+<p>生产环境有真实用户和数据，写入、删除、OAuth 解绑、消息发送等操作不可控；E2E 还会创建大量测试资源。仓库只允许登记的共享测试环境，并在请求前校验目标环境、Host 和测试空间；任何未登记目标或非测试站 Host 都直接阻断。</p>
+<h5 id="sec-89">Q5、为什么 Manager UI 不在 UI E2E 里？</h5>
+<p>当前 UI E2E 只覆盖 EndUser 页面，Manager 管理端由 Manager API E2E 验证。这样可以把页面自动化的成本集中在用户核心链路，同时用 API 覆盖管理控制面的契约。若后续要验证 Manager 页面，应单独建套件，不混进 EndUser manifest。</p>
+<h5 id="sec-90">Q6、什么是“同对象业务闭环”？</h5>
+<p>同一个业务链路里的 Conversation、Task、WorkflowInstance、节点、产物和清理必须能互相关联。例如需求链路必须证明 <code>Chat → 真实 Task → WorkflowInstance → 全部节点终态 → 产物</code>，不能拿一个 Chat 的成功和另一个独立任务的产物拼成“通过”。</p>
+<h4 id="sec-91">2、架构与仓库</h4>
+<h5 id="sec-92">Q7、仓库分哪几层？</h5>
+<div class="table-wrap"><table><thead><tr><th>层</th><th>组件</th><th>职责</th></tr></thead><tbody><tr><th>事实源</th><td>IDL pin、Action scope、EnvRegistry、Ginkgo labels、UI manifest/profile</td><td>定义可执行范围和配置边界</td></tr><tr><th>执行</th><td>API Ginkgo suites、UI agent-browser runner、quality-gate DAG、probe</td><td>运行真实检查，不制造结果</td></tr><tr><th>证据</th><td>JSON/JUnit、截图、日志、fixture/cleanup 账本</td><td>证明提交、环境、对象、步骤和结果</td></tr><tr><th>判定</th><td>node adapter、aggregate、report renderer、SLO gate</td><td>区分测试事实、故障归因和发布决策</td></tr></tbody></table></div>
+<h5 id="sec-93">Q8、主要目录各管什么？</h5>
+<ul class="md-list"><li><code>api-e2e/</code>：Go + Ginkgo API E2E、配置、质量门禁、报告和拨测；子目录有 <code>client/</code>、<code>config/</code>、<code>cases/</code>、<code>qualitygate/</code>、<code>contracts/</code>、<code>cmd/</code>。</li><li><code>ui-e2e/</code>：EndUser 自然语言 UI 用例、manifest/profile、结果契约和 <code>agent-browser</code> 执行脚本。</li><li><code>docs/</code>：架构、上手、核心范围、覆盖、环境和当前状态。</li><li><code>scripts/</code>：仓库级离线 CI 和文档治理检查。</li></ul>
+<h5 id="sec-94">Q9、为什么用 Go + Ginkgo v2 / Gomega？</h5>
+<p>API E2E 需要强类型请求/响应、超时、异步等待、标签筛选和结构化报告。Ginkgo 的 <code>SpecContext</code>、<code>SpecTimeout</code>、<code>Eventually</code>、<code>Serial</code> 和 labels 适合 API 套件；JUnit / Ginkgo JSON 可以直接进入质量门禁和固定报告。普通 <code>go test ./...</code> 只跑离线测试，真实用例用 <code>e2e</code> build tag 隔离。</p>
+<h5 id="sec-95">Q10、为什么 UI 用例用 Markdown 自然语言，不用选择器脚本？</h5>
+<p>页面细节变化快，写死 CSS 选择器和坐标会让维护成本很高；自然语言用例更适合让具备浏览器能力的 Agent 按可见名称、无障碍名称和页面状态执行，也方便产品和测试共同评审。代价是执行结果必须靠严格的结果契约、证据和清理校验来兜底，不能只相信 Agent 的自报结论。</p>
+<h5 id="sec-96">Q11、什么是 manifest 和 profile？</h5>
+<p><code>manifest</code> 是 UI 用例的完整队列，登记每个用例的 ID、文件、顺序和元数据；<code>profile</code> 是固定子集，用于核心链路、专项或夜间回归。<code>emit-plan</code> 按 manifest/profile 选用例，<code>collect</code> 必须复用相同的选择条件，否则会把“没计划”误判成“缺结果”。</p>
+<h5 id="sec-97">Q12、为什么一条 Markdown 文件只写一个场景？</h5>
+<p>这样每条用例都有独立 ID、独立结果、独立证据和独立清理，失败时能精确定位；同一条用例里塞多个场景会让“部分通过”难以表达，也容易在清理和重试时互相影响。</p>
+<h5 id="sec-98">Q13、为什么要有固定报告，不直接看日志？</h5>
+<p>日志适合排查，不适合做发布判断。固定报告把结构化输入、测试结果、链路、异常归因和证据链接收口到统一模板，并由 renderer 生成 HTML 和 manifest；manifest 记录输入、模板和 HTML 的 SHA-256，校验器重新渲染并逐字节比对，避免手改报告或复制旧报告。</p>
+<h4 id="sec-99">3、环境、认证与隔离</h4>
+<h5 id="sec-100">Q14、支持哪些环境？</h5>
+<p>仓库登记的环境包括 <code>stg</code>、<code>pre</code>，<code>test</code> 作为历史别名兼容；<code>local</code> 用于本地服务和测试数据库。非敏感配置按环境放在 <code>config/environments/&lt;env&gt;.yaml</code>，敏感值放在被 gitignore 的 <code>&lt;env&gt;.secrets.env</code> 或由执行环境注入。未登记目标、非测试站 Host、非指定测试空间都要在请求前阻断。</p>
+<h5 id="sec-101">Q15、写操作为什么要过三重门禁？</h5>
+<p>写操作会创建、修改或删除真实资源。第一层是登记环境，第二层是环境 YAML 中的固定测试空间，第三层是显式 <code>E2E_ALLOW_WRITE=true</code>。三层都满足才允许执行，避免误连其他环境、误写共享空间或测试脚本意外产生写入。</p>
+<h5 id="sec-102">Q16、Manager 和 EndUser 的认证有什么区别？</h5>
+<p>Manager 使用服务端签名凭据；EndUser 默认使用用户级访问令牌，只有令牌不可用时才回退 Cookie。Cookie 和令牌只能设置一个。Account ID 缺省时由 <code>/api/sso/me</code> 推导；认证是否有效以实时 <code>/api/sso/me</code> 和 <code>ListProducts</code> 为准，不靠历史签发时间判断。</p>
+<h5 id="sec-103">Q17、为什么用户级访问令牌是默认通道，Cookie 只是兜底？</h5>
+<p>用户级访问令牌（PAT）适合自动化和权限收敛；Cookie 依赖浏览器 SSO 会话，容易过期且包含敏感会话信息。令牌只通过环境变量或临时 0600 配置注入，不放进命令行参数；UI runner 还把 Authorization 限定在配置中的 DeliveryAI API/UI origin，避免跨域发送。交互式 Token 创建 / 轮换类用例会拒绝 AAT，需要 Cookie / SSO 身份单独执行。</p>
+<h5 id="sec-104">Q18、401/403 和 5xx、超时怎么归类？</h5>
+<p>401/403、凭据缺失、Cookie/令牌过期或账号不匹配属于环境或认证阻塞，记 <code>BLOCKED/auth</code>；5xx 和超时先记 <code>BLOCKED/network</code> 并继续取证。未知 5xx 不能自动当产品问题，也不能靠单次超时直接下结论。</p>
+<h5 id="sec-105">Q19、怎么防止凭据进入日志、报告和截图？</h5>
+<p>凭据只由执行环境或 ignored 的 secrets 文件注入；日志、报告和截图说明禁止输出 Cookie、用户级访问令牌、服务端签名凭据、Token、签名 URL 和原始 Header；客户端和脚本做脱敏；认证文件权限受限并在结束后删除。不能通过打开 shell trace、打印请求头或把 token 拼进命令参数来“方便排查”。</p>
+<h5 id="sec-106">Q20、资源隔离和清理怎么做？</h5>
+<p>每轮使用唯一 RunID，所有写入资源名称携带 RunID；创建成功后立即登记 cleanup，结束时按逆序清理，只删除本轮创建的对象。共享前置在使用期间不删除，只有用例明确授权时才恢复原状态；没有删除能力的对象记录精确 ID、状态和风险，清理失败与业务结果分开保留。</p>
+<h5 id="sec-107">Q21、为什么修改环境配置后有时测试没生效？</h5>
+<p>Workflow Instance Node 使用创建时保存的环境变量快照。修改环境管理配置不会自动影响已有 Sandbox；需要刷新节点快照并重新执行，必要时新建 Sandbox。否则测试看到的还是旧环境，结果不可信。</p>
+<h4 id="sec-108">4、API E2E 与 Action 覆盖</h4>
+<h5 id="sec-109">Q22、一次 API E2E 怎么跑？</h5>
+<p>先读分环境配置和 EnvRegistry，做 preflight（环境、凭据、写开关、测试空间）；然后 Manager 服务端签名客户端或 EndUser Client 发请求；Ginkgo 用例做业务断言和清理；输出 JUnit / Ginkgo JSON；节点归因和 aggregate 再生成 summary 和报告输入。</p>
+<h5 id="sec-110">Q23、为什么 <code>Do</code> 只接受相对路径？</h5>
+<p>防止用例绕过 base URL 访问任意地址或把凭据发到错误域名；相对路径统一由 Client 拼接当前环境 base URL，并经过认证、错误 envelope 和脱敏处理。SSO、下载等非标准路由才使用 <code>Do</code>。</p>
+<h5 id="sec-111">Q24、为什么用 <code>SpecTimeout</code> 和 <code>Eventually</code>？</h5>
+<p>异步任务、工作流节点、自动化执行都需要等待状态收敛。<code>SpecTimeout</code> 给单条用例设上界，<code>Eventually</code> 做有界轮询，避免长时间固定 sleep 让测试既慢又不稳定；超时按失败或阻塞归类，不能无限等。</p>
+<h5 id="sec-112">Q25、为什么有些写用例标 <code>Serial</code>？</h5>
+<p>共享测试空间里有些资源不能并行隔离，或者用例会修改共享前置。标 <code>Serial</code> 让 Ginkgo 串行执行，避免并发写导致互相踩数据；能并行且互相隔离的用例仍保持并行。</p>
+<h5 id="sec-113">Q26、为什么要 <code>DeferCleanup</code>？</h5>
+<p>创建成功后马上登记逆序清理，保证即使断言失败、超时或 panic，也会尝试清理本轮资源。只清理当前 RunID 创建的对象，不能误删共享资源；清理失败要留下 residual，和业务结果分开记录。</p>
+<h5 id="sec-114">Q27、Action 覆盖怎么统计？</h5>
+<p><code>make check-coverage</code> 是唯一动态口径。它把钉版 IDL 里的 Action、<code>action-scope.json</code> 里的 scope / gate 外登记、以及用例里的真实断言三方对账。<code>make verify-idl-pin</code> 再用可信业务仓库核对 IDL pin 是否过期。</p>
+<h5 id="sec-115">Q28、为什么不是所有 Action 都有真实断言？</h5>
+<p>有些 Action 属于 Daemon 设备协议，需要 DaemonID、LeaseToken 或设备 Bearer，超出用户态 E2E 的认证边界；有些依赖第三方 OAuth、外部仓库或不可逆操作；有些需要运行中的工作流节点、可重置 HITL 或专用模型夹具。它们登记到 <code>contracts/action-scope.json</code> 的 gate 外台账，写清分类、原因、Owner 和解封条件，不用占位 SKIP 冒充覆盖。</p>
+<h5 id="sec-116">Q29、历史覆盖数字怎么理解？</h5>
+<p>历史基线只作参考；当前值以 <code>make check-coverage</code> 为准。无法在共享用户态安全执行的 Action 会登记到 <code>idl_actions_outside_gate</code>，不再生成占位 SKIP。</p>
+<h5 id="sec-117">Q30、什么是 <code>core-p0</code>？</h5>
+<p>它是 Ginkgo label 固定的核心 API 集合，能在真实测试环境执行；它不等于全部 Action，也不等于“所有 P0 都通过”。每次真实执行都要记录当前提交、目标环境、测试空间、RunID 和结果，不能拿历史结果替代。</p>
+<h4 id="sec-118">5、UI E2E 与两段式协议</h4>
+<h5 id="sec-119">Q31、为什么 UI 需要两段式 Agent 协议？</h5>
+<p>Markdown 用例是自然语言，必须有浏览器能力的 Agent 才能执行；调度环境又不能把一个 Agent 当成同步可执行文件来调用。两段式把同步进程调用换成文件交接：调度侧 <code>emit-plan</code> 产出指令包，Agent 执行并 <code>emit-result</code>，调度侧 <code>collect</code> 回收和校验。</p>
+<h5 id="sec-120">Q32、完整走一遍 UI 两段式流程。</h5>
+<ol class="md-list"><li><code>run-suite.sh --emit-plan</code> 做会话预检，写 <code>plan/&lt;case_id&gt;.json</code>、<code>plan/index.json</code> 和 <code>plan.json</code>；预检不通过写 BLOCKED。</li><li>Agent 读 <code>plan/index.json</code>，严格按队列顺序串行执行每条用例，操作真实页面并逐步断言，写截图、console、network、errors 和 cleanup 证据。</li><li>Agent 用 <code>emit-result.sh</code> 回传结果，<code>PASSED</code> 必须带真实证据和完整 closure。</li><li><code>run-suite.sh --collect</code> 用同一 RunID / profile 回收，执行 <code>validate_result</code>，写 <code>summary.json</code> 和退出码。</li></ol>
+<h5 id="sec-121">Q33、<code>--emit-plan</code> 为什么绝不能产出 PASSED？</h5>
+<p>它只做预检和派发，没有操作浏览器，也没有执行用例；如果它产出 PASSED，就等于没有证据的假通过。脚本内部有硬断言，出现 PASSED 直接失败退出。</p>
+<h5 id="sec-122">Q34、<code>emit-result.sh</code> 会校验什么？</h5>
+<ul class="md-list"><li>状态只能是 <code>PASSED</code> / <code>FAILED</code> / <code>BLOCKED</code>；</li><li><code>PASSED</code> 必须有至少一个真实存在的证据文件，并带 <code>--complete-closure</code>；</li><li>证据只能是 <code>run_dir</code> 的相对路径，拒绝绝对路径、<code>..</code> 穿越和软链越界；</li><li>时间戳必须是 UTC ISO8601，结束时间不能早于开始时间；</li><li><code>cleanup</code> 只能是 <code>DONE</code> / <code>FAILED</code> / <code>NOT_SUPPORTED</code> / <code>NOT_REQUIRED</code>（<code>SKIPPED</code> 兼容别名落盘归一为 <code>NOT_REQUIRED</code>）；清理失败或 <code>NOT_SUPPORTED</code> 必须记录 residual；</li><li><code>case_id</code> 必须在安全字符集内，结果文件必须落在 <code>run_dir</code> 内，<code>run_dir</code> 必须已存在。</li></ul>
+<h5 id="sec-123">Q35、Agent 没有回传结果，为什么记 BLOCKED 而不是 FAILED？</h5>
+<p>没被执行的用例既没有通过证据，也没有证伪产品的证据；记 FAILED 会污染产品归因。它同样不能被当作通过，所以 <code>collect</code> 记 BLOCKED，整批以退出码 20 收口，交给值班处理执行位没跑完的问题。</p>
+<h5 id="sec-124">Q36、结果非法、伪造 PASSED 或证据越界怎么办？</h5>
+<p>一律 fail-closed，记 FAILED，退出码 1。包括非法 JSON、字段越界、<code>case_id</code> 不符、时间倒序、<code>PASSED</code> 无证据、证据文件不存在、绝对路径或 <code>..</code> 逃出 <code>run_dir</code>。runner 永不合成 PASS。</p>
+<h5 id="sec-125">Q37、为什么结果缺失和非法结果要分开？</h5>
+<p>缺失是“没有执行证据”，属于执行位没跑完或环境问题；非法是“执行了但违反结果契约”，属于测试实现或证据问题。分开后，值班能先看执行位，产品归因也不会被污染。</p>
+<h5 id="sec-126">Q38、UI 遇到 502/503/504 或网络重置怎么处理？</h5>
+<p>先保留首次现场并采集诊断，再按 <code>execution_rules</code> 对当前安全步骤最多重试 2 次；写操作只有确认前次未发出请求且未创建资源时才允许重试。恢复后结果契约按 fail-closed 写 <code>FAILED</code>，在 <code>actual</code> 前缀标 <code>[FLAKY]</code>，最终报告展示 <code>FLAKY</code>，不能冒充稳定通过。</p>
+<h5 id="sec-127">Q39、自动化任务为什么要分 Phase A / Phase B？</h5>
+<p>定时自动化用例要在阶段 A 创建仅属于当前 RunID 的任务并写交接文件，然后继续执行队列中其他 PLANNED 用例；阶段 B 再回到同一任务验证真实 cron、HITL、终态和清理。中间用例失败或阻塞也必须返回 Phase B；中断恢复优先按交接文件续跑或清理，禁止重复创建。</p>
+<h5 id="sec-128">Q40、为什么缺少 <code>TEST_*</code> 变量不能直接判 BLOCKED？</h5>
+<p><code>TEST_*</code> 变量只是复用提示，不是必须存在的硬前置。Agent 应先在固定测试空间发现满足条件的存量资源，再创建本轮唯一资源，并把来源和 <code>owned_by_run</code> 写进 <code>fixture-registry.json</code>；只有发现、创建和安全复用都因权限或依赖环境不可用时才记 BLOCKED。</p>
+<h5 id="sec-129">Q41、为什么 UI 用 <code>agent-browser</code>，不是 Playwright？</h5>
+<p>当前仓库的 UI 执行器是 <code>agent-browser</code> 执行 Markdown 自然语言用例，不是写死选择器的 Playwright 脚本。两者都能做浏览器自动化，但面试时按仓库事实说：我们用自然语言用例降低页面维护成本，再用结果契约、证据和清理校验把执行可靠性兜住。</p>
+<h5 id="sec-130">Q42、浏览器上传提示“文件损坏”时怎么归因？</h5>
+<p>先做字节保真检查：在页面内读取 <code>input.files[0].size</code> 和 <code>crypto.subtle.digest('SHA-256', await input.files[0].arrayBuffer())</code>，与磁盘同一文件的大小和 SHA-256 逐项比对。不一致记 <code>BLOCKED</code>（上传通道字节保真缺陷）；一致且产品仍拒绝才记 <code>FAILED</code>。不能只凭磁盘 <code>unzip -t</code> 就判产品问题。</p>
+<h4 id="sec-131">6、质量门禁、归因与报告</h4>
+<h5 id="sec-132">Q43、固定质量门禁 DAG 是什么？</h5>
+<p><code>gate-static-readonly → (gate-write ∥ gate-l3) → gate-journey → gate-aggregate</code>。DAG 由 <code>qualitygate/</code> 固定，配置只能提供节点命令和验收标准映射；<code>gate-aggregate</code> 无条件执行，保留上游失败和未运行原因。</p>
+<h5 id="sec-133">Q44、fail-closed 具体指什么？</h5>
+<p>required 节点只有 <code>PASSED</code> 才放行；<code>NOT_RUN</code>、缺失、未知、超时或证据不可信都按失败处理，不能靠默认值、空结果或旧证据放行。每个节点只能引用自己预声明且在执行窗口内生成的证据。</p>
+<h5 id="sec-134">Q45、为什么要分 <code>FINAL_VERDICT</code> 和 <code>RELEASE_DECISION</code>？</h5>
+<p><code>FINAL_VERDICT</code> 记录真实跑出了什么：PASS、FAIL、BLOCKED、FLAKY、SKIPPED 和覆盖完整度；<code>RELEASE_DECISION</code> 再读取异常结果的 <code>release_assessment</code>，决定是否阻塞发布。两者分开，环境问题、测试缺陷和待核查项不会被强行改写成 PASS，也不会自动阻断发布。</p>
+<p><strong>图 1：测试事实与发布判断</strong></p>
+<div class="diagram-card mflow-card"><div class="diagram-body"><div class="mflow is-lr"><div class="mflow-col"><div class="flow-node"><strong>测试结果</strong><span class="node-desc">PASS / FAIL / BLOCKED / FLAKY / SKIPPED</span></div><div class="flow-node"><strong>release_assessment</strong><span class="node-desc">confirmed_product_bug · confirmed_environment · test_issue · unconfirmed</span></div></div><div class="mflow-arrow" aria-hidden="true">→</div><div class="mflow-col"><div class="flow-node"><strong>FINAL_VERDICT</strong></div></div><div class="mflow-arrow" aria-hidden="true">→</div><div class="mflow-col"><div class="flow-node"><strong>RELEASE_DECISION</strong></div></div><div class="mflow-arrow" aria-hidden="true">→</div><div class="mflow-col"><div class="flow-node"><strong>只有 confirmed_product_bug 阻塞发布</strong></div></div></div><div class="branch-note"><span>release_assessment → RELEASE_DECISION</span></div></div></div><details class="mermaid-source"><summary>Mermaid 图示源码</summary><pre><code class="language-mermaid">flowchart LR
+  T["测试结果&lt;br/&gt;PASS / FAIL / BLOCKED / FLAKY / SKIPPED"] --&gt; F["FINAL_VERDICT"]
+  F --&gt; R["RELEASE_DECISION"]
+  A["release_assessment&lt;br/&gt;confirmed_product_bug · confirmed_environment&lt;br/&gt;test_issue · unconfirmed"] --&gt; R
+  R --&gt; D["只有 confirmed_product_bug 阻塞发布"]</code></pre></details>
+<h5 id="sec-135">Q46、四类归因分别是什么？</h5>
+<div class="table-wrap"><table><thead><tr><th>归因</th><th>要求</th><th>发布影响</th></tr></thead><tbody><tr><th><code>confirmed_product_bug</code></th><td>本轮可复现、违反公开契约，排除夹具、权限、模型、环境和执行器问题</td><td>阻塞发布</td></tr><tr><th><code>confirmed_environment</code></th><td>证据确认凭据、权限、配额、依赖或测试环境配置缺失</td><td>保留异常，不自动阻塞</td></tr><tr><th><code>test_issue</code></th><td>证据确认断言、夹具、执行器或报告实现有误</td><td>保留异常，不自动阻塞</td></tr><tr><th><code>unconfirmed</code></th><td>证据不足、偶发未复现或尚未覆盖</td><td>不自动阻塞，但不能声明完整验收通过</td></tr></tbody></table></div>
+<h5 id="sec-136">Q47、为什么不能根据日志关键词或单次 5xx 直接归因？</h5>
+<p>日志关键词、HTTP 5xx 或单次超时都可能来自环境、网络、夹具或产品。归因必须带原因和属于同一用例的证据 URL；节点级环境 marker 只能描述该节点，包含多个 spec 的 job 要用 JUnit/Ginkgo JSON 做 spec 级核对。</p>
+<h5 id="sec-137">Q48、固定报告怎么生成？</h5>
+<p><code>make report-input</code> 扫描报告目录内的 Ginkgo JSON，按 <code>NumAttempts &gt; 0</code> 的实际选中规格生成逐用例结果；执行器补充人工归因；<code>make publish-report</code> 用固定 renderer 生成 <code>report.html</code> 和 <code>report.html.manifest.json</code>；校验器重新渲染并逐字节比对，manifest 记录输入、模板和 HTML 的 SHA-256。</p>
+<h5 id="sec-138">Q49、为什么标签过滤产生的 Skip 不能进报告？</h5>
+<p>标签过滤只是没选中该用例，不代表执行过；把它当 Skip 或 FAIL 会污染覆盖和结果。报告导入只纳入 <code>NumAttempts &gt; 0</code> 的实际选中规格；运行时环境 Skip 才映射为 BLOCKED。</p>
+<h5 id="sec-139">Q50、<code>FLAKY</code> 怎么处理？</h5>
+<p><code>FLAKY</code> 是带重试证据的异常结果，不等于稳定通过。结果在 <code>actual</code> 前缀标 <code>[FLAKY]</code>，报告保留 FLAKY，并进入趋势和排查；不能把它改成 PASS，也不能用它覆盖原始失败现场。</p>
+<h4 id="sec-140">7、探针、SLO 与夜间规则</h4>
+<h5 id="sec-141">Q51、为什么要用 <code>run-probe.sh</code>，不直接 <code>make</code>？</h5>
+<p><code>make</code> 会改写非零退出码，调度器就无法区分产品失败、环境阻塞、锁冲突和配置错误。<code>run-probe.sh</code> 保留稳定的 0 / 1 / 20 / 21 / 22 / 2 退出码，并负责锁、抖动、告警和 summary 校验。</p>
+<h5 id="sec-142">Q52、探针退出码分别代表什么？</h5>
+<div class="table-wrap"><table><thead><tr><th>退出码</th><th>含义</th><th>处置</th></tr></thead><tbody><tr><th><code>0</code></th><td>本轮通过</td><td>写趋势</td></tr><tr><th><code>1</code></th><td>产品问题或无法归类</td><td>P1；保留证据，不自动重试掩盖</td></tr><tr><th><code>20</code></th><td>环境、凭据、网络或夹具阻塞</td><td>P3；有界重试后继续批次</td></tr><tr><th><code>21</code></th><td>上一轮仍在运行，本轮跳过</td><td>不计有效样本</td></tr><tr><th><code>22</code></th><td>被中断或上一轮超过锁 TTL</td><td>P3；接管锁后最多重跑一次</td></tr><tr><th><code>2</code></th><td>参数、配置或运行器契约错误</td><td>修正后最多重跑一次</td></tr></tbody></table></div>
+<h5 id="sec-143">Q53、锁和中断怎么处理？</h5>
+<p>探针使用原子目录锁，防止多个批次并发写同一测试空间；锁有 TTL 和持有者宽限期，陈旧锁可以接管但不会误杀活跃进程；收到 INT/TERM 时终止整个子进程组，避免孤儿测试继续写数据。启动前还会清理同名旧 summary，并校验新结果的开始时间、节点集合和状态。</p>
+<h5 id="sec-144">Q54、稳定性看哪些指标？</h5>
+<p>由去重 RunID 的白名单历史记录计算：<code>success_rate</code>、<code>environment_blocked_rate</code>、<code>flaky_rate</code>、<code>p95_ms</code>。<code>flaky_rate</code> 没有可靠重试维度时不能宣称有效；阈值只能收紧不能放宽；观察窗低于最低样本数时自动抬升。</p>
+<h5 id="sec-145">Q55、为什么 shadow 不能一上来就 blocking？</h5>
+<p>门禁刚上线时，误报、漏报、环境波动和调度问题还没被样本证明；直接阻断会影响发布。晋级必须按 <code>shadow → warn → block</code> 顺序，满足独立样本、<code>slo-gate</code> 通过、调度和告警路由生效，再由人工审批启用发布阻断。单轮成功或重复写同一 RunID 都不算稳定性证明。</p>
+<h5 id="sec-146">Q56、夜间无人值守要遵守什么？</h5>
+<p>完整执行代码和用例队列，不临时裁剪；非交互运行，不等待人工确认；单个失败不终止其他独立用例或后续清理；只使用已登记的自动处置（读请求有界重试、认证 bootstrap、陈旧锁接管、台账重建）；超出重试预算就保留结果并继续批次；记录所有重试、降级、跳过、清理和残留。安全红线始终有效：不扩大环境、不输出凭据、不删非本轮资源、不用强制成功绕过产品状态。</p>
+<h4 id="sec-147">8、当前状态与开放题</h4>
+<h5 id="sec-148">Q57、截至 2026-12-23，E2E 当前状态是什么？</h5>
+<div class="table-wrap"><table><thead><tr><th>维度</th><th>状态</th></tr></thead><tbody><tr><th>离线质量门禁</th><td>可用</td></tr><tr><th>API 核心 P0</th><td>可执行</td></tr><tr><th>UI 核心链路</th><td>部分可执行</td></tr><tr><th>报告</th><td>可用</td></tr><tr><th>发布判断</th><td>有条件可用</td></tr><tr><th>稳定性准入</th><td>未完成</td></tr></tbody></table></div>
+<h5 id="sec-149">Q58、目前已经验证到哪一步？</h5>
+<p>核心 API 集合在候选分支完整执行通过；UI 核心 profile 完成一轮结果收集；部分外部前置仍阻塞；固定报告对 API 和 UI 结果完成结构化归因并通过发布校验。</p>
+<h5 id="sec-150">Q59、还缺什么？</h5>
+<ol class="md-list"><li>真实流程导入需要外部需求系统官方工具能力和独立认证上下文。</li><li>需要经批准、无需敏感凭据且可从测试环境访问的 MCP endpoint。</li><li>需要串起 Chat 创建的真实 Task、Task 全节点终态、产品上下文生成和 CLI Bot 受理四条完整业务分支。</li><li>需要第二成员身份、可重置 HITL、OAuth 外部集成等专用夹具。</li><li>需要累积符合要求的独立样本，达到 SLO 晋级条件。</li><li>MR/PR 开关真实事件、沙箱事件派发、工作流评估唤醒等专项已有设计或用例，但真实执行和证据仍待补齐。</li></ol>
+<h5 id="sec-151">Q60、下一步怎么推进？</h5>
+<p>先补外部夹具和公开接口能力，优先解除核心 profile 的环境阻塞；按核心范围完成同对象业务闭环，不用独立样本拼接通过；通过探针和 SLO 积累稳定性数据；每个发布候选生成新的固定报告，不拿历史报告替代本轮证据。</p>
+<h5 id="sec-152">Q61、如果重做，你会改什么？</h5>
+<ul class="md-list"><li>把“环境、夹具、执行器、产品缺陷”的归因更早做成结构化字段，减少人工写报告时的口径漂移。</li><li>让报告导入和趋势统计更早自动化，避免手工维护数量和历史结论。</li><li>对每个 blocked / gate 外 Action 明确 Owner、解封条件和替代测试，防止“长期挂起”。</li><li>把 UI 两段式协议和结果契约再前移，新增用例时先写可验证的结果和证据，不先写自然语言步骤。</li><li>用更多独立样本验证 shadow 门禁，再谈 blocking；不把单轮通过当成稳定性。</li></ul>
+<h4 id="sec-153">9、面试追问速答</h4>
+<div class="table-wrap"><table><thead><tr><th>追问</th><th>一句话回答</th></tr></thead><tbody><tr><th>API 和 UI 能互相替代吗？</th><td>不能；API 验证公开契约，UI 验证页面交互和刷新回显。</td></tr><tr><th>为什么 UI 用例是 Markdown？</th><td>自然语言便于评审和维护，但必须靠结果契约、证据和清理校验兜底。</td></tr><tr><th><code>emit-plan</code> 会产出 PASSED 吗？</th><td>不会；它只产出 PLANNED / BLOCKED，内部硬断言禁止 PASSED。</td></tr><tr><th>缺结果为什么是 BLOCKED？</th><td>没执行就没有通过证据，也没有证伪产品的证据；但不能算通过。</td></tr><tr><th>证据为什么必须在本轮目录？</th><td>防止跨轮复用、路径穿越和拿旧证据冒充本轮结果。</td></tr><tr><th>为什么测试状态和发布判断要分开？</th><td>避免环境问题、测试问题被改写成 PASS 或自动阻断发布。</td></tr><tr><th>只有什么会阻塞发布？</th><td>带本轮证据的 <code>confirmed_product_bug</code>；其他归因保留原状态但不自动阻塞。</td></tr><tr><th>为什么 <code>make</code> 不适合调度探针？</th><td>它会改写非零退出码，调度器无法区分失败类型。</td></tr><tr><th>为什么 shadow 不能直接 blocking？</th><td>还没有足够独立样本证明稳定性，误报会直接伤发布。</td></tr><tr><th>当前最大的缺口是什么？</th><td>外部夹具和公开能力不足，UI 核心链路仍有环境阻塞，SLO 样本未累积完成。</td></tr></tbody></table></div></section>
+      <footer class="page-footer">
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-25</span>
+        <a href="index.html">回到总览</a>
+      </footer>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

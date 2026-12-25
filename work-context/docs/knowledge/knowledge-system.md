@@ -1,6 +1,6 @@
 # 页面体系与知识地图
 
-> 整理日期：2026-12-24。本文说明 GitHub Pages 知识站的页面分组、内容生产链路、图示约定、阅读路径和维护方式。站点由 `work-context/scripts/build_site.py` 从 `work-context/docs/` 的 Markdown 生成，公开地址为 `https://mengen-ink.github.io/ai-dev-workflow/`。
+> 整理日期：2026-12-25。本文说明 GitHub Pages 知识站的页面分组、内容生产链路、图示约定、阅读路径和维护方式。站点由 `work-context/scripts/build_site.py` 从 `work-context/docs/` 的 Markdown 生成，公开地址为 `https://mengen-ink.github.io/ai-dev-workflow/`。
 
 ## 1. 这套页面体系解决什么问题
 
@@ -14,7 +14,7 @@
 
 ## 2. 页面分组与职责
 
-站点按 8 个导航组组织，共 34 个功能页面：
+站点按 8 个导航组组织，共 36 个功能页面：
 
 | 导航组 | 页面数 | 主要回答的问题 | 入口 |
 |---|---:|---|---|
@@ -22,14 +22,14 @@
 | 总览 | 2 | 站点有哪些内容、页面怎么组织、从哪里开始读 | [知识总览](../../site/index.html) · [页面体系](knowledge-system.md) |
 | Agent 评测 | 5 | 评测系统怎么分工、优化闭环怎么走、实现细节和公开实践是什么 | [评测全景](../interview/evaluation-flow.md) |
 | 端到端测试 | 5 | E2E 怎么验证真实链路、UI 两段式协议和发布门禁怎么设计 | [E2E 全景](../interview/e2e-flow.md) |
-| 技术架构 | 5 | 控制面 / 执行面、Workflow、Session / Turn、多租户和可靠性怎么落地 | [架构全景](../architecture/deliveryai-architecture.md) |
+| 技术架构 | 6 | 控制面 / 执行面、Workflow、Session / Turn、多租户、可靠性，以及公有云 / 私有化部署怎么落地 | [架构全景](../architecture/deliveryai-architecture.md) |
 | 智能客服 | 5 | RAG、Harness、业务差异、产品格局和平台退潮说明了什么 | [客服全景](../research/ai-customer-service-practice.md) |
 | 知识库 | 2 | FaaS、沙箱、Turn、Lease、Outbox 等概念是什么，怎么在项目里用 | [背景技术](tech-background.md) · [技术名词表](tech-glossary.md) |
-| 面试 | 1 | 如何用 30 秒 / 2 分钟讲清楚项目，如何回答高频追问 | [面试速查](../interview/interview-cheatsheet.md) |
+| 面试 | 2 | 如何用 30 秒 / 2 分钟讲清楚项目，如何回答高频追问，以及 A 面四维如何核对 | [面试速查](../interview/interview-cheatsheet.md) |
 
 ### 2.1 页面与图示索引
 
-当前站点共有 34 个页面，其中 32 个页面配有 HTML / CSS 图示，合计 81 张（含 3 张由 Mermaid 时序图渲染的 `seq` 图）；总览页和附录页用文字与链接代替图卡。
+当前站点共有 36 个页面，其中 34 个页面配有 HTML / CSS 图示，合计 89 张（含 3 张由 Mermaid 时序图渲染的 `seq` 图）；总览页和附录页用文字与链接代替图卡。
 
 | 页面 | 导航组 | 图示数 | 这页主要回答 |
 |---|---|---:|---|
@@ -44,7 +44,7 @@
 | [第六篇 项目实战](../../site/book-06-deliveryai.html) | 全书 | 2 | DeliveryAI 架构、评测优化、E2E、客服、看板 |
 | [第七篇 面试与复盘](../../site/book-07-interview.html) | 全书 | 2 | 答题框架、面试题库、STAR+E 复盘 |
 | [附录](../../site/book-appendix.html) | 全书 | 0 | 名词、背景技术、学习地图、课程清单、研究索引 |
-| [评测全景](../../site/evaluation.html) | Agent 评测 | 3 | 三套评测系统怎么分工，优化链路怎么走 |
+| [评测全景](../../site/evaluation.html) | Agent 评测 | 6 | 三套评测系统怎么分工，优化链路怎么走，卡点和面试怎么讲 |
 | [优化与报告](../../site/evaluation-optimization.html) | Agent 评测 | 3 | 优化任务、四阶段、报告可比性和采纳 |
 | [评测问答](../../site/evaluation-qa.html) | Agent 评测 | 2 | 评测优化的实现细节和边界 |
 | [项目经验](../../site/evaluation-practices.html) | Agent 评测 | 3 | 其他项目的评测做法和公开实践 |
@@ -59,6 +59,7 @@
 | [平台与数据](../../site/architecture-platform.html) | 技术架构 | 2 | 多租户、Artifact、可靠性和前端 |
 | [架构问答](../../site/architecture-qa.html) | 技术架构 | 2 | 架构取舍、风险和 12 个高频问题 |
 | [架构项目介绍](../../site/architecture-project.html) | 技术架构 | 2 | 产品两端、角色和模块地图 |
+| [公有云与私有化](../../site/architecture-cloud.html) | 技术架构 | 3 | Manager、SSO、Sandbox、需求 / 代码集成、客户账号资源与鉴权 |
 | [客服全景](../../site/customer-service.html) | 智能客服 | 4 | 演进、RAG 到 Harness、工具和评测 |
 | [业务与底座](../../site/customer-service-practice.html) | 智能客服 | 2 | 电商 / 本地生活差异、记忆、评测和沙箱 |
 | [RAG 链路](../../site/customer-service-rag.html) | 智能客服 | 4 | 检索、Rerank、角标溯源、缓存和降级 |
@@ -67,6 +68,7 @@
 | [背景技术](../../site/tech-background.html) | 知识库 | 2 | FaaS、沙箱、Turn、Lease、Outbox 等概念 |
 | [技术名词表](../../site/glossary.html) | 知识库 | 1 | 50+ 名词的定义、项目用法和常见误区 |
 | [面试速查](../../site/interview.html) | 面试 | 2 | 30 秒 / 2 分钟介绍、四步答题法和问答索引 |
+| [A 面四维](../../site/agent-dev-evaluation-a-side.html) | 面试 | 2 | 项目核对、Agent 与评测基础、编程语言、105 道问答题原文 |
 
 ## 3. 页面之间的关系
 
@@ -79,7 +81,7 @@ flowchart TB
   HOME --> ARCH["技术架构"]
   HOME --> CS["智能客服"]
   HOME --> BASE["知识库"]
-  HOME --> INT["面试速查"]
+  HOME --> INT["面试速查 / A 面四维"]
   EVAL --> EVAL2["优化与报告 / 实现问答 / 项目经验 / 公开资料"]
   E2E --> E2E2["UI 协议 / 门禁与报告 / 实现问答 / 项目资料"]
   ARCH --> ARCH2["执行链路 / 平台与数据 / 架构问答 / 项目介绍"]
@@ -122,7 +124,7 @@ flowchart TB
 | DAG `dag` | 固定依赖、并行节点和汇聚点 | 先看入口，再看并行分支，最后看聚合节点 |
 | 时序图 `seq` | 谁和谁按什么顺序交互、请求与返回 | 顶部是参与方，从上往下按编号读；实线是调用，虚线是返回 |
 
-正文里的 Mermaid `sequenceDiagram` 由 `build_site.py` 解析后转成 `seq` 组件渲染，源码仍折叠保留；`flowchart`、`stateDiagram` 等其它 Mermaid 类型目前只保留折叠源码。
+正文里的 Mermaid `sequenceDiagram`、`flowchart`、`stateDiagram` 由 `build_site.py` 解析后转成 `seq`、`mflow`、状态流组件渲染，源码仍折叠保留；复杂或暂不支持的语法回退为折叠源码。
 
 三种读法：
 
@@ -202,7 +204,7 @@ HTML 是生成物。直接改会在下次运行 `build_site.py` 时被覆盖，�
 
 ### Q2. 为什么有些页面的 Mermaid 只显示源码？
 
-正文里的 `sequenceDiagram` 会渲染成 `seq` 时序图组件，源码折叠保留方便复制；`flowchart`、`stateDiagram` 等其它类型目前只保留折叠源码，页面顶部的 HTML / CSS 图承担主要解释。这样离线打开不依赖 Mermaid CDN。
+正文里的 `sequenceDiagram`、`flowchart`、`stateDiagram` 会渲染成 `seq`、`mflow`、状态流组件，源码折叠保留方便复制；复杂或暂不支持的语法回退为折叠源码，页面顶部的 HTML / CSS 图承担主要解释。这样离线打开不依赖 Mermaid CDN。
 
 ### Q3. 为什么图示要用 HTML / CSS，不用图片？
 
@@ -220,11 +222,11 @@ HTML / CSS 图可以随主题切换、适配窄屏、支持搜索文本，也不
 
 | 项 | 当前值 |
 |---|---|
-| 功能页面 | 34 页 |
+| 功能页面 | 36 页 |
 | 导航组 | 8 组 |
-| 中文字符 | 约 12.8 万 |
+| 中文字符 | 约 15.7 万 |
 | 图示类型 | 流程 / 分层 / 对比 / 状态 / 时间线 / DAG / 时序 |
-| HTML / CSS 图示 | 81 张 |
+| HTML / CSS 图示 | 89 张 |
 | 发布方式 | GitHub Actions → GitHub Pages |
 | 公开地址 | `https://mengen-ink.github.io/ai-dev-workflow/` |
 

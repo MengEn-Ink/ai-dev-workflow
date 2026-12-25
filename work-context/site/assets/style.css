@@ -783,6 +783,115 @@ code {
   font-size: 11px;
 }
 
+.mflow {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mflow.is-lr {
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+.mflow-layer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.mflow-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 190px;
+}
+
+.mflow-col .flow-node {
+  flex: 0 0 auto;
+}
+
+.mflow-chain {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.mflow-chain .flow-node {
+  flex: 1 1 130px;
+  min-width: 130px;
+  max-width: 220px;
+}
+
+.mflow-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-width: 24px;
+  min-height: 24px;
+  color: var(--line-strong);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.mflow-continue {
+  color: var(--line-strong);
+  font-size: 16px;
+  line-height: 1;
+  text-align: center;
+}
+
+.mflow-group {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+
+.mflow-group .mflow-chain .flow-node {
+  flex: 1 1 112px;
+  min-width: 112px;
+  max-width: 200px;
+}
+
+.mflow-group .flow-arrow {
+  min-width: 16px;
+}
+
+.mflow-group-title {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.mflow-edge-tag {
+  align-self: flex-start;
+  margin-bottom: 5px;
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.flow-node.is-decision {
+  border-left-color: var(--amber);
+  border-top-color: var(--line);
+  background: var(--amber-soft);
+}
+
+.mflow .flow-node {
+  max-width: 260px;
+}
+
 .compare-grid {
   display: grid;
   gap: 12px;
@@ -1202,6 +1311,12 @@ code {
   font-size: 16px;
 }
 
+.content h5 {
+  margin: 14px 0 6px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
 .content .part-title {
   margin: 0 0 18px;
   padding: 10px 14px;
@@ -1580,6 +1695,24 @@ tbody tr:hover {
   .flow-arrow {
     transform: rotate(90deg);
     min-height: 0;
+  }
+
+  .mflow.is-lr,
+  .mflow-chain {
+    flex-direction: column;
+  }
+
+  .mflow.is-lr .mflow-arrow,
+  .mflow-chain .flow-arrow {
+    transform: rotate(90deg);
+  }
+
+  .mflow-col {
+    min-width: 0;
+  }
+
+  .mflow .flow-node {
+    max-width: none;
   }
 
   .dag-node {

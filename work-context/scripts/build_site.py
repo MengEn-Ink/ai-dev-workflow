@@ -55,8 +55,10 @@ DOC_TO_PAGE = {
     "docs/interview/agent-eval-public-update-2026-12.md": "evaluation-practices-2026.html",
     "docs/interview/e2e-flow.md": "e2e.html",
     "docs/interview/e2e-qa.md": "e2e-qa.html",
+    "docs/interview/agent-dev-evaluation-a-side.md": "agent-dev-evaluation-a-side.html",
     "docs/projects/e2e.md": "e2e-project.html",
     "docs/architecture/deliveryai-architecture.md": "architecture.html",
+    "docs/architecture/deliveryai-public-cloud-architecture.md": "architecture-cloud.html",
     "docs/projects/deliveryai.md": "architecture-project.html",
     "docs/research/ai-customer-service-practice.md": "customer-service.html",
     "docs/research/rag-knowledge-retrieval-dialogue.md": "customer-service-rag.html",
@@ -149,7 +151,7 @@ def is_block_start(lines: list[str], i: int) -> bool:
         return True
     if line.lstrip().startswith("```"):
         return True
-    if re.match(r"^#{1,4}\s+", line):
+    if re.match(r"^#{1,5}\s+", line):
         return True
     if re.match(r"^\s*(-{3,}|\*{3,})\s*$", line):
         return True
@@ -350,6 +352,391 @@ def seq_figure(participants: list[str], steps: list[tuple], autonumber: bool = T
     )
 
 
+@dataclass
+class FlowNode:
+    id: str
+    label: str
+    shape: str = "rect"
+    group: str | None = None
+
+
+@dataclass
+class FlowEdge:
+    src: str
+    dst: str
+    label: str = ""
+    style: str = "solid"
+
+
+@dataclass
+class FlowGroup:
+    id: str
+    title: str
+    direction: str = ""
+
+
+@dataclass
+class Flowchart:
+    direction: str
+    nodes: dict[str, FlowNode]
+    edges: list[FlowEdge]
+    groups: list[FlowGroup]
+    order: list[str]
+
+
+FLOW_HEADER_RE = re.compile(r"^(?:flowchart|graph)\s+(TD|TB|LR|RL|BT)$")
+FLOW_SUBGRAPH_RE = re.compile(r'^subgraph\s+([A-Za-z0-9_]+)(?:\["(.*)"\])?$')
+FLOW_NODE_TOKEN_RE = re.compile(r"^([A-Za-z0-9_]+)(.*)$")
+FLOW_EDGE_SPLIT_RE = re.compile(r'\s*(<-->|-\.->|-->|---|==>)\s*(?:\|([^|]*)\|)?')
+FLOW_SHAPES = (
+    (re.compile(r'^\["(.*)"\]$'), "rect"),
+    (re.compile(r'^\{"(.*)"\}$'), "decision"),
+    (re.compile(r'^\("(.*)"\)$'), "round"),
+)
+
+
+def _flow_label(text: str) -> str:
+    text = text.strip()
+    if len(text) >= 2 and text[0] == '"' and text[-1] == '"':
+        text = text[1:-1]
+    return text.replace('\\"', '"').strip()
+
+
+def parse_flowchart(code: str) -> Flowchart | None:
+    lines = [line.strip() for line in code.splitlines() if line.strip()]
+    if not lines:
+        return None
+    header = FLOW_HEADER_RE.match(lines[0])
+    if not header:
+        return None
+    direction = header.group(1)
+    nodes: dict[str, FlowNode] = {}
+    edges: list[FlowEdge] = []
+    groups: list[FlowGroup] = []
+    order: list[str] = []
+    stack: list[FlowGroup] = []
+
+    def add_node(token: str) -> str | None:
+        match = FLOW_NODE_TOKEN_RE.match(token)
+        if not match:
+            return None
+        node_id, rest = match.group(1), match.group(2).strip()
+        label = None
+        shape = "rect"
+        if rest:
+            for pattern, candidate_shape in FLOW_SHAPES:
+                shape_match = pattern.match(rest)
+                if shape_match:
+                    label = _flow_label(shape_match.group(1))
+                    shape = candidate_shape
+                    break
+            if label is None:
+                return None
+        group_id = stack[-1].id if stack else None
+        if node_id not in nodes:
+            nodes[node_id] = FlowNode(node_id, label or node_id, shape, group_id)
+            order.append(node_id)
+        elif label is not None:
+            nodes[node_id].label = label
+            nodes[node_id].shape = shape
+        return node_id
+
+    for line in lines[1:]:
+        if line.startswith("%%") or line.startswith("classDef ") or line.startswith("class ") or line.startswith("style ") or line.startswith("linkStyle "):
+            continue
+        subgraph = FLOW_SUBGRAPH_RE.match(line)
+        if subgraph:
+            group = FlowGroup(subgraph.group(1), _flow_label(subgraph.group(2) or subgraph.group(1)))
+            groups.append(group)
+            stack.append(group)
+            continue
+        if line == "end":
+            if not stack:
+                return None
+            stack.pop()
+            continue
+        if line.startswith("direction "):
+            value = line.split(None, 1)[1].strip()
+            if value not in {"TD", "TB", "LR", "RL", "BT"}:
+                return None
+            if stack:
+                stack[-1].direction = value
+            else:
+                direction = value
+            continue
+        parts = FLOW_EDGE_SPLIT_RE.split(line)
+        if len(parts) == 1:
+            if add_node(line) is None:
+                return None
+            continue
+        previous = add_node(parts[0].strip())
+        if previous is None:
+            return None
+        for index in range(1, len(parts), 3):
+            op = parts[index]
+            label = _flow_label(parts[index + 1] or "")
+            if op == "<-->":
+                return None
+            target = add_node(parts[index + 2].strip())
+            if target is None:
+                return None
+            style = "dotted" if op == "-.->" else "line" if op == "---" else "solid"
+            edges.append(FlowEdge(previous, target, label, style))
+            previous = target
+    if stack:
+        return None
+    if not nodes:
+        return None
+    return Flowchart(direction, nodes, edges, groups, order)
+
+
+def _flow_node_html(node: FlowNode, incoming: list[FlowEdge]) -> str:
+    lines = [part.strip() for part in re.split(r"<br\s*/?>", node.label) if part.strip()]
+    title = lines[0] if lines else node.id
+    desc = " · ".join(lines[1:]) if len(lines) > 1 else ""
+    tags = [edge.label for edge in incoming if edge.label]
+    tag_html = f'<span class="mflow-edge-tag">{esc(" · ".join(tags))}</span>' if tags else ""
+    kicker = "判断" if node.shape == "decision" else ""
+    kicker_html = f'<span class="node-kicker">{esc(kicker)}</span>' if kicker else ""
+    desc_html = f'<span class="node-desc">{esc(desc)}</span>' if desc else ""
+    cls = "flow-node is-decision" if node.shape == "decision" else "flow-node"
+    return f'<div class="{cls}">{tag_html}{kicker_html}<strong>{esc(title)}</strong>{desc_html}</div>'
+
+
+def _flow_chain_html(ids: list[str], fc: Flowchart, direction: str, arrow: str | None = None) -> str:
+    arrow = arrow or ("→" if direction in {"LR", "RL"} else "↓")
+    parts: list[str] = []
+    for index, node_id in enumerate(ids):
+        group = fc.nodes[node_id].group
+        incoming = [edge for edge in fc.edges if edge.dst == node_id and fc.nodes[edge.src].group == group]
+        parts.append(_flow_node_html(fc.nodes[node_id], incoming))
+        if index < len(ids) - 1:
+            next_id = ids[index + 1]
+            connected = any(edge.src == node_id and edge.dst == next_id for edge in fc.edges)
+            if connected:
+                parts.append(f'<div class="flow-arrow" aria-hidden="true">{arrow}</div>')
+    return "".join(parts)
+
+
+def _flow_layers(fc: Flowchart) -> tuple[list[list[str]], list[FlowEdge]]:
+    order_index = {node_id: index for index, node_id in enumerate(fc.order)}
+    adjacency: dict[str, list[FlowEdge]] = {node_id: [] for node_id in fc.order}
+    for edge in fc.edges:
+        if edge.src != edge.dst and order_index[edge.src] < order_index[edge.dst]:
+            adjacency.setdefault(edge.src, []).append(edge)
+    state: dict[str, int] = {}
+    back_edges: set[int] = set()
+
+    def dfs(node_id: str) -> None:
+        state[node_id] = 1
+        for edge in adjacency.get(node_id, []):
+            if state.get(edge.dst, 0) == 0:
+                dfs(edge.dst)
+            elif state.get(edge.dst) == 1:
+                back_edges.add(id(edge))
+        state[node_id] = 2
+
+    for node_id in fc.order:
+        if state.get(node_id, 0) == 0:
+            dfs(node_id)
+
+    forward = [
+        edge
+        for edge in fc.edges
+        if id(edge) not in back_edges and edge.src != edge.dst and order_index[edge.src] < order_index[edge.dst]
+    ]
+    indegree = {node_id: 0 for node_id in fc.order}
+    for edge in forward:
+        indegree[edge.dst] += 1
+    layer = {node_id: 0 for node_id in fc.order}
+    queue = [node_id for node_id in fc.order if indegree[node_id] == 0]
+    while queue:
+        node_id = queue.pop(0)
+        for edge in forward:
+            if edge.src != node_id:
+                continue
+            layer[edge.dst] = max(layer[edge.dst], layer[node_id] + 1)
+            indegree[edge.dst] -= 1
+            if indegree[edge.dst] == 0:
+                queue.append(edge.dst)
+    buckets: dict[int, list[str]] = {}
+    for node_id in fc.order:
+        buckets.setdefault(layer[node_id], []).append(node_id)
+    layers = [buckets[key] for key in sorted(buckets)]
+    cross_edges = [
+        edge
+        for edge in fc.edges
+        if edge.src != edge.dst and (order_index[edge.dst] < order_index[edge.src] or layer[edge.dst] <= layer[edge.src])
+    ]
+    return layers, cross_edges
+
+
+def _flow_figure(fc: Flowchart) -> str:
+    def edge_notes(edge: FlowEdge) -> str:
+        arrow = "⇢" if edge.style == "line" else "→"
+        label = f"（{esc(edge.label)}）" if edge.label else ""
+        return f'<span>{esc(fc.nodes[edge.src].label.split("<br")[0])} {arrow} {esc(fc.nodes[edge.dst].label.split("<br")[0])}{label}</span>'
+
+    if fc.groups:
+        group_ids = {group.id for group in fc.groups}
+        blocks: list[str] = []
+        for group in fc.groups:
+            ids = [node_id for node_id in fc.order if fc.nodes[node_id].group == group.id]
+            if not ids:
+                continue
+            group_edges = [edge for edge in fc.edges if edge.src in ids and edge.dst in ids]
+            if group_edges:
+                inner = f'<div class="mflow-chain is-lr">{_flow_chain_html(ids, fc, "LR", "→")}</div>'
+            else:
+                nodes_html = "".join(_flow_node_html(fc.nodes[node_id], []) for node_id in ids)
+                inner = f'<div class="mflow-layer">{nodes_html}</div>'
+            blocks.append(
+                '<div class="mflow-group">'
+                f'<div class="mflow-group-title">{esc(group.title)}</div>'
+                f"{inner}</div>"
+            )
+        outside = [node_id for node_id in fc.order if fc.nodes[node_id].group not in group_ids]
+        if outside:
+            blocks.append(f'<div class="mflow-chain is-{fc.direction.lower()}">{_flow_chain_html(outside, fc, fc.direction)}</div>')
+        cross = [edge for edge in fc.edges if fc.nodes[edge.src].group != fc.nodes[edge.dst].group]
+        notes = f'<div class="branch-note">{"".join(edge_notes(edge) for edge in cross)}</div>' if cross else ""
+        return f'<div class="mflow">{"".join(blocks)}{notes}</div>'
+
+    outgoing: dict[str, int] = {}
+    incoming: dict[str, int] = {}
+    for edge in fc.edges:
+        outgoing[edge.src] = outgoing.get(edge.src, 0) + 1
+        incoming[edge.dst] = incoming.get(edge.dst, 0) + 1
+    is_chain = all(outgoing.get(node_id, 0) <= 1 for node_id in fc.order) and all(incoming.get(node_id, 0) <= 1 for node_id in fc.order)
+    if is_chain and len(fc.order) > 1:
+        ids = list(fc.order)
+        if len(ids) <= 4:
+            return f'<div class="mflow-chain is-{fc.direction.lower()}">{_flow_chain_html(ids, fc, fc.direction)}</div>'
+        per_row = 4
+        rows: list[str] = []
+        for start in range(0, len(ids), per_row):
+            chunk = ids[start : start + per_row]
+            rows.append(f'<div class="mflow-chain is-{fc.direction.lower()}">{_flow_chain_html(chunk, fc, fc.direction, "→")}</div>')
+        separator = '<div class="mflow-continue" aria-hidden="true">↓</div>'
+        return f'<div class="mflow">{separator.join(rows)}</div>'
+
+    layers, cross_edges = _flow_layers(fc)
+    layer_index = {node_id: idx for idx, layer in enumerate(layers) for node_id in layer}
+    incoming_by_node: dict[str, list[FlowEdge]] = {node_id: [] for node_id in fc.order}
+    for edge in fc.edges:
+        if layer_index[edge.dst] > layer_index[edge.src]:
+            incoming_by_node[edge.dst].append(edge)
+    if fc.direction in {"LR", "RL"}:
+        columns: list[str] = []
+        for idx, layer in enumerate(layers):
+            nodes_html = "".join(_flow_node_html(fc.nodes[node_id], incoming_by_node[node_id]) for node_id in layer)
+            columns.append(f'<div class="mflow-col">{nodes_html}</div>')
+            if idx < len(layers) - 1:
+                columns.append('<div class="mflow-arrow" aria-hidden="true">→</div>')
+        body = f'<div class="mflow is-lr">{"".join(columns)}</div>'
+    else:
+        rows_html: list[str] = []
+        for idx, layer in enumerate(layers):
+            nodes_html = "".join(_flow_node_html(fc.nodes[node_id], incoming_by_node[node_id]) for node_id in layer)
+            rows_html.append(f'<div class="mflow-layer">{nodes_html}</div>')
+            if idx < len(layers) - 1:
+                rows_html.append('<div class="mflow-arrow" aria-hidden="true">↓</div>')
+        body = f'<div class="mflow">{"".join(rows_html)}</div>'
+    notes = f'<div class="branch-note">{"".join(edge_notes(edge) for edge in cross_edges)}</div>' if cross_edges else ""
+    return body + notes
+
+
+def flow_figure(fc: Flowchart) -> str:
+    return f'<div class="diagram-card mflow-card"><div class="diagram-body">{_flow_figure(fc)}</div></div>'
+
+
+STATE_HEADER_RE = re.compile(r"^stateDiagram(?:-v2)?$")
+STATE_TRANSITION_RE = re.compile(r"^(\[\*\]|[A-Za-z0-9_]+)\s*-->\s*(\[\*\]|[A-Za-z0-9_]+)(?:\s*:\s*(.+))?$")
+
+
+def parse_state_diagram(code: str) -> tuple[list[str], list[tuple[str, str, str]], str] | None:
+    lines = [line.strip() for line in code.splitlines() if line.strip()]
+    if not lines or not STATE_HEADER_RE.match(lines[0]):
+        return None
+    transitions: list[tuple[str, str, str]] = []
+    notes: list[str] = []
+    in_note = False
+    for line in lines[1:]:
+        if line.startswith("note "):
+            in_note = True
+            continue
+        if in_note:
+            if line == "end note":
+                in_note = False
+            else:
+                notes.append(line)
+            continue
+        if line.startswith("%%") or line.startswith("classDef ") or line.startswith("class "):
+            continue
+        match = STATE_TRANSITION_RE.match(line)
+        if not match:
+            return None
+        transitions.append((match.group(1), match.group(2), (match.group(3) or "").strip()))
+    if not transitions:
+        return None
+    states: list[str] = []
+    for src, dst, _ in transitions:
+        for state in (src, dst):
+            if state != "[*]" and state not in states:
+                states.append(state)
+    return states, transitions, " ".join(notes)
+
+
+def state_figure(parsed: tuple[list[str], list[tuple[str, str, str]], str]) -> str:
+    states, transitions, note = parsed
+    outgoing: dict[str, list[tuple[str, str]]] = {}
+    for src, dst, label in transitions:
+        outgoing.setdefault(src, []).append((dst, label))
+    best_path: list[str] = []
+    error_states = {state for state in states if re.search(r"FAIL|CANCEL|ERROR", state, re.I)}
+
+    def walk(state: str, path: list[str]) -> None:
+        nonlocal best_path
+        if len(path) > len(best_path):
+            best_path = list(path)
+        for dst, _ in outgoing.get(state, []):
+            if dst == "[*]" or dst in path or dst in error_states:
+                continue
+            walk(dst, path + [dst])
+
+    walk("[*]", [])
+    if not best_path:
+        def walk_all(state: str, path: list[str]) -> None:
+            nonlocal best_path
+            if len(path) > len(best_path):
+                best_path = list(path)
+            for dst, _ in outgoing.get(state, []):
+                if dst == "[*]" or dst in path:
+                    continue
+                walk_all(dst, path + [dst])
+
+        walk_all("[*]", [])
+    accents = ["amber", "teal", "blue", "blue", "green"]
+    pills: list[str] = []
+    for index, state in enumerate(best_path):
+        accent = accents[min(index, len(accents) - 1)]
+        pills.append(f'<span class="state-pill accent-{accent}">{esc(state)}</span>')
+        if index < len(best_path) - 1:
+            pills.append('<span class="state-arrow">→</span>')
+    main_edges = {(best_path[i], best_path[i + 1]) for i in range(len(best_path) - 1)}
+    branches = [
+        f'<span>↳ {esc(src)} → {esc(dst)}{f"（{esc(label)}）" if label else ""}</span>'
+        for src, dst, label in transitions
+        if (src, dst) not in main_edges and src != "[*]" and dst != "[*]"
+    ]
+    body = f'<div class="state-flow">{"".join(pills)}</div>'
+    if branches:
+        body += f'<div class="state-branch">{"".join(branches)}</div>'
+    if note:
+        body += f'<div class="branch-note"><span>{esc(note)}</span></div>'
+    return f'<div class="diagram-card mflow-card"><div class="diagram-body">{body}</div></div>'
+
+
 def render_code(lang: str, code: str) -> str:
     if lang.lower() == "mermaid":
         source = (
@@ -359,6 +746,12 @@ def render_code(lang: str, code: str) -> str:
         parsed = parse_sequence(code)
         if parsed:
             return seq_figure(*parsed) + source
+        flow = parse_flowchart(code)
+        if flow:
+            return flow_figure(flow) + source
+        state = parse_state_diagram(code)
+        if state:
+            return state_figure(state) + source
         return source
     cls = f' class="language-{esc(lang)}"' if lang else ""
     return f'<div class="code-wrap"><pre><code{cls}>{esc(code)}</code></pre></div>'
@@ -390,7 +783,7 @@ def render_markdown(
             i += 1
             out.append(render_code(lang, "\n".join(code_lines)))
             continue
-        heading = re.match(r"^(#{1,4})\s+(.*)$", line)
+        heading = re.match(r"^(#{1,5})\s+(.*)$", line)
         if heading:
             level = len(heading.group(1))
             title = heading.group(2).strip()
@@ -550,10 +943,59 @@ def eval_diagrams() -> str:
         + '<div class="compare-col accent-amber"><span class="col-kicker">校准</span><h3>人工评分</h3><p>专家抽检、争议仲裁、校准裁判模型。最接近真实判断，但慢且贵。</p></div>'
         + "</div>"
     )
+    states = (
+        '<div class="stack">'
+        '<div class="stack-layer accent-teal"><span class="layer-index">01</span><div><strong>优化任务：评测集有没有准备好</strong>'
+        '<div class="state-flow">'
+        '<span class="state-pill accent-amber">PENDING_GENERATION</span><span class="state-arrow">→</span>'
+        '<span class="state-pill accent-teal">GENERATING</span><span class="state-arrow">→</span>'
+        '<span class="state-pill accent-blue">UPLOADING</span><span class="state-arrow">→</span>'
+        '<span class="state-pill accent-blue">IMPORTING</span><span class="state-arrow">→</span>'
+        '<span class="state-pill accent-green">READY</span>'
+        '</div>'
+        '<div class="state-branch"><span>↳ 任一阶段明确失败 → FAILED</span><span>↳ 取消 → CANCELLED</span><span>↳ 结果不明 → 保留阶段等待对账</span><span>↳ FAILED / CANCELLED → 原地重置 attempt_no + 1</span></div>'
+        '</div></div>'
+        '<div class="stack-layer accent-blue"><span class="layer-index">02</span><div><strong>工作流优化：工作流改得怎么样</strong>'
+        '<div class="state-flow">'
+        '<span class="state-pill accent-teal">baseline-evaluation</span><span class="state-arrow">→</span>'
+        '<span class="state-pill accent-blue">analyze-report</span><span class="state-arrow">→</span>'
+        '<span class="state-pill accent-amber">optimize-candidate</span><span class="state-arrow">→</span>'
+        '<span class="state-pill accent-rose">evaluate-candidate</span>'
+        '</div>'
+        '<div class="state-branch"><span>↳ 全部 succeeded / skipped → COMPLETED</span><span>↳ 结果：FINAL_REPORT / NO_CHANGES / COMPLETED_WITHOUT_REPORT</span><span>↳ 采纳是单独的人工动作</span></div>'
+        '</div></div>'
+        '</div>'
+    )
+    blockers = (
+        '<div class="compare-grid three">'
+        '<div class="compare-col accent-amber"><span class="col-kicker">卡点 1</span><h3>外部写入结果不明</h3><p>三态处理：撤销意图可重试、明确 4xx 进 FAILED、超时保留阶段等对账；不自动重试。</p></div>'
+        '<div class="compare-col accent-amber"><span class="col-kicker">卡点 2</span><h3>任务不收敛</h3><p>GetOptimizationTask 到期推进导入，30s 节流、缓存上限 1024、用任务自己的身份。</p></div>'
+        '<div class="compare-col accent-amber"><span class="col-kicker">卡点 3</span><h3>重新发起裂历史</h3><p>原地重置 + attempt_no；唯一键加轮次，旧轮次归档隐藏，任务 ID 不变。</p></div>'
+        '<div class="compare-col accent-rose"><span class="col-kicker">卡点 4</span><h3>报告不可比</h3><p>ReportsComparable 校验同 benchmark / 同 case 集；不可比不生成 comparison，只列 delta。</p></div>'
+        '<div class="compare-col accent-rose"><span class="col-kicker">卡点 5</span><h3>门禁通过率虚高</h3><p>分母用全部实例节点，含没有门禁记录的节点；同一节点多次评估取第一条。</p></div>'
+        '<div class="compare-col accent-rose"><span class="col-kicker">卡点 6</span><h3>采纳并发 / 重复点击</h3><p>锁任务行 → 锁候选工作流 → 改名、eval→custom、写回 ID；重复调用幂等返回。</p></div>'
+        '</div>'
+    )
+    answer = (
+        '<div class="flow-wrap"><div class="flow-row">'
+        + node("1", "结论", "先一句话回答是什么 / 为什么", "teal")
+        + arrow("right")
+        + node("2", "背景", "系统边界、参与方和约束", "blue")
+        + arrow("right")
+        + node("3", "实现", "状态机 / 接口 / 数据流 + 例子", "amber")
+        + '</div><div class="mflow-continue" aria-hidden="true">↓</div><div class="flow-row">'
+        + node("4", "验证", "怎么验收、失败怎么恢复", "teal")
+        + arrow("right")
+        + node("5", "取舍 / 风险", "代价、边界、未闭环项", "rose")
+        + "</div></div>"
+    )
     return (
         diagram("三套评测系统，别混在一起", "图 01", systems, "离线评测负责打分，节点评估负责执行中的门禁，评测优化负责把问题接到改动与采纳。", "边界")
         + diagram("评测优化的端到端闭环", "图 02", loop, "每一步都有冻结输入和状态；报告由后端生成，comparison 只列 delta，最后由人决定是否采纳。", "闭环")
         + diagram("评分器组合", "图 03", graders, "代码优先、模型补主观、人工做校准；没有一种评分器能单独覆盖 Agent 的全部行为。", "方法")
+        + diagram("两条状态线：任务与工作流优化", "图 04", states, "任务状态管评测集有没有准备好，工作流阶段管工作流改得怎么样；评测集 READY 之前不能发起优化。", "状态")
+        + diagram("六个卡点与解法", "图 05", blockers, "面试里先讲现象和根因，再讲方案、取舍和验证；不要把“接口能调通”说成“闭环验收”。", "卡点")
+        + diagram("面试答题五步", "图 06", answer, "结论 → 背景 → 实现 → 验证 → 取舍 / 风险；每步带一个具体状态机或失败恢复例子。", "答题")
     )
 
 
@@ -733,6 +1175,28 @@ def interview_diagrams() -> str:
     return (
         diagram("四条主题线与 105 个问答", "图 01", map_html, "先选主题，再按“结论 → 背景 → 实现 → 验证”展开；不要从接口名开始背。", "地图")
         + diagram("面试答题四步法", "图 02", answer, "被追问方案取舍时，先讲目标、约束和代价，再讲当前选择。", "模板")
+    )
+
+
+def agent_side_diagrams() -> str:
+    dimensions = (
+        '<div class="topic-grid four">'
+        '<div class="topic-card accent-teal"><span class="topic-index">01</span><h3>项目经历</h3><p>背景、架构、个人贡献、量化证据、取舍与边界</p><span class="topic-meta">真实性</span></div>'
+        '<div class="topic-card accent-amber"><span class="topic-index">02</span><h3>Agent 基础</h3><p>模型接口、Loop、工具、上下文、Harness、协议与安全</p><span class="topic-meta">机制</span></div>'
+        '<div class="topic-card accent-blue"><span class="topic-index">03</span><h3>Agent 评测</h3><p>五层评测、评分器、Judge 校准、pass@k / pass^k、E2E</p><span class="topic-meta">证据</span></div>'
+        '<div class="topic-card accent-rose"><span class="topic-index">04</span><h3>编程语言</h3><p>并发、事务、幂等、状态机、SQL 与手写题</p><span class="topic-meta">实现</span></div>'
+        "</div>"
+    )
+    qna = (
+        '<div class="compare-grid three">'
+        '<div class="compare-col accent-teal"><span class="col-kicker">评测问答</span><h3>44 题</h3><p>问题池、优化任务、评测集、报告、门禁通过率与采纳。</p></div>'
+        '<div class="compare-col accent-amber"><span class="col-kicker">E2E 问答</span><h3>61 题</h3><p>环境认证、API / UI、两段式协议、质量门禁、报告与探针。</p></div>'
+        '<div class="compare-col accent-rose"><span class="col-kicker">面试速记</span><h3>10 分钟</h3><p>四维结论、八句话和五条表述红线。</p></div>'
+        "</div>"
+    )
+    return (
+        diagram("A 面四维考察地图", "图 01", dimensions, "项目给证据，Agent 与评测给方法，编程语言给实现能力；四条线要能互相印证。", "地图")
+        + diagram("问答题怎么用", "图 02", qna, "先按主题读原文，再用四维核对和面试速记收口；未闭环状态和实现边界不能省略。", "问答")
     )
 
 
@@ -1039,6 +1503,47 @@ def architecture_project_diagrams() -> str:
     )
 
 
+def architecture_cloud_diagrams() -> str:
+    cloud = (
+        '<div class="flow-wrap">'
+        + '<div class="flow-row">'
+        + node("管理端", "Manager 管理端", "服务状态 · 用户 · 第三方集成 · 模型", "teal")
+        + arrow("right")
+        + node("控制面", "API / Orchestrator", "鉴权 · 空间 · 流程 · Temporal DAG", "blue")
+        + arrow("right")
+        + node("执行面", "AgentKit Sandbox", "Coding Agent · Daemon · Skill", "amber")
+        + "</div>"
+        + '<div class="flow-row">'
+        + node("平台存储", "RDS MySQL / MongoDB", "业务数据 · Session 事件 · 评估事件", "blue")
+        + arrow("right")
+        + node("客户资源", "TOS / CR / APMPlus", "Snapshot · 自定义镜像 · Trace", "amber")
+        + arrow("right")
+        + node("模型", "火山方舟", "模型调用与用量统计", "rose")
+        + "</div>"
+        + '<div class="branch-note"><span>资源跟着客户账号走</span><span>实例访问经代理层校验</span><span>1.5 当前接入 / 2.0 远期规划</span></div>'
+        + "</div>"
+    )
+    auth = (
+        '<div class="compare-grid three">'
+        '<div class="compare-col accent-teal"><span class="col-kicker">AgentKit</span><h3>沙箱模板 / 实例</h3><p>平台服务 AK/SK 经 STS AssumeRole 创建；实例访问由 DeliveryAI 代理一层校验权限后转发，不暴露 AgentKit 链接。</p></div>'
+        '<div class="compare-col accent-blue"><span class="col-kicker">TOS / CR</span><h3>Session 与镜像</h3><p>创建桶、构建镜像走 STS；上传和读取用短期 Token；镜像由沙箱启动时自动拉取。</p></div>'
+        '<div class="compare-col accent-amber"><span class="col-kicker">SkillHub / APMPlus</span><h3>Skill 与 Trace</h3><p>SkillHub 走 STS + API；沙箱内置 APMPlus 插件，把执行 Trace 上报到客户账号。</p></div>'
+        "</div>"
+    )
+    evolve = (
+        '<div class="timeline">'
+        '<div class="timeline-item accent-amber"><span class="timeline-dot"></span><div><span class="col-kicker">1.0 产品化改造</span><h3>基于 1.0 升级</h3><p>补自定义流程、Agent 注册和本地 Agent 并行开发；架构按长期方案设计，为迁移 2.0 留好分层。</p></div></div>'
+        '<div class="timeline-item accent-teal"><span class="timeline-dot"></span><div><span class="col-kicker">1.5 当前接入</span><h3>MA 下发整个任务</h3><p>MA 云端大脑不做过多规划拆解，把整个任务下发到队列，由 Sandbox 里的 Coding Agent 完整执行。</p></div></div>'
+        '<div class="timeline-item accent-blue"><span class="timeline-dot"></span><div><span class="col-kicker">2.0 远期规划</span><h3>MA 规划与拆解</h3><p>云端大脑规划拆解，把小任务和命令下发给 Sandbox；云端负责最终结果检查和交付。</p></div></div>'
+        "</div>"
+    )
+    return (
+        diagram("公有云总体架构", "图 01", cloud, "Manager、控制面、Sandbox 和客户侧资源各管一段；客户账号下的资源通过 STS、短期 Token 和代理层访问。", "部署")
+        + diagram("客户账号资源与鉴权链路", "图 02", auth, "沙箱、SkillHub、TOS、镜像和 Trace 都在客户账号下，平台只在授权链路上做代理与短期凭证。", "鉴权")
+        + diagram("从 1.0 到 2.0 的演进", "图 03", evolve, "1.0 产品化改造是底座，1.5 是当前接入，2.0 是远期规划；每一步都保留可迁移的分层。", "演进")
+    )
+
+
 def cs_rag_diagrams() -> str:
     main = (
         '<div class="flow-wrap">'
@@ -1167,10 +1672,10 @@ def knowledge_system_diagrams() -> str:
         '<div class="stack-layer accent-teal"><span class="layer-index">02</span><div><strong>总览 · 2 页</strong><p>知识总览、页面体系；负责导航、阅读路径和维护说明。</p></div></div>'
         '<div class="stack-layer accent-amber"><span class="layer-index">03</span><div><strong>Agent 评测 · 5 页</strong><p>全景、优化与报告、实现问答、项目经验、公开资料补编。</p></div></div>'
         '<div class="stack-layer accent-blue"><span class="layer-index">04</span><div><strong>端到端测试 · 5 页</strong><p>全景、UI 协议、门禁与报告、实现问答、项目资料。</p></div></div>'
-        '<div class="stack-layer accent-rose"><span class="layer-index">05</span><div><strong>技术架构 · 5 页</strong><p>全景、执行链路、平台与数据、架构问答、项目介绍。</p></div></div>'
+        '<div class="stack-layer accent-rose"><span class="layer-index">05</span><div><strong>技术架构 · 6 页</strong><p>全景、执行链路、平台与数据、架构问答、项目介绍、公有云与私有化。</p></div></div>'
         '<div class="stack-layer accent-green"><span class="layer-index">06</span><div><strong>智能客服 · 5 页</strong><p>全景、业务与底座、RAG 链路、产品格局、平台退潮。</p></div></div>'
         '<div class="stack-layer accent-teal"><span class="layer-index">07</span><div><strong>知识库 · 2 页</strong><p>背景技术、技术名词表；解释概念和项目用法。</p></div></div>'
-        '<div class="stack-layer accent-amber"><span class="layer-index">08</span><div><strong>面试 · 1 页</strong><p>30 秒 / 2 分钟介绍、答题模板和 105 个问答索引。</p></div></div>'
+        '<div class="stack-layer accent-amber"><span class="layer-index">08</span><div><strong>面试 · 2 页</strong><p>面试速查、A 面四维、项目事实核对和 105 道问答原文。</p></div></div>'
         "</div>"
     )
     pipeline = (
@@ -1180,7 +1685,7 @@ def knowledge_system_diagrams() -> str:
         + arrow("right")
         + node("生成", "build_site.py", "解析章节 / 表格 / 列表 / Mermaid", "blue")
         + arrow("right")
-        + node("产物", "34 个 HTML 页面", "页头 · 图示 · 正文 · 目录", "amber")
+        + node("产物", "36 个 HTML 页面", "页头 · 图示 · 正文 · 目录", "amber")
         + "</div>"
         + '<div class="flow-row">'
         + node("门禁", "make catalog && make check", "结构 · 测试 · 敏感信息", "rose")
@@ -1220,7 +1725,7 @@ def knowledge_system_diagrams() -> str:
         + "</div></div>"
     )
     return (
-        diagram("页面体系：8 个导航组、34 个页面", "图 01", groups, "从全书进入，按学习地图读一遍；也可以按主题全景、实现细节、问答和实践逐层展开。", "地图")
+        diagram("页面体系：8 个导航组、36 个页面", "图 01", groups, "从全书进入，按学习地图读一遍；也可以按主题全景、实现细节、问答和实践逐层展开。", "地图")
         + diagram("内容生产与发布流水线", "图 02", pipeline, "Markdown 是唯一源文档，HTML 和搜索索引由脚本生成；发布前跑门禁，Pages 只托管静态产物。", "流水线")
         + diagram("三条阅读路径", "图 03", paths, "时间不同，顺序不同；面试速览先背主线，项目深挖看状态机，架构评审先补背景。", "路径")
         + diagram("图示类型与颜色约定", "图 04", legend, "颜色只做辅助，不替代文字；每张图都应有标题、编号、短标签和图注。", "图例")
@@ -1560,7 +2065,7 @@ def build_home_v2() -> tuple[str, list[tuple[int, str, str]]]:
     body = """
 <section class="hero-grid">
   <div class="hero-copy">
-    <span class="eyebrow">WORK CONTEXT / 2026-12-24</span>
+    <span class="eyebrow">WORK CONTEXT / 2026-12-25</span>
     <h1>DeliveryAI 知识体系</h1>
     <p>按 Agent 体系学习地图重排的全书，加上可检索、可面试、可复盘的功能页面：Agent 评测、端到端测试、DeliveryAI 技术架构、智能客服、背景技术和名词表。</p>
     <div class="hero-actions">
@@ -1573,10 +2078,10 @@ def build_home_v2() -> tuple[str, list[tuple[int, str, str]]]:
   <aside class="quick-panel">
     <span class="mono-label">KNOWLEDGE SYSTEM</span>
     <div class="quick-stats">
-      <div><strong>34</strong><span>功能页面</span></div>
-      <div><strong>127,000+</strong><span>中文字符</span></div>
+      <div><strong>36</strong><span>功能页面</span></div>
+      <div><strong>157,000+</strong><span>中文字符</span></div>
       <div><strong>105</strong><span>专题问答</span></div>
-      <div><strong>81</strong><span>HTML / CSS 图示</span></div>
+      <div><strong>89</strong><span>HTML / CSS 图示</span></div>
     </div>
   </aside>
 </section>
@@ -1596,8 +2101,8 @@ def build_home_v2() -> tuple[str, list[tuple[int, str, str]]]:
     <a class="index-row" href="customer-service.html"><span class="row-num">05</span><span class="row-main"><strong>智能客服</strong><span>演进 · RAG 链路 · 产品格局 · 平台退潮 · 业务与底座</span></span><span class="row-arrow">→</span></a>
     <a class="index-row" href="tech-background.html"><span class="row-num">06</span><span class="row-main"><strong>知识库</strong><span>背景技术：FaaS、沙箱、Turn、Lease、Outbox、RAG 等</span></span><span class="row-arrow">→</span></a>
     <a class="index-row" href="glossary.html"><span class="row-num">07</span><span class="row-main"><strong>技术名词表</strong><span>按平台、Agent、评测、可靠性、智能客服分类的 50+ 名词</span></span><span class="row-arrow">→</span></a>
-    <a class="index-row" href="interview.html"><span class="row-num">08</span><span class="row-main"><strong>面试速查</strong><span>30 秒 / 2 分钟介绍、四步答题法、105 个问答索引</span></span><span class="row-arrow">→</span></a>
-    <a class="index-row" href="knowledge-map.html"><span class="row-num">09</span><span class="row-main"><strong>页面体系</strong><span>8 个导航组、34 个页面、图示读法、阅读路径和维护闭环</span></span><span class="row-arrow">→</span></a>
+    <a class="index-row" href="agent-dev-evaluation-a-side.html"><span class="row-num">08</span><span class="row-main"><strong>面试与 A 面四维</strong><span>30 秒 / 2 分钟介绍、四步答题法、A 面四维与 105 个问答索引</span></span><span class="row-arrow">→</span></a>
+    <a class="index-row" href="knowledge-map.html"><span class="row-num">09</span><span class="row-main"><strong>页面体系</strong><span>8 个导航组、36 个页面、图示读法、阅读路径和维护闭环</span></span><span class="row-arrow">→</span></a>
   </div>
 </section>
 
@@ -1618,9 +2123,10 @@ def build_home_v2() -> tuple[str, list[tuple[int, str, str]]]:
   <div class="band-intro">
     <span class="band-index">03</span>
     <h2>最近更新</h2>
-    <p>截至 2026-12-24。</p>
+    <p>截至 2026-12-25。</p>
   </div>
   <div class="timeline compact">
+    <div class="timeline-item accent-teal"><span class="timeline-dot"></span><div><span class="col-kicker">2026-12-25</span><h3>A 面四维与问答题上线</h3><p>新增 Agent 开发 / 评测岗 A 面页面，补齐四维能力拆解、项目事实核对、面试速记，并直接并入 44 道评测问答和 61 道 E2E 问答原文。</p></div></div>
     <div class="timeline-item accent-amber"><span class="timeline-dot"></span><div><span class="col-kicker">2026-12-24</span><h3>《Agent 工程体系》全书上线</h3><p>按 Agent 体系学习地图重排七篇三十章：新增全书目录、七个篇章页和附录；封面与第 1、5 篇用哆啦A梦漫画，技术图用 HTML / CSS 流程图，新增 17 张图示。</p></div></div>
     <div class="timeline-item accent-blue"><span class="timeline-dot"></span><div><span class="col-kicker">2026-12-24</span><h3>页面体系与图示补充</h3><p>新增页面体系与知识地图，补齐评测实践、架构问答、RAG、客服格局和平台退潮等页面的图示与图注。</p></div></div>
     <div class="timeline-item accent-teal"><span class="timeline-dot"></span><div><span class="col-kicker">2026-12-24</span><h3>评测与智能客服补编</h3><p>补充 RAG 检索链路、2026 智能客服产品格局、AI 工作流平台退潮和评测公开资料补编，新增 4 个功能页。</p></div></div>
@@ -1755,6 +2261,7 @@ NAV_GROUPS = [
             ("architecture-platform.html", "平台与数据"),
             ("architecture-qa.html", "架构问答"),
             ("architecture-project.html", "项目介绍"),
+            ("architecture-cloud.html", "公有云与私有化"),
         ],
     },
     {
@@ -1779,7 +2286,10 @@ NAV_GROUPS = [
     {
         "key": "interview",
         "label": "面试",
-        "pages": [("interview.html", "面试速查")],
+        "pages": [
+            ("interview.html", "面试速查"),
+            ("agent-dev-evaluation-a-side.html", "A 面四维"),
+        ],
     },
 ]
 
@@ -1859,7 +2369,7 @@ def page_shell_v2(
     <main class="content" id="mainContent">
       {body}
       <footer class="page-footer">
-        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-24</span>
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-25</span>
         <a href="index.html">回到总览</a>
       </footer>
     </main>
@@ -2279,10 +2789,10 @@ def main_v2() -> None:
         "home",
         "页面体系与知识地图",
         "SYSTEM / PAGE MAP",
-        "8 个导航组、34 个页面的分组、图示读法、阅读路径、内容生产流水线和维护清单。",
+        "8 个导航组、36 个页面的分组、图示读法、阅读路径、内容生产流水线和维护清单。",
         [SourcePart(DOCS / "knowledge/knowledge-system.md")],
         knowledge_system_diagrams(),
-        [("34", "功能页面"), ("8", "导航组"), ("7", "图示类型"), ("1", "唯一源文档")],
+        [("36", "功能页面"), ("8", "导航组"), ("7", "图示类型"), ("1", "唯一源文档")],
     )
 
     add(
@@ -2290,10 +2800,10 @@ def main_v2() -> None:
         "evaluation",
         "评测全景：三套系统与优化链路",
         "EVALUATION / OVERVIEW",
-        "先分清离线评测、节点评估和评测优化三套系统，再看问题池、优化任务和端到端链路。",
-        [SourcePart(DOCS / "interview/evaluation-flow.md", sections=["1. ", "2. ", "3. ", "8. ", "11. "])],
+        "先分清离线评测、节点评估和评测优化三套系统，再看端到端链路、卡点解法与面试讲法。",
+        [SourcePart(DOCS / "interview/evaluation-flow.md", sections=["1. ", "2. ", "3. ", "8. ", "11. ", "12. "])],
         eval_diagrams(),
-        [("3", "套评测系统"), ("4", "个优化阶段"), ("44", "个实现问答"), ("3", "张图示")],
+        [("3", "套评测系统"), ("4", "个优化阶段"), ("44", "个实现问答"), ("6", "张图示")],
     )
     add(
         "evaluation-optimization",
@@ -2437,6 +2947,16 @@ def main_v2() -> None:
         architecture_project_diagrams(),
         [("9", "个章节"), ("3", "类角色"), ("8", "个亮点"), ("3", "类状态")],
     )
+    add(
+        "architecture-cloud",
+        "architecture",
+        "公有云与私有化架构",
+        "ARCHITECTURE / CLOUD",
+        "公有云与私有化部署形态、Manager 管理端、登录认证、AgentKit Sandbox 与系统集成、客户账号资源与鉴权、产品化改造和研发治理。",
+        [SourcePart(DOCS / "architecture/deliveryai-public-cloud-architecture.md")],
+        architecture_cloud_diagrams(),
+        [("2", "种交付形态"), ("5", "类账号资源"), ("4", "个关键模块"), ("3", "类治理")],
+    )
 
     add(
         "customer-service",
@@ -2519,6 +3039,16 @@ def main_v2() -> None:
         [SourcePart(DOCS / "interview/interview-cheatsheet.md")],
         interview_diagrams(),
         [("105", "个专题问答"), ("4", "条主题线"), ("4", "步答题法"), ("30s", "快速介绍")],
+    )
+    add(
+        "agent-dev-evaluation-a-side",
+        "interview",
+        "Agent 开发与评测岗 A 面：四维能力与问答题",
+        "INTERVIEW / A-SIDE",
+        "按项目经历、Agent 基础、Agent 评测和编程语言四个维度核对，附原提纲修订建议、面试速记，以及 44 道评测问答和 61 道 E2E 问答原文。",
+        [SourcePart(DOCS / "interview/agent-dev-evaluation-a-side.md")],
+        agent_side_diagrams(),
+        [("4", "个考察维度"), ("105", "道问答题"), ("4", "处原提纲修正"), ("10", "分钟速记")],
     )
 
     search_pages: list[tuple[str, str, list[tuple[int, str, str]]]] = []

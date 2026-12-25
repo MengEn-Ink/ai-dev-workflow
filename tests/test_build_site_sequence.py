@@ -58,9 +58,57 @@ class SequenceDiagramTest(unittest.TestCase):
         self.assertIn('class="seq-branch"', html)
         self.assertIn('class="mermaid-source"', html)
 
-    def test_render_code_keeps_flowchart_source_only(self):
-        html = build_site.render_code("mermaid", "flowchart LR\n  A --> B")
-        self.assertNotIn("seq-card", html)
+    def test_parse_flowchart_builds_nodes_edges_and_groups(self):
+        code = """flowchart TD
+  A["问题池<br/>人工录入"] --> B{"可发起？"}
+  B -->|"是"| C["基线评测"]
+  B -->|"否"| D["等待对账"]
+  subgraph GROUP["分组"]
+    direction LR
+    E["入口"] --> F["出口"]
+  end
+"""
+        flow = build_site.parse_flowchart(code)
+        self.assertIsNotNone(flow)
+        self.assertEqual(flow.direction, "TD")
+        self.assertEqual(flow.nodes["A"].label, "问题池<br/>人工录入")
+        self.assertEqual(flow.nodes["B"].shape, "decision")
+        self.assertEqual([(edge.src, edge.dst, edge.label) for edge in flow.edges], [
+            ("A", "B", ""),
+            ("B", "C", "是"),
+            ("B", "D", "否"),
+            ("E", "F", ""),
+        ])
+        self.assertEqual(flow.groups[0].title, "分组")
+        self.assertEqual(flow.groups[0].direction, "LR")
+
+    def test_render_code_renders_flowchart_and_keeps_source(self):
+        html = build_site.render_code("mermaid", "flowchart LR\n  A[\"起点\"] --> B[\"终点\"]")
+        self.assertIn('class="diagram-card mflow-card"', html)
+        self.assertIn("mflow-chain", html)
+        self.assertIn('class="mermaid-source"', html)
+
+    def test_render_code_falls_back_for_unsupported_flowchart(self):
+        html = build_site.render_code("mermaid", "flowchart LR\n  A <--> B")
+        self.assertNotIn("mflow-card", html)
+        self.assertIn('class="mermaid-source"', html)
+
+    def test_parse_and_render_state_diagram(self):
+        code = """stateDiagram-v2
+  [*] --> PENDING
+  PENDING --> RUNNING
+  RUNNING --> READY
+  RUNNING --> FAILED: 明确失败
+  FAILED --> PENDING: 原地重置
+  READY --> [*]
+"""
+        parsed = build_site.parse_state_diagram(code)
+        self.assertIsNotNone(parsed)
+        html = build_site.render_code("mermaid", code)
+        self.assertIn('class="diagram-card mflow-card"', html)
+        self.assertIn("state-flow", html)
+        self.assertIn("PENDING", html)
+        self.assertIn("state-branch", html)
         self.assertIn('class="mermaid-source"', html)
 
 

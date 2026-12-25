@@ -92,6 +92,7 @@
 ## 相关入口
 
 - [技术架构](../docs/architecture/deliveryai-architecture.md)
+- [公有云与私有化部署架构](../docs/architecture/deliveryai-public-cloud-architecture.md)
 - [背景技术](../docs/knowledge/tech-background.md) · [技术名词表](../docs/knowledge/tech-glossary.md)
 - [看板项目介绍](../docs/projects/dashboard.md) · [DeliveryAI 项目介绍](../docs/projects/deliveryai.md)
 - [年度复盘](../docs/reviews/2026-work-review.md)

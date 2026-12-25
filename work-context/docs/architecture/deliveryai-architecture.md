@@ -56,6 +56,8 @@ DeliveryAI 有管理端和用户端两类入口：
 
 用户端以“空间”为业务边界。空间里有流程、成员、Agent 模板、Skill、MCP、运行环境、自动化配置、知识、上下文和需求任务。产品空间与个人空间通过 `scope_type + scope_id` 表达归属，空间之间的资源和引用不能随意穿透。
 
+部署形态分公有云（火山引擎 AgentKit 托管）和私有化（客户自有云 VPC）两种。公有云部署、Manager 管理端、用户登录认证、AgentKit Sandbox 对接、需求系统 / 代码仓库集成、客户账号资源与鉴权、研发治理见 [DeliveryAI 公有云与私有化部署架构](deliveryai-public-cloud-architecture.md)。
+
 ### 2.2 六个核心仓库
 
 | 仓库 | 主要技术栈 | 核心职责 | 依赖关系 |
@@ -684,3 +686,4 @@ Daemon 可能失联、重启或网络抖动。只把 Turn 标成 running 不够�
 - [评测功能全流程逻辑](../interview/evaluation-flow.md)、[评测实现细节问答](../interview/evaluation-qa.md)、[其他项目评测经验与实现对照](../interview/agent-evaluation-practices.md)。
 - [端到端测试体系全流程逻辑](../interview/e2e-flow.md)、[端到端测试实现细节问答](../interview/e2e-qa.md)、[DeliveryAI 端到端测试体系](../projects/e2e.md)。
 - [智能客服在 AI 时代的演进与业务实践](../research/ai-customer-service-practice.md)。
+- [DeliveryAI 公有云与私有化部署架构](deliveryai-public-cloud-architecture.md)。

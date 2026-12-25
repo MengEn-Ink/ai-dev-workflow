@@ -1395,22 +1395,106 @@ window.SEARCH_INDEX = [
   {
     "page": "evaluation",
     "title": "评测全景：三套系统与优化链路",
-    "heading": "3. 阶段一：问题池",
+    "heading": "2.1 八段拆解：输入、动作、产物、失败处理",
     "href": "evaluation.html#sec-3",
+    "level": "3"
+  },
+  {
+    "page": "evaluation",
+    "title": "评测全景：三套系统与优化链路",
+    "heading": "2.2 谁在干活：system 节点、Agent 节点和人工动作",
+    "href": "evaluation.html#sec-4",
+    "level": "3"
+  },
+  {
+    "page": "evaluation",
+    "title": "评测全景：三套系统与优化链路",
+    "heading": "3. 阶段一：问题池",
+    "href": "evaluation.html#sec-5",
     "level": "2"
   },
   {
     "page": "evaluation",
     "title": "评测全景：三套系统与优化链路",
     "heading": "8. 状态与字段速查",
-    "href": "evaluation.html#sec-4",
+    "href": "evaluation.html#sec-6",
     "level": "2"
   },
   {
     "page": "evaluation",
     "title": "评测全景：三套系统与优化链路",
-    "heading": "11. 和其他评测实践的关系",
-    "href": "evaluation.html#sec-5",
+    "heading": "11. 卡点、难点与解决方案（面试版）",
+    "href": "evaluation.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "evaluation",
+    "title": "评测全景：三套系统与优化链路",
+    "heading": "11.1 六个硬问题",
+    "href": "evaluation.html#sec-8",
+    "level": "3"
+  },
+  {
+    "page": "evaluation",
+    "title": "评测全景：三套系统与优化链路",
+    "heading": "11.2 外部写入三态：为什么不直接重试",
+    "href": "evaluation.html#sec-9",
+    "level": "3"
+  },
+  {
+    "page": "evaluation",
+    "title": "评测全景：三套系统与优化链路",
+    "heading": "11.3 读接口推进导入：任务怎么收敛",
+    "href": "evaluation.html#sec-10",
+    "level": "3"
+  },
+  {
+    "page": "evaluation",
+    "title": "评测全景：三套系统与优化链路",
+    "heading": "11.4 原地重置：为什么不是新建任务",
+    "href": "evaluation.html#sec-11",
+    "level": "3"
+  },
+  {
+    "page": "evaluation",
+    "title": "评测全景：三套系统与优化链路",
+    "heading": "11.5 报告可比性与门禁通过率",
+    "href": "evaluation.html#sec-12",
+    "level": "3"
+  },
+  {
+    "page": "evaluation",
+    "title": "评测全景：三套系统与优化链路",
+    "heading": "11.6 采纳：锁顺序与幂等",
+    "href": "evaluation.html#sec-13",
+    "level": "3"
+  },
+  {
+    "page": "evaluation",
+    "title": "评测全景：三套系统与优化链路",
+    "heading": "11.7 真实踩坑与失败样例",
+    "href": "evaluation.html#sec-14",
+    "level": "3"
+  },
+  {
+    "page": "evaluation",
+    "title": "评测全景：三套系统与优化链路",
+    "heading": "11.8 还没闭环的部分",
+    "href": "evaluation.html#sec-15",
+    "level": "3"
+  },
+  {
+    "page": "evaluation",
+    "title": "评测全景：三套系统与优化链路",
+    "heading": "11.9 面试怎么讲",
+    "href": "evaluation.html#sec-16",
+    "level": "3"
+  },
+  {
+    "page": "evaluation",
+    "title": "评测全景：三套系统与优化链路",
+    "heading": "12. 和其他评测实践的关系",
+    "href": "evaluation.html#sec-17",
     "level": "2"
   },
   {
@@ -3467,78 +3551,414 @@ window.SEARCH_INDEX = [
   {
     "page": "architecture-project",
     "title": "DeliveryAI 项目介绍",
-    "heading": "2. 核心概念",
+    "heading": "1.1 产品起源与目标",
     "href": "architecture-project.html#sec-2",
-    "level": "2"
+    "level": "3"
   },
   {
     "page": "architecture-project",
     "title": "DeliveryAI 项目介绍",
-    "heading": "3. 角色与权限",
+    "heading": "1.2 产品边界与交付成熟度",
     "href": "architecture-project.html#sec-3",
-    "level": "2"
+    "level": "3"
   },
   {
     "page": "architecture-project",
     "title": "DeliveryAI 项目介绍",
-    "heading": "4. 产品模块地图",
+    "heading": "1.3 里程碑与双月规划",
     "href": "architecture-project.html#sec-4",
-    "level": "2"
+    "level": "3"
   },
   {
     "page": "architecture-project",
     "title": "DeliveryAI 项目介绍",
-    "heading": "5. 我参与的范围",
+    "heading": "1.4 竞争格局（截至 2026-10-30）",
     "href": "architecture-project.html#sec-5",
-    "level": "2"
+    "level": "3"
   },
   {
     "page": "architecture-project",
     "title": "DeliveryAI 项目介绍",
-    "heading": "5.1 评测优化系统（评测与改进）",
+    "heading": "1.5 数据运营",
     "href": "architecture-project.html#sec-6",
     "level": "3"
   },
   {
     "page": "architecture-project",
     "title": "DeliveryAI 项目介绍",
-    "heading": "5.2 工作流与需求系统集成",
+    "heading": "2. 核心概念",
     "href": "architecture-project.html#sec-7",
-    "level": "3"
+    "level": "2"
   },
   {
     "page": "architecture-project",
     "title": "DeliveryAI 项目介绍",
-    "heading": "5.3 DeliveryAI 端到端测试体系",
+    "heading": "3. 角色与权限",
     "href": "architecture-project.html#sec-8",
-    "level": "3"
+    "level": "2"
   },
   {
     "page": "architecture-project",
     "title": "DeliveryAI 项目介绍",
-    "heading": "6. 技术亮点",
+    "heading": "4. 产品模块地图",
     "href": "architecture-project.html#sec-9",
     "level": "2"
   },
   {
     "page": "architecture-project",
     "title": "DeliveryAI 项目介绍",
-    "heading": "7. 技术栈",
+    "heading": "5. 我参与的范围",
     "href": "architecture-project.html#sec-10",
     "level": "2"
   },
   {
     "page": "architecture-project",
     "title": "DeliveryAI 项目介绍",
-    "heading": "8. 成果与当前状态",
+    "heading": "5.1 评测优化系统（评测与改进）",
     "href": "architecture-project.html#sec-11",
+    "level": "3"
+  },
+  {
+    "page": "architecture-project",
+    "title": "DeliveryAI 项目介绍",
+    "heading": "5.2 工作流与需求系统集成",
+    "href": "architecture-project.html#sec-12",
+    "level": "3"
+  },
+  {
+    "page": "architecture-project",
+    "title": "DeliveryAI 项目介绍",
+    "heading": "5.3 DeliveryAI 端到端测试体系",
+    "href": "architecture-project.html#sec-13",
+    "level": "3"
+  },
+  {
+    "page": "architecture-project",
+    "title": "DeliveryAI 项目介绍",
+    "heading": "6. 技术亮点",
+    "href": "architecture-project.html#sec-14",
+    "level": "2"
+  },
+  {
+    "page": "architecture-project",
+    "title": "DeliveryAI 项目介绍",
+    "heading": "7. 技术栈",
+    "href": "architecture-project.html#sec-15",
+    "level": "2"
+  },
+  {
+    "page": "architecture-project",
+    "title": "DeliveryAI 项目介绍",
+    "heading": "8. 成果与当前状态",
+    "href": "architecture-project.html#sec-16",
     "level": "2"
   },
   {
     "page": "architecture-project",
     "title": "DeliveryAI 项目介绍",
     "heading": "9. 术语",
-    "href": "architecture-project.html#sec-12",
+    "href": "architecture-project.html#sec-17",
+    "level": "2"
+  },
+  {
+    "page": "architecture-cloud",
+    "title": "公有云与私有化架构",
+    "heading": "公有云与私有化架构",
+    "href": "architecture-cloud.html",
+    "level": "0"
+  },
+  {
+    "page": "architecture-cloud",
+    "title": "公有云与私有化架构",
+    "heading": "1. 先给结论",
+    "href": "architecture-cloud.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "architecture-cloud",
+    "title": "公有云与私有化架构",
+    "heading": "2. 部署形态与总体架构",
+    "href": "architecture-cloud.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "architecture-cloud",
+    "title": "公有云与私有化架构",
+    "heading": "2.1 两种交付形态",
+    "href": "architecture-cloud.html#sec-3",
+    "level": "3"
+  },
+  {
+    "page": "architecture-cloud",
+    "title": "公有云与私有化架构",
+    "heading": "2.2 部署架构演进",
+    "href": "architecture-cloud.html#sec-4",
+    "level": "3"
+  },
+  {
+    "page": "architecture-cloud",
+    "title": "公有云与私有化架构",
+    "heading": "2.3 关键服务与产品",
+    "href": "architecture-cloud.html#sec-5",
+    "level": "3"
+  },
+  {
+    "page": "architecture-cloud",
+    "title": "公有云与私有化架构",
+    "heading": "3. Manager 组件",
+    "href": "architecture-cloud.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "architecture-cloud",
+    "title": "公有云与私有化架构",
+    "heading": "3.1 组件定位",
+    "href": "architecture-cloud.html#sec-7",
+    "level": "3"
+  },
+  {
+    "page": "architecture-cloud",
+    "title": "公有云与私有化架构",
+    "heading": "3.2 系统模块",
+    "href": "architecture-cloud.html#sec-8",
+    "level": "3"
+  },
+  {
+    "page": "architecture-cloud",
+    "title": "公有云与私有化架构",
+    "heading": "3.3 统计数据",
+    "href": "architecture-cloud.html#sec-9",
+    "level": "3"
+  },
+  {
+    "page": "architecture-cloud",
+    "title": "公有云与私有化架构",
+    "heading": "4. 用户登录认证体系",
+    "href": "architecture-cloud.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "architecture-cloud",
+    "title": "公有云与私有化架构",
+    "heading": "4.1 身份分工",
+    "href": "architecture-cloud.html#sec-11",
+    "level": "3"
+  },
+  {
+    "page": "architecture-cloud",
+    "title": "公有云与私有化架构",
+    "heading": "4.2 方案选择：火山 Identity 服务",
+    "href": "architecture-cloud.html#sec-12",
+    "level": "3"
+  },
+  {
+    "page": "architecture-cloud",
+    "title": "公有云与私有化架构",
+    "heading": "4.3 关键结论",
+    "href": "architecture-cloud.html#sec-13",
+    "level": "3"
+  },
+  {
+    "page": "architecture-cloud",
+    "title": "公有云与私有化架构",
+    "heading": "5. AgentKit Sandbox 对接",
+    "href": "architecture-cloud.html#sec-14",
+    "level": "2"
+  },
+  {
+    "page": "architecture-cloud",
+    "title": "公有云与私有化架构",
+    "heading": "5.1 自定义 Sandbox 镜像",
+    "href": "architecture-cloud.html#sec-15",
+    "level": "3"
+  },
+  {
+    "page": "architecture-cloud",
+    "title": "公有云与私有化架构",
+    "heading": "5.2 实例级环境变量注入",
+    "href": "architecture-cloud.html#sec-16",
+    "level": "3"
+  },
+  {
+    "page": "architecture-cloud",
+    "title": "公有云与私有化架构",
+    "heading": "5.3 网络连通性",
+    "href": "architecture-cloud.html#sec-17",
+    "level": "3"
+  },
+  {
+    "page": "architecture-cloud",
+    "title": "公有云与私有化架构",
+    "heading": "5.4 Selfhost Env Sandbox 接入",
+    "href": "architecture-cloud.html#sec-18",
+    "level": "3"
+  },
+  {
+    "page": "architecture-cloud",
+    "title": "公有云与私有化架构",
+    "heading": "5.5 沙箱端口与本地设备",
+    "href": "architecture-cloud.html#sec-19",
+    "level": "3"
+  },
+  {
+    "page": "architecture-cloud",
+    "title": "公有云与私有化架构",
+    "heading": "6. 需求系统与代码仓库对接",
+    "href": "architecture-cloud.html#sec-20",
+    "level": "2"
+  },
+  {
+    "page": "architecture-cloud",
+    "title": "公有云与私有化架构",
+    "heading": "6.1 Meego 对接",
+    "href": "architecture-cloud.html#sec-21",
+    "level": "3"
+  },
+  {
+    "page": "architecture-cloud",
+    "title": "公有云与私有化架构",
+    "heading": "6.2 Jira 对接",
+    "href": "architecture-cloud.html#sec-22",
+    "level": "3"
+  },
+  {
+    "page": "architecture-cloud",
+    "title": "公有云与私有化架构",
+    "heading": "6.3 代码仓库对接",
+    "href": "architecture-cloud.html#sec-23",
+    "level": "3"
+  },
+  {
+    "page": "architecture-cloud",
+    "title": "公有云与私有化架构",
+    "heading": "6.4 客户内网代码仓库的网络打通",
+    "href": "architecture-cloud.html#sec-24",
+    "level": "3"
+  },
+  {
+    "page": "architecture-cloud",
+    "title": "公有云与私有化架构",
+    "heading": "7. 基础系统适配",
+    "href": "architecture-cloud.html#sec-25",
+    "level": "2"
+  },
+  {
+    "page": "architecture-cloud",
+    "title": "公有云与私有化架构",
+    "heading": "8. 私有化部署资源清单",
+    "href": "architecture-cloud.html#sec-26",
+    "level": "2"
+  },
+  {
+    "page": "architecture-cloud",
+    "title": "公有云与私有化架构",
+    "heading": "9. 客户账号资源与鉴权链路",
+    "href": "architecture-cloud.html#sec-27",
+    "level": "2"
+  },
+  {
+    "page": "architecture-cloud",
+    "title": "公有云与私有化架构",
+    "heading": "10. 产品化改造与 1.0 → 2.0 演进",
+    "href": "architecture-cloud.html#sec-28",
+    "level": "2"
+  },
+  {
+    "page": "architecture-cloud",
+    "title": "公有云与私有化架构",
+    "heading": "10.1 为什么要改",
+    "href": "architecture-cloud.html#sec-29",
+    "level": "3"
+  },
+  {
+    "page": "architecture-cloud",
+    "title": "公有云与私有化架构",
+    "heading": "10.2 改造原则",
+    "href": "architecture-cloud.html#sec-30",
+    "level": "3"
+  },
+  {
+    "page": "architecture-cloud",
+    "title": "公有云与私有化架构",
+    "heading": "10.3 业务模型",
+    "href": "architecture-cloud.html#sec-31",
+    "level": "3"
+  },
+  {
+    "page": "architecture-cloud",
+    "title": "公有云与私有化架构",
+    "heading": "11. 研发流程、发布与质量保障",
+    "href": "architecture-cloud.html#sec-32",
+    "level": "2"
+  },
+  {
+    "page": "architecture-cloud",
+    "title": "公有云与私有化架构",
+    "heading": "11.1 分支管理与版本发布",
+    "href": "architecture-cloud.html#sec-33",
+    "level": "3"
+  },
+  {
+    "page": "architecture-cloud",
+    "title": "公有云与私有化架构",
+    "heading": "11.2 研发领域规范",
+    "href": "architecture-cloud.html#sec-34",
+    "level": "3"
+  },
+  {
+    "page": "architecture-cloud",
+    "title": "公有云与私有化架构",
+    "heading": "11.3 质量保障",
+    "href": "architecture-cloud.html#sec-35",
+    "level": "3"
+  },
+  {
+    "page": "architecture-cloud",
+    "title": "公有云与私有化架构",
+    "heading": "12. 安全治理与客户数据存储",
+    "href": "architecture-cloud.html#sec-36",
+    "level": "2"
+  },
+  {
+    "page": "architecture-cloud",
+    "title": "公有云与私有化架构",
+    "heading": "12.1 AK/SK 使用治理",
+    "href": "architecture-cloud.html#sec-37",
+    "level": "3"
+  },
+  {
+    "page": "architecture-cloud",
+    "title": "公有云与私有化架构",
+    "heading": "12.2 客户数据存储与安全评审",
+    "href": "architecture-cloud.html#sec-38",
+    "level": "3"
+  },
+  {
+    "page": "architecture-cloud",
+    "title": "公有云与私有化架构",
+    "heading": "13. 关键取舍与待确认",
+    "href": "architecture-cloud.html#sec-39",
+    "level": "2"
+  },
+  {
+    "page": "architecture-cloud",
+    "title": "公有云与私有化架构",
+    "heading": "13.1 已确认的取舍",
+    "href": "architecture-cloud.html#sec-40",
+    "level": "3"
+  },
+  {
+    "page": "architecture-cloud",
+    "title": "公有云与私有化架构",
+    "heading": "13.2 待确认",
+    "href": "architecture-cloud.html#sec-41",
+    "level": "3"
+  },
+  {
+    "page": "architecture-cloud",
+    "title": "公有云与私有化架构",
+    "heading": "14. 参考来源",
+    "href": "architecture-cloud.html#sec-42",
     "level": "2"
   },
   {
@@ -4394,5 +4814,236 @@ window.SEARCH_INDEX = [
     "heading": "8. 相关入口",
     "href": "interview.html#sec-14",
     "level": "2"
+  },
+  {
+    "page": "agent-dev-evaluation-a-side",
+    "title": "Agent 开发与评测岗 A 面：四维能力与问答题",
+    "heading": "Agent 开发与评测岗 A 面：四维能力与问答题",
+    "href": "agent-dev-evaluation-a-side.html",
+    "level": "0"
+  },
+  {
+    "page": "agent-dev-evaluation-a-side",
+    "title": "Agent 开发与评测岗 A 面：四维能力与问答题",
+    "heading": "1、先看结论：A 面实际在核什么",
+    "href": "agent-dev-evaluation-a-side.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "agent-dev-evaluation-a-side",
+    "title": "Agent 开发与评测岗 A 面：四维能力与问答题",
+    "heading": "2、维度一：项目经历真实性与个人贡献",
+    "href": "agent-dev-evaluation-a-side.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "agent-dev-evaluation-a-side",
+    "title": "Agent 开发与评测岗 A 面：四维能力与问答题",
+    "heading": "2.1 挑两个项目讲透，不要铺开十个项目",
+    "href": "agent-dev-evaluation-a-side.html#sec-3",
+    "level": "3"
+  },
+  {
+    "page": "agent-dev-evaluation-a-side",
+    "title": "Agent 开发与评测岗 A 面：四维能力与问答题",
+    "heading": "2.2 两分钟讲法",
+    "href": "agent-dev-evaluation-a-side.html#sec-4",
+    "level": "3"
+  },
+  {
+    "page": "agent-dev-evaluation-a-side",
+    "title": "Agent 开发与评测岗 A 面：四维能力与问答题",
+    "heading": "2.3 事实核对表",
+    "href": "agent-dev-evaluation-a-side.html#sec-5",
+    "level": "3"
+  },
+  {
+    "page": "agent-dev-evaluation-a-side",
+    "title": "Agent 开发与评测岗 A 面：四维能力与问答题",
+    "heading": "2.4 “可量化价值”怎么讲",
+    "href": "agent-dev-evaluation-a-side.html#sec-6",
+    "level": "3"
+  },
+  {
+    "page": "agent-dev-evaluation-a-side",
+    "title": "Agent 开发与评测岗 A 面：四维能力与问答题",
+    "heading": "2.5 常见追问",
+    "href": "agent-dev-evaluation-a-side.html#sec-7",
+    "level": "3"
+  },
+  {
+    "page": "agent-dev-evaluation-a-side",
+    "title": "Agent 开发与评测岗 A 面：四维能力与问答题",
+    "heading": "3、维度二：Agent 基本概念",
+    "href": "agent-dev-evaluation-a-side.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "agent-dev-evaluation-a-side",
+    "title": "Agent 开发与评测岗 A 面：四维能力与问答题",
+    "heading": "3.1 Agent 的准确定义",
+    "href": "agent-dev-evaluation-a-side.html#sec-9",
+    "level": "3"
+  },
+  {
+    "page": "agent-dev-evaluation-a-side",
+    "title": "Agent 开发与评测岗 A 面：四维能力与问答题",
+    "heading": "3.2 最小 Agent Loop",
+    "href": "agent-dev-evaluation-a-side.html#sec-10",
+    "level": "3"
+  },
+  {
+    "page": "agent-dev-evaluation-a-side",
+    "title": "Agent 开发与评测岗 A 面：四维能力与问答题",
+    "heading": "3.3 工具调用：模型提议，宿主裁决",
+    "href": "agent-dev-evaluation-a-side.html#sec-11",
+    "level": "3"
+  },
+  {
+    "page": "agent-dev-evaluation-a-side",
+    "title": "Agent 开发与评测岗 A 面：四维能力与问答题",
+    "heading": "3.4 上下文、记忆和 RAG",
+    "href": "agent-dev-evaluation-a-side.html#sec-12",
+    "level": "3"
+  },
+  {
+    "page": "agent-dev-evaluation-a-side",
+    "title": "Agent 开发与评测岗 A 面：四维能力与问答题",
+    "heading": "3.5 Harness、运行时和协议",
+    "href": "agent-dev-evaluation-a-side.html#sec-13",
+    "level": "3"
+  },
+  {
+    "page": "agent-dev-evaluation-a-side",
+    "title": "Agent 开发与评测岗 A 面：四维能力与问答题",
+    "heading": "3.6 原提纲需要修正的四处",
+    "href": "agent-dev-evaluation-a-side.html#sec-14",
+    "level": "3"
+  },
+  {
+    "page": "agent-dev-evaluation-a-side",
+    "title": "Agent 开发与评测岗 A 面：四维能力与问答题",
+    "heading": "4、维度三：Agent 评测基本概念",
+    "href": "agent-dev-evaluation-a-side.html#sec-15",
+    "level": "2"
+  },
+  {
+    "page": "agent-dev-evaluation-a-side",
+    "title": "Agent 开发与评测岗 A 面：四维能力与问答题",
+    "heading": "4.1 评测分五层",
+    "href": "agent-dev-evaluation-a-side.html#sec-16",
+    "level": "3"
+  },
+  {
+    "page": "agent-dev-evaluation-a-side",
+    "title": "Agent 开发与评测岗 A 面：四维能力与问答题",
+    "heading": "4.2 评测系统的基本对象",
+    "href": "agent-dev-evaluation-a-side.html#sec-17",
+    "level": "3"
+  },
+  {
+    "page": "agent-dev-evaluation-a-side",
+    "title": "Agent 开发与评测岗 A 面：四维能力与问答题",
+    "heading": "4.3 一条评测链路",
+    "href": "agent-dev-evaluation-a-side.html#sec-18",
+    "level": "3"
+  },
+  {
+    "page": "agent-dev-evaluation-a-side",
+    "title": "Agent 开发与评测岗 A 面：四维能力与问答题",
+    "heading": "4.4 评分器：代码优先，模型补主观，人做校准",
+    "href": "agent-dev-evaluation-a-side.html#sec-19",
+    "level": "3"
+  },
+  {
+    "page": "agent-dev-evaluation-a-side",
+    "title": "Agent 开发与评测岗 A 面：四维能力与问答题",
+    "heading": "4.5 指标怎么选",
+    "href": "agent-dev-evaluation-a-side.html#sec-20",
+    "level": "3"
+  },
+  {
+    "page": "agent-dev-evaluation-a-side",
+    "title": "Agent 开发与评测岗 A 面：四维能力与问答题",
+    "heading": "4.6 评测和 E2E 的分工",
+    "href": "agent-dev-evaluation-a-side.html#sec-21",
+    "level": "3"
+  },
+  {
+    "page": "agent-dev-evaluation-a-side",
+    "title": "Agent 开发与评测岗 A 面：四维能力与问答题",
+    "heading": "4.7 高频追问",
+    "href": "agent-dev-evaluation-a-side.html#sec-22",
+    "level": "3"
+  },
+  {
+    "page": "agent-dev-evaluation-a-side",
+    "title": "Agent 开发与评测岗 A 面：四维能力与问答题",
+    "heading": "5、维度四：编程语言基础",
+    "href": "agent-dev-evaluation-a-side.html#sec-23",
+    "level": "2"
+  },
+  {
+    "page": "agent-dev-evaluation-a-side",
+    "title": "Agent 开发与评测岗 A 面：四维能力与问答题",
+    "heading": "5.1 面试真正会看的基本功",
+    "href": "agent-dev-evaluation-a-side.html#sec-24",
+    "level": "3"
+  },
+  {
+    "page": "agent-dev-evaluation-a-side",
+    "title": "Agent 开发与评测岗 A 面：四维能力与问答题",
+    "heading": "5.2 六类工程题",
+    "href": "agent-dev-evaluation-a-side.html#sec-25",
+    "level": "3"
+  },
+  {
+    "page": "agent-dev-evaluation-a-side",
+    "title": "Agent 开发与评测岗 A 面：四维能力与问答题",
+    "heading": "5.3 可能的手写题",
+    "href": "agent-dev-evaluation-a-side.html#sec-26",
+    "level": "3"
+  },
+  {
+    "page": "agent-dev-evaluation-a-side",
+    "title": "Agent 开发与评测岗 A 面：四维能力与问答题",
+    "heading": "6、原提纲核对结论",
+    "href": "agent-dev-evaluation-a-side.html#sec-27",
+    "level": "2"
+  },
+  {
+    "page": "agent-dev-evaluation-a-side",
+    "title": "Agent 开发与评测岗 A 面：四维能力与问答题",
+    "heading": "7、面试前 10 分钟速记",
+    "href": "agent-dev-evaluation-a-side.html#sec-28",
+    "level": "2"
+  },
+  {
+    "page": "agent-dev-evaluation-a-side",
+    "title": "Agent 开发与评测岗 A 面：四维能力与问答题",
+    "heading": "8、评测问答题（原文搬入）",
+    "href": "agent-dev-evaluation-a-side.html#sec-29",
+    "level": "2"
+  },
+  {
+    "page": "agent-dev-evaluation-a-side",
+    "title": "Agent 开发与评测岗 A 面：四维能力与问答题",
+    "heading": "8.1 评测功能实现细节问答",
+    "href": "agent-dev-evaluation-a-side.html#sec-30",
+    "level": "3"
+  },
+  {
+    "page": "agent-dev-evaluation-a-side",
+    "title": "Agent 开发与评测岗 A 面：四维能力与问答题",
+    "heading": "9、端到端测试问答题（原文搬入）",
+    "href": "agent-dev-evaluation-a-side.html#sec-82",
+    "level": "2"
+  },
+  {
+    "page": "agent-dev-evaluation-a-side",
+    "title": "Agent 开发与评测岗 A 面：四维能力与问答题",
+    "heading": "9.1 端到端测试实现细节问答",
+    "href": "agent-dev-evaluation-a-side.html#sec-83",
+    "level": "3"
   }
 ];

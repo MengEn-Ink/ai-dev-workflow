@@ -849,6 +849,13 @@ a:hover {
   color: var(--foreground);
 }
 
+.content h5 {
+  color: var(--foreground);
+  font-size: 15px;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
 .content p,
 .content li,
 .content td,
