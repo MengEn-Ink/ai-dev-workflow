@@ -5045,5 +5045,3736 @@ window.SEARCH_INDEX = [
     "heading": "9.1 端到端测试实现细节问答",
     "href": "agent-dev-evaluation-a-side.html#sec-83",
     "level": "3"
+  },
+  {
+    "page": "java-backend-interview",
+    "title": "Java 后端开发面试讲义",
+    "heading": "Java 后端开发面试讲义",
+    "href": "java-backend-interview.html",
+    "level": "0"
+  },
+  {
+    "page": "java-backend-interview",
+    "title": "Java 后端开发面试讲义",
+    "heading": "先练什么",
+    "href": "java-backend-interview.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview",
+    "title": "Java 后端开发面试讲义",
+    "heading": "Hot 100 与字节面经",
+    "href": "java-backend-interview.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview",
+    "title": "Java 后端开发面试讲义",
+    "heading": "核心考点",
+    "href": "java-backend-interview.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview",
+    "title": "Java 后端开发面试讲义",
+    "heading": "实战与模拟",
+    "href": "java-backend-interview.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-01",
+    "title": "第一章　Java 语言、集合与工程编码",
+    "heading": "第一章　Java 语言、集合与工程编码",
+    "href": "java-backend-interview-01.html",
+    "level": "0"
+  },
+  {
+    "page": "java-backend-interview-01",
+    "title": "第一章　Java 语言、集合与工程编码",
+    "heading": "01 Java 真的是值传递吗？【必会】",
+    "href": "java-backend-interview-01.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-01",
+    "title": "第一章　Java 语言、集合与工程编码",
+    "heading": "02 equals、hashCode、compareTo 有什么关系？【必会】",
+    "href": "java-backend-interview-01.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-01",
+    "title": "第一章　Java 语言、集合与工程编码",
+    "heading": "03 String、StringBuilder 和字符长度怎么讲？【常见】",
+    "href": "java-backend-interview-01.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-01",
+    "title": "第一章　Java 语言、集合与工程编码",
+    "heading": "04 重载、覆盖、接口和抽象类如何区分？【常见】",
+    "href": "java-backend-interview-01.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-01",
+    "title": "第一章　Java 语言、集合与工程编码",
+    "heading": "05 泛型擦除和 PECS 怎么回答？【常见】",
+    "href": "java-backend-interview-01.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-01",
+    "title": "第一章　Java 语言、集合与工程编码",
+    "heading": "06 ArrayList、LinkedList、ArrayDeque 怎么选？【必会】",
+    "href": "java-backend-interview-01.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-01",
+    "title": "第一章　Java 语言、集合与工程编码",
+    "heading": "07 HashMap 从 put 到 get 发生了什么？【必会】",
+    "href": "java-backend-interview-01.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-01",
+    "title": "第一章　Java 语言、集合与工程编码",
+    "heading": "08 ConcurrentHashMap 可以解决哪些问题？【必会】",
+    "href": "java-backend-interview-01.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-01",
+    "title": "第一章　Java 语言、集合与工程编码",
+    "heading": "09 遍历中修改集合会怎样？【常见】",
+    "href": "java-backend-interview-01.html#sec-9",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-01",
+    "title": "第一章　Java 语言、集合与工程编码",
+    "heading": "10 异常、资源关闭和错误码怎么设计？【必会】",
+    "href": "java-backend-interview-01.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-01",
+    "title": "第一章　Java 语言、集合与工程编码",
+    "heading": "11 Stream 什么时候有价值？【常见】",
+    "href": "java-backend-interview-01.html#sec-11",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-01",
+    "title": "第一章　Java 语言、集合与工程编码",
+    "heading": "12 Optional、record、枚举和 DTO 怎么用？【常见】",
+    "href": "java-backend-interview-01.html#sec-12",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-01",
+    "title": "第一章　Java 语言、集合与工程编码",
+    "heading": "13 日期、金额和标识如何建模？【常见】",
+    "href": "java-backend-interview-01.html#sec-13",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-01",
+    "title": "第一章　Java 语言、集合与工程编码",
+    "heading": "14 如何识别看起来没问题的 Java 代码？【常见】",
+    "href": "java-backend-interview-01.html#sec-14",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-01",
+    "title": "第一章　Java 语言、集合与工程编码",
+    "heading": "查阅资料",
+    "href": "java-backend-interview-01.html#sec-15",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-02",
+    "title": "第二章　Java 并发、线程池与 JVM",
+    "heading": "第二章　Java 并发、线程池与 JVM",
+    "href": "java-backend-interview-02.html",
+    "level": "0"
+  },
+  {
+    "page": "java-backend-interview-02",
+    "title": "第二章　Java 并发、线程池与 JVM",
+    "heading": "01 可见性、原子性和有序性怎么区分？【必会】",
+    "href": "java-backend-interview-02.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-02",
+    "title": "第二章　Java 并发、线程池与 JVM",
+    "heading": "02 volatile、synchronized、Lock 和原子变量怎么选？【必会】",
+    "href": "java-backend-interview-02.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-02",
+    "title": "第二章　Java 并发、线程池与 JVM",
+    "heading": "03 wait、sleep、Condition 和中断有什么区别？【常见】",
+    "href": "java-backend-interview-02.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-02",
+    "title": "第二章　Java 并发、线程池与 JVM",
+    "heading": "04 死锁如何判断和治理？【必会】",
+    "href": "java-backend-interview-02.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-02",
+    "title": "第二章　Java 并发、线程池与 JVM",
+    "heading": "05 ThreadPoolExecutor 的提交顺序是什么？【必会】",
+    "href": "java-backend-interview-02.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-02",
+    "title": "第二章　Java 并发、线程池与 JVM",
+    "heading": "06 线程池怎么估大小，为什么 P99 会跳？【必会】",
+    "href": "java-backend-interview-02.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-02",
+    "title": "第二章　Java 并发、线程池与 JVM",
+    "heading": "07 Future、CompletableFuture 的异常与超时怎么处理？【常见】",
+    "href": "java-backend-interview-02.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-02",
+    "title": "第二章　Java 并发、线程池与 JVM",
+    "heading": "08 ThreadLocal 为什么会串请求？【必会】",
+    "href": "java-backend-interview-02.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-02",
+    "title": "第二章　Java 并发、线程池与 JVM",
+    "heading": "09 虚拟线程能解决什么？【常见】",
+    "href": "java-backend-interview-02.html#sec-9",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-02",
+    "title": "第二章　Java 并发、线程池与 JVM",
+    "heading": "10 JVM 内存区域和故障怎么对应？【必会】",
+    "href": "java-backend-interview-02.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-02",
+    "title": "第二章　Java 并发、线程池与 JVM",
+    "heading": "11 类加载与双亲委派怎么讲？【常见】",
+    "href": "java-backend-interview-02.html#sec-11",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-02",
+    "title": "第二章　Java 并发、线程池与 JVM",
+    "heading": "12 GC 如何判断对象存活，怎么定位暂停？【必会】",
+    "href": "java-backend-interview-02.html#sec-12",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-02",
+    "title": "第二章　Java 并发、线程池与 JVM",
+    "heading": "13 值泄漏与业务大对象怎么排？【常见】",
+    "href": "java-backend-interview-02.html#sec-13",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-02",
+    "title": "第二章　Java 并发、线程池与 JVM",
+    "heading": "14 一道并发排障题怎么从证据收尾？【必会】",
+    "href": "java-backend-interview-02.html#sec-14",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-02",
+    "title": "第二章　Java 并发、线程池与 JVM",
+    "heading": "查阅资料",
+    "href": "java-backend-interview-02.html#sec-15",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-03",
+    "title": "第三章　数据结构、算法与现场手撕",
+    "heading": "第三章　数据结构、算法与现场手撕",
+    "href": "java-backend-interview-03.html",
+    "level": "0"
+  },
+  {
+    "page": "java-backend-interview-03",
+    "title": "第三章　数据结构、算法与现场手撕",
+    "heading": "01 复杂度：为什么数组追加常数摊还？【必会】",
+    "href": "java-backend-interview-03.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-03",
+    "title": "第三章　数据结构、算法与现场手撕",
+    "heading": "02 哈希表：两数之和与去重窗口【必会】",
+    "href": "java-backend-interview-03.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-03",
+    "title": "第三章　数据结构、算法与现场手撕",
+    "heading": "03 二分查找：第一个满足条件的位置【必会】",
+    "href": "java-backend-interview-03.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-03",
+    "title": "第三章　数据结构、算法与现场手撕",
+    "heading": "04 滑动窗口：最长无重复子串【必会】",
+    "href": "java-backend-interview-03.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-03",
+    "title": "第三章　数据结构、算法与现场手撕",
+    "heading": "05 前缀和：有多少子数组和等于目标？【必会】",
+    "href": "java-backend-interview-03.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-03",
+    "title": "第三章　数据结构、算法与现场手撕",
+    "heading": "06 链表：反转、判环、相交该怎么画？【必会】",
+    "href": "java-backend-interview-03.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-03",
+    "title": "第三章　数据结构、算法与现场手撕",
+    "heading": "07 栈与单调栈：括号和下一个更大元素【必会】",
+    "href": "java-backend-interview-03.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-03",
+    "title": "第三章　数据结构、算法与现场手撕",
+    "heading": "08 队列、单调队列与滑动最大值【常见】",
+    "href": "java-backend-interview-03.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-03",
+    "title": "第三章　数据结构、算法与现场手撕",
+    "heading": "09 堆、Top K 与多路归并【必会】",
+    "href": "java-backend-interview-03.html#sec-9",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-03",
+    "title": "第三章　数据结构、算法与现场手撕",
+    "heading": "10 树：DFS、BFS、BST 和最近公共祖先【必会】",
+    "href": "java-backend-interview-03.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-03",
+    "title": "第三章　数据结构、算法与现场手撕",
+    "heading": "11 图：拓扑排序、BFS 和并查集【必会】",
+    "href": "java-backend-interview-03.html#sec-11",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-03",
+    "title": "第三章　数据结构、算法与现场手撕",
+    "heading": "12 排序、区间与贪心有什么常见追问？【必会】",
+    "href": "java-backend-interview-03.html#sec-12",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-03",
+    "title": "第三章　数据结构、算法与现场手撕",
+    "heading": "13 动态规划：从状态和转移开始【必会】",
+    "href": "java-backend-interview-03.html#sec-13",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-03",
+    "title": "第三章　数据结构、算法与现场手撕",
+    "heading": "14 回溯与剪枝应该何时终止？【常见】",
+    "href": "java-backend-interview-03.html#sec-14",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-03",
+    "title": "第三章　数据结构、算法与现场手撕",
+    "heading": "15 现场用 Java 写一个实现【必会】",
+    "href": "java-backend-interview-03.html#sec-15",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-03",
+    "title": "第三章　数据结构、算法与现场手撕",
+    "heading": "16 后端面试里算法如何接到业务？【常见】",
+    "href": "java-backend-interview-03.html#sec-16",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-04",
+    "title": "第四章　操作系统、Linux 与网络",
+    "heading": "第四章　操作系统、Linux 与网络",
+    "href": "java-backend-interview-04.html",
+    "level": "0"
+  },
+  {
+    "page": "java-backend-interview-04",
+    "title": "第四章　操作系统、Linux 与网络",
+    "heading": "01 进程、线程、协程的资源边界是什么？【必会】",
+    "href": "java-backend-interview-04.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-04",
+    "title": "第四章　操作系统、Linux 与网络",
+    "heading": "02 用户态、内核态和上下文切换如何区分？【必会】",
+    "href": "java-backend-interview-04.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-04",
+    "title": "第四章　操作系统、Linux 与网络",
+    "heading": "03 虚拟内存、页表、TLB 和缺页是什么关系？【必会】",
+    "href": "java-backend-interview-04.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-04",
+    "title": "第四章　操作系统、Linux 与网络",
+    "heading": "04 Page Cache、磁盘 I/O 和 fsync 怎么讲？【必会】",
+    "href": "java-backend-interview-04.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-04",
+    "title": "第四章　操作系统、Linux 与网络",
+    "heading": "05 select、poll、epoll 和异步 I/O 怎么区分？【必会】",
+    "href": "java-backend-interview-04.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-04",
+    "title": "第四章　操作系统、Linux 与网络",
+    "heading": "06 TCP 三次握手为什么需要第三次？【必会】",
+    "href": "java-backend-interview-04.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-04",
+    "title": "第四章　操作系统、Linux 与网络",
+    "heading": "07 TCP 关闭、TIME_WAIT、CLOSE_WAIT 如何排查？【必会】",
+    "href": "java-backend-interview-04.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-04",
+    "title": "第四章　操作系统、Linux 与网络",
+    "heading": "08 TCP 流量控制、拥塞控制和粘包怎么讲？【常见】",
+    "href": "java-backend-interview-04.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-04",
+    "title": "第四章　操作系统、Linux 与网络",
+    "heading": "09 HTTP 方法、幂等、状态码和缓存如何回答？【必会】",
+    "href": "java-backend-interview-04.html#sec-9",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-04",
+    "title": "第四章　操作系统、Linux 与网络",
+    "heading": "10 DNS、TLS 与连接超时怎么分段？【常见】",
+    "href": "java-backend-interview-04.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-04",
+    "title": "第四章　操作系统、Linux 与网络",
+    "heading": "11 Linux 上 CPU 高怎么查？【必会】",
+    "href": "java-backend-interview-04.html#sec-11",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-04",
+    "title": "第四章　操作系统、Linux 与网络",
+    "heading": "12 内存、磁盘和文件描述符问题如何拆？【必会】",
+    "href": "java-backend-interview-04.html#sec-12",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-04",
+    "title": "第四章　操作系统、Linux 与网络",
+    "heading": "13 连接池到底在保护什么？【常见】",
+    "href": "java-backend-interview-04.html#sec-13",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-04",
+    "title": "第四章　操作系统、Linux 与网络",
+    "heading": "查阅资料",
+    "href": "java-backend-interview-04.html#sec-14",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-05",
+    "title": "第五章　Spring、Spring Boot 与接口工程",
+    "heading": "第五章　Spring、Spring Boot 与接口工程",
+    "href": "java-backend-interview-05.html",
+    "level": "0"
+  },
+  {
+    "page": "java-backend-interview-05",
+    "title": "第五章　Spring、Spring Boot 与接口工程",
+    "heading": "01 IoC、依赖注入和 Bean 怎么说？【必会】",
+    "href": "java-backend-interview-05.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-05",
+    "title": "第五章　Spring、Spring Boot 与接口工程",
+    "heading": "02 Bean 生命周期有哪些关键阶段？【常见】",
+    "href": "java-backend-interview-05.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-05",
+    "title": "第五章　Spring、Spring Boot 与接口工程",
+    "heading": "03 Spring 循环依赖能否解决？【常见】",
+    "href": "java-backend-interview-05.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-05",
+    "title": "第五章　Spring、Spring Boot 与接口工程",
+    "heading": "04 AOP 代理和 self-invocation 是怎么回事？【必会】",
+    "href": "java-backend-interview-05.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-05",
+    "title": "第五章　Spring、Spring Boot 与接口工程",
+    "heading": "05 @Transactional 何时提交和回滚？【必会】",
+    "href": "java-backend-interview-05.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-05",
+    "title": "第五章　Spring、Spring Boot 与接口工程",
+    "heading": "06 REQUIRED、REQUIRES_NEW、NESTED 怎么理解？【必会】",
+    "href": "java-backend-interview-05.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-05",
+    "title": "第五章　Spring、Spring Boot 与接口工程",
+    "heading": "07 事务能管到消息、缓存和远端服务吗？【必会】",
+    "href": "java-backend-interview-05.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-05",
+    "title": "第五章　Spring、Spring Boot 与接口工程",
+    "heading": "08 Spring Boot 自动配置为什么生效或没生效？【必会】",
+    "href": "java-backend-interview-05.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-05",
+    "title": "第五章　Spring、Spring Boot 与接口工程",
+    "heading": "09 Spring MVC 请求路径怎么走？【必会】",
+    "href": "java-backend-interview-05.html#sec-9",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-05",
+    "title": "第五章　Spring、Spring Boot 与接口工程",
+    "heading": "10 参数绑定、校验和 DTO 怎么分层？【必会】",
+    "href": "java-backend-interview-05.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-05",
+    "title": "第五章　Spring、Spring Boot 与接口工程",
+    "heading": "11 统一异常处理怎么写出可靠的服务接口？【常见】",
+    "href": "java-backend-interview-05.html#sec-11",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-05",
+    "title": "第五章　Spring、Spring Boot 与接口工程",
+    "heading": "12 配置、profile 和健康检查如何设计？【常见】",
+    "href": "java-backend-interview-05.html#sec-12",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-05",
+    "title": "第五章　Spring、Spring Boot 与接口工程",
+    "heading": "13 如何测 Controller、Service、事务和数据库？【必会】",
+    "href": "java-backend-interview-05.html#sec-13",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-05",
+    "title": "第五章　Spring、Spring Boot 与接口工程",
+    "heading": "14 @Async、@Scheduled 以及多实例后台任务【常见】",
+    "href": "java-backend-interview-05.html#sec-14",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-05",
+    "title": "第五章　Spring、Spring Boot 与接口工程",
+    "heading": "15 用一个图把 Spring 调用链讲完【必会】",
+    "href": "java-backend-interview-05.html#sec-15",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-05",
+    "title": "第五章　Spring、Spring Boot 与接口工程",
+    "heading": "查阅资料",
+    "href": "java-backend-interview-05.html#sec-16",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-06",
+    "title": "第六章　MySQL 索引、SQL 与慢查询",
+    "heading": "第六章　MySQL 索引、SQL 与慢查询",
+    "href": "java-backend-interview-06.html",
+    "level": "0"
+  },
+  {
+    "page": "java-backend-interview-06",
+    "title": "第六章　MySQL 索引、SQL 与慢查询",
+    "heading": "01 B+ 树为什么适合索引？【必会】",
+    "href": "java-backend-interview-06.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-06",
+    "title": "第六章　MySQL 索引、SQL 与慢查询",
+    "heading": "02 聚簇索引、二级索引和回表的关系【必会】",
+    "href": "java-backend-interview-06.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-06",
+    "title": "第六章　MySQL 索引、SQL 与慢查询",
+    "heading": "03 联合索引的最左前缀和范围怎么答？【必会】",
+    "href": "java-backend-interview-06.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-06",
+    "title": "第六章　MySQL 索引、SQL 与慢查询",
+    "heading": "04 哪些写法会放大扫描范围？【必会】",
+    "href": "java-backend-interview-06.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-06",
+    "title": "第六章　MySQL 索引、SQL 与慢查询",
+    "heading": "05 EXPLAIN 和 EXPLAIN ANALYZE 怎么读？【必会】",
+    "href": "java-backend-interview-06.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-06",
+    "title": "第六章　MySQL 索引、SQL 与慢查询",
+    "heading": "06 慢查询怎么从样本定位到修复？【必会】",
+    "href": "java-backend-interview-06.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-06",
+    "title": "第六章　MySQL 索引、SQL 与慢查询",
+    "heading": "07 深度分页为什么慢，游标该怎么定义？【必会】",
+    "href": "java-backend-interview-06.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-06",
+    "title": "第六章　MySQL 索引、SQL 与慢查询",
+    "heading": "08 JOIN、NULL 与聚合最常见的坑【必会】",
+    "href": "java-backend-interview-06.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-06",
+    "title": "第六章　MySQL 索引、SQL 与慢查询",
+    "heading": "09 每组 Top N、去重与窗口函数怎么写？【必会】",
+    "href": "java-backend-interview-06.html#sec-9",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-06",
+    "title": "第六章　MySQL 索引、SQL 与慢查询",
+    "heading": "10 GROUP BY、HAVING 与业务粒度【常见】",
+    "href": "java-backend-interview-06.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-06",
+    "title": "第六章　MySQL 索引、SQL 与慢查询",
+    "heading": "11 数据类型、索引数量和表设计怎么选？【常见】",
+    "href": "java-backend-interview-06.html#sec-11",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-06",
+    "title": "第六章　MySQL 索引、SQL 与慢查询",
+    "heading": "12 一条 SQL 优化经历如何说清楚？【必会】",
+    "href": "java-backend-interview-06.html#sec-12",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-06",
+    "title": "第六章　MySQL 索引、SQL 与慢查询",
+    "heading": "查阅资料",
+    "href": "java-backend-interview-06.html#sec-13",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-07",
+    "title": "第七章　MySQL 事务、MVCC、锁与恢复",
+    "heading": "第七章　MySQL 事务、MVCC、锁与恢复",
+    "href": "java-backend-interview-07.html",
+    "level": "0"
+  },
+  {
+    "page": "java-backend-interview-07",
+    "title": "第七章　MySQL 事务、MVCC、锁与恢复",
+    "heading": "01 ACID 四个字母怎么落在真实动作上？【必会】",
+    "href": "java-backend-interview-07.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-07",
+    "title": "第七章　MySQL 事务、MVCC、锁与恢复",
+    "heading": "02 四个隔离级别和读异常怎么解释？【必会】",
+    "href": "java-backend-interview-07.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-07",
+    "title": "第七章　MySQL 事务、MVCC、锁与恢复",
+    "heading": "03 MVCC 的 Read View 与 undo 链怎么讲？【必会】",
+    "href": "java-backend-interview-07.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-07",
+    "title": "第七章　MySQL 事务、MVCC、锁与恢复",
+    "heading": "04 快照读、当前读、自动提交有什么区别？【必会】",
+    "href": "java-backend-interview-07.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-07",
+    "title": "第七章　MySQL 事务、MVCC、锁与恢复",
+    "heading": "05 记录锁、间隙锁、next-key lock 在锁什么？【必会】",
+    "href": "java-backend-interview-07.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-07",
+    "title": "第七章　MySQL 事务、MVCC、锁与恢复",
+    "heading": "06 意向锁和 MDL 是一回事吗？【常见】",
+    "href": "java-backend-interview-07.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-07",
+    "title": "第七章　MySQL 事务、MVCC、锁与恢复",
+    "heading": "07 死锁、锁等待超时和普通等待怎么区分？【必会】",
+    "href": "java-backend-interview-07.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-07",
+    "title": "第七章　MySQL 事务、MVCC、锁与恢复",
+    "heading": "08 undo、redo、binlog 分别用来做什么？【必会】",
+    "href": "java-backend-interview-07.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-07",
+    "title": "第七章　MySQL 事务、MVCC、锁与恢复",
+    "heading": "09 主从延迟导致读不到刚写入的数据怎么办？【必会】",
+    "href": "java-backend-interview-07.html#sec-9",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-07",
+    "title": "第七章　MySQL 事务、MVCC、锁与恢复",
+    "heading": "10 唯一索引、条件更新、乐观锁怎么选？【必会】",
+    "href": "java-backend-interview-07.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-07",
+    "title": "第七章　MySQL 事务、MVCC、锁与恢复",
+    "heading": "11 在线 DDL 与历史清理应该关注什么？【常见】",
+    "href": "java-backend-interview-07.html#sec-11",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-07",
+    "title": "第七章　MySQL 事务、MVCC、锁与恢复",
+    "heading": "12 两会话练习：用观察代替背题【必会】",
+    "href": "java-backend-interview-07.html#sec-12",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-07",
+    "title": "第七章　MySQL 事务、MVCC、锁与恢复",
+    "heading": "查阅资料",
+    "href": "java-backend-interview-07.html#sec-13",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-08",
+    "title": "第八章　Redis、缓存与分布式协调",
+    "heading": "第八章　Redis、缓存与分布式协调",
+    "href": "java-backend-interview-08.html",
+    "level": "0"
+  },
+  {
+    "page": "java-backend-interview-08",
+    "title": "第八章　Redis、缓存与分布式协调",
+    "heading": "01 Redis 为什么通常能提供较低延迟？【常见】",
+    "href": "java-backend-interview-08.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-08",
+    "title": "第八章　Redis、缓存与分布式协调",
+    "heading": "02 String、Hash、List、Set、ZSet 如何选？【常见】",
+    "href": "java-backend-interview-08.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-08",
+    "title": "第八章　Redis、缓存与分布式协调",
+    "heading": "03 过期删除和内存淘汰有什么区别？【必会】",
+    "href": "java-backend-interview-08.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-08",
+    "title": "第八章　Redis、缓存与分布式协调",
+    "heading": "04 缓存穿透、击穿、雪崩怎么区分？【必会】",
+    "href": "java-backend-interview-08.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-08",
+    "title": "第八章　Redis、缓存与分布式协调",
+    "heading": "05 Cache-Aside 的一致性如何讲？【必会】",
+    "href": "java-backend-interview-08.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-08",
+    "title": "第八章　Redis、缓存与分布式协调",
+    "heading": "06 如何设计热点键整改？【常见】",
+    "href": "java-backend-interview-08.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-08",
+    "title": "第八章　Redis、缓存与分布式协调",
+    "heading": "07 大 Key 与慢命令怎么排？【常见】",
+    "href": "java-backend-interview-08.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-08",
+    "title": "第八章　Redis、缓存与分布式协调",
+    "heading": "08 RDB、AOF 与可恢复性怎么讲？【必会】",
+    "href": "java-backend-interview-08.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-08",
+    "title": "第八章　Redis、缓存与分布式协调",
+    "heading": "09 主从复制、哨兵和 Cluster 有什么区别？【必会】",
+    "href": "java-backend-interview-08.html#sec-9",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-08",
+    "title": "第八章　Redis、缓存与分布式协调",
+    "heading": "10 Pipeline、MULTI/EXEC、WATCH、Lua 怎么选？【必会】",
+    "href": "java-backend-interview-08.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-08",
+    "title": "第八章　Redis、缓存与分布式协调",
+    "heading": "11 Redis 分布式锁怎么回答才完整？【必会】",
+    "href": "java-backend-interview-08.html#sec-11",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-08",
+    "title": "第八章　Redis、缓存与分布式协调",
+    "heading": "12 限流、计数与过期怎么组合？【常见】",
+    "href": "java-backend-interview-08.html#sec-12",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-08",
+    "title": "第八章　Redis、缓存与分布式协调",
+    "heading": "13 线上缓存崩了怎么救？【必会】",
+    "href": "java-backend-interview-08.html#sec-13",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-08",
+    "title": "第八章　Redis、缓存与分布式协调",
+    "heading": "查阅资料",
+    "href": "java-backend-interview-08.html#sec-14",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-09",
+    "title": "第九章　业务抽象、模块拆分与系统设计",
+    "heading": "第九章　业务抽象、模块拆分与系统设计",
+    "href": "java-backend-interview-09.html",
+    "level": "0"
+  },
+  {
+    "page": "java-backend-interview-09",
+    "title": "第九章　业务抽象、模块拆分与系统设计",
+    "heading": "01 从“做一个报表导出”问到可落地范围【必会】",
+    "href": "java-backend-interview-09.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-09",
+    "title": "第九章　业务抽象、模块拆分与系统设计",
+    "heading": "02 怎么识别领域对象、不变量和身份？【必会】",
+    "href": "java-backend-interview-09.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-09",
+    "title": "第九章　业务抽象、模块拆分与系统设计",
+    "heading": "03 如何把流程拆成状态机？【必会】",
+    "href": "java-backend-interview-09.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-09",
+    "title": "第九章　业务抽象、模块拆分与系统设计",
+    "heading": "04 API 设计要有哪些拿得出手的字段？【必会】",
+    "href": "java-backend-interview-09.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-09",
+    "title": "第九章　业务抽象、模块拆分与系统设计",
+    "heading": "05 模块边界和事务边界怎么画？【必会】",
+    "href": "java-backend-interview-09.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-09",
+    "title": "第九章　业务抽象、模块拆分与系统设计",
+    "heading": "06 幂等、去重和防重放各问的是什么？【必会】",
+    "href": "java-backend-interview-09.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-09",
+    "title": "第九章　业务抽象、模块拆分与系统设计",
+    "heading": "07 能否说消息系统做到 exactly-once？【必会】",
+    "href": "java-backend-interview-09.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-09",
+    "title": "第九章　业务抽象、模块拆分与系统设计",
+    "heading": "08 超时、重试、退避和熔断怎么配合？【必会】",
+    "href": "java-backend-interview-09.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-09",
+    "title": "第九章　业务抽象、模块拆分与系统设计",
+    "heading": "09 限流、背压、队列与资源预算怎么答？【必会】",
+    "href": "java-backend-interview-09.html#sec-9",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-09",
+    "title": "第九章　业务抽象、模块拆分与系统设计",
+    "heading": "10 权限、租户隔离和数据范围怎么放进设计？【必会】",
+    "href": "java-backend-interview-09.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-09",
+    "title": "第九章　业务抽象、模块拆分与系统设计",
+    "heading": "11 如何设计可观察的服务？【必会】",
+    "href": "java-backend-interview-09.html#sec-11",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-09",
+    "title": "第九章　业务抽象、模块拆分与系统设计",
+    "heading": "12 为什么做灰度、回退和数据兼容检查？【常见】",
+    "href": "java-backend-interview-09.html#sec-12",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-09",
+    "title": "第九章　业务抽象、模块拆分与系统设计",
+    "heading": "13 设计面试给出什么结尾？【必会】",
+    "href": "java-backend-interview-09.html#sec-13",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-09",
+    "title": "第九章　业务抽象、模块拆分与系统设计",
+    "heading": "查阅资料",
+    "href": "java-backend-interview-09.html#sec-14",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-10",
+    "title": "第十章　大数据加分项：HDFS、Hive 与数仓 SQL",
+    "heading": "第十章　大数据加分项：HDFS、Hive 与数仓 SQL",
+    "href": "java-backend-interview-10.html",
+    "level": "0"
+  },
+  {
+    "page": "java-backend-interview-10",
+    "title": "第十章　大数据加分项：HDFS、Hive 与数仓 SQL",
+    "heading": "01 HDFS 的 NameNode 和 DataNode 分别做什么？【加分】",
+    "href": "java-backend-interview-10.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-10",
+    "title": "第十章　大数据加分项：HDFS、Hive 与数仓 SQL",
+    "heading": "02 HDFS 写入、复制与出错怎么走？【加分】",
+    "href": "java-backend-interview-10.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-10",
+    "title": "第十章　大数据加分项：HDFS、Hive 与数仓 SQL",
+    "heading": "03 为什么说 HDFS 更适合大文件？【加分】",
+    "href": "java-backend-interview-10.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-10",
+    "title": "第十章　大数据加分项：HDFS、Hive 与数仓 SQL",
+    "heading": "04 Hive Metastore 在整条链路中在哪里？【加分】",
+    "href": "java-backend-interview-10.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-10",
+    "title": "第十章　大数据加分项：HDFS、Hive 与数仓 SQL",
+    "heading": "05 分区、分桶、文件格式分别优化什么？【加分】",
+    "href": "java-backend-interview-10.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-10",
+    "title": "第十章　大数据加分项：HDFS、Hive 与数仓 SQL",
+    "heading": "06 数仓分层 DWD、DWS、ADS 怎么解释？【加分】",
+    "href": "java-backend-interview-10.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-10",
+    "title": "第十章　大数据加分项：HDFS、Hive 与数仓 SQL",
+    "heading": "07 事实表、维度表和历史回溯怎么建模？【加分】",
+    "href": "java-backend-interview-10.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-10",
+    "title": "第十章　大数据加分项：HDFS、Hive 与数仓 SQL",
+    "heading": "08 离线 SQL 的 JOIN 扩大了行数，怎么查？【加分】",
+    "href": "java-backend-interview-10.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-10",
+    "title": "第十章　大数据加分项：HDFS、Hive 与数仓 SQL",
+    "heading": "09 数据倾斜为什么影响一条 SQL 的总耗时？【加分】",
+    "href": "java-backend-interview-10.html#sec-9",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-10",
+    "title": "第十章　大数据加分项：HDFS、Hive 与数仓 SQL",
+    "heading": "10 迟到数据、重算和幂等写入怎么处理？【加分】",
+    "href": "java-backend-interview-10.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-10",
+    "title": "第十章　大数据加分项：HDFS、Hive 与数仓 SQL",
+    "heading": "11 从在线 MySQL 到离线分析有哪些口径风险？【加分】",
+    "href": "java-backend-interview-10.html#sec-11",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-10",
+    "title": "第十章　大数据加分项：HDFS、Hive 与数仓 SQL",
+    "heading": "12 大数据加分题可以怎样讲一段实践？【加分】",
+    "href": "java-backend-interview-10.html#sec-12",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-10",
+    "title": "第十章　大数据加分项：HDFS、Hive 与数仓 SQL",
+    "heading": "查阅资料",
+    "href": "java-backend-interview-10.html#sec-13",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-11",
+    "title": "第十一章　大数据加分项：Spark、YARN 与任务排查",
+    "heading": "第十一章　大数据加分项：Spark、YARN 与任务排查",
+    "href": "java-backend-interview-11.html",
+    "level": "0"
+  },
+  {
+    "page": "java-backend-interview-11",
+    "title": "第十一章　大数据加分项：Spark、YARN 与任务排查",
+    "heading": "01 Spark Driver、Executor、Job、Stage、Task 有什么关系？【加分】",
+    "href": "java-backend-interview-11.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-11",
+    "title": "第十一章　大数据加分项：Spark、YARN 与任务排查",
+    "heading": "02 窄依赖、宽依赖、shuffle 为什么重要？【加分】",
+    "href": "java-backend-interview-11.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-11",
+    "title": "第十一章　大数据加分项：Spark、YARN 与任务排查",
+    "heading": "03 RDD、DataFrame 和 Spark SQL 怎么回答？【加分】",
+    "href": "java-backend-interview-11.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-11",
+    "title": "第十一章　大数据加分项：Spark、YARN 与任务排查",
+    "heading": "04 Spark 的惰性计算、缓存、checkpoint 区别【加分】",
+    "href": "java-backend-interview-11.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-11",
+    "title": "第十一章　大数据加分项：Spark、YARN 与任务排查",
+    "heading": "05 Spark SQL 常见连接策略如何比较？【加分】",
+    "href": "java-backend-interview-11.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-11",
+    "title": "第十一章　大数据加分项：Spark、YARN 与任务排查",
+    "heading": "06 AQE 能帮助什么，限制是什么？【加分】",
+    "href": "java-backend-interview-11.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-11",
+    "title": "第十一章　大数据加分项：Spark、YARN 与任务排查",
+    "heading": "07 Spark 数据倾斜如何诊断和验证？【加分】",
+    "href": "java-backend-interview-11.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-11",
+    "title": "第十一章　大数据加分项：Spark、YARN 与任务排查",
+    "heading": "08 YARN 的组件和应用生命周期怎么讲？【加分】",
+    "href": "java-backend-interview-11.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-11",
+    "title": "第十一章　大数据加分项：Spark、YARN 与任务排查",
+    "heading": "09 容器超内存与 Java 堆溢出怎么区分？【加分】",
+    "href": "java-backend-interview-11.html#sec-9",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-11",
+    "title": "第十一章　大数据加分项：Spark、YARN 与任务排查",
+    "heading": "10 repartition、coalesce 与输出文件数有什么关系？【加分】",
+    "href": "java-backend-interview-11.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-11",
+    "title": "第十一章　大数据加分项：Spark、YARN 与任务排查",
+    "heading": "11 Spark 任务超时怎么分三层排？【加分】",
+    "href": "java-backend-interview-11.html#sec-11",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-11",
+    "title": "第十一章　大数据加分项：Spark、YARN 与任务排查",
+    "heading": "12 后端怎么提交大数据任务并取回结果？【加分】",
+    "href": "java-backend-interview-11.html#sec-12",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-11",
+    "title": "第十一章　大数据加分项：Spark、YARN 与任务排查",
+    "heading": "查阅资料",
+    "href": "java-backend-interview-11.html#sec-13",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-12",
+    "title": "第十二章　项目深挖、学习能力与沟通",
+    "heading": "第十二章　项目深挖、学习能力与沟通",
+    "href": "java-backend-interview-12.html",
+    "level": "0"
+  },
+  {
+    "page": "java-backend-interview-12",
+    "title": "第十二章　项目深挖、学习能力与沟通",
+    "heading": "01 两分钟介绍项目怎么回答？【必会】",
+    "href": "java-backend-interview-12.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-12",
+    "title": "第十二章　项目深挖、学习能力与沟通",
+    "heading": "02 怎样讲清一个技术选型？【必会】",
+    "href": "java-backend-interview-12.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-12",
+    "title": "第十二章　项目深挖、学习能力与沟通",
+    "heading": "03 没有大型系统经验如何讲一次真实技术改进？【常见】",
+    "href": "java-backend-interview-12.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-12",
+    "title": "第十二章　项目深挖、学习能力与沟通",
+    "heading": "04 被问线上事故，如何组织时间线？【必会】",
+    "href": "java-backend-interview-12.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-12",
+    "title": "第十二章　项目深挖、学习能力与沟通",
+    "heading": "05 需求里哪些问题一次问清楚？【必会】",
+    "href": "java-backend-interview-12.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-12",
+    "title": "第十二章　项目深挖、学习能力与沟通",
+    "heading": "06 怎样解释一次与产品或同事意见不同？【常见】",
+    "href": "java-backend-interview-12.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-12",
+    "title": "第十二章　项目深挖、学习能力与沟通",
+    "heading": "07 学习新技术的例子怎么讲？【常见】",
+    "href": "java-backend-interview-12.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-12",
+    "title": "第十二章　项目深挖、学习能力与沟通",
+    "heading": "08 如何回答“最难的 bug”？【必会】",
+    "href": "java-backend-interview-12.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-12",
+    "title": "第十二章　项目深挖、学习能力与沟通",
+    "heading": "09 如何回答“讲一次交付没达到预期”？【常见】",
+    "href": "java-backend-interview-12.html#sec-9",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-12",
+    "title": "第十二章　项目深挖、学习能力与沟通",
+    "heading": "10 简历里的量化指标如何经得起问？【必会】",
+    "href": "java-backend-interview-12.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-12",
+    "title": "第十二章　项目深挖、学习能力与沟通",
+    "heading": "11 怎样描述个人责任、协作和交接？【常见】",
+    "href": "java-backend-interview-12.html#sec-11",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-12",
+    "title": "第十二章　项目深挖、学习能力与沟通",
+    "heading": "12 如何回答不了解某个组件？【常见】",
+    "href": "java-backend-interview-12.html#sec-12",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-12",
+    "title": "第十二章　项目深挖、学习能力与沟通",
+    "heading": "13 面试自查卡【必会】",
+    "href": "java-backend-interview-12.html#sec-13",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-13",
+    "title": "第十三章　算法实战：代码、反例与变形",
+    "heading": "第十三章　算法实战：代码、反例与变形",
+    "href": "java-backend-interview-13.html",
+    "level": "0"
+  },
+  {
+    "page": "java-backend-interview-13",
+    "title": "第十三章　算法实战：代码、反例与变形",
+    "heading": "练习 1　数一数和恰好等于目标的连续区间",
+    "href": "java-backend-interview-13.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-13",
+    "title": "第十三章　算法实战：代码、反例与变形",
+    "heading": "练习 2　返回窗口最大值的位置",
+    "href": "java-backend-interview-13.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-13",
+    "title": "第十三章　算法实战：代码、反例与变形",
+    "heading": "练习 3　按依赖顺序运行任务",
+    "href": "java-backend-interview-13.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-13",
+    "title": "第十三章　算法实战：代码、反例与变形",
+    "heading": "练习 4　实现一个容量确定的 LRU",
+    "href": "java-backend-interview-13.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-13",
+    "title": "第十三章　算法实战：代码、反例与变形",
+    "heading": "练习 5　合并区间时如何保留业务语义",
+    "href": "java-backend-interview-13.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-13",
+    "title": "第十三章　算法实战：代码、反例与变形",
+    "heading": "练习 6　分区查询结果中的第 K 大",
+    "href": "java-backend-interview-13.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-13",
+    "title": "第十三章　算法实战：代码、反例与变形",
+    "heading": "练习 7　找最近的一处可恢复检查点",
+    "href": "java-backend-interview-13.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-13",
+    "title": "第十三章　算法实战：代码、反例与变形",
+    "heading": "练习 8　合并两个各自有序的回调流",
+    "href": "java-backend-interview-13.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-13",
+    "title": "第十三章　算法实战：代码、反例与变形",
+    "heading": "练习 9　一组任务的最早开始时间",
+    "href": "java-backend-interview-13.html#sec-9",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-13",
+    "title": "第十三章　算法实战：代码、反例与变形",
+    "heading": "练习 10　最少查询批次：二分答案",
+    "href": "java-backend-interview-13.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-13",
+    "title": "第十三章　算法实战：代码、反例与变形",
+    "heading": "练习 11　区分最长子序列和最长连续段",
+    "href": "java-backend-interview-13.html#sec-11",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-13",
+    "title": "第十三章　算法实战：代码、反例与变形",
+    "heading": "练习 12　练习怎么证明，不靠多跑几个样本",
+    "href": "java-backend-interview-13.html#sec-12",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-14",
+    "title": "第十四章　Java 并发与 JVM 实验",
+    "heading": "第十四章　Java 并发与 JVM 实验",
+    "href": "java-backend-interview-14.html",
+    "level": "0"
+  },
+  {
+    "page": "java-backend-interview-14",
+    "title": "第十四章　Java 并发与 JVM 实验",
+    "heading": "实验 1　稳定复现丢失更新",
+    "href": "java-backend-interview-14.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-14",
+    "title": "第十四章　Java 并发与 JVM 实验",
+    "heading": "实验 2　比较发布对象和更新对象",
+    "href": "java-backend-interview-14.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-14",
+    "title": "第十四章　Java 并发与 JVM 实验",
+    "heading": "实验 3　检查线程池满时到底拒绝谁",
+    "href": "java-backend-interview-14.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-14",
+    "title": "第十四章　Java 并发与 JVM 实验",
+    "heading": "实验 4　把排队延迟与服务时间分开",
+    "href": "java-backend-interview-14.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-14",
+    "title": "第十四章　Java 并发与 JVM 实验",
+    "heading": "实验 5　错用 Future 造成池内饥饿",
+    "href": "java-backend-interview-14.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-14",
+    "title": "第十四章　Java 并发与 JVM 实验",
+    "heading": "实验 6　一次取消怎样真正停止外部工作",
+    "href": "java-backend-interview-14.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-14",
+    "title": "第十四章　Java 并发与 JVM 实验",
+    "heading": "实验 7　用同一个工作线程复现串租户",
+    "href": "java-backend-interview-14.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-14",
+    "title": "第十四章　Java 并发与 JVM 实验",
+    "heading": "实验 8　算出线程数不是算完容量",
+    "href": "java-backend-interview-14.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-14",
+    "title": "第十四章　Java 并发与 JVM 实验",
+    "heading": "实验 9　从 GC 日志理解分配速度与存活曲线",
+    "href": "java-backend-interview-14.html#sec-9",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-14",
+    "title": "第十四章　Java 并发与 JVM 实验",
+    "heading": "实验 10　调试接口偶发停顿的证据顺序",
+    "href": "java-backend-interview-14.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-14",
+    "title": "第十四章　Java 并发与 JVM 实验",
+    "heading": "实验 11　分析一次号称线程安全的缓存封装",
+    "href": "java-backend-interview-14.html#sec-11",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-14",
+    "title": "第十四章　Java 并发与 JVM 实验",
+    "heading": "实验 12　将不可变参数传给后台时的检查清单",
+    "href": "java-backend-interview-14.html#sec-12",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-15",
+    "title": "第十五章　SQL 手写实战：一份数据做十道题",
+    "heading": "第十五章　SQL 手写实战：一份数据做十道题",
+    "href": "java-backend-interview-15.html",
+    "level": "0"
+  },
+  {
+    "page": "java-backend-interview-15",
+    "title": "第十五章　SQL 手写实战：一份数据做十道题",
+    "heading": "样本表和输入",
+    "href": "java-backend-interview-15.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-15",
+    "title": "第十五章　SQL 手写实战：一份数据做十道题",
+    "heading": "1　所有账号的成功次数，含零",
+    "href": "java-backend-interview-15.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-15",
+    "title": "第十五章　SQL 手写实战：一份数据做十道题",
+    "heading": "2　每个租户最近两条任务",
+    "href": "java-backend-interview-15.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-15",
+    "title": "第十五章　SQL 手写实战：一份数据做十道题",
+    "heading": "3　同时间戳的游标分页",
+    "href": "java-backend-interview-15.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-15",
+    "title": "第十五章　SQL 手写实战：一份数据做十道题",
+    "heading": "4　找出没有任何任务的账号",
+    "href": "java-backend-interview-15.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-15",
+    "title": "第十五章　SQL 手写实战：一份数据做十道题",
+    "heading": "5　同一批提交任务的成功率",
+    "href": "java-backend-interview-15.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-15",
+    "title": "第十五章　SQL 手写实战：一份数据做十道题",
+    "heading": "6　生成包含空日期的每日完成量",
+    "href": "java-backend-interview-15.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-15",
+    "title": "第十五章　SQL 手写实战：一份数据做十道题",
+    "heading": "7　按日累计和滑动平均",
+    "href": "java-backend-interview-15.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-15",
+    "title": "第十五章　SQL 手写实战：一份数据做十道题",
+    "heading": "8　找跨日完成的任务以及耗时",
+    "href": "java-backend-interview-15.html#sec-9",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-15",
+    "title": "第十五章　SQL 手写实战：一份数据做十道题",
+    "heading": "9　用 explain 说清一次范围查询",
+    "href": "java-backend-interview-15.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-15",
+    "title": "第十五章　SQL 手写实战：一份数据做十道题",
+    "heading": "10　识别一个重复 JOIN 的根因",
+    "href": "java-backend-interview-15.html#sec-11",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-16",
+    "title": "第十六章　MySQL 两会话实战：快照、锁与幂等",
+    "heading": "第十六章　MySQL 两会话实战：快照、锁与幂等",
+    "href": "java-backend-interview-16.html",
+    "level": "0"
+  },
+  {
+    "page": "java-backend-interview-16",
+    "title": "第十六章　MySQL 两会话实战：快照、锁与幂等",
+    "heading": "准备一个小表",
+    "href": "java-backend-interview-16.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-16",
+    "title": "第十六章　MySQL 两会话实战：快照、锁与幂等",
+    "heading": "1　读到新值还是旧值？",
+    "href": "java-backend-interview-16.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-16",
+    "title": "第十六章　MySQL 两会话实战：快照、锁与幂等",
+    "heading": "2　正好有一份额度，两次扣减谁成？",
+    "href": "java-backend-interview-16.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-16",
+    "title": "第十六章　MySQL 两会话实战：快照、锁与幂等",
+    "heading": "3　范围锁与单点写",
+    "href": "java-backend-interview-16.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-16",
+    "title": "第十六章　MySQL 两会话实战：快照、锁与幂等",
+    "heading": "4　制造背对背死锁",
+    "href": "java-backend-interview-16.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-16",
+    "title": "第十六章　MySQL 两会话实战：快照、锁与幂等",
+    "heading": "5　案例：同一幂等键的两次接单",
+    "href": "java-backend-interview-16.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-16",
+    "title": "第十六章　MySQL 两会话实战：快照、锁与幂等",
+    "heading": "6　案例：拉取任务与校验尝试版本",
+    "href": "java-backend-interview-16.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-16",
+    "title": "第十六章　MySQL 两会话实战：快照、锁与幂等",
+    "heading": "7　案例：领取批次用 SKIP LOCKED 时怎么说？",
+    "href": "java-backend-interview-16.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-16",
+    "title": "第十六章　MySQL 两会话实战：快照、锁与幂等",
+    "heading": "8　案例：写业务表和 outbox 的故障点",
+    "href": "java-backend-interview-16.html#sec-9",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-16",
+    "title": "第十六章　MySQL 两会话实战：快照、锁与幂等",
+    "heading": "9　为什么存的是版本而不是随手时间戳？",
+    "href": "java-backend-interview-16.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-16",
+    "title": "第十六章　MySQL 两会话实战：快照、锁与幂等",
+    "heading": "10　把实验写成清楚的面试回答",
+    "href": "java-backend-interview-16.html#sec-11",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-17",
+    "title": "第十七章　Spring 和 Java 后端实战：从需求到可测接口",
+    "heading": "第十七章　Spring 和 Java 后端实战：从需求到可测接口",
+    "href": "java-backend-interview-17.html",
+    "level": "0"
+  },
+  {
+    "page": "java-backend-interview-17",
+    "title": "第十七章　Spring 和 Java 后端实战：从需求到可测接口",
+    "heading": "练习 1　接单契约按用户动作拆",
+    "href": "java-backend-interview-17.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-17",
+    "title": "第十七章　Spring 和 Java 后端实战：从需求到可测接口",
+    "heading": "练习 2　拆一个不必要的抽象，再加一个有用的抽象",
+    "href": "java-backend-interview-17.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-17",
+    "title": "第十七章　Spring 和 Java 后端实战：从需求到可测接口",
+    "heading": "练习 3　自调用问题用测试证明",
+    "href": "java-backend-interview-17.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-17",
+    "title": "第十七章　Spring 和 Java 后端实战：从需求到可测接口",
+    "heading": "练习 4　访问配置后实际注入了哪个 Bean？",
+    "href": "java-backend-interview-17.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-17",
+    "title": "第十七章　Spring 和 Java 后端实战：从需求到可测接口",
+    "heading": "练习 5　长任务的进程关闭怎么验",
+    "href": "java-backend-interview-17.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-17",
+    "title": "第十七章　Spring 和 Java 后端实战：从需求到可测接口",
+    "heading": "练习 6　事务补偿如何覆盖提交后故障",
+    "href": "java-backend-interview-17.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-17",
+    "title": "第十七章　Spring 和 Java 后端实战：从需求到可测接口",
+    "heading": "练习 7　HTTP 错误映射和回放",
+    "href": "java-backend-interview-17.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-17",
+    "title": "第十七章　Spring 和 Java 后端实战：从需求到可测接口",
+    "heading": "练习 8　分页与过滤的输入细节",
+    "href": "java-backend-interview-17.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-17",
+    "title": "第十七章　Spring 和 Java 后端实战：从需求到可测接口",
+    "heading": "练习 9　重试和异步配置走真实入口",
+    "href": "java-backend-interview-17.html#sec-9",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-17",
+    "title": "第十七章　Spring 和 Java 后端实战：从需求到可测接口",
+    "heading": "练习 10　一次可复现的端到端测试长什么样",
+    "href": "java-backend-interview-17.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-17",
+    "title": "第十七章　Spring 和 Java 后端实战：从需求到可测接口",
+    "heading": "练习 11　性能和正确性如何一起验收",
+    "href": "java-backend-interview-17.html#sec-11",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-17",
+    "title": "第十七章　Spring 和 Java 后端实战：从需求到可测接口",
+    "heading": "练习 12　一次代码评审怎么提问题",
+    "href": "java-backend-interview-17.html#sec-12",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-18",
+    "title": "第十八章　系统设计案例：同一个方法换六种业务",
+    "heading": "第十八章　系统设计案例：同一个方法换六种业务",
+    "href": "java-backend-interview-18.html",
+    "level": "0"
+  },
+  {
+    "page": "java-backend-interview-18",
+    "title": "第十八章　系统设计案例：同一个方法换六种业务",
+    "heading": "案例一　上传名单并异步导入",
+    "href": "java-backend-interview-18.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-18",
+    "title": "第十八章　系统设计案例：同一个方法换六种业务",
+    "heading": "案例二　中心配置发布与读缓存",
+    "href": "java-backend-interview-18.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-18",
+    "title": "第十八章　系统设计案例：同一个方法换六种业务",
+    "heading": "案例三　资源预约与过期回收",
+    "href": "java-backend-interview-18.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-18",
+    "title": "第十八章　系统设计案例：同一个方法换六种业务",
+    "heading": "案例四　增量同步在线数据到数仓",
+    "href": "java-backend-interview-18.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-18",
+    "title": "第十八章　系统设计案例：同一个方法换六种业务",
+    "heading": "案例五　高并发排行榜",
+    "href": "java-backend-interview-18.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-18",
+    "title": "第十八章　系统设计案例：同一个方法换六种业务",
+    "heading": "案例六　通知平台的可靠投递",
+    "href": "java-backend-interview-18.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-18",
+    "title": "第十八章　系统设计案例：同一个方法换六种业务",
+    "heading": "复盘：六种业务共享哪些问题",
+    "href": "java-backend-interview-18.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-19",
+    "title": "第十九章　线上排障模拟：从信号到验证",
+    "heading": "第十九章　线上排障模拟：从信号到验证",
+    "href": "java-backend-interview-19.html",
+    "level": "0"
+  },
+  {
+    "page": "java-backend-interview-19",
+    "title": "第十九章　线上排障模拟：从信号到验证",
+    "heading": "场景 1　SQL 监控正常，接口却突然超时",
+    "href": "java-backend-interview-19.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-19",
+    "title": "第十九章　线上排障模拟：从信号到验证",
+    "heading": "场景 2　数据库 CPU 不高，写入大量超时",
+    "href": "java-backend-interview-19.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-19",
+    "title": "第十九章　线上排障模拟：从信号到验证",
+    "heading": "场景 3　缓存命中率九成，Redis 仍是瓶颈",
+    "href": "java-backend-interview-19.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-19",
+    "title": "第十九章　线上排障模拟：从信号到验证",
+    "heading": "场景 4　一批缓存到期，主库连接被吃完",
+    "href": "java-backend-interview-19.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-19",
+    "title": "第十九章　线上排障模拟：从信号到验证",
+    "heading": "场景 5　线程数没增加，容器却被内存终止",
+    "href": "java-backend-interview-19.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-19",
+    "title": "第十九章　线上排障模拟：从信号到验证",
+    "heading": "场景 6　线程都在等，服务实例看起来很闲",
+    "href": "java-backend-interview-19.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-19",
+    "title": "第十九章　线上排障模拟：从信号到验证",
+    "heading": "场景 7　很多连接处于 CLOSE_WAIT",
+    "href": "java-backend-interview-19.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-19",
+    "title": "第十九章　线上排障模拟：从信号到验证",
+    "heading": "场景 8　用户说保存成功后看不到新增",
+    "href": "java-backend-interview-19.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-19",
+    "title": "第十九章　线上排障模拟：从信号到验证",
+    "heading": "场景 9　同一请求被处理了两次",
+    "href": "java-backend-interview-19.html#sec-9",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-19",
+    "title": "第十九章　线上排障模拟：从信号到验证",
+    "heading": "场景 10　日报只在某天翻倍",
+    "href": "java-backend-interview-19.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-19",
+    "title": "第十九章　线上排障模拟：从信号到验证",
+    "heading": "场景 11　Spark 总时间增了一小时",
+    "href": "java-backend-interview-19.html#sec-11",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-19",
+    "title": "第十九章　线上排障模拟：从信号到验证",
+    "heading": "场景 12　复盘怎么写到可执行为止",
+    "href": "java-backend-interview-19.html#sec-12",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-20",
+    "title": "第二十章　大数据实战：样本、口径和作业复盘",
+    "heading": "第二十章　大数据实战：样本、口径和作业复盘",
+    "href": "java-backend-interview-20.html",
+    "level": "0"
+  },
+  {
+    "page": "java-backend-interview-20",
+    "title": "第二十章　大数据实战：样本、口径和作业复盘",
+    "heading": "1　从事件建立可对账的事实",
+    "href": "java-backend-interview-20.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-20",
+    "title": "第二十章　大数据实战：样本、口径和作业复盘",
+    "heading": "2　从样本算三种成功量",
+    "href": "java-backend-interview-20.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-20",
+    "title": "第二十章　大数据实战：样本、口径和作业复盘",
+    "heading": "3　写去重与最新状态逻辑",
+    "href": "java-backend-interview-20.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-20",
+    "title": "第二十章　大数据实战：样本、口径和作业复盘",
+    "heading": "4　新增维度版本，预测 LEFT JOIN 结果",
+    "href": "java-backend-interview-20.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-20",
+    "title": "第二十章　大数据实战：样本、口径和作业复盘",
+    "heading": "5　Spark 根据分布计算局部聚合",
+    "href": "java-backend-interview-20.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-20",
+    "title": "第二十章　大数据实战：样本、口径和作业复盘",
+    "heading": "6　连接盐值要保持全部匹配",
+    "href": "java-backend-interview-20.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-20",
+    "title": "第二十章　大数据实战：样本、口径和作业复盘",
+    "heading": "7　文件数、分区和带宽简单估算",
+    "href": "java-backend-interview-20.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-20",
+    "title": "第二十章　大数据实战：样本、口径和作业复盘",
+    "heading": "8　YARN 集群给不出资源，很空也能等",
+    "href": "java-backend-interview-20.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-20",
+    "title": "第二十章　大数据实战：样本、口径和作业复盘",
+    "heading": "9　端到端恢复算清楚影响哪些天",
+    "href": "java-backend-interview-20.html#sec-9",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-20",
+    "title": "第二十章　大数据实战：样本、口径和作业复盘",
+    "heading": "10　怎么讲一个完整的大数据加分项目",
+    "href": "java-backend-interview-20.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-21",
+    "title": "第二十一章　模拟面试一：Java 后端与业务设计",
+    "heading": "第二十一章　模拟面试一：Java 后端与业务设计",
+    "href": "java-backend-interview-21.html",
+    "level": "0"
+  },
+  {
+    "page": "java-backend-interview-21",
+    "title": "第二十一章　模拟面试一：Java 后端与业务设计",
+    "heading": "第一段　项目和业务规模",
+    "href": "java-backend-interview-21.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-21",
+    "title": "第二十一章　模拟面试一：Java 后端与业务设计",
+    "heading": "第二段　请求与幂等",
+    "href": "java-backend-interview-21.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-21",
+    "title": "第二十一章　模拟面试一：Java 后端与业务设计",
+    "heading": "第三段　Spring 与事务",
+    "href": "java-backend-interview-21.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-21",
+    "title": "第二十一章　模拟面试一：Java 后端与业务设计",
+    "heading": "第四段　SQL 与索引",
+    "href": "java-backend-interview-21.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-21",
+    "title": "第二十一章　模拟面试一：Java 后端与业务设计",
+    "heading": "第五段　并发、过载和可见结果",
+    "href": "java-backend-interview-21.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-21",
+    "title": "第二十一章　模拟面试一：Java 后端与业务设计",
+    "heading": "第六段　Redis 与大数据追问",
+    "href": "java-backend-interview-21.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-21",
+    "title": "第二十一章　模拟面试一：Java 后端与业务设计",
+    "heading": "第七段　现场追加限制",
+    "href": "java-backend-interview-21.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-21",
+    "title": "第二十一章　模拟面试一：Java 后端与业务设计",
+    "heading": "第八段　口述评分",
+    "href": "java-backend-interview-21.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-21",
+    "title": "第二十一章　模拟面试一：Java 后端与业务设计",
+    "heading": "复盘示例",
+    "href": "java-backend-interview-21.html#sec-9",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-22",
+    "title": "第二十二章　模拟面试二：基础、手推与白板",
+    "heading": "第二十二章　模拟面试二：基础、手推与白板",
+    "href": "java-backend-interview-22.html",
+    "level": "0"
+  },
+  {
+    "page": "java-backend-interview-22",
+    "title": "第二十二章　模拟面试二：基础、手推与白板",
+    "heading": "热身　同一个列表为何返回不同长度",
+    "href": "java-backend-interview-22.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-22",
+    "title": "第二十二章　模拟面试二：基础、手推与白板",
+    "heading": "主问题　最短连续段和达到指定值",
+    "href": "java-backend-interview-22.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-22",
+    "title": "第二十二章　模拟面试二：基础、手推与白板",
+    "heading": "追加题　请求重试耗时的前十名",
+    "href": "java-backend-interview-22.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-22",
+    "title": "第二十二章　模拟面试二：基础、手推与白板",
+    "heading": "并发问答　看见新引用为何读到旧组合",
+    "href": "java-backend-interview-22.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-22",
+    "title": "第二十二章　模拟面试二：基础、手推与白板",
+    "heading": "并发问答　什么时候线程池拒绝",
+    "href": "java-backend-interview-22.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-22",
+    "title": "第二十二章　模拟面试二：基础、手推与白板",
+    "heading": "JVM 问答　内存看板的三个反例",
+    "href": "java-backend-interview-22.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-22",
+    "title": "第二十二章　模拟面试二：基础、手推与白板",
+    "heading": "Linux 与 TCP 问答　客户端没拿到不等于服务端没做",
+    "href": "java-backend-interview-22.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-22",
+    "title": "第二十二章　模拟面试二：基础、手推与白板",
+    "heading": "操作系统问答　read 调用返回与异步完成",
+    "href": "java-backend-interview-22.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-22",
+    "title": "第二十二章　模拟面试二：基础、手推与白板",
+    "heading": "SQL 问答　同时出现重复和零行时先查哪里",
+    "href": "java-backend-interview-22.html#sec-9",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-22",
+    "title": "第二十二章　模拟面试二：基础、手推与白板",
+    "heading": "大数据问答　长尾到底在等什么",
+    "href": "java-backend-interview-22.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-22",
+    "title": "第二十二章　模拟面试二：基础、手推与白板",
+    "heading": "收尾练习　当场重述一处判断",
+    "href": "java-backend-interview-22.html#sec-11",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-23",
+    "title": "第二十三章　缓存与协调实战：精确到操作顺序",
+    "heading": "第二十三章　缓存与协调实战：精确到操作顺序",
+    "href": "java-backend-interview-23.html",
+    "level": "0"
+  },
+  {
+    "page": "java-backend-interview-23",
+    "title": "第二十三章　缓存与协调实战：精确到操作顺序",
+    "heading": "1　删除成功了，为什么仍看到旧值",
+    "href": "java-backend-interview-23.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-23",
+    "title": "第二十三章　缓存与协调实战：精确到操作顺序",
+    "heading": "2　比起值的 TTL，版本屏障该保留多久",
+    "href": "java-backend-interview-23.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-23",
+    "title": "第二十三章　缓存与协调实战：精确到操作顺序",
+    "heading": "3　比较空结果缓存和布隆过滤器",
+    "href": "java-backend-interview-23.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-23",
+    "title": "第二十三章　缓存与协调实战：精确到操作顺序",
+    "heading": "4　单个热点键过期，并发请求怎么进来",
+    "href": "java-backend-interview-23.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-23",
+    "title": "第二十三章　缓存与协调实战：精确到操作顺序",
+    "heading": "5　锁释放成功了，保护的写入可能已经错了",
+    "href": "java-backend-interview-23.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-23",
+    "title": "第二十三章　缓存与协调实战：精确到操作顺序",
+    "heading": "6　多键库存检查为什么遇到集群迁移失败",
+    "href": "java-backend-interview-23.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-23",
+    "title": "第二十三章　缓存与协调实战：精确到操作顺序",
+    "heading": "7　固定窗口为何可能放出两倍突发",
+    "href": "java-backend-interview-23.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-23",
+    "title": "第二十三章　缓存与协调实战：精确到操作顺序",
+    "heading": "8　流水线减少的是哪一项时间",
+    "href": "java-backend-interview-23.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-23",
+    "title": "第二十三章　缓存与协调实战：精确到操作顺序",
+    "heading": "9　切主后丢数据与缓存淘汰怎么区分",
+    "href": "java-backend-interview-23.html#sec-9",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-23",
+    "title": "第二十三章　缓存与协调实战：精确到操作顺序",
+    "heading": "10　消息流的 pending 何时导致重复",
+    "href": "java-backend-interview-23.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-23",
+    "title": "第二十三章　缓存与协调实战：精确到操作顺序",
+    "heading": "11　一次缓存分层改造如何测",
+    "href": "java-backend-interview-23.html#sec-11",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-23",
+    "title": "第二十三章　缓存与协调实战：精确到操作顺序",
+    "heading": "12　用表格写出缓存服务约定",
+    "href": "java-backend-interview-23.html#sec-12",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-24",
+    "title": "第二十四章　网络与容量实战：预算、证据和边界",
+    "heading": "第二十四章　网络与容量实战：预算、证据和边界",
+    "href": "java-backend-interview-24.html",
+    "level": "0"
+  },
+  {
+    "page": "java-backend-interview-24",
+    "title": "第二十四章　网络与容量实战：预算、证据和边界",
+    "heading": "1　请求剩余预算到底如何分配",
+    "href": "java-backend-interview-24.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-24",
+    "title": "第二十四章　网络与容量实战：预算、证据和边界",
+    "heading": "2　同样 500 毫秒到底是什么超时",
+    "href": "java-backend-interview-24.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-24",
+    "title": "第二十四章　网络与容量实战：预算、证据和边界",
+    "heading": "3　吞吐上限从 CPU 时间估起",
+    "href": "java-backend-interview-24.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-24",
+    "title": "第二十四章　网络与容量实战：预算、证据和边界",
+    "heading": "4　尾延迟和样本构成",
+    "href": "java-backend-interview-24.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-24",
+    "title": "第二十四章　网络与容量实战：预算、证据和边界",
+    "heading": "5　压测服务为什么要说到达模型",
+    "href": "java-backend-interview-24.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-24",
+    "title": "第二十四章　网络与容量实战：预算、证据和边界",
+    "heading": "6　请求结果未知时的应用协议",
+    "href": "java-backend-interview-24.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-24",
+    "title": "第二十四章　网络与容量实战：预算、证据和边界",
+    "heading": "7　HTTP 长连接、多路复用与尾部",
+    "href": "java-backend-interview-24.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-24",
+    "title": "第二十四章　网络与容量实战：预算、证据和边界",
+    "heading": "8　理解连接层队列和应用层队列",
+    "href": "java-backend-interview-24.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-24",
+    "title": "第二十四章　网络与容量实战：预算、证据和边界",
+    "heading": "9　存储带宽、IOPS 和读写放大",
+    "href": "java-backend-interview-24.html#sec-9",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-24",
+    "title": "第二十四章　网络与容量实战：预算、证据和边界",
+    "heading": "10　高峰期间的有序恢复",
+    "href": "java-backend-interview-24.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-24",
+    "title": "第二十四章　网络与容量实战：预算、证据和边界",
+    "heading": "11　一个带数字的跨层案例",
+    "href": "java-backend-interview-24.html#sec-11",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-24",
+    "title": "第二十四章　网络与容量实战：预算、证据和边界",
+    "heading": "12　排障白板上只留必要的信号",
+    "href": "java-backend-interview-24.html#sec-12",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-25",
+    "title": "第二十五章　Java 进阶追问：容易答半截的工程问题",
+    "heading": "第二十五章　Java 进阶追问：容易答半截的工程问题",
+    "href": "java-backend-interview-25.html",
+    "level": "0"
+  },
+  {
+    "page": "java-backend-interview-25",
+    "title": "第二十五章　Java 进阶追问：容易答半截的工程问题",
+    "heading": "1　类初始化失败为什么后续报错不一样",
+    "href": "java-backend-interview-25.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-25",
+    "title": "第二十五章　Java 进阶追问：容易答半截的工程问题",
+    "heading": "2　String intern 与外部输入去重",
+    "href": "java-backend-interview-25.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-25",
+    "title": "第二十五章　Java 进阶追问：容易答半截的工程问题",
+    "heading": "3　泛型数组和 API 类型安全",
+    "href": "java-backend-interview-25.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-25",
+    "title": "第二十五章　Java 进阶追问：容易答半截的工程问题",
+    "heading": "4　为什么用 try-with-resources 也会出泄漏",
+    "href": "java-backend-interview-25.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-25",
+    "title": "第二十五章　Java 进阶追问：容易答半截的工程问题",
+    "heading": "5　CompletableFuture 的取消和超时有几种含义",
+    "href": "java-backend-interview-25.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-25",
+    "title": "第二十五章　Java 进阶追问：容易答半截的工程问题",
+    "heading": "6　锁的作用域太大却无法证明哪个阶段慢",
+    "href": "java-backend-interview-25.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-25",
+    "title": "第二十五章　Java 进阶追问：容易答半截的工程问题",
+    "heading": "7　LongAdder 与 AtomicLong 从指标聊到业务",
+    "href": "java-backend-interview-25.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-25",
+    "title": "第二十五章　Java 进阶追问：容易答半截的工程问题",
+    "heading": "8　Semaphore 容量限制和任务队列怎么组成",
+    "href": "java-backend-interview-25.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-25",
+    "title": "第二十五章　Java 进阶追问：容易答半截的工程问题",
+    "heading": "9　线程很多但负载不涨的两类证据",
+    "href": "java-backend-interview-25.html#sec-9",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-25",
+    "title": "第二十五章　Java 进阶追问：容易答半截的工程问题",
+    "heading": "10　业务事件使用 Java 时间时如何稳定测试",
+    "href": "java-backend-interview-25.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-25",
+    "title": "第二十五章　Java 进阶追问：容易答半截的工程问题",
+    "heading": "11　定义可靠的代码单元与可测试边界",
+    "href": "java-backend-interview-25.html#sec-11",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-25",
+    "title": "第二十五章　Java 进阶追问：容易答半截的工程问题",
+    "heading": "12　排查错误调用成本，从一次负载改进开始",
+    "href": "java-backend-interview-25.html#sec-12",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-26",
+    "title": "第二十六章　数据库进阶追问：业务约束、迁移与恢复",
+    "heading": "第二十六章　数据库进阶追问：业务约束、迁移与恢复",
+    "href": "java-backend-interview-26.html",
+    "level": "0"
+  },
+  {
+    "page": "java-backend-interview-26",
+    "title": "第二十六章　数据库进阶追问：业务约束、迁移与恢复",
+    "heading": "1　唯一键允许 NULL 会怎样",
+    "href": "java-backend-interview-26.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-26",
+    "title": "第二十六章　数据库进阶追问：业务约束、迁移与恢复",
+    "heading": "2　自然键与代理主键分别承担什么",
+    "href": "java-backend-interview-26.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-26",
+    "title": "第二十六章　数据库进阶追问：业务约束、迁移与恢复",
+    "heading": "3　条件更新返回零行怎么定位",
+    "href": "java-backend-interview-26.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-26",
+    "title": "第二十六章　数据库进阶追问：业务约束、迁移与恢复",
+    "heading": "4　两个字段分别查询，为什么需要同一视图",
+    "href": "java-backend-interview-26.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-26",
+    "title": "第二十六章　数据库进阶追问：业务约束、迁移与恢复",
+    "heading": "5　聚合计数是实时查询还是冗余字段",
+    "href": "java-backend-interview-26.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-26",
+    "title": "第二十六章　数据库进阶追问：业务约束、迁移与恢复",
+    "heading": "6　数据库分页导出什么时候需要固定快照",
+    "href": "java-backend-interview-26.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-26",
+    "title": "第二十六章　数据库进阶追问：业务约束、迁移与恢复",
+    "heading": "7　索引迁移和数据库表锁的真正风险",
+    "href": "java-backend-interview-26.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-26",
+    "title": "第二十六章　数据库进阶追问：业务约束、迁移与恢复",
+    "heading": "8　从删除变成归档，查询与恢复怎么配套",
+    "href": "java-backend-interview-26.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-26",
+    "title": "第二十六章　数据库进阶追问：业务约束、迁移与恢复",
+    "heading": "9　如何选择读库或分片",
+    "href": "java-backend-interview-26.html#sec-9",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-26",
+    "title": "第二十六章　数据库进阶追问：业务约束、迁移与恢复",
+    "heading": "10　备份恢复如何验证真实业务服务",
+    "href": "java-backend-interview-26.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-26",
+    "title": "第二十六章　数据库进阶追问：业务约束、迁移与恢复",
+    "heading": "11　如何在真实数据上证明 SQL 结果不变",
+    "href": "java-backend-interview-26.html#sec-11",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-26",
+    "title": "第二十六章　数据库进阶追问：业务约束、迁移与恢复",
+    "heading": "12　回答一次数据库技术取舍",
+    "href": "java-backend-interview-26.html#sec-12",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-27",
+    "title": "第二十七章　综合演练：从题目到验收",
+    "heading": "第二十七章　综合演练：从题目到验收",
+    "href": "java-backend-interview-27.html",
+    "level": "0"
+  },
+  {
+    "page": "java-backend-interview-27",
+    "title": "第二十七章　综合演练：从题目到验收",
+    "heading": "第一题　导出已经上线，现在要允许用户重试",
+    "href": "java-backend-interview-27.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-27",
+    "title": "第二十七章　综合演练：从题目到验收",
+    "heading": "第二题　列表分页该换产品方案还是单纯加索引",
+    "href": "java-backend-interview-27.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-27",
+    "title": "第二十七章　综合演练：从题目到验收",
+    "heading": "第三题　退出重试循环和通知可靠性",
+    "href": "java-backend-interview-27.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-27",
+    "title": "第二十七章　综合演练：从题目到验收",
+    "heading": "第四题　改成 Spark 之后，在线好了，产品仍说没解决",
+    "href": "java-backend-interview-27.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-27",
+    "title": "第二十七章　综合演练：从题目到验收",
+    "heading": "第五题　现场写一个变更验收表",
+    "href": "java-backend-interview-27.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-27",
+    "title": "第二十七章　综合演练：从题目到验收",
+    "heading": "第六题　候选代码评审的两种合理答案",
+    "href": "java-backend-interview-27.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-27",
+    "title": "第二十七章　综合演练：从题目到验收",
+    "heading": "第七题　准备一次回退，技术上能撤回到哪",
+    "href": "java-backend-interview-27.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-27",
+    "title": "第二十七章　综合演练：从题目到验收",
+    "heading": "第八题　一次资深追问怎样保持简洁",
+    "href": "java-backend-interview-27.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-28",
+    "title": "第二十八章　闭卷混合题：给出一项事实，再调整答案",
+    "heading": "第二十八章　闭卷混合题：给出一项事实，再调整答案",
+    "href": "java-backend-interview-28.html",
+    "level": "0"
+  },
+  {
+    "page": "java-backend-interview-28",
+    "title": "第二十八章　闭卷混合题：给出一项事实，再调整答案",
+    "heading": "1　接口内建了一个 Map",
+    "href": "java-backend-interview-28.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-28",
+    "title": "第二十八章　闭卷混合题：给出一项事实，再调整答案",
+    "heading": "2　用一个布尔标记宣告构造完成",
+    "href": "java-backend-interview-28.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-28",
+    "title": "第二十八章　闭卷混合题：给出一项事实，再调整答案",
+    "heading": "3　两次依赖查询，第二次可以忽略",
+    "href": "java-backend-interview-28.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-28",
+    "title": "第二十八章　闭卷混合题：给出一项事实，再调整答案",
+    "heading": "4　数据库里确实有两个相同 Id",
+    "href": "java-backend-interview-28.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-28",
+    "title": "第二十八章　闭卷混合题：给出一项事实，再调整答案",
+    "heading": "5　读副本有延迟，为什么状态页面更慢追平",
+    "href": "java-backend-interview-28.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-28",
+    "title": "第二十八章　闭卷混合题：给出一项事实，再调整答案",
+    "heading": "6　数据量扩大时只有一个字段变慢",
+    "href": "java-backend-interview-28.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-28",
+    "title": "第二十八章　闭卷混合题：给出一项事实，再调整答案",
+    "heading": "7　一万条任务无错误，是否可以扩大并发",
+    "href": "java-backend-interview-28.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-28",
+    "title": "第二十八章　闭卷混合题：给出一项事实，再调整答案",
+    "heading": "8　SQL 中途断开能直接重跑吗",
+    "href": "java-backend-interview-28.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-28",
+    "title": "第二十八章　闭卷混合题：给出一项事实，再调整答案",
+    "heading": "9　缓存命中率下滑与 Redis 命令耗时平稳",
+    "href": "java-backend-interview-28.html#sec-9",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-28",
+    "title": "第二十八章　闭卷混合题：给出一项事实，再调整答案",
+    "heading": "10　所有 Spark 任务耗时都变长",
+    "href": "java-backend-interview-28.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-28",
+    "title": "第二十八章　闭卷混合题：给出一项事实，再调整答案",
+    "heading": "11　阶段性完成消息报告什么",
+    "href": "java-backend-interview-28.html#sec-11",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-28",
+    "title": "第二十八章　闭卷混合题：给出一项事实，再调整答案",
+    "heading": "12　口述冲突时用哪个事实",
+    "href": "java-backend-interview-28.html#sec-12",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-28",
+    "title": "第二十八章　闭卷混合题：给出一项事实，再调整答案",
+    "heading": "一周复习可以怎么排",
+    "href": "java-backend-interview-28.html#sec-13",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-29",
+    "title": "第二十九章　补充追问：有序索引、大批量数据与任务恢复",
+    "heading": "第二十九章　补充追问：有序索引、大批量数据与任务恢复",
+    "href": "java-backend-interview-29.html",
+    "level": "0"
+  },
+  {
+    "page": "java-backend-interview-29",
+    "title": "第二十九章　补充追问：有序索引、大批量数据与任务恢复",
+    "heading": "1　有序 Map 查最近任务，为什么不用 HashMap",
+    "href": "java-backend-interview-29.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-29",
+    "title": "第二十九章　补充追问：有序索引、大批量数据与任务恢复",
+    "heading": "2　跳表如何给有序查询一条快路径",
+    "href": "java-backend-interview-29.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-29",
+    "title": "第二十九章　补充追问：有序索引、大批量数据与任务恢复",
+    "heading": "3　排序十亿条记录，内存只有四百兆",
+    "href": "java-backend-interview-29.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-29",
+    "title": "第二十九章　补充追问：有序索引、大批量数据与任务恢复",
+    "heading": "4　如何验证幂等键的规范化没有误伤用户",
+    "href": "java-backend-interview-29.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-29",
+    "title": "第二十九章　补充追问：有序索引、大批量数据与任务恢复",
+    "heading": "5　只改一个读接口，为什么也要看执行计划和权限",
+    "href": "java-backend-interview-29.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-29",
+    "title": "第二十九章　补充追问：有序索引、大批量数据与任务恢复",
+    "heading": "6　幂等消费不等于只执行了一次任务",
+    "href": "java-backend-interview-29.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-29",
+    "title": "第二十九章　补充追问：有序索引、大批量数据与任务恢复",
+    "heading": "7　抛弃了一个旧结果，谁来清理它",
+    "href": "java-backend-interview-29.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-29",
+    "title": "第二十九章　补充追问：有序索引、大批量数据与任务恢复",
+    "heading": "8　任务积压显示零，用户任务仍不见",
+    "href": "java-backend-interview-29.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-29",
+    "title": "第二十九章　补充追问：有序索引、大批量数据与任务恢复",
+    "heading": "9　异步查询进度能否直接用完成百分比",
+    "href": "java-backend-interview-29.html#sec-9",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-29",
+    "title": "第二十九章　补充追问：有序索引、大批量数据与任务恢复",
+    "heading": "10　看到一项选型怎样和 JD 要求接起来",
+    "href": "java-backend-interview-29.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-30",
+    "title": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "heading": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "href": "java-backend-interview-30.html",
+    "level": "0"
+  },
+  {
+    "page": "java-backend-interview-30",
+    "title": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "heading": "哈希",
+    "href": "java-backend-interview-30.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-30",
+    "title": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "heading": "LC 1 两数之和",
+    "href": "java-backend-interview-30.html#sec-2",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-30",
+    "title": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "heading": "LC 49 字母异位词分组",
+    "href": "java-backend-interview-30.html#sec-3",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-30",
+    "title": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "heading": "LC 128 最长连续序列",
+    "href": "java-backend-interview-30.html#sec-4",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-30",
+    "title": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "heading": "双指针",
+    "href": "java-backend-interview-30.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-30",
+    "title": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "heading": "LC 283 移动零",
+    "href": "java-backend-interview-30.html#sec-6",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-30",
+    "title": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "heading": "LC 11 盛最多水的容器",
+    "href": "java-backend-interview-30.html#sec-7",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-30",
+    "title": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "heading": "LC 15 三数之和",
+    "href": "java-backend-interview-30.html#sec-8",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-30",
+    "title": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "heading": "LC 42 接雨水",
+    "href": "java-backend-interview-30.html#sec-9",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-30",
+    "title": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "heading": "滑动窗口",
+    "href": "java-backend-interview-30.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-30",
+    "title": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "heading": "LC 3 无重复字符的最长子串",
+    "href": "java-backend-interview-30.html#sec-11",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-30",
+    "title": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "heading": "LC 438 找到字符串中所有字母异位词",
+    "href": "java-backend-interview-30.html#sec-12",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-30",
+    "title": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "heading": "子串",
+    "href": "java-backend-interview-30.html#sec-13",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-30",
+    "title": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "heading": "LC 560 和为 K 的子数组",
+    "href": "java-backend-interview-30.html#sec-14",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-30",
+    "title": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "heading": "LC 239 滑动窗口最大值",
+    "href": "java-backend-interview-30.html#sec-15",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-30",
+    "title": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "heading": "LC 76 最小覆盖子串",
+    "href": "java-backend-interview-30.html#sec-16",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-30",
+    "title": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "heading": "普通数组",
+    "href": "java-backend-interview-30.html#sec-17",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-30",
+    "title": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "heading": "LC 53 最大子数组和",
+    "href": "java-backend-interview-30.html#sec-18",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-30",
+    "title": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "heading": "LC 56 合并区间",
+    "href": "java-backend-interview-30.html#sec-19",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-30",
+    "title": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "heading": "LC 189 轮转数组",
+    "href": "java-backend-interview-30.html#sec-20",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-30",
+    "title": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "heading": "LC 238 除了自身以外数组的乘积",
+    "href": "java-backend-interview-30.html#sec-21",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-30",
+    "title": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "heading": "LC 41 缺失的第一个正数",
+    "href": "java-backend-interview-30.html#sec-22",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-30",
+    "title": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "heading": "矩阵",
+    "href": "java-backend-interview-30.html#sec-23",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-30",
+    "title": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "heading": "LC 73 矩阵置零",
+    "href": "java-backend-interview-30.html#sec-24",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-30",
+    "title": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "heading": "LC 54 螺旋矩阵",
+    "href": "java-backend-interview-30.html#sec-25",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-30",
+    "title": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "heading": "LC 48 旋转图像",
+    "href": "java-backend-interview-30.html#sec-26",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-30",
+    "title": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "heading": "LC 240 搜索二维矩阵 II",
+    "href": "java-backend-interview-30.html#sec-27",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-30",
+    "title": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "heading": "链表",
+    "href": "java-backend-interview-30.html#sec-28",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-30",
+    "title": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "heading": "LC 160 相交链表",
+    "href": "java-backend-interview-30.html#sec-29",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-30",
+    "title": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "heading": "LC 206 反转链表",
+    "href": "java-backend-interview-30.html#sec-30",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-30",
+    "title": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "heading": "LC 234 回文链表",
+    "href": "java-backend-interview-30.html#sec-31",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-30",
+    "title": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "heading": "LC 141 环形链表",
+    "href": "java-backend-interview-30.html#sec-32",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-30",
+    "title": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "heading": "LC 142 环形链表 II",
+    "href": "java-backend-interview-30.html#sec-33",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-30",
+    "title": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "heading": "LC 21 合并两个有序链表",
+    "href": "java-backend-interview-30.html#sec-34",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-30",
+    "title": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "heading": "LC 2 两数相加",
+    "href": "java-backend-interview-30.html#sec-35",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-30",
+    "title": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "heading": "LC 19 删除链表的倒数第 N 个结点",
+    "href": "java-backend-interview-30.html#sec-36",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-30",
+    "title": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "heading": "LC 24 两两交换链表中的节点",
+    "href": "java-backend-interview-30.html#sec-37",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-30",
+    "title": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "heading": "LC 25 K 个一组翻转链表",
+    "href": "java-backend-interview-30.html#sec-38",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-30",
+    "title": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "heading": "LC 138 随机链表的复制",
+    "href": "java-backend-interview-30.html#sec-39",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-30",
+    "title": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "heading": "LC 148 排序链表",
+    "href": "java-backend-interview-30.html#sec-40",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-30",
+    "title": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "heading": "LC 23 合并 K 个升序链表",
+    "href": "java-backend-interview-30.html#sec-41",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-30",
+    "title": "第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表",
+    "heading": "LC 146 LRU 缓存",
+    "href": "java-backend-interview-30.html#sec-42",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-31",
+    "title": "第三十一章　LeetCode 热题 100 中篇｜树、图、回溯与二分",
+    "heading": "第三十一章　LeetCode 热题 100 中篇｜树、图、回溯与二分",
+    "href": "java-backend-interview-31.html",
+    "level": "0"
+  },
+  {
+    "page": "java-backend-interview-31",
+    "title": "第三十一章　LeetCode 热题 100 中篇｜树、图、回溯与二分",
+    "heading": "二叉树",
+    "href": "java-backend-interview-31.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-31",
+    "title": "第三十一章　LeetCode 热题 100 中篇｜树、图、回溯与二分",
+    "heading": "LC 94 二叉树的中序遍历",
+    "href": "java-backend-interview-31.html#sec-2",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-31",
+    "title": "第三十一章　LeetCode 热题 100 中篇｜树、图、回溯与二分",
+    "heading": "LC 104 二叉树的最大深度",
+    "href": "java-backend-interview-31.html#sec-3",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-31",
+    "title": "第三十一章　LeetCode 热题 100 中篇｜树、图、回溯与二分",
+    "heading": "LC 226 翻转二叉树",
+    "href": "java-backend-interview-31.html#sec-4",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-31",
+    "title": "第三十一章　LeetCode 热题 100 中篇｜树、图、回溯与二分",
+    "heading": "LC 101 对称二叉树",
+    "href": "java-backend-interview-31.html#sec-5",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-31",
+    "title": "第三十一章　LeetCode 热题 100 中篇｜树、图、回溯与二分",
+    "heading": "LC 543 二叉树的直径",
+    "href": "java-backend-interview-31.html#sec-6",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-31",
+    "title": "第三十一章　LeetCode 热题 100 中篇｜树、图、回溯与二分",
+    "heading": "LC 102 二叉树的层序遍历",
+    "href": "java-backend-interview-31.html#sec-7",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-31",
+    "title": "第三十一章　LeetCode 热题 100 中篇｜树、图、回溯与二分",
+    "heading": "LC 108 将有序数组转换为二叉搜索树",
+    "href": "java-backend-interview-31.html#sec-8",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-31",
+    "title": "第三十一章　LeetCode 热题 100 中篇｜树、图、回溯与二分",
+    "heading": "LC 98 验证二叉搜索树",
+    "href": "java-backend-interview-31.html#sec-9",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-31",
+    "title": "第三十一章　LeetCode 热题 100 中篇｜树、图、回溯与二分",
+    "heading": "LC 230 二叉搜索树中第 K 小的元素",
+    "href": "java-backend-interview-31.html#sec-10",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-31",
+    "title": "第三十一章　LeetCode 热题 100 中篇｜树、图、回溯与二分",
+    "heading": "LC 199 二叉树的右视图",
+    "href": "java-backend-interview-31.html#sec-11",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-31",
+    "title": "第三十一章　LeetCode 热题 100 中篇｜树、图、回溯与二分",
+    "heading": "LC 114 二叉树展开为链表",
+    "href": "java-backend-interview-31.html#sec-12",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-31",
+    "title": "第三十一章　LeetCode 热题 100 中篇｜树、图、回溯与二分",
+    "heading": "LC 105 从前序与中序遍历序列构造二叉树",
+    "href": "java-backend-interview-31.html#sec-13",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-31",
+    "title": "第三十一章　LeetCode 热题 100 中篇｜树、图、回溯与二分",
+    "heading": "LC 437 路径总和 III",
+    "href": "java-backend-interview-31.html#sec-14",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-31",
+    "title": "第三十一章　LeetCode 热题 100 中篇｜树、图、回溯与二分",
+    "heading": "LC 236 二叉树的最近公共祖先",
+    "href": "java-backend-interview-31.html#sec-15",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-31",
+    "title": "第三十一章　LeetCode 热题 100 中篇｜树、图、回溯与二分",
+    "heading": "LC 124 二叉树中的最大路径和",
+    "href": "java-backend-interview-31.html#sec-16",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-31",
+    "title": "第三十一章　LeetCode 热题 100 中篇｜树、图、回溯与二分",
+    "heading": "图论",
+    "href": "java-backend-interview-31.html#sec-17",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-31",
+    "title": "第三十一章　LeetCode 热题 100 中篇｜树、图、回溯与二分",
+    "heading": "LC 200 岛屿数量",
+    "href": "java-backend-interview-31.html#sec-18",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-31",
+    "title": "第三十一章　LeetCode 热题 100 中篇｜树、图、回溯与二分",
+    "heading": "LC 994 腐烂的橘子",
+    "href": "java-backend-interview-31.html#sec-19",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-31",
+    "title": "第三十一章　LeetCode 热题 100 中篇｜树、图、回溯与二分",
+    "heading": "LC 207 课程表",
+    "href": "java-backend-interview-31.html#sec-20",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-31",
+    "title": "第三十一章　LeetCode 热题 100 中篇｜树、图、回溯与二分",
+    "heading": "LC 208 实现 Trie（前缀树）",
+    "href": "java-backend-interview-31.html#sec-21",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-31",
+    "title": "第三十一章　LeetCode 热题 100 中篇｜树、图、回溯与二分",
+    "heading": "回溯",
+    "href": "java-backend-interview-31.html#sec-22",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-31",
+    "title": "第三十一章　LeetCode 热题 100 中篇｜树、图、回溯与二分",
+    "heading": "LC 46 全排列",
+    "href": "java-backend-interview-31.html#sec-23",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-31",
+    "title": "第三十一章　LeetCode 热题 100 中篇｜树、图、回溯与二分",
+    "heading": "LC 78 子集",
+    "href": "java-backend-interview-31.html#sec-24",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-31",
+    "title": "第三十一章　LeetCode 热题 100 中篇｜树、图、回溯与二分",
+    "heading": "LC 17 电话号码的字母组合",
+    "href": "java-backend-interview-31.html#sec-25",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-31",
+    "title": "第三十一章　LeetCode 热题 100 中篇｜树、图、回溯与二分",
+    "heading": "LC 39 组合总和",
+    "href": "java-backend-interview-31.html#sec-26",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-31",
+    "title": "第三十一章　LeetCode 热题 100 中篇｜树、图、回溯与二分",
+    "heading": "LC 22 括号生成",
+    "href": "java-backend-interview-31.html#sec-27",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-31",
+    "title": "第三十一章　LeetCode 热题 100 中篇｜树、图、回溯与二分",
+    "heading": "LC 79 单词搜索",
+    "href": "java-backend-interview-31.html#sec-28",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-31",
+    "title": "第三十一章　LeetCode 热题 100 中篇｜树、图、回溯与二分",
+    "heading": "LC 131 分割回文串",
+    "href": "java-backend-interview-31.html#sec-29",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-31",
+    "title": "第三十一章　LeetCode 热题 100 中篇｜树、图、回溯与二分",
+    "heading": "LC 51 N 皇后",
+    "href": "java-backend-interview-31.html#sec-30",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-31",
+    "title": "第三十一章　LeetCode 热题 100 中篇｜树、图、回溯与二分",
+    "heading": "二分查找",
+    "href": "java-backend-interview-31.html#sec-31",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-31",
+    "title": "第三十一章　LeetCode 热题 100 中篇｜树、图、回溯与二分",
+    "heading": "LC 35 搜索插入位置",
+    "href": "java-backend-interview-31.html#sec-32",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-31",
+    "title": "第三十一章　LeetCode 热题 100 中篇｜树、图、回溯与二分",
+    "heading": "LC 74 搜索二维矩阵",
+    "href": "java-backend-interview-31.html#sec-33",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-31",
+    "title": "第三十一章　LeetCode 热题 100 中篇｜树、图、回溯与二分",
+    "heading": "LC 34 在排序数组中查找元素的第一个和最后一个位置",
+    "href": "java-backend-interview-31.html#sec-34",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-31",
+    "title": "第三十一章　LeetCode 热题 100 中篇｜树、图、回溯与二分",
+    "heading": "LC 33 搜索旋转排序数组",
+    "href": "java-backend-interview-31.html#sec-35",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-31",
+    "title": "第三十一章　LeetCode 热题 100 中篇｜树、图、回溯与二分",
+    "heading": "LC 153 寻找旋转排序数组中的最小值",
+    "href": "java-backend-interview-31.html#sec-36",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-31",
+    "title": "第三十一章　LeetCode 热题 100 中篇｜树、图、回溯与二分",
+    "heading": "LC 4 寻找两个正序数组的中位数",
+    "href": "java-backend-interview-31.html#sec-37",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-32",
+    "title": "第三十二章　LeetCode 热题 100 下篇｜栈、堆、贪心与动态规划",
+    "heading": "第三十二章　LeetCode 热题 100 下篇｜栈、堆、贪心与动态规划",
+    "href": "java-backend-interview-32.html",
+    "level": "0"
+  },
+  {
+    "page": "java-backend-interview-32",
+    "title": "第三十二章　LeetCode 热题 100 下篇｜栈、堆、贪心与动态规划",
+    "heading": "栈",
+    "href": "java-backend-interview-32.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-32",
+    "title": "第三十二章　LeetCode 热题 100 下篇｜栈、堆、贪心与动态规划",
+    "heading": "LC 20 有效的括号",
+    "href": "java-backend-interview-32.html#sec-2",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-32",
+    "title": "第三十二章　LeetCode 热题 100 下篇｜栈、堆、贪心与动态规划",
+    "heading": "LC 155 最小栈",
+    "href": "java-backend-interview-32.html#sec-3",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-32",
+    "title": "第三十二章　LeetCode 热题 100 下篇｜栈、堆、贪心与动态规划",
+    "heading": "LC 394 字符串解码",
+    "href": "java-backend-interview-32.html#sec-4",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-32",
+    "title": "第三十二章　LeetCode 热题 100 下篇｜栈、堆、贪心与动态规划",
+    "heading": "LC 739 每日温度",
+    "href": "java-backend-interview-32.html#sec-5",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-32",
+    "title": "第三十二章　LeetCode 热题 100 下篇｜栈、堆、贪心与动态规划",
+    "heading": "LC 84 柱状图中最大的矩形",
+    "href": "java-backend-interview-32.html#sec-6",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-32",
+    "title": "第三十二章　LeetCode 热题 100 下篇｜栈、堆、贪心与动态规划",
+    "heading": "堆",
+    "href": "java-backend-interview-32.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-32",
+    "title": "第三十二章　LeetCode 热题 100 下篇｜栈、堆、贪心与动态规划",
+    "heading": "LC 215 数组中的第K个最大元素",
+    "href": "java-backend-interview-32.html#sec-8",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-32",
+    "title": "第三十二章　LeetCode 热题 100 下篇｜栈、堆、贪心与动态规划",
+    "heading": "LC 347 前 K 个高频元素",
+    "href": "java-backend-interview-32.html#sec-9",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-32",
+    "title": "第三十二章　LeetCode 热题 100 下篇｜栈、堆、贪心与动态规划",
+    "heading": "LC 295 数据流的中位数",
+    "href": "java-backend-interview-32.html#sec-10",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-32",
+    "title": "第三十二章　LeetCode 热题 100 下篇｜栈、堆、贪心与动态规划",
+    "heading": "贪心算法",
+    "href": "java-backend-interview-32.html#sec-11",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-32",
+    "title": "第三十二章　LeetCode 热题 100 下篇｜栈、堆、贪心与动态规划",
+    "heading": "LC 121 买卖股票的最佳时机",
+    "href": "java-backend-interview-32.html#sec-12",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-32",
+    "title": "第三十二章　LeetCode 热题 100 下篇｜栈、堆、贪心与动态规划",
+    "heading": "LC 55 跳跃游戏",
+    "href": "java-backend-interview-32.html#sec-13",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-32",
+    "title": "第三十二章　LeetCode 热题 100 下篇｜栈、堆、贪心与动态规划",
+    "heading": "LC 45 跳跃游戏 II",
+    "href": "java-backend-interview-32.html#sec-14",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-32",
+    "title": "第三十二章　LeetCode 热题 100 下篇｜栈、堆、贪心与动态规划",
+    "heading": "LC 763 划分字母区间",
+    "href": "java-backend-interview-32.html#sec-15",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-32",
+    "title": "第三十二章　LeetCode 热题 100 下篇｜栈、堆、贪心与动态规划",
+    "heading": "动态规划",
+    "href": "java-backend-interview-32.html#sec-16",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-32",
+    "title": "第三十二章　LeetCode 热题 100 下篇｜栈、堆、贪心与动态规划",
+    "heading": "LC 70 爬楼梯",
+    "href": "java-backend-interview-32.html#sec-17",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-32",
+    "title": "第三十二章　LeetCode 热题 100 下篇｜栈、堆、贪心与动态规划",
+    "heading": "LC 118 杨辉三角",
+    "href": "java-backend-interview-32.html#sec-18",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-32",
+    "title": "第三十二章　LeetCode 热题 100 下篇｜栈、堆、贪心与动态规划",
+    "heading": "LC 198 打家劫舍",
+    "href": "java-backend-interview-32.html#sec-19",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-32",
+    "title": "第三十二章　LeetCode 热题 100 下篇｜栈、堆、贪心与动态规划",
+    "heading": "LC 279 完全平方数",
+    "href": "java-backend-interview-32.html#sec-20",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-32",
+    "title": "第三十二章　LeetCode 热题 100 下篇｜栈、堆、贪心与动态规划",
+    "heading": "LC 322 零钱兑换",
+    "href": "java-backend-interview-32.html#sec-21",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-32",
+    "title": "第三十二章　LeetCode 热题 100 下篇｜栈、堆、贪心与动态规划",
+    "heading": "LC 139 单词拆分",
+    "href": "java-backend-interview-32.html#sec-22",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-32",
+    "title": "第三十二章　LeetCode 热题 100 下篇｜栈、堆、贪心与动态规划",
+    "heading": "LC 300 最长递增子序列",
+    "href": "java-backend-interview-32.html#sec-23",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-32",
+    "title": "第三十二章　LeetCode 热题 100 下篇｜栈、堆、贪心与动态规划",
+    "heading": "LC 152 乘积最大子数组",
+    "href": "java-backend-interview-32.html#sec-24",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-32",
+    "title": "第三十二章　LeetCode 热题 100 下篇｜栈、堆、贪心与动态规划",
+    "heading": "LC 416 分割等和子集",
+    "href": "java-backend-interview-32.html#sec-25",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-32",
+    "title": "第三十二章　LeetCode 热题 100 下篇｜栈、堆、贪心与动态规划",
+    "heading": "LC 32 最长有效括号",
+    "href": "java-backend-interview-32.html#sec-26",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-32",
+    "title": "第三十二章　LeetCode 热题 100 下篇｜栈、堆、贪心与动态规划",
+    "heading": "多维动态规划",
+    "href": "java-backend-interview-32.html#sec-27",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-32",
+    "title": "第三十二章　LeetCode 热题 100 下篇｜栈、堆、贪心与动态规划",
+    "heading": "LC 62 不同路径",
+    "href": "java-backend-interview-32.html#sec-28",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-32",
+    "title": "第三十二章　LeetCode 热题 100 下篇｜栈、堆、贪心与动态规划",
+    "heading": "LC 64 最小路径和",
+    "href": "java-backend-interview-32.html#sec-29",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-32",
+    "title": "第三十二章　LeetCode 热题 100 下篇｜栈、堆、贪心与动态规划",
+    "heading": "LC 5 最长回文子串",
+    "href": "java-backend-interview-32.html#sec-30",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-32",
+    "title": "第三十二章　LeetCode 热题 100 下篇｜栈、堆、贪心与动态规划",
+    "heading": "LC 1143 最长公共子序列",
+    "href": "java-backend-interview-32.html#sec-31",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-32",
+    "title": "第三十二章　LeetCode 热题 100 下篇｜栈、堆、贪心与动态规划",
+    "heading": "LC 72 编辑距离",
+    "href": "java-backend-interview-32.html#sec-32",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-32",
+    "title": "第三十二章　LeetCode 热题 100 下篇｜栈、堆、贪心与动态规划",
+    "heading": "技巧",
+    "href": "java-backend-interview-32.html#sec-33",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-32",
+    "title": "第三十二章　LeetCode 热题 100 下篇｜栈、堆、贪心与动态规划",
+    "heading": "LC 136 只出现一次的数字",
+    "href": "java-backend-interview-32.html#sec-34",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-32",
+    "title": "第三十二章　LeetCode 热题 100 下篇｜栈、堆、贪心与动态规划",
+    "heading": "LC 169 多数元素",
+    "href": "java-backend-interview-32.html#sec-35",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-32",
+    "title": "第三十二章　LeetCode 热题 100 下篇｜栈、堆、贪心与动态规划",
+    "heading": "LC 75 颜色分类",
+    "href": "java-backend-interview-32.html#sec-36",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-32",
+    "title": "第三十二章　LeetCode 热题 100 下篇｜栈、堆、贪心与动态规划",
+    "heading": "LC 31 下一个排列",
+    "href": "java-backend-interview-32.html#sec-37",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-32",
+    "title": "第三十二章　LeetCode 热题 100 下篇｜栈、堆、贪心与动态规划",
+    "heading": "LC 287 寻找重复数",
+    "href": "java-backend-interview-32.html#sec-38",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-33",
+    "title": "第三十三章　牛客字节后端面经与 Hot 100 对照",
+    "heading": "第三十三章　牛客字节后端面经与 Hot 100 对照",
+    "href": "java-backend-interview-33.html",
+    "level": "0"
+  },
+  {
+    "page": "java-backend-interview-33",
+    "title": "第三十三章　牛客字节后端面经与 Hot 100 对照",
+    "heading": "优先手撕题",
+    "href": "java-backend-interview-33.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-33",
+    "title": "第三十三章　牛客字节后端面经与 Hot 100 对照",
+    "heading": "原题写完后的四个变形",
+    "href": "java-backend-interview-33.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-33",
+    "title": "第三十三章　牛客字节后端面经与 Hot 100 对照",
+    "heading": "LRU 增加过期、并发和内存约束",
+    "href": "java-backend-interview-33.html#sec-3",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-33",
+    "title": "第三十三章　牛客字节后端面经与 Hot 100 对照",
+    "heading": "最近公共祖先换成带父指针的树",
+    "href": "java-backend-interview-33.html#sec-4",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-33",
+    "title": "第三十三章　牛客字节后端面经与 Hot 100 对照",
+    "heading": "单词搜索允许走回上一格",
+    "href": "java-backend-interview-33.html#sec-5",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-33",
+    "title": "第三十三章　牛客字节后端面经与 Hot 100 对照",
+    "heading": "股票从一次交易变成不限次数",
+    "href": "java-backend-interview-33.html#sec-6",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-33",
+    "title": "第三十三章　牛客字节后端面经与 Hot 100 对照",
+    "heading": "把算法与项目问题连在一起",
+    "href": "java-backend-interview-33.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-33",
+    "title": "第三十三章　牛客字节后端面经与 Hot 100 对照",
+    "heading": "Java 并发与排障",
+    "href": "java-backend-interview-33.html#sec-8",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-33",
+    "title": "第三十三章　牛客字节后端面经与 Hot 100 对照",
+    "heading": "MySQL 索引、隔离与 SQL 实操",
+    "href": "java-backend-interview-33.html#sec-9",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-33",
+    "title": "第三十三章　牛客字节后端面经与 Hot 100 对照",
+    "heading": "Redis 从命令追到主从与失效",
+    "href": "java-backend-interview-33.html#sec-10",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-33",
+    "title": "第三十三章　牛客字节后端面经与 Hot 100 对照",
+    "heading": "网络与操作系统问到项目",
+    "href": "java-backend-interview-33.html#sec-11",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-33",
+    "title": "第三十三章　牛客字节后端面经与 Hot 100 对照",
+    "heading": "大数据方向增加 SQL 与任务诊断",
+    "href": "java-backend-interview-33.html#sec-12",
+    "level": "3"
+  },
+  {
+    "page": "java-backend-interview-33",
+    "title": "第三十三章　牛客字节后端面经与 Hot 100 对照",
+    "heading": "用一小时做一次贴近面经的自测",
+    "href": "java-backend-interview-33.html#sec-13",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-34",
+    "title": "第三十四章　字节面经重点题 Java 手撕",
+    "heading": "第三十四章　字节面经重点题 Java 手撕",
+    "href": "java-backend-interview-34.html",
+    "level": "0"
+  },
+  {
+    "page": "java-backend-interview-34",
+    "title": "第三十四章　字节面经重点题 Java 手撕",
+    "heading": "LC 3　最长无重复子串",
+    "href": "java-backend-interview-34.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-34",
+    "title": "第三十四章　字节面经重点题 Java 手撕",
+    "heading": "LC 146　手写双链表和哈希映射",
+    "href": "java-backend-interview-34.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-34",
+    "title": "第三十四章　字节面经重点题 Java 手撕",
+    "heading": "LC 25　链表每 K 个反转",
+    "href": "java-backend-interview-34.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-34",
+    "title": "第三十四章　字节面经重点题 Java 手撕",
+    "heading": "LC 42　接雨水的双指针实现",
+    "href": "java-backend-interview-34.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-34",
+    "title": "第三十四章　字节面经重点题 Java 手撕",
+    "heading": "LC 105　由前序和中序重建树",
+    "href": "java-backend-interview-34.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-34",
+    "title": "第三十四章　字节面经重点题 Java 手撕",
+    "heading": "LC 155　最小栈",
+    "href": "java-backend-interview-34.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-34",
+    "title": "第三十四章　字节面经重点题 Java 手撕",
+    "heading": "LC 15　三数之和",
+    "href": "java-backend-interview-34.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-34",
+    "title": "第三十四章　字节面经重点题 Java 手撕",
+    "heading": "LC 79 变形　允许重复走格",
+    "href": "java-backend-interview-34.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "java-backend-interview-34",
+    "title": "第三十四章　字节面经重点题 Java 手撕",
+    "heading": "LC 207　课程表与两轮调度",
+    "href": "java-backend-interview-34.html#sec-9",
+    "level": "2"
   }
 ];

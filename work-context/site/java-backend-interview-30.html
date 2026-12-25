@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《Java 后端开发面试讲义》">
+  <title>第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表 · DeliveryAI 知识体系</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/aihero-theme.css">
+</head>
+<body data-page="java-backend-interview-30">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="回到总览">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text"><strong>DeliveryAI</strong><span>/knowledge</span></span>
+      </a>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
+      <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="book.html">全书</a><a class="nav-link" href="index.html">总览</a><a class="nav-link" href="evaluation.html">Agent 评测</a><a class="nav-link" href="e2e.html">端到端测试</a><a class="nav-link" href="architecture.html">技术架构</a><a class="nav-link" href="customer-service.html">智能客服</a><a class="nav-link" href="tech-background.html">知识库</a><a class="nav-link active" href="interview.html">面试</a></nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索页面、章节、关键词…" autocomplete="off" aria-label="搜索资料">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="切换主题">◐</button>
+        <button class="icon-button" id="printButton" type="button" aria-label="打印本页">⎙</button>
+      </div>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">全书</div><a class="side-link" href="book.html">全书目录</a><a class="side-link" href="book-01-foundations.html">01 基础</a><a class="side-link" href="book-02-context.html">02 上下文</a><a class="side-link" href="book-03-runtime.html">03 运行时</a><a class="side-link" href="book-04-orchestration.html">04 编排</a><a class="side-link" href="book-05-quality.html">05 评测与 E2E</a><a class="side-link" href="book-06-deliveryai.html">06 项目实战</a><a class="side-link" href="book-07-interview.html">07 面试与复盘</a><a class="side-link" href="book-appendix.html">附录</a></div><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a><a class="side-link" href="knowledge-map.html">页面体系</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a><a class="side-link" href="architecture-cloud.html">公有云与私有化</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a><a class="side-link" href="agent-dev-evaluation-a-side.html">A 面四维</a><a class="side-link" href="java-backend-interview.html">Java 后端面试讲义</a></div></nav>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">哈希</a></li><li class="toc-l3"><a href="#sec-2">LC 1 两数之和</a></li><li class="toc-l3"><a href="#sec-3">LC 49 字母异位词分组</a></li><li class="toc-l3"><a href="#sec-4">LC 128 最长连续序列</a></li><li class="toc-l2"><a href="#sec-5">双指针</a></li><li class="toc-l3"><a href="#sec-6">LC 283 移动零</a></li><li class="toc-l3"><a href="#sec-7">LC 11 盛最多水的容器</a></li><li class="toc-l3"><a href="#sec-8">LC 15 三数之和</a></li><li class="toc-l3"><a href="#sec-9">LC 42 接雨水</a></li><li class="toc-l2"><a href="#sec-10">滑动窗口</a></li><li class="toc-l3"><a href="#sec-11">LC 3 无重复字符的最长子串</a></li><li class="toc-l3"><a href="#sec-12">LC 438 找到字符串中所有字母异位词</a></li><li class="toc-l2"><a href="#sec-13">子串</a></li><li class="toc-l3"><a href="#sec-14">LC 560 和为 K 的子数组</a></li><li class="toc-l3"><a href="#sec-15">LC 239 滑动窗口最大值</a></li><li class="toc-l3"><a href="#sec-16">LC 76 最小覆盖子串</a></li><li class="toc-l2"><a href="#sec-17">普通数组</a></li><li class="toc-l3"><a href="#sec-18">LC 53 最大子数组和</a></li><li class="toc-l3"><a href="#sec-19">LC 56 合并区间</a></li><li class="toc-l3"><a href="#sec-20">LC 189 轮转数组</a></li><li class="toc-l3"><a href="#sec-21">LC 238 除了自身以外数组的乘积</a></li><li class="toc-l3"><a href="#sec-22">LC 41 缺失的第一个正数</a></li><li class="toc-l2"><a href="#sec-23">矩阵</a></li><li class="toc-l3"><a href="#sec-24">LC 73 矩阵置零</a></li><li class="toc-l3"><a href="#sec-25">LC 54 螺旋矩阵</a></li><li class="toc-l3"><a href="#sec-26">LC 48 旋转图像</a></li><li class="toc-l3"><a href="#sec-27">LC 240 搜索二维矩阵 II</a></li><li class="toc-l2"><a href="#sec-28">链表</a></li><li class="toc-l3"><a href="#sec-29">LC 160 相交链表</a></li><li class="toc-l3"><a href="#sec-30">LC 206 反转链表</a></li><li class="toc-l3"><a href="#sec-31">LC 234 回文链表</a></li><li class="toc-l3"><a href="#sec-32">LC 141 环形链表</a></li><li class="toc-l3"><a href="#sec-33">LC 142 环形链表 II</a></li><li class="toc-l3"><a href="#sec-34">LC 21 合并两个有序链表</a></li><li class="toc-l3"><a href="#sec-35">LC 2 两数相加</a></li><li class="toc-l3"><a href="#sec-36">LC 19 删除链表的倒数第 N 个结点</a></li><li class="toc-l3"><a href="#sec-37">LC 24 两两交换链表中的节点</a></li><li class="toc-l3"><a href="#sec-38">LC 25 K 个一组翻转链表</a></li><li class="toc-l3"><a href="#sec-39">LC 138 随机链表的复制</a></li><li class="toc-l3"><a href="#sec-40">LC 148 排序链表</a></li><li class="toc-l3"><a href="#sec-41">LC 23 合并 K 个升序链表</a></li><li class="toc-l3"><a href="#sec-42">LC 146 LRU 缓存</a></li></ul></nav></div>
+      </div>
+    </aside>
+    <main class="content" id="mainContent">
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA BACKEND</span><h1>第三十章　LeetCode 热题 100 上篇｜数组、窗口与链表</h1><p class="page-lead">《Java 后端开发面试讲义》</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>30 / 34</strong><span>章节</span></div></div></aside></header><section class="doc-part"><p>按力扣题单顺序逐题复习。每道题先独立写出循环不变量和一个反例，再用下面的要点查漏。想练面经里的变形，从第 33 章的面经对照和第 34 章的 Java 手撕题开始。 <a href="https://leetcode.cn/studyplan/top-100-liked/" target="_blank" rel="noreferrer">力扣官方 Hot 100</a></p>
+<h2 id="sec-1">哈希</h2>
+<h3 id="sec-2">LC 1 两数之和</h3>
+<p><strong>简单。</strong> 哈希表只存已扫过的值及下标。先查补数再写当前值，保证不用同一位置两次。用 [3,3]、目标 6 手推第二个 3 才命中。若要枚举所有下标对，保存每个值的所有位置并把输出数量计入复杂度。</p>
+<p><strong>复杂度。</strong> 平均 <code>O(n)</code> 时间，<code>O(n)</code> 空间。 <a href="https://leetcode.cn/problems/two-sum/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-3">LC 49 字母异位词分组</h3>
+<p><strong>中等。</strong> 以每个词的字符计数向量或排序后的串作为键，按键收集同组字符串。小写字母场景用固定长度计数，序列化计数时加分隔，避免把不同计数拼成同一键。字母表不固定时可选排序键并说明字符单位。</p>
+<p><strong>复杂度。</strong> 固定字母表时，平均时间和额外空间与字符总量及键数线性相关。 <a href="https://leetcode.cn/problems/group-anagrams/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-4">LC 128 最长连续序列</h3>
+<p><strong>中等。</strong> 把数放入集合，只从不存在前驱的元素向后数连续长度。先去重再遍历集合，避免重复起点让同一段被反复扫描。输入支持整个 int 值域时，前驱、后继要处理最大最小值，防止溢出使两端相连。</p>
+<p><strong>复杂度。</strong> 平均 <code>O(n)</code> 时间，<code>O(n)</code> 空间。 <a href="https://leetcode.cn/problems/longest-consecutive-sequence/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h2 id="sec-5">双指针</h2>
+<h3 id="sec-6">LC 283 移动零</h3>
+<p><strong>简单。</strong> 写指针表示下一个非零元素要放的位置，扫描时顺序写入非零，最后把剩余槽补零。这样保持所有非零的相对顺序。比较全零、没有零以及中间穿插零三组输入；要求少写时可跳过原地覆盖和已经为零的槽。</p>
+<p><strong>复杂度。</strong> <code>O(n)</code> 时间，<code>O(1)</code> 空间。 <a href="https://leetcode.cn/problems/move-zeroes/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-7">LC 11 盛最多水的容器</h3>
+<p><strong>中等。</strong> 从两头取候选。若左边更矮，固定它并缩右边只会让宽度变小、有效高度不增，故可排除左端，移动较矮端。高度相等时任选一端。复试常让解释为什么不能只移动较高端。</p>
+<p><strong>复杂度。</strong> <code>O(n)</code> 时间，<code>O(1)</code> 空间。 <a href="https://leetcode.cn/problems/container-with-most-water/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-8">LC 15 三数之和</h3>
+<p><strong>中等。</strong> 排序后固定第一个数，剩余部分用两端指针查和。固定位置跳过重复值，每次命中后左右各跳过同值。全零数组只输出一个三元组。若要求返回原下标三元组，跳值去重会漏掉合法组合，需重新定义输出。</p>
+<p><strong>复杂度。</strong> <code>O(n²)</code> 时间，辅助空间取决于排序实现，另计结果。 <a href="https://leetcode.cn/problems/3sum/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-9">LC 42 接雨水</h3>
+<p><strong>困难。</strong> 双指针维护左右最高柱。若处理侧的已知最高边不超过另一侧最高边，该侧当前坑位的水面高度已确定。单调栈也能按凹槽结算，弹出槽底后左边界不存在就停止该槽计算。用单调柱、相等柱、带多层凹槽验证。</p>
+<p><strong>复杂度。</strong> 双指针 <code>O(n)</code> 时间、<code>O(1)</code> 空间，单调栈 <code>O(n)</code> 空间。 <a href="https://leetcode.cn/problems/trapping-rain-water/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h2 id="sec-10">滑动窗口</h2>
+<h3 id="sec-11">LC 3 无重复字符的最长子串</h3>
+<p><strong>中等。</strong> 记字符上一次出现的位置，左边界更新为当前左边界与上次位置加一的较大值。用 abba 检查读到末尾 a 时左边界不会回退。若题目把 Unicode 码点视作字符，下标和长度也要以码点计量。</p>
+<p><strong>复杂度。</strong> 平均 <code>O(n)</code> 时间，<code>O(min(n, 字符集大小))</code> 空间。 <a href="https://leetcode.cn/problems/longest-substring-without-repeating-characters/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-12">LC 438 找到字符串中所有字母异位词</h3>
+<p><strong>中等。</strong> 窗口宽度固定为 p 的长度。每次加入一个字符并移出最左字符，比较两边频次或维护失配字符种数。s 比 p 短时无解。重复字符、相邻重叠命中和第一个窗口都要测。</p>
+<p><strong>复杂度。</strong> 固定字母表时 <code>O(n+m)</code> 时间、<code>O(1)</code> 辅助空间。 <a href="https://leetcode.cn/problems/find-all-anagrams-in-a-string/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h2 id="sec-13">子串</h2>
+<h3 id="sec-14">LC 560 和为 K 的子数组</h3>
+<p><strong>中等。</strong> 前缀和 p 对应的目标前缀为 p-k。对每个位置先统计已有前缀频次再加入 p，初始化前缀 0 出现一次。负数使窗口和失去单调性，别照搬双指针。三个零、目标零时答案为 6。</p>
+<p><strong>复杂度。</strong> 平均 <code>O(n)</code> 时间，<code>O(n)</code> 空间。 <a href="https://leetcode.cn/problems/subarray-sum-equals-k/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-15">LC 239 滑动窗口最大值</h3>
+<p><strong>困难。</strong> 双端队列保存索引，值单调不增。驱逐超出左边界的索引，从队尾淘汰被新值支配的候选，队头始终为最大值。若追问返回最早最大值下标，就保留并列的旧索引。</p>
+<p><strong>复杂度。</strong> <code>O(n)</code> 时间，<code>O(k)</code> 空间，另计结果。 <a href="https://leetcode.cn/problems/sliding-window-maximum/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-16">LC 76 最小覆盖子串</h3>
+<p><strong>困难。</strong> 右端扩张补足需求种数，达标后左端缩到再删就失效，在缩的过程中更新最短答案。用目标 AAB 验证重数。有多个等长答案时按题目定义取舍，记起点和长度，最后再截取一次。</p>
+<p><strong>复杂度。</strong> 平均 <code>O(n+m)</code> 时间，<code>O(字符集大小)</code> 空间。 <a href="https://leetcode.cn/problems/minimum-window-substring/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h2 id="sec-17">普通数组</h2>
+<h3 id="sec-18">LC 53 最大子数组和</h3>
+<p><strong>中等。</strong> 令 bestEnd 为以当前位置结尾的最大和，转移取当前值与前一 bestEnd 加当前值的较大者，全局结果取每步最大。初始化为第一项，避免全负数组返回不存在的空段。若要带区间，在重新起段时更新起点。</p>
+<p><strong>复杂度。</strong> <code>O(n)</code> 时间，<code>O(1)</code> 空间。 <a href="https://leetcode.cn/problems/maximum-subarray/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-19">LC 56 合并区间</h3>
+<p><strong>中等。</strong> 按左端排序，维护已合并的当前段，新的区间与其相交时更新右端。包含区间不能把右端变小。题面闭区间端点相等可以合并；如果是业务半开区间，是否合并相邻段要先确定。</p>
+<p><strong>复杂度。</strong> <code>O(n log n)</code> 时间，辅助空间取决于排序，另计结果。 <a href="https://leetcode.cn/problems/merge-intervals/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-20">LC 189 轮转数组</h3>
+<p><strong>中等。</strong> 把右移 k 化成 k 对 n 取模。整体反转，再分别反转前 k 项和剩余项。用 k 为 0、等于 n 和大于 n 手推。扩展到空数组时先处理长度 0 后再取模。</p>
+<p><strong>复杂度。</strong> <code>O(n)</code> 时间，<code>O(1)</code> 空间。 <a href="https://leetcode.cn/problems/rotate-array/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-21">LC 238 除了自身以外数组的乘积</h3>
+<p><strong>中等。</strong> 第一遍把当前位置左侧的前缀乘积写进输出，第二遍滚动右侧乘积并乘入。两次计算都在纳入当前值之前写当前位置。零个、一个和多个零都无需分支。注意题目对整型乘积范围的约定。</p>
+<p><strong>复杂度。</strong> <code>O(n)</code> 时间，<code>O(1)</code> 辅助空间，另计输出。 <a href="https://leetcode.cn/problems/product-of-array-except-self/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-22">LC 41 缺失的第一个正数</h3>
+<p><strong>困难。</strong> 答案只可能在 1 到 n+1。把处在 1 到 n 的数 v 交换到下标 v-1，目标格已有同值时停止交换，避免重复值死循环。最后第一个不匹配下标加一即为答案。交换每次至少安置一个新位置。</p>
+<p><strong>复杂度。</strong> <code>O(n)</code> 时间，<code>O(1)</code> 空间。 <a href="https://leetcode.cn/problems/first-missing-positive/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h2 id="sec-23">矩阵</h2>
+<h3 id="sec-24">LC 73 矩阵置零</h3>
+<p><strong>中等。</strong> 先记录首行、首列各自是否含零，然后借首行和首列标记其它行列。先按标记清内部格，最后处理首行首列。只给左上角一个布尔量会混淆首行与首列的独立需求。</p>
+<p><strong>复杂度。</strong> <code>O(mn)</code> 时间，<code>O(1)</code> 辅助空间。 <a href="https://leetcode.cn/problems/set-matrix-zeroes/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-25">LC 54 螺旋矩阵</h3>
+<p><strong>中等。</strong> 维护上、下、左、右四条剩余边界，依次扫边并收缩。遍历下边和左边前再检查边界，否则只剩一行或一列时会重复。用 1×4、4×1 和 2×3 验证代码。</p>
+<p><strong>复杂度。</strong> <code>O(mn)</code> 时间，<code>O(1)</code> 辅助空间，另计输出。 <a href="https://leetcode.cn/problems/spiral-matrix/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-26">LC 48 旋转图像</h3>
+<p><strong>中等。</strong> 顺时针九十度可先沿主对角线转置，再逐行反转。检查转置仅访问上半区，避免来回换恢复原状。若输入不保证正方形而且要输出旋转结果，尺寸交换，不能直接用同一原地写法。</p>
+<p><strong>复杂度。</strong> <code>O(n²)</code> 时间，<code>O(1)</code> 辅助空间。 <a href="https://leetcode.cn/problems/rotate-image/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-27">LC 240 搜索二维矩阵 II</h3>
+<p><strong>中等。</strong> 从右上角开始，该格大于目标可排除当前列剩余格，小于目标可排除当前行剩余格。每步排掉一行或一列。每行和每列分别有序是题设，和能展开成全局有序序列的第 74 题分开。</p>
+<p><strong>复杂度。</strong> <code>O(m+n)</code> 时间，<code>O(1)</code> 空间。 <a href="https://leetcode.cn/problems/search-a-2d-matrix-ii/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h2 id="sec-28">链表</h2>
+<h3 id="sec-29">LC 160 相交链表</h3>
+<p><strong>简单。</strong> 两个指针到链尾后转去另一条链的头，走过相同总长度后在共享节点相遇，或同时为空。比较引用而非节点值。原题无环；带环要先比较入环位置与环是否共享。</p>
+<p><strong>复杂度。</strong> <code>O(m+n)</code> 时间，<code>O(1)</code> 空间。 <a href="https://leetcode.cn/problems/intersection-of-two-linked-lists/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-30">LC 206 反转链表</h3>
+<p><strong>简单。</strong> 对当前节点先暂存后继，再把 next 指向已翻转前缀，最后推进前缀头和当前节点。空链和单节点自然覆盖。后续可变成区间反转、K 个一组或晚到回调流的链式处理。</p>
+<p><strong>复杂度。</strong> <code>O(n)</code> 时间，<code>O(1)</code> 空间。 <a href="https://leetcode.cn/problems/reverse-linked-list/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-31">LC 234 回文链表</h3>
+<p><strong>简单。</strong> 快慢指针定位前半段末尾，反转后半段后逐项比较。若函数契约要求保留输入结构，无论提前发现不相等还是全部相等，都要反转恢复并接回。奇数长度无需比较中间节点。</p>
+<p><strong>复杂度。</strong> <code>O(n)</code> 时间，<code>O(1)</code> 空间。 <a href="https://leetcode.cn/problems/palindrome-linked-list/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-32">LC 141 环形链表</h3>
+<p><strong>简单。</strong> 慢指针一步、快指针两步。有环且都进入环后，相对位置每轮变化一步，一定能碰面。没有环会先遇到空。检查快指针及其 next，再跨两步；相遇比较节点身份。</p>
+<p><strong>复杂度。</strong> <code>O(n)</code> 时间，<code>O(1)</code> 空间。 <a href="https://leetcode.cn/problems/linked-list-cycle/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-33">LC 142 环形链表 II</h3>
+<p><strong>中等。</strong> 先用快慢指针找到相遇点。一方回头，另一方留在相遇点，同速前进。头到入口距离与相遇点到入口距离对环长同余，因此在入环点相遇。测试从头成环及只有一个自环节点。</p>
+<p><strong>复杂度。</strong> <code>O(n)</code> 时间，<code>O(1)</code> 空间。 <a href="https://leetcode.cn/problems/linked-list-cycle-ii/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-34">LC 21 合并两个有序链表</h3>
+<p><strong>简单。</strong> 用哨兵和尾指针，每次接较小头节点，最后直接接剩余链。要求稳定时，同值优先接指定来源。原题两条链可以复用节点，若调用方保留输入则复制输出，不能悄悄改接它们。</p>
+<p><strong>复杂度。</strong> <code>O(m+n)</code> 时间，复用时 <code>O(1)</code> 空间。 <a href="https://leetcode.cn/problems/merge-two-sorted-lists/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-35">LC 2 两数相加</h3>
+<p><strong>中等。</strong> 把逆序链表按位相加，带进位，两个输入耗完后仍要处理最后进位。将较短那边的缺位视作零。用 [9,9] 加 [1] 验算；若高位在头部且不能原地反转，考虑两个栈。</p>
+<p><strong>复杂度。</strong> <code>O(max(m,n))</code> 时间，<code>O(1)</code> 辅助空间，另计输出。 <a href="https://leetcode.cn/problems/add-two-numbers/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-36">LC 19 删除链表的倒数第 N 个结点</h3>
+<p><strong>中等。</strong> 在头前加哨兵，快指针先走 n 步，之后两指针同步到快指针位于尾。慢指针停在删除项的前驱，跳过目标节点。n 为链长时应删除原头，看看哨兵是否简化了逻辑。</p>
+<p><strong>复杂度。</strong> <code>O(n)</code> 时间，<code>O(1)</code> 空间。 <a href="https://leetcode.cn/problems/remove-nth-node-from-end-of-list/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-37">LC 24 两两交换链表中的节点</h3>
+<p><strong>中等。</strong> 哨兵后维护待交换一对的前驱。抓住两个节点和下一段，再调整前驱、第二个、第一个与下一段的连线。每步推进到交换后尾巴，剩一个直接保留。</p>
+<p><strong>复杂度。</strong> <code>O(n)</code> 时间，<code>O(1)</code> 空间。 <a href="https://leetcode.cn/problems/swap-nodes-in-pairs/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-38">LC 25 K 个一组翻转链表</h3>
+<p><strong>困难。</strong> 先从组前驱探到第 k 个节点，足够再反转。将组后一节点作为反转初始后继，翻完接回原组前驱，原组头变成下一组前驱。题面不足 k 的尾段保持原序。</p>
+<p><strong>复杂度。</strong> <code>O(n)</code> 时间，<code>O(1)</code> 空间。 <a href="https://leetcode.cn/problems/reverse-nodes-in-k-group/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-39">LC 138 随机链表的复制</h3>
+<p><strong>中等。</strong> 第一遍给每个源节点建副本并映射引用，第二遍按映射填 next 和 random。节点值可以重复，不能把值当身份。若想省映射，用穿插节点方案并在最后明确恢复原链；它临时写入输入。</p>
+<p><strong>复杂度。</strong> <code>O(n)</code> 时间，Map 法 <code>O(n)</code> 辅助空间。 <a href="https://leetcode.cn/problems/copy-list-with-random-pointer/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-40">LC 148 排序链表</h3>
+<p><strong>中等。</strong> 快慢指针切成两段，断开连接后分别排序，再稳定合并。递归实现需要 <code>O(log n)</code> 调用栈；若题目追求常数辅助空间，用自底向上按长度 1、2、4 逐轮归并。</p>
+<p><strong>复杂度。</strong> <code>O(n log n)</code> 时间，递归 <code>O(log n)</code> 栈或迭代 <code>O(1)</code> 辅助空间。 <a href="https://leetcode.cn/problems/sort-list/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-41">LC 23 合并 K 个升序链表</h3>
+<p><strong>困难。</strong> 堆中每路只放当前头。弹出最小节点，接到结果，再补同一路下一节点。比较器用 Integer.compare，避免相减溢出。若希望在多来源间稳定，给相等值明确定序。</p>
+<p><strong>复杂度。</strong> <code>O(N log k)</code> 时间，<code>O(k)</code> 空间，N 为总节点数。 <a href="https://leetcode.cn/problems/merge-k-sorted-lists/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-42">LC 146 LRU 缓存</h3>
+<p><strong>中等。</strong> Map 记录键到双链表节点。命中移到最新端，更新已有键直接改值并移动，新增超容量淘汰最旧节点且同时删映射。用容量 2、A B 读 A 插 C 验证淘汰 B；说明访问也会改链表。</p>
+<p><strong>复杂度。</strong> 平均 <code>O(1)</code> 查写，<code>O(容量)</code> 空间。 <a href="https://leetcode.cn/problems/lru-cache/" target="_blank" rel="noreferrer">力扣原题</a></p></section><nav class="hero-actions" aria-label="章节导航"><a class="text-link" href="java-backend-interview-29.html">上一章</a><a class="text-link" href="java-backend-interview.html">讲义目录</a><a class="text-link" href="java-backend-interview-31.html">下一章</a></nav>
+      <footer class="page-footer">
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-25</span>
+        <a href="index.html">回到总览</a>
+      </footer>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

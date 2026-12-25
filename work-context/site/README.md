@@ -45,6 +45,7 @@
 | 知识库 | `glossary.html` | 50+ 技术名词：定义、项目用法、常见误区 |
 | 面试 | `interview.html` | 30 秒 / 2 分钟介绍、答题模板、105 个问答索引 |
 | 面试 | `agent-dev-evaluation-a-side.html` | A 面四维能力拆解、项目事实核对、原提纲修订建议、面试速记与 105 道问答题原文 |
+| 面试 | [Java 后端开发面试讲义](java-backend-interview.html) | 讲义目录和 34 个章节页，含 Hot 100 与牛客字节面经对照 |
 
 ## 重新生成
 
@@ -65,4 +66,4 @@ GitHub Pages 的部署步骤与访问地址见 [PUBLISH.md](PUBLISH.md)。
 - 全部资料已脱敏，不写内部链接、系统 ID、工单号、人名和内部代号。
 - 数字和状态带日期；动态数量以仓库最新命令或报告为准。
 - 站点不依赖外部 CDN、字体或脚本，断网也能打开。
-- 页面总数 36 页，按 8 个导航组组织，含 89 张 HTML / CSS 图示；页面关系与维护流程见 `knowledge-map.html`。
+- 页面总数 71 页，按 8 个导航组组织，含 91 张 HTML / CSS 图示。页面关系与维护流程见 `knowledge-map.html`。

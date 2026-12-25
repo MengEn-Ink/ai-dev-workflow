@@ -16,6 +16,13 @@ ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 SITE = ROOT / "site"
 ASSETS = SITE / "assets"
+JAVA_INTERVIEW = "java-backend-interview"
+JAVA_INTERVIEW_DOCS = DOCS / "interview/java-backend"
+JAVA_INTERVIEW_CHAPTERS = sorted(JAVA_INTERVIEW_DOCS.glob("[0-9][0-9]-*.md"))
+
+
+def java_chapter_slug(path: Path) -> str:
+    return f"{JAVA_INTERVIEW}-{path.name[:2]}"
 
 
 def cjk_count(text: str) -> int:
@@ -69,6 +76,11 @@ DOC_TO_PAGE = {
     "docs/knowledge/tech-glossary.md": "glossary.html",
     "docs/knowledge/tech-background.md": "tech-background.html",
     "docs/knowledge/knowledge-system.md": "knowledge-map.html",
+    "docs/interview/java-backend/README.md": f"{JAVA_INTERVIEW}.html",
+    **{
+        path.relative_to(ROOT).as_posix(): f"{java_chapter_slug(path)}.html"
+        for path in JAVA_INTERVIEW_CHAPTERS
+    },
 }
 
 
@@ -1674,7 +1686,7 @@ def knowledge_system_diagrams() -> str:
         '<div class="stack-layer accent-rose"><span class="layer-index">05</span><div><strong>技术架构 · 6 页</strong><p>全景、执行链路、平台与数据、架构问答、项目介绍、公有云与私有化。</p></div></div>'
         '<div class="stack-layer accent-green"><span class="layer-index">06</span><div><strong>智能客服 · 5 页</strong><p>全景、业务与底座、RAG 链路、产品格局、平台退潮。</p></div></div>'
         '<div class="stack-layer accent-teal"><span class="layer-index">07</span><div><strong>知识库 · 2 页</strong><p>背景技术、技术名词表；解释概念和项目用法。</p></div></div>'
-        '<div class="stack-layer accent-amber"><span class="layer-index">08</span><div><strong>面试 · 2 页</strong><p>面试速查、A 面四维、项目事实核对和 105 道问答原文。</p></div></div>'
+        '<div class="stack-layer accent-amber"><span class="layer-index">08</span><div><strong>面试 · 37 页</strong><p>Agent 面试速查、A 面四维与 Java 后端开发面试讲义。</p></div></div>'
         "</div>"
     )
     pipeline = (
@@ -1724,7 +1736,7 @@ def knowledge_system_diagrams() -> str:
         + "</div></div>"
     )
     return (
-        diagram("页面体系：8 个导航组、36 个页面", "图 01", groups, "从全书进入，按学习地图读一遍；也可以按主题全景、实现细节、问答和实践逐层展开。", "地图")
+        diagram("页面体系：8 个导航组、71 个页面", "图 01", groups, "从全书进入，按学习地图读一遍；也可以按主题全景、实现细节、问答和实践逐层展开。", "地图")
         + diagram("内容生产与发布流水线", "图 02", pipeline, "Markdown 是唯一源文档，HTML 和搜索索引由脚本生成；发布前跑门禁，Pages 只托管静态产物。", "流水线")
         + diagram("三条阅读路径", "图 03", paths, "时间不同，顺序不同；面试速览先背主线，项目深挖看状态机，架构评审先补背景。", "路径")
         + diagram("图示类型与颜色约定", "图 04", legend, "颜色只做辅助，不替代文字；每张图都应有标题、编号、短标签和图注。", "图例")
@@ -2077,10 +2089,10 @@ def build_home_v2() -> tuple[str, list[tuple[int, str, str]]]:
   <aside class="quick-panel">
     <span class="mono-label">KNOWLEDGE SYSTEM</span>
     <div class="quick-stats">
-      <div><strong>36</strong><span>功能页面</span></div>
-      <div><strong>157,000+</strong><span>中文字符</span></div>
+      <div><strong>71</strong><span>功能页面</span></div>
+      <div><strong>277,000+</strong><span>中文字符</span></div>
       <div><strong>105</strong><span>专题问答</span></div>
-      <div><strong>89</strong><span>HTML / CSS 图示</span></div>
+      <div><strong>91</strong><span>HTML / CSS 图示</span></div>
     </div>
   </aside>
 </section>
@@ -2101,7 +2113,8 @@ def build_home_v2() -> tuple[str, list[tuple[int, str, str]]]:
     <a class="index-row" href="tech-background.html"><span class="row-num">06</span><span class="row-main"><strong>知识库</strong><span>背景技术：FaaS、沙箱、Turn、Lease、Outbox、RAG 等</span></span><span class="row-arrow">→</span></a>
     <a class="index-row" href="glossary.html"><span class="row-num">07</span><span class="row-main"><strong>技术名词表</strong><span>按平台、Agent、评测、可靠性、智能客服分类的 50+ 名词</span></span><span class="row-arrow">→</span></a>
     <a class="index-row" href="agent-dev-evaluation-a-side.html"><span class="row-num">08</span><span class="row-main"><strong>面试与 A 面四维</strong><span>30 秒 / 2 分钟介绍、四步答题法、A 面四维与 105 个问答索引</span></span><span class="row-arrow">→</span></a>
-    <a class="index-row" href="knowledge-map.html"><span class="row-num">09</span><span class="row-main"><strong>页面体系</strong><span>8 个导航组、36 个页面、图示读法、阅读路径和维护闭环</span></span><span class="row-arrow">→</span></a>
+    <a class="index-row" href="java-backend-interview.html"><span class="row-num">09</span><span class="row-main"><strong>Java 后端开发面试讲义</strong><span>34 章 · LeetCode Hot 100、牛客字节面经与 Java 后端实战</span></span><span class="row-arrow">→</span></a>
+    <a class="index-row" href="knowledge-map.html"><span class="row-num">10</span><span class="row-main"><strong>页面体系</strong><span>8 个导航组、71 个页面、图示读法、阅读路径和维护闭环</span></span><span class="row-arrow">→</span></a>
   </div>
 </section>
 
@@ -2288,6 +2301,7 @@ NAV_GROUPS = [
         "pages": [
             ("interview.html", "面试速查"),
             ("agent-dev-evaluation-a-side.html", "A 面四维"),
+            (f"{JAVA_INTERVIEW}.html", "Java 后端面试讲义"),
         ],
     },
 ]
@@ -2685,9 +2699,10 @@ def main_v2() -> None:
         sources: list[SourcePart],
         diagrams_html: str,
         stats: list[tuple[str, str]],
+        after_body: str = "",
     ) -> None:
         body, toc = build_page_v2(slug, title, eyebrow, description, sources, diagrams_html, stats)
-        records.append((slug, nav_key, title, body, toc, description))
+        records.append((slug, nav_key, title, body + after_body, toc, description))
 
     home_body, home_toc = build_home_v2()
     records.append(("index", "home", "DeliveryAI 知识体系", home_body, home_toc, "DeliveryAI 知识体系总览：评测、E2E、架构、智能客服、背景技术和面试速查。"))
@@ -2788,10 +2803,10 @@ def main_v2() -> None:
         "home",
         "页面体系与知识地图",
         "SYSTEM / PAGE MAP",
-        "8 个导航组、36 个页面的分组、图示读法、阅读路径、内容生产流水线和维护清单。",
+        "8 个导航组、71 个页面的分组、图示读法、阅读路径、内容生产流水线和维护清单。",
         [SourcePart(DOCS / "knowledge/knowledge-system.md")],
         knowledge_system_diagrams(),
-        [("36", "功能页面"), ("8", "导航组"), ("7", "图示类型"), ("1", "唯一源文档")],
+        [("71", "功能页面"), ("8", "导航组"), ("7", "图示类型"), ("1", "唯一源文档")],
     )
 
     add(
@@ -3049,6 +3064,38 @@ def main_v2() -> None:
         agent_side_diagrams(),
         [("4", "个考察维度"), ("105", "道问答题"), ("4", "处原提纲修正"), ("10", "分钟速记")],
     )
+
+    add(
+        JAVA_INTERVIEW,
+        "interview",
+        "Java 后端开发面试讲义",
+        "INTERVIEW / JAVA BACKEND",
+        "逐题复习 LeetCode Hot 100，结合牛客字节后端面经练算法变形、Java 基础和项目追问。",
+        [SourcePart(JAVA_INTERVIEW_DOCS / "README.md")],
+        "",
+        [(str(len(JAVA_INTERVIEW_CHAPTERS)), "章"), ("100", "道 Hot 100 题"), ("11 万+", "正文汉字")],
+    )
+    for index, path in enumerate(JAVA_INTERVIEW_CHAPTERS):
+        title, _ = first_h1(path.read_text(encoding="utf-8"))
+        chapter_links = [f'<a class="text-link" href="{JAVA_INTERVIEW}.html">讲义目录</a>']
+        if index > 0:
+            previous_slug = java_chapter_slug(JAVA_INTERVIEW_CHAPTERS[index - 1])
+            chapter_links.insert(0, f'<a class="text-link" href="{previous_slug}.html">上一章</a>')
+        if index + 1 < len(JAVA_INTERVIEW_CHAPTERS):
+            next_slug = java_chapter_slug(JAVA_INTERVIEW_CHAPTERS[index + 1])
+            chapter_links.append(f'<a class="text-link" href="{next_slug}.html">下一章</a>')
+        chapter_nav = '<nav class="hero-actions" aria-label="章节导航">' + "".join(chapter_links) + "</nav>"
+        add(
+            java_chapter_slug(path),
+            "interview",
+            title or path.stem,
+            "JAVA BACKEND",
+            "《Java 后端开发面试讲义》",
+            [SourcePart(path)],
+            "",
+            [(f"{index + 1} / {len(JAVA_INTERVIEW_CHAPTERS)}", "章节")],
+            after_body=chapter_nav,
+        )
 
     search_pages: list[tuple[str, str, list[tuple[int, str, str]]]] = []
     for slug, nav_key, title, body, toc, desc in records:

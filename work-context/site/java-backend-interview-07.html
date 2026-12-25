@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《Java 后端开发面试讲义》">
+  <title>第七章　MySQL 事务、MVCC、锁与恢复 · DeliveryAI 知识体系</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/aihero-theme.css">
+</head>
+<body data-page="java-backend-interview-07">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="回到总览">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text"><strong>DeliveryAI</strong><span>/knowledge</span></span>
+      </a>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
+      <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="book.html">全书</a><a class="nav-link" href="index.html">总览</a><a class="nav-link" href="evaluation.html">Agent 评测</a><a class="nav-link" href="e2e.html">端到端测试</a><a class="nav-link" href="architecture.html">技术架构</a><a class="nav-link" href="customer-service.html">智能客服</a><a class="nav-link" href="tech-background.html">知识库</a><a class="nav-link active" href="interview.html">面试</a></nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索页面、章节、关键词…" autocomplete="off" aria-label="搜索资料">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="切换主题">◐</button>
+        <button class="icon-button" id="printButton" type="button" aria-label="打印本页">⎙</button>
+      </div>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">全书</div><a class="side-link" href="book.html">全书目录</a><a class="side-link" href="book-01-foundations.html">01 基础</a><a class="side-link" href="book-02-context.html">02 上下文</a><a class="side-link" href="book-03-runtime.html">03 运行时</a><a class="side-link" href="book-04-orchestration.html">04 编排</a><a class="side-link" href="book-05-quality.html">05 评测与 E2E</a><a class="side-link" href="book-06-deliveryai.html">06 项目实战</a><a class="side-link" href="book-07-interview.html">07 面试与复盘</a><a class="side-link" href="book-appendix.html">附录</a></div><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a><a class="side-link" href="knowledge-map.html">页面体系</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a><a class="side-link" href="architecture-cloud.html">公有云与私有化</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a><a class="side-link" href="agent-dev-evaluation-a-side.html">A 面四维</a><a class="side-link" href="java-backend-interview.html">Java 后端面试讲义</a></div></nav>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">01 ACID 四个字母怎么落在真实动作上？【必会】</a></li><li class="toc-l2"><a href="#sec-2">02 四个隔离级别和读异常怎么解释？【必会】</a></li><li class="toc-l2"><a href="#sec-3">03 MVCC 的 Read View 与 undo 链怎么讲？【必会】</a></li><li class="toc-l2"><a href="#sec-4">04 快照读、当前读、自动提交有什么区别？【必会】</a></li><li class="toc-l2"><a href="#sec-5">05 记录锁、间隙锁、next-key lock 在锁什么？【必会】</a></li><li class="toc-l2"><a href="#sec-6">06 意向锁和 MDL 是一回事吗？【常见】</a></li><li class="toc-l2"><a href="#sec-7">07 死锁、锁等待超时和普通等待怎么区分？【必会】</a></li><li class="toc-l2"><a href="#sec-8">08 undo、redo、binlog 分别用来做什么？【必会】</a></li><li class="toc-l2"><a href="#sec-9">09 主从延迟导致读不到刚写入的数据怎么办？【必会】</a></li><li class="toc-l2"><a href="#sec-10">10 唯一索引、条件更新、乐观锁怎么选？【必会】</a></li><li class="toc-l2"><a href="#sec-11">11 在线 DDL 与历史清理应该关注什么？【常见】</a></li><li class="toc-l2"><a href="#sec-12">12 两会话练习：用观察代替背题【必会】</a></li><li class="toc-l2"><a href="#sec-13">查阅资料</a></li></ul></nav></div>
+      </div>
+    </aside>
+    <main class="content" id="mainContent">
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA BACKEND</span><h1>第七章　MySQL 事务、MVCC、锁与恢复</h1><p class="page-lead">《Java 后端开发面试讲义》</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>7 / 34</strong><span>章节</span></div></div></aside></header><section class="doc-part"><p>本章以 MySQL 8.4 InnoDB 为基线。两会话题要标出会话的隔离级别、是否开启事务、读取是普通 SELECT 还是锁定读、修改与提交各发生在何时。锁范围还受索引、访问路径和约束检查影响。</p>
+<h2 id="sec-1">01 ACID 四个字母怎么落在真实动作上？【必会】</h2>
+<p>原子性保证一个事务整体成功或撤销。库存扣减与流水记录必须一起持久化时，把它们作为一个事务。隔离性约束并发事务之间可观察的行为。持久性要求成功提交后能按系统承诺保留结果，需要结合 redo、刷盘配置和存储故障范围理解。一致性说的是事务前后业务与数据库约束成立，应用要把不变量写进约束或事务逻辑。</p>
+<p><strong>追问。</strong> 用两个独立事务转账，分别减一侧加一侧，即使两边都有原子性，也未保证总余额恒定。单库内把两个变更合并，同时保证余额非负。跨系统时围绕明确资金状态、账本和补偿协议设计。回答 ACID 不要把它扩展成所有外部操作会一起生效。</p>
+<p><strong>例子。</strong> 任务接单时写任务行和 outbox 行。通知系统不可用，已经提交的接单仍持久可查。用户看到任务排队，后台可以从可靠记录恢复通知。这个设计保护了哪些事实，哪些动作允许延后，要在 API 和报警中明确。</p>
+<h2 id="sec-2">02 四个隔离级别和读异常怎么解释？【必会】</h2>
+<p>脏读是读到别人未提交的改动。不可重复读关注事务内同条件读某行的值不同。幻读关注同谓词的结果行集合变化。SQL 标准提供不同等级的最低保证，实际引擎实现可能更强，且不同读法有不同语义。面试不要只背一张勾叉表，以两会话时序为依据。</p>
+<p>InnoDB 的 READ COMMITTED 下，普通一致性读通常每条语句建立新快照。REPEATABLE READ 下，常见事务内普通一致性读使用第一次这类读取建立的快照。锁定读面向当前状态并施加锁。SERIALIZABLE 的具体普通读转换行为与是否关闭自动提交等相关，按文档和目标环境进行验证。</p>
+<p><strong>追问。</strong> 事务 A 先读某个时间区间，事务 B 插入并提交，A 再读。若 A 的两次读都是已建立快照的普通一致性读，RR 下可保持旧视图。若第二次是 <code>SELECT ... FOR UPDATE</code>，要按锁定读语义判断。说“RR 解决了幻读”时必须交代读法和访问路径。</p>
+<h2 id="sec-3">03 MVCC 的 Read View 与 undo 链怎么讲？【必会】</h2>
+<p>多版本并发控制让读取在符合条件时使用行的可见版本。行被更新后可沿 undo 记录回溯到旧版本。Read View 结合当前事务和当时仍活跃的事务信息判断某版本是否可见。自己的修改通常可被本事务看到，其他事务版本要依据视图与提交情况判断。</p>
+<p><strong>时序题。</strong> A 在 RR 下先普通读到余额 10，B 改成 12 后提交，A 再普通读会看到旧快照中的 10。A 自己将当前值加一后，可以读到自己本次写的结果。第一读没有立刻锁住数据。要做“仅当值还是 10 时写入”可用版本字段或写条件，避免把快照里的旧值当作当前事实。</p>
+<p><strong>追问。</strong> 长事务维持旧快照会让清理旧版本受到约束，undo 相关历史可能增长。检查长事务、读取占用、历史链变化和业务跨页访问方式。大导出要固定一致性时，可评估快照、只读副本、离线分区或业务高水位，不默认长时间占用在线主库。</p>
+<h2 id="sec-4">04 快照读、当前读、自动提交有什么区别？【必会】</h2>
+<p>在常见 READ COMMITTED 和 REPEATABLE READ 情形，普通 SELECT 可以是快照读，读到某个一致视图。SELECT FOR UPDATE、SELECT FOR SHARE 及修改路径按相应的锁定和当前状态语义处理。自动提交使单条语句的事务边界通常随语句结束。想保护后续业务更新时，需要真实跨语句事务或一次条件更新。</p>
+<p><strong>场景。</strong> 应用普通读出库存 1，两个请求都看到足够，随后都写成 0。结果显示剩余数量可能仍为 0，但已卖出两个。可以用 <code>UPDATE inventory SET remaining = remaining - 1 WHERE id = ? AND remaining &gt;= 1</code> 并检查影响行数。也可在实际事务中锁定读后根据结果修改。</p>
+<p><strong>追问。</strong> 如果同一条更新要扣多个 SKU 并且必须全成，按稳定的键顺序更新，某行影响数不足时回滚整笔。更大的批次可能产生长事务和锁等待，需按是否允许部分成功设计拆批方式。先说清语义，再谈吞吐。</p>
+<h2 id="sec-5">05 记录锁、间隙锁、next-key lock 在锁什么？【必会】</h2>
+<p>InnoDB 记录锁通常作用在索引记录上。间隙锁保护索引记录之间的区间，常见用途是阻止插入相关区间。next-key 锁可看作记录锁和前面间隙的组合。RR 下对范围扫描的锁定读和更新可能使用这些机制。完整、命中的唯一索引等值锁定读通常可只锁记录。</p>
+<p><strong>边界。</strong> 唯一键不存在、由多个字段组成但只指定部分、或者用非唯一索引扫描时，范围判断与命中情况不同。READ COMMITTED 一般减少 gap locking，外键和重复键检查等情况仍有例外。是否阻塞由引擎在选定索引上的锁行为决定，测试用表定义和执行计划消除歧义。</p>
+<p><strong>练习。</strong> 表中主键只有 10 和 20。在 RR 事务里对区间做锁定读，另一个会话尝试插入 15。再改为对主键 10 精确命中，重复实验。记录两次阻塞情况和使用的索引。如果用联合索引租户加状态，画出的区间也要按联合键顺序。</p>
+<h2 id="sec-6">06 意向锁和 MDL 是一回事吗？【常见】</h2>
+<p>意向锁在表级表达准备持有某类行锁，使表级锁与行级锁之间能快速判断兼容性。元数据锁保护表定义与正在使用它的操作之间一致。例如未结束的事务引用某表后，DDL 可能等待元数据锁。两者解决的问题与观测表不同。</p>
+<p><strong>排障。</strong> 变更索引作业长时间等待，同时接着来的访问也出现排队。先确认是在等元数据锁、在线 DDL 当前阶段还是 I/O 竞争。查看等待对象和阻塞线程、事务年龄、操作历史及复制情况。清理阻塞有业务影响，使用既定授权与回退操作。</p>
+<p><strong>追问。</strong> 为什么没动行也会挡住 DDL？读取引用了当前表结构，事务或语句需要在它的边界内保持结构可用。哪些操作持有多久取决于语句和引擎。复现时应明确事务是否已经提交，然后观察等待链。</p>
+<h2 id="sec-7">07 死锁、锁等待超时和普通等待怎么区分？【必会】</h2>
+<p>死锁有循环等待，数据库常能检测并选一个事务为受害者。普通等待没有循环，持有者结束后可继续。锁等待超时表示等待超过配置或上下层预算，未必存在死锁。在 InnoDB 中死锁回滚与锁等待超时导致的回滚范围可能不同，数据库配置和框架处理决定最终行为。</p>
+<p><strong>例子。</strong> A 更新租户配额后更新任务，B 先更新任务再更新配额。给两条路径画相反锁顺序。将锁顺序统一，缩短事务并补齐筛选索引，能减少此类冲突。捕获可重试错误时按整个业务事务重试，进行有界退避，避免把前段已执行动作留在不明状态。</p>
+<p><strong>证据。</strong> 用死锁详情、Performance Schema 的数据锁等待关系和对应 SQL，关联实际索引和行范围。线上追踪同时记请求来源和事务资源，但不要暴露敏感内容。诱发两会话冲突后核对最终行和重复副作用，避免只看到重试成功就关闭问题。</p>
+<h2 id="sec-8">08 undo、redo、binlog 分别用来做什么？【必会】</h2>
+<p>undo 帮助回滚及提供读旧版本所需信息。redo 属于 InnoDB 恢复机制，记录重做所需信息，使提交后的数据可以按耐久配置在故障恢复后重建。binlog 在 Server 层记录变更，常用于复制和按时间恢复。三者语义与保留方式各不相同。</p>
+<p><strong>追问。</strong> WAL 的核心顺序是相应日志先达到所需持久化条件，再允许数据页的相关内容按规则落盘。事务提交时数据页不必已逐页写完。服务端两阶段提交协调存储引擎和 binlog 的提交状态，用于避免崩溃后本地与复制事实分叉。组提交可分摊同步成本，具体耐久还由配置与存储保证决定。</p>
+<p><strong>恢复例。</strong> 误删除后先保护备份、日志和原始证据，在隔离环境恢复到目标时刻之前。随后确认是否只恢复错误删除范围、是否要保留后续合法写入。数据库恢复和业务恢复要结合重复消息、外部产物和状态映射验证。</p>
+<h2 id="sec-9">09 主从延迟导致读不到刚写入的数据怎么办？【必会】</h2>
+<p>写入主库成功后，从库应用日志存在时差。创建接口回任务 ID，紧接着从库查询返回 404，属于写后读不一致。可将关键写后读路由到主库，在时限内等待明确复制进度，或明确状态暂未同步并允许稍后查询。按产品承诺选择，注意主库负载与故障时体验。</p>
+<p><strong>诊断。</strong> 查主库写入时间、读请求路由和从库应用位置。复制延迟可来自大事务、重 DDL、从库资源不足或复制执行瓶颈。指标可能描述已接收与已应用中的不同阶段。用户实际看到的陈旧时长与某个总延迟数字不始终相同。</p>
+<p><strong>追问。</strong> Redis 缓存从滞后从库回填，会把短暂复制迟滞延长为整个 TTL。关键读回填可读主库或检查版本，按资源名删除缓存时仍需处理旧读晚回填。两者应结合设计，不能只在 HTTP 上加一次重试。</p>
+<h2 id="sec-10">10 唯一索引、条件更新、乐观锁怎么选？【必会】</h2>
+<p>唯一索引保护一类键只能有一行，例如租户与幂等键。先查后插不能挡两个请求同时查不到。写入遇到重复键后读回原记录，比较保存的规范化请求摘要，决定返回原结果还是冲突。若仍在原事务的旧快照中，要看读法与框架状态，必要时结束后重新读取。</p>
+<p>条件更新表达只有满足前置状态才能成功。乐观锁常带递增版本号，更新条件同时校验旧版本，受影响行数为零表示竞争或条件已经改变。悲观锁适合需要先看当前行再做多个依赖改动，但锁持有时间要明确。把远端计算拖进持锁区会扩大影响。</p>
+<p><strong>练习。</strong> 两个工作者都读到任务版本 4，分别尝试从排队变成运行并使版本加一。预期只有一条成功，失败者重读或结束。后来版本 6 的新工作者接手，版本 5 迟到回写时受影响为零。配合版本化文件，防止旧工作者对外部存储覆盖。</p>
+<h2 id="sec-11">11 在线 DDL 与历史清理应该关注什么？【常见】</h2>
+<p>先核对执行版本、引擎、改表类型及可用算法。某些操作可快速改变元数据，某些仍需构建或复制表；在线也可能有短暂元数据锁和持续 I/O 压力。估计空间和复制窗口，在受控环境实测。生产上线的权限、回退与监控按团队实际流程。</p>
+<p><strong>清理。</strong> 对过期任务按索引批量删除，把每批控制在符合资源预算的大小。先定义硬删、软删、归档和对象产物清理的约定。备份、外键和并发读依赖不能只看主表行数。一个事务删巨量历史常会扩大 undo、复制与锁持有影响。</p>
+<p><strong>验收。</strong> 准备线上代表的表结构、数据分布和并行流量。在执行期间观察锁等待、存储占用、复制应用和服务错误。若采用新旧字段并存迁移，验证两种版本代码在滚动发布中均可读写，以及回退后数据仍可解释。</p>
+<h2 id="sec-12">12 两会话练习：用观察代替背题【必会】</h2>
+<p>在隔离学习库建表后，明确选择隔离级别与事务边界。假设初始 <code>inventory</code> 行 <code>id=1, remaining=5, version=1</code>。A 开启 RR 事务后普通读。B 开新事务更新为 4 并提交。A 再普通读，解释为何可见的还是 5。随后让 A 使用锁定读读取同一行，记录当前值。改变 A 的隔离级别再试一遍。</p>
+<p>下一轮让 A 和 B 都读版本 1 的初始数据，交错执行条件更新，确保有一个失败。保留每条 SQL 的影响行数。再让双方按反顺序更改两行制造死锁，验证失败方重试要从业务入口重新开始。角色、顺序和事务结束点都写到练习记录，便于得到可复现结果。</p>
+<p><strong>面试收尾。</strong> 具体点出数据库哪个机制兜底了核心要求，应用哪一层负责解释失败、重试或回查。比如重复请求靠唯一键，晚到完成靠版本，而用户可见的任务结果靠已提交记录。</p>
+<h2 id="sec-13">查阅资料</h2>
+<ul class="md-list"><li><a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html" target="_blank" rel="noreferrer">MySQL 8.4 事务隔离级别</a></li><li><a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-consistent-read.html" target="_blank" rel="noreferrer">InnoDB 一致性非锁定读</a></li><li><a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-locking.html" target="_blank" rel="noreferrer">InnoDB 锁类型</a></li><li><a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks.html" target="_blank" rel="noreferrer">InnoDB 死锁</a></li><li><a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-redo-log.html" target="_blank" rel="noreferrer">InnoDB redo 日志</a></li><li><a href="https://dev.mysql.com/doc/refman/8.4/en/binary-log.html" target="_blank" rel="noreferrer">MySQL binlog</a></li></ul></section><nav class="hero-actions" aria-label="章节导航"><a class="text-link" href="java-backend-interview-06.html">上一章</a><a class="text-link" href="java-backend-interview.html">讲义目录</a><a class="text-link" href="java-backend-interview-08.html">下一章</a></nav>
+      <footer class="page-footer">
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-25</span>
+        <a href="index.html">回到总览</a>
+      </footer>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

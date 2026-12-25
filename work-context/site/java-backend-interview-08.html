@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《Java 后端开发面试讲义》">
+  <title>第八章　Redis、缓存与分布式协调 · DeliveryAI 知识体系</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/aihero-theme.css">
+</head>
+<body data-page="java-backend-interview-08">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="回到总览">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text"><strong>DeliveryAI</strong><span>/knowledge</span></span>
+      </a>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
+      <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="book.html">全书</a><a class="nav-link" href="index.html">总览</a><a class="nav-link" href="evaluation.html">Agent 评测</a><a class="nav-link" href="e2e.html">端到端测试</a><a class="nav-link" href="architecture.html">技术架构</a><a class="nav-link" href="customer-service.html">智能客服</a><a class="nav-link" href="tech-background.html">知识库</a><a class="nav-link active" href="interview.html">面试</a></nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索页面、章节、关键词…" autocomplete="off" aria-label="搜索资料">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="切换主题">◐</button>
+        <button class="icon-button" id="printButton" type="button" aria-label="打印本页">⎙</button>
+      </div>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">全书</div><a class="side-link" href="book.html">全书目录</a><a class="side-link" href="book-01-foundations.html">01 基础</a><a class="side-link" href="book-02-context.html">02 上下文</a><a class="side-link" href="book-03-runtime.html">03 运行时</a><a class="side-link" href="book-04-orchestration.html">04 编排</a><a class="side-link" href="book-05-quality.html">05 评测与 E2E</a><a class="side-link" href="book-06-deliveryai.html">06 项目实战</a><a class="side-link" href="book-07-interview.html">07 面试与复盘</a><a class="side-link" href="book-appendix.html">附录</a></div><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a><a class="side-link" href="knowledge-map.html">页面体系</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a><a class="side-link" href="architecture-cloud.html">公有云与私有化</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a><a class="side-link" href="agent-dev-evaluation-a-side.html">A 面四维</a><a class="side-link" href="java-backend-interview.html">Java 后端面试讲义</a></div></nav>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">01 Redis 为什么通常能提供较低延迟？【常见】</a></li><li class="toc-l2"><a href="#sec-2">02 String、Hash、List、Set、ZSet 如何选？【常见】</a></li><li class="toc-l2"><a href="#sec-3">03 过期删除和内存淘汰有什么区别？【必会】</a></li><li class="toc-l2"><a href="#sec-4">04 缓存穿透、击穿、雪崩怎么区分？【必会】</a></li><li class="toc-l2"><a href="#sec-5">05 Cache-Aside 的一致性如何讲？【必会】</a></li><li class="toc-l2"><a href="#sec-6">06 如何设计热点键整改？【常见】</a></li><li class="toc-l2"><a href="#sec-7">07 大 Key 与慢命令怎么排？【常见】</a></li><li class="toc-l2"><a href="#sec-8">08 RDB、AOF 与可恢复性怎么讲？【必会】</a></li><li class="toc-l2"><a href="#sec-9">09 主从复制、哨兵和 Cluster 有什么区别？【必会】</a></li><li class="toc-l2"><a href="#sec-10">10 Pipeline、MULTI/EXEC、WATCH、Lua 怎么选？【必会】</a></li><li class="toc-l2"><a href="#sec-11">11 Redis 分布式锁怎么回答才完整？【必会】</a></li><li class="toc-l2"><a href="#sec-12">12 限流、计数与过期怎么组合？【常见】</a></li><li class="toc-l2"><a href="#sec-13">13 线上缓存崩了怎么救？【必会】</a></li><li class="toc-l2"><a href="#sec-14">查阅资料</a></li></ul></nav></div>
+      </div>
+    </aside>
+    <main class="content" id="mainContent">
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA BACKEND</span><h1>第八章　Redis、缓存与分布式协调</h1><p class="page-lead">《Java 后端开发面试讲义》</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>8 / 34</strong><span>章节</span></div></div></aside></header><section class="doc-part"><p>Redis 在 JD 的技术栈描述中出现过。建议把面试回答落在应用如何使用它，再按追问扩展到数据结构、复制和集群。回答缓存一致性题时，先明确谁是事实源、允许陈旧多久，以及缓存故障是否会把数据库拖垮。</p>
+<h2 id="sec-1">01 Redis 为什么通常能提供较低延迟？【常见】</h2>
+<p>常见访问数据驻留内存，操作用专门数据结构实现，网络事件处理避免为每个连接创建一个工作线程。在典型 Redis OSS 实例里，多数命令修改数据的执行路径主要串行化，便于理解单实例命令的原子顺序。网络收发、持久化、释放等工作可以存在其他线程或进程；具体分工依版本、配置与部署。</p>
+<p><strong>追问。</strong> “单线程所以没有慢命令”站不住。扫描大量键、处理很大的列表或集合、脚本执行很久，都可能占据实例处理资源。网络往返显著时，可用有界流水线减少往返；响应值过大则会在服务器发送、网络、客户端解码各段放大。分别观测服务端命令耗时、端到端延迟和响应大小。</p>
+<p><strong>工程例。</strong> 热门报表的缓存键一直命中，仍然每天固定时段变慢。若每次要传输整个大对象，命中率提升已经不能解决带宽与反序列化。考虑只缓存列表摘要、按稳定范围分块，或将大文件放对象存储，同时保留原始查询范围和权限校验。</p>
+<h2 id="sec-2">02 String、Hash、List、Set、ZSet 如何选？【常见】</h2>
+<p>String 常用于单值、JSON 或计数。Hash 用于同一对象部分字段独立读取或更新。List 适合两端追加弹出。Set 适合成员存在和集合运算。ZSet 通过分数排序，适合排行榜或按时间取范围。Streams 可用于具有消费组与确认概念的事件流，可靠交付需要看组、保留策略和重试协议。</p>
+<p><strong>追问。</strong> 排行榜用成员 ID 做唯一键，分数为业务积分。重复上报如果直接 ZINCRBY，可能重复加分。可在事实源保证事件只入账一次，再写当前分数或使用去重与更新的原子逻辑。榜单分页有并发分数变化时，按偏移读取会重复或漏项，需要明确稳定快照需求。</p>
+<p><strong>结构与编码。</strong> 数据结构的内部编码常受大小、元素类型、Redis 版本与配置影响。面试时能区分外部复杂度和实现编码更重要。要观察当前实例使用的编码及实际用量，用小样本和版本文档验证，别把某种编码说成所有 Hash 的固定实现。</p>
+<h2 id="sec-3">03 过期删除和内存淘汰有什么区别？【必会】</h2>
+<p>过期由键的有效期触发，常见实现结合访问时检查和主动过期扫描。淘汰是内存达到配置限额时按策略挑选可以移除的键。键没有设 TTL 仍可能被允许从所有键中挑选的策略淘汰。若使用仅从带过期键中选取的策略，可选键用尽后写入可能失败。</p>
+<p><strong>追问。</strong> LRU 倾向留住最近访问的对象，LFU 倾向留住访问频率高的对象，Redis 常用的是近似实现。选择依据是流量是周期热点还是长期高频，及不同类型的数据是否混用。把需要保留的协调信息与普通可逐出的缓存混在一起，会让策略难以表达清楚。</p>
+<p><strong>报警。</strong> 对比新增键速率、删除速率、内存、淘汰计数、命中与错误。瞬间设置同一过期时间可能引发集体回源。加随机抖动、提前分批更新和保护下游后，验证同一时刻过期量和主库并发是否降低。</p>
+<h2 id="sec-4">04 缓存穿透、击穿、雪崩怎么区分？【必会】</h2>
+<p>穿透是读取了真实数据源也找不到的键，可能由不规范参数或大量随机不存在的 ID 引起。入口校验、短期空结果、限流或适用的布隆过滤器可以减轻。布隆过滤器存在假阳性，维护不及时也会影响对新数据的判断，使用前定义装载和同步语义。</p>
+<p>击穿常指单个热门键失效时大量并发回源，可做进程内或受控的跨实例请求合并、预刷新以及允许范围内返回旧值。雪崩常指许多键同时失效或缓存系统整体异常，大量流量转向数据库，需考虑过期抖动、分批恢复、限流和降级。</p>
+<p><strong>追问。</strong> 空结果缓存多久？要考虑真实对象随后创建的可见性，TTL 通常比正常对象短，也可在创建后主动失效。不能把权限不足伪装成全局的不存在缓存后共享给其他用户。缓存键必须包含影响返回内容的租户、版本和授权范围，或者缓存权限无关的中间对象。</p>
+<h2 id="sec-5">05 Cache-Aside 的一致性如何讲？【必会】</h2>
+<p>常见读路径先读缓存，未命中读数据库，回填后返回。写路径先成功提交数据库，再让对应缓存失效，允许后续重新填入。数据库提交与缓存删除是不同操作，中间存在失败窗口。因此要说明能容忍多长陈旧、出现删除失败怎么办、哪些读必须访问权威信息。</p>
+<p><strong>并发题。</strong> 读者 A 缓存未命中，读到旧值。写者 B 提交新值并删除缓存。A 晚到把旧值填回，整个 TTL 可能继续返回旧值。让缓存携带版本、阻止低版本覆盖已经记录的高版本，或者为严格读走主库。只有删除键且不保留版本屏障时，旧值仍有机会在空键上重新写入。单纯延时再删依赖时间假设。</p>
+<p><strong>方案选择。</strong> 可在数据库事务里记变更事件，由消费者重试删除并监控积压。消费重复通常可以接受，但事件乱序时要看影响，例如旧事件删除新缓存只增加回源，旧事件直接写值则可能覆盖新值。验收构造数据库提交、删除、旧读回填的精确交错，测用户可见陈旧时长。</p>
+<h2 id="sec-6">06 如何设计热点键整改？【常见】</h2>
+<p>区分访问量集中在一个键、该键很大、多个键落同分片，或客户端重试导致流量放大。热点可能只读、读写混合或更新很频繁。只读且允许短时旧值时可用进程内小缓存，多实例失效要有界。改分片适合能按子资源独立访问的热点，统一计数需要思考聚合成本与正确性。</p>
+<p><strong>例子。</strong> 所有用户进入首页时读取同一个“最近热门报表”键。先记录客户端命中、Redis 每节点热点和返回字节。若榜单变化以分钟计而服务 P99 要求分毫秒级读，可以用小 TTL 本地缓存和主动更新。管理端刚修改排名时，定义它在哪个页面需要立即可见。</p>
+<p><strong>追问。</strong> 本地缓存是否会加重冷启动？所有实例一起滚动时的冷读可以给 Redis 瞬时压力。错开启动、按需有限预热、连接池限额和回源保护均可分别验证。别用大范围一次性扫描预热把线上热点挤掉。</p>
+<h2 id="sec-7">07 大 Key 与慢命令怎么排？【常见】</h2>
+<p>大 Key 可以指单值字节多、容器成员多，或访问时返回结果大。先从命令类别、节点和键前缀聚合。小批量地遍历样本、查看大小或元素总数，避免直接全库阻塞扫描或一次返回全部成员。SLOWLOG 的服务端时间与客户端端到端时间有各自覆盖范围。</p>
+<p><strong>删除。</strong> 大对象同步释放可占用时间，符合版本和对象条件的惰性释放方式有助于把释放工作转移。删除前明确谁还在写这个键，迁移时双读和回填是否会把旧对象重新建立。对一组大量键使用分批和限速，兼顾节点 CPU 与网络。</p>
+<p><strong>验收。</strong> 拆分前后比较中位值和尾部值的字节大小、请求数、服务端 CPU 和最终一致结果。拆成过多小键可能出现多次网络访问、存储开销增加和部分更新问题。访问典型的一小块数据与一次读取整份的业务都要压测。</p>
+<h2 id="sec-8">08 RDB、AOF 与可恢复性怎么讲？【必会】</h2>
+<p>RDB 是某个时间点的数据快照，适合备份和加载，恢复点受生成频率影响。AOF 记录能在启动时重放的写操作，刷盘策略影响延迟、吞吐和异常断电时可能丢失的范围。AOF 重写可让恢复内容不随历史操作无限增长。不同版本的 AOF 文件组织方式可以不同。</p>
+<p><strong>追问。</strong> 开启持久化以后，做快照或重写仍可能带来 fork 及写时复制压力。持续写入时额外内存增长要和容器限额一起检查。复制和持久化都不等于已经具备可用备份。误删会被复制，备份还需要验证实际恢复的时间点和耗时。</p>
+<p><strong>业务判断。</strong> 纯缓存可以容忍从事实源重建，重点是重建时保护数据库。任务幂等键如果作为强业务约束，不能只依赖可能被逐出的缓存。把事实保存在数据库唯一约束下，Redis 保存有限期的查询加速信息，故障时继续依约提供回查。</p>
+<h2 id="sec-9">09 主从复制、哨兵和 Cluster 有什么区别？【必会】</h2>
+<p>复制把主节点变更传给副本，常见配置异步。主节点响应成功时副本可能尚未应用，故障切换后新主的状态可能缺少最近写入。哨兵主要做监控、故障判断、主从切换和客户端发现。Cluster 还把键分散到多个主分片，约定槽位和重定向。</p>
+<p><strong>追问。</strong> Redis Cluster 有固定数量的哈希槽。多键操作通常要求相关键在同一槽，可以用适当的 hash tag 将关联键集中。但按租户统一同一个标签可能把大租户所有流量推到一分片。设计以必须原子处理的键组为边界，不随手扩大共槽范围。</p>
+<p><strong>故障例。</strong> 迁移期间客户端收到重定向。客户端应使用支持集群协议的库，按返回类型更新路由或临时访问。关注错误率和重复重试的写操作。主从切换时拿出真实读写窗口测试，在故障前确认应用对读旧、临时失败和丢失少量写分别怎么处理。</p>
+<h2 id="sec-10">10 Pipeline、MULTI/EXEC、WATCH、Lua 怎么选？【必会】</h2>
+<p>Pipeline 批量发送命令以减少网络往返，命令之间无需原子隔离。MULTI/EXEC 使排队的一组操作在执行期间不被其他客户端命令插入。Redis 事务的错误处理方式与关系数据库事务不同，执行期的单条命令错误一般不会回滚已经执行的其他命令。WATCH 可做乐观并发控制。</p>
+<p>Lua 在实例内执行时可把读取和条件写入组合起来，常用来原子释放锁或更新限流状态。脚本仍要短小，避免长时间阻塞。脚本运行时错误也不能被当作数据库式回滚，进入前就把参数、数据形态和写入顺序设计清楚。集群中还要符合键的同槽等要求。</p>
+<p><strong>练习。</strong> 先读当前并发数，小于上限则加一，结束后减一。单独 GET 和 INCR 存在竞争。可以把检查与加一放同一原子执行路径。再讨论工作者崩溃导致计数不减，以及 TTL 到期后旧工作者仍释放的问题。要表达可靠领用，令牌与过期时间比单计数更清楚。</p>
+<h2 id="sec-11">11 Redis 分布式锁怎么回答才完整？【必会】</h2>
+<p>常见单实例方案用 <code>SET key unique_token NX PX ttl</code> 抢到带期限的租约。释放时在一个原子操作中检查令牌仍相同，再删除。释放仅删除自己的租约。必须考虑执行超过 TTL、网络暂停、进程停顿、主从切换，以及锁持有期间真正被保护的系统是谁。</p>
+<p><strong>时序。</strong> A 拿到锁后暂停，租约过期。B 取得新租约并完成写入。A 恢复后即便无法删除 B 的锁，仍可能向目标系统写入旧结果。对不可重复的关键变更，可用目标资源认可的递增版本或条件写入挡住旧拥有者。续约可以降低过期频率，但不能从原理上消除所有停顿情形。</p>
+<p><strong>取舍。</strong> 若动作是重建缓存，重复计算可能只增加成本，简单请求合并即可接受。若动作会产生不可逆账务结果，数据库或权威系统要独立验证业务唯一性。说明 RPO、依赖和故障假设后再讨论分布式锁的更强算法或替代方式。</p>
+<h2 id="sec-12">12 限流、计数与过期怎么组合？【常见】</h2>
+<p>固定窗口容易实现，边界附近可连续放进两个窗口额度。滑动窗口按近一段时间统计，精度和内存取决于存放每次事件还是桶。令牌桶允许一定突发，持续速率由补充速率决定。面试设计先讲限制对象、允许突发多少、分布式节点怎样共享额度。</p>
+<p><strong>Redis 例。</strong> 对固定窗口的计数，希望首次写设置过期，计数与过期步骤若分开发送，应用可能在中间退出，留下无 TTL 的计数。可用脚本或合适的命令组合，使设置和更新与检查一致。考虑 Redis 暂时不可用的处理，在线只读可预设本地低水位，昂贵导出可返回明确的繁忙。</p>
+<p><strong>追问。</strong> 一租户的重试能否占掉其他租户额度？通常要有总量限制与租户限制两层。查询列表与提交导出成本不同，可以分别计量。验证时用边界相邻、时间回拨、异常重试和单个热点租户样本。</p>
+<h2 id="sec-13">13 线上缓存崩了怎么救？【必会】</h2>
+<p>先从故障变化时间、缓存错误率、在线读写、主库 QPS 与连接等待量判断压力是否已经转移。立即处理优先保护事实源，例如限住高成本回源，暂停批量任务，允许某些明示的旧数据读法。恢复节点后分批预热，避免所有服务同时回源或反复重试。</p>
+<p><strong>证据。</strong> 对照每层的命中、错误、延迟与负载，不把应用缓存命中率与 Redis 全局命中率混起来。举例时说是否只有一个分片达到连接上限，还是大面积超时。再按键与命令类别查热点和大对象。</p>
+<p><strong>复盘。</strong> 说明恢复前后监测到的实际表现，给出对数据陈旧的评估。长期可添加有界的重试、容量模型和变更演练。复现时模拟缓存整体不可用与单个节点变慢，二者对重试、熔断和数据流向的影响不同。</p>
+<h2 id="sec-14">查阅资料</h2>
+<ul class="md-list"><li><a href="https://redis.io/docs/latest/develop/data-types/" target="_blank" rel="noreferrer">Redis 官方数据类型</a></li><li><a href="https://redis.io/docs/latest/develop/reference/eviction/" target="_blank" rel="noreferrer">Redis 过期与内存淘汰</a></li><li><a href="https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/" target="_blank" rel="noreferrer">Redis 持久化</a></li><li><a href="https://redis.io/docs/latest/operate/oss_and_stack/management/replication/" target="_blank" rel="noreferrer">Redis 复制</a></li><li><a href="https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/" target="_blank" rel="noreferrer">Redis Cluster 规范</a></li><li><a href="https://redis.io/docs/latest/develop/using-commands/transactions/" target="_blank" rel="noreferrer">Redis 事务</a></li><li><a href="https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/" target="_blank" rel="noreferrer">Redis 分布式锁建议</a></li></ul></section><nav class="hero-actions" aria-label="章节导航"><a class="text-link" href="java-backend-interview-07.html">上一章</a><a class="text-link" href="java-backend-interview.html">讲义目录</a><a class="text-link" href="java-backend-interview-09.html">下一章</a></nav>
+      <footer class="page-footer">
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-25</span>
+        <a href="index.html">回到总览</a>
+      </footer>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

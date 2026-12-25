@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《Java 后端开发面试讲义》">
+  <title>第十六章　MySQL 两会话实战：快照、锁与幂等 · DeliveryAI 知识体系</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/aihero-theme.css">
+</head>
+<body data-page="java-backend-interview-16">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="回到总览">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text"><strong>DeliveryAI</strong><span>/knowledge</span></span>
+      </a>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
+      <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="book.html">全书</a><a class="nav-link" href="index.html">总览</a><a class="nav-link" href="evaluation.html">Agent 评测</a><a class="nav-link" href="e2e.html">端到端测试</a><a class="nav-link" href="architecture.html">技术架构</a><a class="nav-link" href="customer-service.html">智能客服</a><a class="nav-link" href="tech-background.html">知识库</a><a class="nav-link active" href="interview.html">面试</a></nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索页面、章节、关键词…" autocomplete="off" aria-label="搜索资料">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="切换主题">◐</button>
+        <button class="icon-button" id="printButton" type="button" aria-label="打印本页">⎙</button>
+      </div>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">全书</div><a class="side-link" href="book.html">全书目录</a><a class="side-link" href="book-01-foundations.html">01 基础</a><a class="side-link" href="book-02-context.html">02 上下文</a><a class="side-link" href="book-03-runtime.html">03 运行时</a><a class="side-link" href="book-04-orchestration.html">04 编排</a><a class="side-link" href="book-05-quality.html">05 评测与 E2E</a><a class="side-link" href="book-06-deliveryai.html">06 项目实战</a><a class="side-link" href="book-07-interview.html">07 面试与复盘</a><a class="side-link" href="book-appendix.html">附录</a></div><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a><a class="side-link" href="knowledge-map.html">页面体系</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a><a class="side-link" href="architecture-cloud.html">公有云与私有化</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a><a class="side-link" href="agent-dev-evaluation-a-side.html">A 面四维</a><a class="side-link" href="java-backend-interview.html">Java 后端面试讲义</a></div></nav>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">准备一个小表</a></li><li class="toc-l2"><a href="#sec-2">1　读到新值还是旧值？</a></li><li class="toc-l2"><a href="#sec-3">2　正好有一份额度，两次扣减谁成？</a></li><li class="toc-l2"><a href="#sec-4">3　范围锁与单点写</a></li><li class="toc-l2"><a href="#sec-5">4　制造背对背死锁</a></li><li class="toc-l2"><a href="#sec-6">5　案例：同一幂等键的两次接单</a></li><li class="toc-l2"><a href="#sec-7">6　案例：拉取任务与校验尝试版本</a></li><li class="toc-l2"><a href="#sec-8">7　案例：领取批次用 SKIP LOCKED 时怎么说？</a></li><li class="toc-l2"><a href="#sec-9">8　案例：写业务表和 outbox 的故障点</a></li><li class="toc-l2"><a href="#sec-10">9　为什么存的是版本而不是随手时间戳？</a></li><li class="toc-l2"><a href="#sec-11">10　把实验写成清楚的面试回答</a></li></ul></nav></div>
+      </div>
+    </aside>
+    <main class="content" id="mainContent">
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA BACKEND</span><h1>第十六章　MySQL 两会话实战：快照、锁与幂等</h1><p class="page-lead">《Java 后端开发面试讲义》</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>16 / 34</strong><span>章节</span></div></div></aside></header><section class="doc-part"><p>用同一学习库打开两个独立 MySQL 会话，分别记为 A 和 B。每轮结束显式提交或回滚。使用 InnoDB，按例子设置会话隔离级别。会话必须独立，不能把两个窗口接到同一条物理连接。预期等待的语句不要在一个交互窗口里继续输入后续命令，改到另一个窗口推动事务结束。</p>
+<h2 id="sec-1">准备一个小表</h2>
+<div class="code-wrap"><pre><code class="language-sql">CREATE TABLE lab_quota (
+    id INT PRIMARY KEY,
+    remaining INT NOT NULL,
+    row_version INT NOT NULL,
+    CHECK (remaining &gt;= 0)
+) ENGINE=InnoDB;
+
+INSERT INTO lab_quota VALUES (10, 5, 1), (20, 2, 1);</code></pre></div>
+<p>表里已有两个可独立更新的资源。冲突题使用主键点查或之间空隙。下面对预期读值的描述以初始数据为准。独立执行每个实验前检查原值，或者为每个实验创建新样本，再恢复初值。</p>
+<h2 id="sec-2">1　读到新值还是旧值？</h2>
+<p>会话 A 设置事务隔离级别为 REPEATABLE READ，开始事务，再普通读主键 10，得到剩余 5。会话 B 更新该行剩余为 4、版本加一并提交。A 第二次普通读仍返回 5。用 A 执行锁定读读取同一行，预计会看到已提交的 4 并持锁。最后 A 回滚清理。</p>
+<div class="code-wrap"><pre><code class="language-sql">SET SESSION TRANSACTION ISOLATION LEVEL REPEATABLE READ;
+START TRANSACTION;
+SELECT remaining FROM lab_quota WHERE id = 10;</code></pre></div>
+<p>在另一会话提交如下语句。做了自动提交检查后，也可用显式事务。</p>
+<div class="code-wrap"><pre><code class="language-sql">START TRANSACTION;
+UPDATE lab_quota
+SET remaining = 4, row_version = row_version + 1
+WHERE id = 10;
+COMMIT;</code></pre></div>
+<p>A 普通读和锁定读的差异可以通过下面两条观察。</p>
+<div class="code-wrap"><pre><code class="language-sql">SELECT remaining FROM lab_quota WHERE id = 10;
+SELECT remaining FROM lab_quota WHERE id = 10 FOR UPDATE;
+ROLLBACK;</code></pre></div>
+<p><strong>追加练习。</strong> 恢复初值，让 A 改成 READ COMMITTED。B 在 A 两次普通读之间提交，第二次普通读预计看到 4。再令 A 启动事务但推迟第一次普通读，B 先提交，RR 首次普通读会在常见启动方式下见到新值。关键时点是快照何时建立，普通 <code>START TRANSACTION</code> 与显式 WITH CONSISTENT SNAPSHOT 的时点约定有区别。</p>
+<p><strong>口述。</strong> 把普通读结果作为随后的写资格会有什么问题？读到旧的余额和版本不代表当前还能扣减。需要把“余额不少于 N”或“版本仍相同”放进写条件，并检查受影响行数。两种验证可分别表达容量条件和并发编辑要求。</p>
+<h2 id="sec-3">2　正好有一份额度，两次扣减谁成？</h2>
+<p>把主键 20 的 remaining 改成 1，版本改成 1。会话 A 与 B 可以都普通读出 1。A 开事务执行下面的条件更新，先别提交。B 开事务执行同样语句，通常要等 A 释放锁。如果 A 提交，B 继续匹配当前状态，影响行数为 0。如果 A 回滚，B 有机会成功持有当前额度。</p>
+<div class="code-wrap"><pre><code class="language-sql">UPDATE lab_quota
+SET remaining = remaining - 1, row_version = row_version + 1
+WHERE id = 20 AND remaining &gt;= 1;</code></pre></div>
+<p><strong>反例。</strong> 两个请求都读成 1 后，应用各自写 <code>remaining = 0</code>。表中最终值仍是 0，看不出是否有两边都给用户发了资格。实际要检查受影响行数、审计记录或发放次数，条件更新在同一写入里确定能否扣减。</p>
+<p><strong>追问。</strong> 为什么 0 行不一定是系统错误？可能记录不存在、额度不足或版本冲突。业务可以按原因选择重读、返回冲突或停止。要求安全重试时，本次操作的业务标识必须可检查，单纯版号自增不能防止一个已提交但丢响应的请求在下一轮再扣一次。</p>
+<h2 id="sec-4">3　范围锁与单点写</h2>
+<p>确保表中只有 10 和 20。会话 A 在 RR 中开始事务，执行 <code>SELECT * FROM lab_quota WHERE id BETWEEN 11 AND 19 FOR UPDATE</code>，即使查询没有返回也可能锁住这一插入区间。会话 B 尝试插入 15，在常见的主键范围访问路径下应等待。A 回滚后 B 可继续，随后 B 回滚移除样本。</p>
+<p>再用 A 对现有主键 10 进行完整唯一键等值锁定读。B 插入 15 通常不受该次锁定读阻塞。把范围读改用 RC，观察插入等待变化。实际验证应记录服务版本、A 的隔离级别、表定义、执行计划及 B 的错误或等待。</p>
+<p><strong>追问。</strong> 增加索引为何可降低锁冲突？更新路径能用精确窄范围找到目标时，扫描和锁住的记录往往更少。增加索引不仅为了速度，也可能改变选中的访问路径。是否降低需要同分布样本实测，别把一个“索引命中”结论当作通用锁范围保证。</p>
+<h2 id="sec-5">4　制造背对背死锁</h2>
+<p>A 开事务更新 10，B 开事务更新 20。A 再更新 20，此时 A 等 B。B 再更新 10，形成循环。在默认能检测死锁的常见配置中，数据库选择一方回滚，另一方可继续。谁被选不能作为断言，断言是一方收到死锁错误、无双成功的业务副作用且状态可以恢复。</p>
+<p><strong>复盘写法。</strong> 画两条边，A 持 10 等 20，B 持 20 等 10。然后列 SQL、索引、发生频率和影响请求。这两个业务操作如果总按主键升序访问资源，第二方会先等 10，无法在等待时持有 20，循环消失。进入死锁重试前先结束原事务，从业务动作重新执行，并带相同请求身份。</p>
+<p><strong>另一个版本。</strong> 只让 A 持 10 不提交，B 等它，A 不请求 B 的资源。这仅是单向等待。B 设置短等待超时，观察超时和连接状态。受害者的回滚语义和普通锁超时可以不同。应用统一结束当前工作并按明确事务策略回滚，避免拿同一连接继续意外提交先前更新。</p>
+<h2 id="sec-6">5　案例：同一幂等键的两次接单</h2>
+<div class="code-wrap"><pre><code class="language-sql">CREATE TABLE lab_request (
+    id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    tenant_id INT NOT NULL,
+    request_key VARBINARY(50) NOT NULL,
+    parameter_hash BINARY(32) NOT NULL,
+    status VARCHAR(20) NOT NULL,
+    UNIQUE KEY request_identity (tenant_id, request_key)
+) ENGINE=InnoDB;</code></pre></div>
+<p>两个并发会话都插入租户 1 的键 <code>demo-order</code>。A 先插入但不提交，B 试插同键可能等待。A 提交后 B 遇唯一键冲突。业务层结束失败语句所属事务后读回现有任务，检查 <code>parameter_hash</code>。摘要相等返回原任务，不等给冲突。换租户 2 应成功插入，因为键的作用域不同。注意数据库的自增 ID 可能留空洞。</p>
+<p><strong>测试目标。</strong> 在客户端发送成功、数据库提交和返回响应之间人为断开，之后提交参数相同的请求。拿到的任务 ID 必须与后台实际处理那条相同。再提交相同键而参数不同，原任务保持不变。幂等不等于“总能返回同一状态”，同一任务状态可以自然推进。</p>
+<p><strong>版本变化。</strong> 规范化录入逻辑升级后，相同请求可能算出不同摘要。设计可保留规范化版本或根据保存的规范化参数比较，保证仍在重试约定窗口的已有任务可用。加字段时先定义默认值是否影响业务效果，再考虑摘要。用真实已受理样本来验证旧客户端。</p>
+<h2 id="sec-7">6　案例：拉取任务与校验尝试版本</h2>
+<div class="code-wrap"><pre><code class="language-sql">CREATE TABLE lab_work (
+    id INT PRIMARY KEY,
+    status VARCHAR(20) NOT NULL,
+    attempt_number INT NOT NULL,
+    result_ref VARCHAR(120) NULL
+) ENGINE=InnoDB;
+
+INSERT INTO lab_work VALUES (1, 'QUEUED', 0, NULL);
+
+UPDATE lab_work
+SET status = 'RUNNING', attempt_number = attempt_number + 1
+WHERE id = 1 AND status = 'QUEUED' AND attempt_number = 0;</code></pre></div>
+<p>两个工作者同时看到排队，一个更新后影响 1 行，拿到运行资格 1；另一个影响 0 行。实验模拟监管器发现一次超时，将运行中的尝试 1 明确置回排队，并重新领到版本 2。旧工作者在这之后尝试按 <code>id=1 AND status='RUNNING' AND attempt_number=1</code> 提交，应影响 0 行。</p>
+<p><strong>文件侧验证。</strong> 版本 1 和 2 分别写独立对象，版本 1 的迟到上传可能确实存在。唯一公开的结果来自任务表的指针。旧版本对象不能覆盖新对象路径，也不能被仅按任务目录枚举的查询暴露。清理器按已知的尝试终态和至少保留窗口回收。</p>
+<p><strong>加题。</strong> 取消采用同样的条件更新。当取消先持锁并提交，成功路径应因状态不匹配而失败。当完成先进入提交点，取消看到的是已完成。用户若需要删已生成文件，那应由另一个动作负责，不偷偷复用取消运行的语义。</p>
+<h2 id="sec-8">7　案例：领取批次用 SKIP LOCKED 时怎么说？</h2>
+<p>多个消费者要从任务表领相同队列。简单做法是按索引扫描有限 READY 行，再用逐条条件更新判定。数据库支持时，可用锁定 SELECT 的 SKIP LOCKED 略过被其他事务持有的行，短事务内记运行状态后提交。并行领单提高吞吐，但可能暂时跳过更早的任务，不能随意宣传全局严格 FIFO。</p>
+<p><strong>时序。</strong> 会话 A 锁住第一行不提交，B 查询 READY 排序前几行并跳过锁住项，拿到后面的行。A 回滚后第一行再次可领。若因持续被持锁长期无法处理，观测最老待处理和锁持有时间，安排恢复。业务需要无跳过的全局顺序时，应重新讨论该并发机制。</p>
+<p><strong>边界。</strong> 在适用引擎与版本核对语法和复制限制。由领取事务保障仅授予运行权，外部执行仍在提交之后。即便用 SKIP LOCKED，也要避免扫过大量不符合条件的记录，使用状态与可运行时间相关索引并把批量限制在可控区间。</p>
+<h2 id="sec-9">8　案例：写业务表和 outbox 的故障点</h2>
+<p>A 在同一事务插入了任务和待发送事件。在提交前结束会话，另一个会话看不到两行。重试插入并提交后，另一个会话能同时看见。设发送器从事件读出并发成功，标记已发前异常退出。它重启后再看到同一条，消费者用稳定事件 ID 和目标约束阻止重复副作用。</p>
+<p><strong>追问。</strong> 能不能发送后在原事务里等消息成功然后再提交？即便消息被观察，数据库提交仍有可能失败，消费者得到的事件没有对应业务事实。远端等待处于事务内时，还延长连接和锁的占用。让消息依赖已提交事实并可延期处理更容易讲清恢复。</p>
+<p><strong>验收。</strong> 设计四个注入点：任务与事件两次写之间失败、提交后发送前失败、发送后记录前失败、重复消费后中间步骤失败。每个点写事务最终行、消息可能次数和用户可见结果。记录哪些保障需要消费目标提供去重能力。</p>
+<h2 id="sec-10">9　为什么存的是版本而不是随手时间戳？</h2>
+<p>条件更新需要在任意并发路径识别先后授权，普通时间戳可能同时相等，受时钟精度与漂移影响。由权威记录在同一更新中递增尝试号，获得清楚的先后序。业务写路径可在版本匹配时更新，不用比较两个节点本地时钟。</p>
+<p>过期判断仍可用明确的时间基准，例如数据库当前时间或协调方统一时间。某程序时间提前会过早夺取任务，因此过期负责恢复进度，版本负责约束哪些已发生的动作能被承认。协议中从属系统需要验证版本，只有执行器本地记一个号码挡不住外部写。</p>
+<p><strong>追问。</strong> 是否允许旧工作继续消耗资源？某些时序中无法立刻阻止，所以需要取消信号和并发预算。只要最终公开的产物按版本选择，正确性仍可维护。性能恢复由可取消的 I/O、限流和回收负责。</p>
+<h2 id="sec-11">10　把实验写成清楚的面试回答</h2>
+<p>给表结构时只保留主键、业务约束、版本和状态。用 A、B 时间线解释读值、等待和写结果。每轮说清预期数据库错误是否应向用户暴露，什么条件可以重试。问进阶就展示测量方式，检查持锁者、正在等待的 SQL、事务年龄和影响行数。</p>
+<p>练习最后用两层验收：数据库状态与用户看到的效果。两次失败后任务行正确，仍可能发送重复通知；数据库中一个完成产物，客户端仍可能拿旧链接。围绕题目真正要求多看一个边界，能避免把局部事务保证说成全链路保证。</p></section><nav class="hero-actions" aria-label="章节导航"><a class="text-link" href="java-backend-interview-15.html">上一章</a><a class="text-link" href="java-backend-interview.html">讲义目录</a><a class="text-link" href="java-backend-interview-17.html">下一章</a></nav>
+      <footer class="page-footer">
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-25</span>
+        <a href="index.html">回到总览</a>
+      </footer>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

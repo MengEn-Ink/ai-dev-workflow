@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《Java 后端开发面试讲义》">
+  <title>第一章　Java 语言、集合与工程编码 · DeliveryAI 知识体系</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/aihero-theme.css">
+</head>
+<body data-page="java-backend-interview-01">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="回到总览">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text"><strong>DeliveryAI</strong><span>/knowledge</span></span>
+      </a>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
+      <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="book.html">全书</a><a class="nav-link" href="index.html">总览</a><a class="nav-link" href="evaluation.html">Agent 评测</a><a class="nav-link" href="e2e.html">端到端测试</a><a class="nav-link" href="architecture.html">技术架构</a><a class="nav-link" href="customer-service.html">智能客服</a><a class="nav-link" href="tech-background.html">知识库</a><a class="nav-link active" href="interview.html">面试</a></nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索页面、章节、关键词…" autocomplete="off" aria-label="搜索资料">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="切换主题">◐</button>
+        <button class="icon-button" id="printButton" type="button" aria-label="打印本页">⎙</button>
+      </div>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">全书</div><a class="side-link" href="book.html">全书目录</a><a class="side-link" href="book-01-foundations.html">01 基础</a><a class="side-link" href="book-02-context.html">02 上下文</a><a class="side-link" href="book-03-runtime.html">03 运行时</a><a class="side-link" href="book-04-orchestration.html">04 编排</a><a class="side-link" href="book-05-quality.html">05 评测与 E2E</a><a class="side-link" href="book-06-deliveryai.html">06 项目实战</a><a class="side-link" href="book-07-interview.html">07 面试与复盘</a><a class="side-link" href="book-appendix.html">附录</a></div><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a><a class="side-link" href="knowledge-map.html">页面体系</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a><a class="side-link" href="architecture-cloud.html">公有云与私有化</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a><a class="side-link" href="agent-dev-evaluation-a-side.html">A 面四维</a><a class="side-link" href="java-backend-interview.html">Java 后端面试讲义</a></div></nav>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">01 Java 真的是值传递吗？【必会】</a></li><li class="toc-l2"><a href="#sec-2">02 equals、hashCode、compareTo 有什么关系？【必会】</a></li><li class="toc-l2"><a href="#sec-3">03 String、StringBuilder 和字符长度怎么讲？【常见】</a></li><li class="toc-l2"><a href="#sec-4">04 重载、覆盖、接口和抽象类如何区分？【常见】</a></li><li class="toc-l2"><a href="#sec-5">05 泛型擦除和 PECS 怎么回答？【常见】</a></li><li class="toc-l2"><a href="#sec-6">06 ArrayList、LinkedList、ArrayDeque 怎么选？【必会】</a></li><li class="toc-l2"><a href="#sec-7">07 HashMap 从 put 到 get 发生了什么？【必会】</a></li><li class="toc-l2"><a href="#sec-8">08 ConcurrentHashMap 可以解决哪些问题？【必会】</a></li><li class="toc-l2"><a href="#sec-9">09 遍历中修改集合会怎样？【常见】</a></li><li class="toc-l2"><a href="#sec-10">10 异常、资源关闭和错误码怎么设计？【必会】</a></li><li class="toc-l2"><a href="#sec-11">11 Stream 什么时候有价值？【常见】</a></li><li class="toc-l2"><a href="#sec-12">12 Optional、record、枚举和 DTO 怎么用？【常见】</a></li><li class="toc-l2"><a href="#sec-13">13 日期、金额和标识如何建模？【常见】</a></li><li class="toc-l2"><a href="#sec-14">14 如何识别看起来没问题的 Java 代码？【常见】</a></li><li class="toc-l2"><a href="#sec-15">查阅资料</a></li></ul></nav></div>
+      </div>
+    </aside>
+    <main class="content" id="mainContent">
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA BACKEND</span><h1>第一章　Java 语言、集合与工程编码</h1><p class="page-lead">《Java 后端开发面试讲义》</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>1 / 34</strong><span>章节</span></div></div></aside></header><section class="doc-part"><p>本章以 Java 17 和 21 都能使用的写法为主，涉及 JDK 实现时单独标版本。口述时先区分语言规范、标准库契约和某个 OpenJDK 版本的实现细节。题目变化通常发生在边界上，比如键能否修改、请求数据是否可信、集合有没有并发写入。</p>
+<h2 id="sec-1">01 Java 真的是值传递吗？【必会】</h2>
+<p><strong>口述答法。</strong> Java 调用方法时会把实参的值赋给形参。基本类型复制数值，对象类型复制引用值，所以形参和调用者的变量可以指向同一个对象。在方法里修改对象字段，调用者会观察到修改。在方法里把形参重新赋给另一个对象，调用者手里的引用没有变化。数组也是对象，数组元素可以通过共享引用改变。</p>
+<p><strong>追问。</strong> 如何在接口层避免调用者继续改掉入参？可以将数据复制到内部拥有的对象，或使用值不可变的对象。从传入的可变列表创建只读视图，只能拦通过视图发起的写，原列表被修改后视图仍会变化。创建列表副本也通常只复制元素引用，元素内层仍要根据契约决定是否复制。对外暴露一个副本可以保护内部集合结构，对吞吐敏感的大集合则要评估复制成本。</p>
+<p><strong>场景。</strong> 一个导出请求解析出筛选条件后，把它交给后台线程。接口层接着给筛选条件补默认值，异步线程可能先读到半成品。做法是先做完校验、默认值归一、权限约束，再构造不可变命令并提交。跨进程时把同一个规范化命令持久化，确保重试不受原请求对象和当前配置影响。对照题目给出的时间顺序，分别说清对象所有权和提交动作的可见性保证。</p>
+<h2 id="sec-2">02 equals、hashCode、compareTo 有什么关系？【必会】</h2>
+<p><code>equals</code> 定义逻辑相等，两个对象相等时必须有相同的 <code>hashCode</code>。同一个哈希值可以对应多个不相等对象。哈希容器先按哈希缩小查找范围，再按引用或相等关系确认键。排序集合按比较函数返回零判断元素等价。自定义比较器只比时间戳时，两个时间一样的任务在 <code>TreeSet</code> 中可能只留一个。用任务 ID 作为最后的比较字段，可以在业务确实需要保持两个元素时区分它们。</p>
+<p><strong>追问。</strong> 键入表后修改参与哈希的字段，会让保存时的桶位置和查询时的哈希失配。遍历还能看到对象，并不证明 <code>get</code> 能找到它。可以选不可变标识做键，例如由租户 ID 和任务 ID 构成的值对象。写比较器用 <code>Integer.compare</code> 等方法，两个整数相减存在溢出，可能破坏传递性。面试时拿 <code>Integer.MAX_VALUE</code> 和负数演示一次就能说明。</p>
+<p><strong>金额例子。</strong> <code>new BigDecimal("1.0")</code> 与 <code>new BigDecimal("1.00")</code> 用 <code>compareTo</code> 比较为零，用 <code>equals</code> 比较为假，因为 <code>equals</code> 还考虑 scale。余额合并、去重和序列化先约定量纲和小数位。若业务按货币最小单位计数，入库可选整数，但要说明上限、币种和转换规则。</p>
+<h2 id="sec-3">03 String、StringBuilder 和字符长度怎么讲？【常见】</h2>
+<p><code>String</code> 不可变，适合当映射键或跨层共享只读文本。比较内容用 <code>equals</code>。字面量驻留可能使两个引用相等，但业务不能靠引用相等判断内容。单线程逐步拼装字符串可用 <code>StringBuilder</code>，若拼接在少量固定表达式中，直接使用加号通常更清楚。需要确认循环内大量拼接是否造成显著分配，可用分配热点和基准数据核对。</p>
+<p><strong>追问。</strong> <code>length()</code> 是 UTF-16 代码单元数。补充平面的字符通常占两个代码单元，组合字符和某些表情还可能由多个码点组成。字节限制取决于编码，用户看到的字符数量又有自己的分段规则。数据库的列长度、HTTP 字节上限和页面的输入字数要分别定义。截断时测试中文、补充字符和组合符号，避免切断代理对。</p>
+<p><strong>工程选择。</strong> 把数据库字段手拼成 CSV 容易漏掉引号、逗号和换行的转义。使用可靠的 CSV 编码器，流式输出每行，对空值、换行、引号、非 ASCII 文本做往返测试。日志中若要打印请求样本，可以记录字段名、长度或摘要。输出前确定哪些字段允许进入日志，避免排查时复制完整业务数据。</p>
+<h2 id="sec-4">04 重载、覆盖、接口和抽象类如何区分？【常见】</h2>
+<p>重载处理同名方法的参数列表差异，编译器结合调用处的静态类型选签名。覆盖处理子类对继承实例方法的重新实现，运行时根据接收者的实际类型分派。用父类型变量引用子类对象，参与重载解析的是变量的静态类型，最后被分派的是已经选定签名对应的方法。静态方法隐藏、字段访问和实例方法运行时分派应分别理解。</p>
+<p><strong>追问。</strong> 在业务编码中，多个计算策略可由一个接口约束输入输出。抽象类适合共享确有约束的状态和模板流程，比如统一的资源生命周期，但继承会让子类和基类的实现更紧密。若策略仅差一个查询条件，普通配置或函数足够。创建策略层之前先展示两种已出现的变化点，说明哪些异常、计量与审计行为由外层统一负责。</p>
+<p><strong>练习。</strong> 同时声明 <code>handle(Number)</code> 和 <code>handle(Integer)</code>，调用者把 <code>Integer</code> 存在 <code>Number</code> 变量，再调用 <code>handle</code>。先写编译选中的签名，再让子类覆盖 <code>handle(Number)</code>，判断运行时调用哪个实现。若两个重载分别接受两个互不相关的引用类型，直接传 <code>null</code> 可能出现重载歧义。</p>
+<h2 id="sec-5">05 泛型擦除和 PECS 怎么回答？【常见】</h2>
+<p>Java 泛型的大部分类型检查发生在编译期，生成的字节码对类型参数进行擦除，必要处插入转换，编译器有时产生桥接方法维持覆盖语义。不能直接用 <code>new T()</code>，也不能用 <code>instanceof List&lt;String&gt;</code> 检验其中元素的运行时类型。某些字段或方法签名的泛型信息仍可通过反射获取，擦除并不意味着所有元数据都消失。</p>
+<p><strong>追问。</strong> 从参数集合读取某种基类的元素时，可以接受 <code>List&lt;? extends Base&gt;</code>。向目标列表写入具体类型时，可以接受 <code>List&lt;? super Child&gt;</code>。把任务子类复制到基类集合，可写成 <code>static &lt;T&gt; void copy(List&lt;? extends T&gt; source, List&lt;? super T&gt; target)</code>。用上界读出基类，用下界写入子类，把记忆口诀落到具体操作上。</p>
+<p><strong>边界。</strong> JSON 反序列化到 <code>List.class</code> 时，指定了集合的运行时类型，元素常被识别成映射，实际类型取决于库与内容。需要保留元素类型的接口可用库提供的类型引用。类型转换成功也只说明运行时类型相符，业务字段的范围、空值和状态组合还得在入口校验。</p>
+<h2 id="sec-6">06 ArrayList、LinkedList、ArrayDeque 怎么选？【必会】</h2>
+<p><code>ArrayList</code> 使用连续的引用数组，按下标读取通常是常数时间，尾部追加的摊还时间是常数，扩容时会分配新数组并复制旧内容。中间插入和删除要移动后缀。<code>LinkedList</code> 需要沿节点定位，只有已经拿到目标节点或迭代器位置时才有常数级节点链接修改。它额外分配节点，遍历的局部性通常也弱于数组。实现队列和栈优先考虑 <code>ArrayDeque</code>，同时留意禁止放入 <code>null</code> 以及线程安全边界。</p>
+<p><strong>追问。</strong> 百万行导出先塞列表再返回，真正问题可能是整体物化和单请求峰值内存。改为数据库游标或主键游标翻页，固定单批行数，逐批编码。验证 JDBC 驱动是否按配置流式获取，观察堆、网络缓存和完整处理时间。使用分页时还需明确并发更新下的结果口径，一次快照、固定高水位或允许扫描到实时变化，各自有不同成本。</p>
+<p><strong>边界例。</strong> 初始化容量估准可减少扩容，估得过大则先占用大量内存。若收集器只需要最大值、数量和按状态计数，可在一遍遍历中保留有限状态。面试答“先用列表跑起来”时，可以说明数据上限和何时换流式方案。</p>
+<h2 id="sec-7">07 HashMap 从 put 到 get 发生了什么？【必会】</h2>
+<p>以 OpenJDK 21 常见实现为例，写入先算扰动后的哈希，再根据表的容量定位桶。空桶可以直接放入，非空桶检查已有键是否相等，命中就替换值，未命中再沿链表或树结构插入。扩容后，旧桶节点按新增的掩码位拆到原位置或原位置加旧容量。默认负载因子和树化阈值是实现相关细节，面试最重要的是解释为什么容量、负载和哈希分布会影响碰撞、内存和扩容成本。</p>
+<p><strong>追问。</strong> 常见 OpenJDK 源码常量有树化门槛 8、退化门槛常量 6、树化最小容量 64。调用点和转换条件随路径而异，删除时也可能按树形结构判断，避免把常量直接背成所有操作的精确触发规则。容量较小时碰撞先促使扩容，容量增加可能分开节点。性能题可先说平均常数时间依赖哈希分布，再说明极端碰撞、扩容和不同键可比较性带来的因素。</p>
+<p><strong>排错。</strong> HashMap 允许空键和空值。用 <code>get(k) == null</code> 不能判断键是否不存在，可用 <code>containsKey</code> 区分。多个线程同时写入时，容量和查找结果没有线程安全保证。换并发容器以后，还要检查值对象的可变性以及两步读改写。若在单请求内使用本地 Map 而无共享，普通 HashMap 通常足够。</p>
+<h2 id="sec-8">08 ConcurrentHashMap 可以解决哪些问题？【必会】</h2>
+<p>它提供并发映射操作，对指定键的更新和成功看到该结果的非空读取有相应内存一致性保证。以现代 OpenJDK 实现为背景，常见写入路径结合 CAS 和桶级同步，读路径通常不需要对整张表加锁。映射容器线程安全，与映射值内部的列表或对象是否线程安全，是两个问题。它不接受空键和空值，<code>get</code> 返回空可以表达当前未查到映射。</p>
+<p><strong>追问。</strong> <code>if (!map.containsKey(k)) map.put(k, v)</code> 仍有竞态，用 <code>putIfAbsent</code> 或适当的 <code>computeIfAbsent</code> 合并操作。映射函数应短小，避免把慢数据库查询、远端调用和递归修改同一映射放进回调。热点键会集中竞争，请求合并可以另用共享的 Future，并定义超时、异常移除和重试策略。</p>
+<p><strong>案例。</strong> <code>map.computeIfAbsent(id, k -&gt; new ArrayList&lt;&gt;()).add(row)</code> 只能保证构造并注册映射这一步的协调，后面的 <code>add</code> 仍可能并发破坏列表。若需求只是计数，使用 <code>ConcurrentHashMap&lt;K, LongAdder&gt;</code> 可减少热点更新争用。精确额度扣减需要原子比较或业务事务，定时采集指标时 <code>sum()</code> 的并发快照语义通常才合适。</p>
+<h2 id="sec-9">09 遍历中修改集合会怎样？【常见】</h2>
+<p>普通集合的迭代器通常会尽力检测结构性修改。一边用增强 for 遍历，一边直接对同一集合做结构修改，可能抛 <code>ConcurrentModificationException</code>。这种检测用于早期暴露错误，不能作为所有并发修改都被发现的保证。单线程删除当前元素可走迭代器支持的 <code>remove</code>，也可用 <code>removeIf</code>，或先构造新结果集合。</p>
+<p><strong>追问。</strong> <code>CopyOnWriteArrayList</code> 适合小规模、读远多于写的列表，例如某些进程内监听器集合。迭代持有快照，写操作会复制底层数组。写频繁、大列表或快速要求读到新状态时，要换策略。ConcurrentHashMap 的迭代是弱一致的，可同时进行修改，但不提供某个全局时刻的原子快照。做精确对账需选择可提供快照语义的数据源。</p>
+<p><strong>现场题。</strong> 删除偶数时若使用正向下标循环，删除后后续元素左移，下一轮可能跳过一个元素。只删除少量元素可以倒序走索引，批量过滤可构造新列表或用 <code>removeIf</code>。先说清是否允许改变原列表，再给复杂度，避免把每次挪动后缀的成本遗漏。</p>
+<h2 id="sec-10">10 异常、资源关闭和错误码怎么设计？【必会】</h2>
+<p>使用异常表达当前方法无法完成约定动作。边界层把可理解的业务失败映射到稳定错误码和适当状态，保留底层异常原因以便排查。调用方一般需要知道是否可重试、失败是入参还是系统问题，以及如何查询已受理任务。日志控制在真正能处理或补充硬证据的层，避免同一异常在控制器、服务、DAO 各打一次。</p>
+<p><strong>追问。</strong> <code>try-with-resources</code> 按资源声明的相反顺序关闭。业务块和关闭都抛异常时，业务异常一般作为主异常，关闭异常进入 suppressed 列表。使用 <code>finally</code> 手写清理时注意不要用返回值或新的异常覆盖首发故障。捕获 <code>InterruptedException</code> 后，能继续向外抛就抛，无法抛时按上层约定恢复中断标记并结束当前工作。</p>
+<p><strong>实例。</strong> 写导出文件时存储上传失败，标记任务可重试，并记录任务 ID、尝试次数、上传类型和错误分类。数据库状态更新失败但对象已写入，要允许以后凭任务 ID 和产物版本回查。继续处理之前先确定资源是否真的关闭以及文件是否已经成为用户可见的结果。</p>
+<h2 id="sec-11">11 Stream 什么时候有价值？【常见】</h2>
+<p>Stream 表达映射、过滤和归约，许多中间操作惰性执行，终止操作触发遍历。常见项目里使用它让简单数据变换更明确。链条中混入远端请求、修改外层状态和大量异常处理时，普通循环能更清楚表达控制流。数据源有限、操作清晰时优先读懂表达式，再根据剖析结果判断性能。</p>
+<p><strong>追问。</strong> <code>Collectors.toMap</code> 遇到重复键时默认没有业务合并规则。按用户 ID 汇总任务，需要明确定义保留最新、累加或者收集成列表，排序字段相同还要有稳定的补充条件。并行 Stream 依赖分割质量、任务开销及无副作用的归约。一个 Web 请求用并行流发大量阻塞查询时，要先估下游连接预算和线程池隔离。</p>
+<p><strong>练习。</strong> 把逐条查询详情、过滤不合格记录、计算摘要的管线，拆成批量查询和内存归约两个独立步骤。用同一批输入比较 RPC 次数和总耗时。复杂度里同时给出本地迭代次数和外部调用数，听者可以判断耗时去哪了。</p>
+<h2 id="sec-12">12 Optional、record、枚举和 DTO 怎么用？【常见】</h2>
+<p><code>Optional</code> 常用于表达可能缺失的返回值，使用方可以明确选默认值、转换或抛业务异常。 <code>orElse</code> 的参数会在调用前求值，可能触发昂贵查询，按需计算用 <code>orElseGet</code>。有三种状态的接口，比如字段未传、显式清空、设置新值，需要在协议和 DTO 中逐项表达。只有“有值、无值”的模型无法承载全部语义。</p>
+<p><strong>追问。</strong> <code>record</code> 提供值式类型的简洁写法，对组件赋值后不能重新赋另一个值，组件引用的列表仍可变。外部传来的列表若需要不可变，应在构造边界做防御性副本。数据库和协议中的状态可用稳定的字符串或明确编码保存。枚举的 ordinal 随声明位置变化，改顺序会让旧记录被解释成另一个状态。</p>
+<p><strong>应用。</strong> 接口 DTO 描述网络字段，领域类型写业务不变量，数据库行承载存储形态。字段确实一致的小系统可以保持简单。若对外状态和内部调度状态演化不同，比如 <code>RETRY_WAIT</code> 对用户仍显示处理中，应由明确映射承接差异并写兼容测试。</p>
+<h2 id="sec-13">13 日期、金额和标识如何建模？【常见】</h2>
+<p><code>Instant</code> 可以表达时间线上的点，<code>LocalDate</code> 可以表达业务日。把日界线映射到查询范围时先指定时区，使用当日开始含、下一日开始不含的半开区间。存在夏令时的时区，一天可能不是固定二十四小时。数据库和日志尽量统一存储或输出规则，接口保留能恢复真实时间的时区或偏移信息。</p>
+<p><strong>追问。</strong> 金额使用精确十进制或整数最小货币单位。构造十进制时优先字符串或明确转换规则，除法结果需要规定舍入位数和舍入方式。ID 需要考虑范围、顺序和传播形态。前端 JavaScript 的 Number 对特别大的整数无法精确表示，接口可以传字符串，同一契约下进行一致校验。</p>
+<p><strong>例子。</strong> 财务报表按上海自然日生成。用户选择一月一日至一月三日且两端包含，查询范围可以是上海时区一月一日零点含到一月四日零点不含。转换为统一的时间点再执行索引范围扫描。验收放入午夜前后一秒、多币种和空状态数据，区分金额汇总错误与日期归属错误。</p>
+<h2 id="sec-14">14 如何识别看起来没问题的 Java 代码？【常见】</h2>
+<p>先找业务不变量，例如同一租户的幂等键只能对应一份规范化请求，或单次报表只公开一个有效产物。再沿输入、调用、存储和读回追一遍，标出可变对象、共享状态、异常分支和资源所有权。变量命名表达单位，比如 <code>timeoutMillis</code>，以免秒和毫秒在重构后混用。过长的一次操作要检查能否分页、能否中断、何时让用户看到终态。</p>
+<p><strong>现场示范。</strong> 两段代码都能让导出按钮显示“已成功”。第一段在提交到线程池后立即返回成功，第二段等到数据库写入任务记录后返回已接受，状态接口能返回排队、进行或完成。选第二种可以让调用者在进程重启后继续查询。若产品要求响应发出前文件已存在，再分析同步窗口和文件量，接口状态也要随之改变。</p>
+<p><strong>自检题。</strong> 给定带空行、重复行、溢出初始值、失效时区和未知状态的输入，分别指出校验位置和返回错误。说一个确有必要的抽象以及一个保持内联更好读的处理。说明如何用反例证明修改有效，避免只展示一条正常用例。</p>
+<h2 id="sec-15">查阅资料</h2>
+<ul class="md-list"><li><a href="https://docs.oracle.com/javase/specs/jls/se21/html/index.html" target="_blank" rel="noreferrer">Java SE 21 语言规范</a></li><li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/package-summary.html" target="_blank" rel="noreferrer">Java SE 21 集合框架</a></li><li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html" target="_blank" rel="noreferrer">HashMap API</a></li><li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html" target="_blank" rel="noreferrer">ConcurrentHashMap API</a></li><li><a href="https://github.com/openjdk/jdk21u/blob/master/src/java.base/share/classes/java/util/HashMap.java" target="_blank" rel="noreferrer">OpenJDK 21 HashMap 实现</a></li></ul></section><nav class="hero-actions" aria-label="章节导航"><a class="text-link" href="java-backend-interview.html">讲义目录</a><a class="text-link" href="java-backend-interview-02.html">下一章</a></nav>
+      <footer class="page-footer">
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-25</span>
+        <a href="index.html">回到总览</a>
+      </footer>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

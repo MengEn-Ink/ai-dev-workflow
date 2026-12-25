@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《Java 后端开发面试讲义》">
+  <title>第二十二章　模拟面试二：基础、手推与白板 · DeliveryAI 知识体系</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/aihero-theme.css">
+</head>
+<body data-page="java-backend-interview-22">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="回到总览">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text"><strong>DeliveryAI</strong><span>/knowledge</span></span>
+      </a>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
+      <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="book.html">全书</a><a class="nav-link" href="index.html">总览</a><a class="nav-link" href="evaluation.html">Agent 评测</a><a class="nav-link" href="e2e.html">端到端测试</a><a class="nav-link" href="architecture.html">技术架构</a><a class="nav-link" href="customer-service.html">智能客服</a><a class="nav-link" href="tech-background.html">知识库</a><a class="nav-link active" href="interview.html">面试</a></nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索页面、章节、关键词…" autocomplete="off" aria-label="搜索资料">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="切换主题">◐</button>
+        <button class="icon-button" id="printButton" type="button" aria-label="打印本页">⎙</button>
+      </div>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">全书</div><a class="side-link" href="book.html">全书目录</a><a class="side-link" href="book-01-foundations.html">01 基础</a><a class="side-link" href="book-02-context.html">02 上下文</a><a class="side-link" href="book-03-runtime.html">03 运行时</a><a class="side-link" href="book-04-orchestration.html">04 编排</a><a class="side-link" href="book-05-quality.html">05 评测与 E2E</a><a class="side-link" href="book-06-deliveryai.html">06 项目实战</a><a class="side-link" href="book-07-interview.html">07 面试与复盘</a><a class="side-link" href="book-appendix.html">附录</a></div><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a><a class="side-link" href="knowledge-map.html">页面体系</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a><a class="side-link" href="architecture-cloud.html">公有云与私有化</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a><a class="side-link" href="agent-dev-evaluation-a-side.html">A 面四维</a><a class="side-link" href="java-backend-interview.html">Java 后端面试讲义</a></div></nav>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">热身　同一个列表为何返回不同长度</a></li><li class="toc-l2"><a href="#sec-2">主问题　最短连续段和达到指定值</a></li><li class="toc-l2"><a href="#sec-3">追加题　请求重试耗时的前十名</a></li><li class="toc-l2"><a href="#sec-4">并发问答　看见新引用为何读到旧组合</a></li><li class="toc-l2"><a href="#sec-5">并发问答　什么时候线程池拒绝</a></li><li class="toc-l2"><a href="#sec-6">JVM 问答　内存看板的三个反例</a></li><li class="toc-l2"><a href="#sec-7">Linux 与 TCP 问答　客户端没拿到不等于服务端没做</a></li><li class="toc-l2"><a href="#sec-8">操作系统问答　read 调用返回与异步完成</a></li><li class="toc-l2"><a href="#sec-9">SQL 问答　同时出现重复和零行时先查哪里</a></li><li class="toc-l2"><a href="#sec-10">大数据问答　长尾到底在等什么</a></li><li class="toc-l2"><a href="#sec-11">收尾练习　当场重述一处判断</a></li></ul></nav></div>
+      </div>
+    </aside>
+    <main class="content" id="mainContent">
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA BACKEND</span><h1>第二十二章　模拟面试二：基础、手推与白板</h1><p class="page-lead">《Java 后端开发面试讲义》</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>22 / 34</strong><span>章节</span></div></div></aside></header><section class="doc-part"><p>建议为这轮留四十五分钟。前十二分钟手撕并跑样本，接着看 Java 并发与操作系统，最后用 SQL 和大数据场景收尾。每次要给一个证据，包括输出、时序、复杂度或一个推翻错误解释的例子。</p>
+<h2 id="sec-1">热身　同一个列表为何返回不同长度</h2>
+<p>你把一个包含三个账号的列表传给方法。方法先把第四个账号追加到原列表，再将形参赋值给只有一个账号的新列表。调用者原列表最终长度是四。追加修改的是两方共享的对象，重赋改变的是当前栈帧中的引用副本。若传的是只读视图，追加会在支持的方式下被拒绝；若调用者改动底层，视图仍可随之变化。给出 List.copyOf 后依旧可能共享可变账号元素的追问。</p>
+<p>继续看一个缓存映射。键是由用户手机号和租户构成的可变对象。手机号更新后，按这个对象作键查不到与原表项的关系。应该用稳定、独立的用户身份键，使可更新属性作为 value。原来同一手机号承担唯一性是业务数据库约束，映射键如何选与业务字段可编辑相互关联。</p>
+<p><strong>加问。</strong> 如果用 TreeMap 并按号码排序是否自动解决？修改参与比较的字段同样可能破坏有序结构前提。相同号码在不同租户的比较必须给租户或稳定 ID 补充排序标准。HashMap 的相等和排序容器的等价需要分别测。</p>
+<h2 id="sec-2">主问题　最短连续段和达到指定值</h2>
+<p><strong>题面。</strong> 输入任意有正有负的整数，找非空子数组，使得其和正好等于目标且长度最短。不存在返回 -1。先不要写代码，判断滑动窗口是否合适。</p>
+<p><strong>思路。</strong> 和遇到负值失去单调变化，普通双指针无法可靠缩窗。记录前缀和，同一终点中取越靠右的合法起点段越短。因此哈希表保存某前缀和最近的位置。遍历终点先查当前前缀减目标，再更新当前前缀最后位置。边界用空前缀位置 -1，避免特殊处理从零开始。</p>
+<p><strong>手推。</strong> 输入 3、-2、1、-1、2，目标 2。前缀得到 3、1、2、1、3。到索引 2 前缀为 2，匹配空前缀，长度为 3。到索引 4 前缀为 3，匹配最新前缀 1 的索引 3，得到长度 1。若一直保存最早值 1 对应索引 1，最后只能得到 3，会错过答案。</p>
+<p><strong>复杂度。</strong> 平均 <code>O(n)</code> 时间，<code>O(n)</code> 额外空间。数组元素用 int，前缀用 long。输入空、目标零、多个重复前缀和只有单元素命中都要测试。换成要最长时保存最早位置，换成要计数时保存出现次数。</p>
+<h2 id="sec-3">追加题　请求重试耗时的前十名</h2>
+<p>假设几百万任务的耗时从日志顺序读入，要求找最慢的十条并展示任务 ID。小根堆只留十个，比较器使用耗时加稳定 ID 排序。流中可能同一任务多次出现，题面要先确定每次尝试都参加，还是同任务只看最终耗时。若以最后一条记录覆盖，单纯固定大小堆无法总是处理较旧的同 ID 候选删除，需有上游归并或可追踪更新的结构。</p>
+<p><strong>追问。</strong> 看到第十名耗时为 5 秒，是否能据此推出 99 分位？不能，没有总样本数和完整秩信息。分位近似可用受控的统计结构，管理全体日志另做排序或按范围统计。报“最快十条”时比较方向改成维护固定最大堆，输出稳定性契约不变。</p>
+<p><strong>多机加问。</strong> 每节点知道自己的最慢十条，若每条任务只归一个节点且比较器一致，可以合并得到全局十条。若该任务耗时由多个阶段分散各节点，先按任务归并，再用局部候选。排名粒度必须先确定。</p>
+<h2 id="sec-4">并发问答　看见新引用为何读到旧组合</h2>
+<p>写方先设当前规则内容，再令版本加一。读方拿一个版本号后，多次从全局规则引用取字段。就算规则引用是 volatile，读者仍可能第一次看到旧快照、第二次看到新快照。一个业务决策必须捕获同一快照引用，并保持内部不可变。若新规则计算很慢，先在同步范围外构造，再用原子替换发布。</p>
+<p><strong>面试官加码。</strong> 更新方有两个，一个从版本 8 生成 9，另一个同时生成另一个 9，谁生效？如果更新必须基于前一版才能正确，使用 CAS 验证旧引用，失败后重新计算或返回冲突。如果由外部系统分配版本，低版本晚到不更新。读侧一致和写侧冲突保护不是同一机制。</p>
+<p><strong>证据要求。</strong> 不要用一个随机压测未观察到错误来认定安全。把读版本与取内容间卡住，让写方替换后再继续，证明混读。随后用只捕获一次的新实现走同样交错，两字段来自同一对象。退出异常时也要确认旧快照仍可用。</p>
+<h2 id="sec-5">并发问答　什么时候线程池拒绝</h2>
+<p>给定核心 4、最大 6、队列容量 8，池初始空，任务都等待信号。依序提交 15 个任务。前 4 新增核心线程，接着 8 进队列，第 13 和 14 个新增线程，第 15 被拒绝。添加一个条件，任务在第 12 个提交前有两个完成，空位状态可能不同，需要知道是否已从队列取出。满载题在没有并发完成时可以手算，实际观测是逐时变化的。</p>
+<p><strong>进阶。</strong> 最大线程数调整到 100，数据库只能稳定运行 20 个活动查询。工作线程增多后队列指标下降、连接等待上升，整体吞吐无提升。处理过载时将压力控制在更早的入口，并保留读服务的连接预算。比较线上的错误、后台积压和完成成功率，拒绝少并不必然是收益。</p>
+<p><strong>异常加问。</strong> 如果执行器拒绝，调用者是否继续返回任务已接受？只有可查任务记录实际已提交且有可恢复调度时能如此承诺，否则回应用正确繁忙语义。不要把进程内提交成功与 durable 接单混用。</p>
+<h2 id="sec-6">JVM 问答　内存看板的三个反例</h2>
+<p><strong>数据一。</strong> 每次 GC 后堆基线从 200 MB 逐步涨到 1.4 GB。分配率变化不大。优先查存活对象、泄漏与有意长存的缓存。看对象保留大小与到根引用路径。临时调大上限可争取排查时间，未修复就可能迟些复现。</p>
+<p><strong>数据二。</strong> GC 周期明显变密，但回收后基线不动。应用加入大 JSON 汇总。比较缓冲区、序列化和对象分配率；流式或减小字段可减少峰值。CPU 是否因 GC 或业务序列化受限，需要采样区分。</p>
+<p><strong>数据三。</strong> GC 平稳、堆平稳，进程被系统终止。查容器的内存事件与限制，比较直接内存、文件缓存、线程栈及本地库。应用不一定来得及打印 Java 异常。这个例子里增大堆反而可能减少其他空间余量。</p>
+<h2 id="sec-7">Linux 与 TCP 问答　客户端没拿到不等于服务端没做</h2>
+<p>调用者从网络错误推断 POST 没执行，重新发送一个新幂等键，创建出第二条。你要纠正的是故障窗口假设。先找服务端受理 ID、数据库提交时间和客户端看到的响应。TCP 超时可以发生在握手、发送、等待首字节和响应读取。只要存在已提交未送达窗口，就用固定业务身份恢复结果。</p>
+<p><strong>追加条件。</strong> 客户端有明确证据连接尚未建立，能否重试？在受控制的请求路径，真正没有发送业务数据的失败与结果未知可以区别。代理可能更早发出或自动重试，客户端看到的阶段不一定覆盖整条服务路径。工程上保持稳定业务键，避免依赖层层推断。限时、退避并根据阶段观测。</p>
+<p><strong>另一题。</strong> 很多 TIME_WAIT 就意味着连接泄漏吗？活跃关闭通常进入此态，一定数量可伴随短连接流量。CLOSE_WAIT 持续增长更应看本地资源关闭。检查描述符、连接创建率和池复用，再定位能修改的代码分支。</p>
+<h2 id="sec-8">操作系统问答　read 调用返回与异步完成</h2>
+<p>多路复用通知某 fd 可读，应用还需要调用 read 取走数据；异步 I/O 机制可能在操作完成后通知。非阻塞 I/O 在没有数据可读时返回相应错误而不睡眠。使用边缘触发时循环读到 EAGAIN，这样不指望剩余老数据重新触发事件。用适当缓冲与调度避免一个连接使整个事件处理不公平。</p>
+<p><strong>追问。</strong> 某 Web 框架的服务线程数少但是吞吐高，是否说明用的 epoll？要观察实际运行时、平台选择、连接使用和业务阻塞比例。即使是事件循环，也可以把阻塞业务放其他线程处理。框架组件选择须结合版本和实际配置，光凭线程数无从确认。</p>
+<p><strong>磁盘加问。</strong> 响应提交成功是否说明日志都已经刷盘？数据库提交耐久受日志与刷盘配置约束，应用日志 write 返回还可能只是交到缓冲。二者有自己的协议与证据。面试若讲备份恢复，要先说故障模型和恢复点。</p>
+<h2 id="sec-9">SQL 问答　同时出现重复和零行时先查哪里</h2>
+<p>某人写了任务统计查询，部分账号成功次数翻倍，另一些不见了。重复优先查是否多连了登录或组织历史，分别统计键基数。零行优先看 LEFT JOIN 右表状态过滤是否被 WHERE 吃掉，或者按任务表驱动没覆盖零任务账号。用三名账号的极小样本分别复现两个错误，避免将错误都当作 GROUP BY 问题。</p>
+<p><strong>追问。</strong> 是否直接对所有字段 DISTINCT？它能消除完全重复输出，无法恢复已在 WHERE 丢失的行，也可能删掉真实不同实体共有的字段。先修连接粒度与过滤，再确定业务有无去重。默认键定义要包含真实租户范围。</p>
+<p><strong>事务加问。</strong> 修改查询后更新统计表，同一个批次中断后重跑应得到相同结果。用可重复的输入版本、唯一结果键与替换或条件写表达。将昨日统计继续追加会重复结算指标，哪怕查询结果正确。</p>
+<h2 id="sec-10">大数据问答　长尾到底在等什么</h2>
+<p>一个 YARN 应用总用时 35 分钟。前 20 分钟处于调度等待，运行后读数据 8 分钟、计算 5 分钟、写出 2 分钟。只优化某段 shuffle 节省一半，最高节省不到运行时间的一大半，更不能把总耗时承诺减少 50%。先看队列与资源适配，另外查看用户可接受的排队窗口。</p>
+<p>如果另一作业队列只等 10 秒，计划扫描没有增长，少数任务读了其他任务 50 倍数据，那才优先查倾斜。归因对照要有真实数量、阶段位置与任务关系。切换为广播前验证正确维表大小和重复键。改变资源配置与改 SQL 至少做一份稳定对照。</p>
+<h2 id="sec-11">收尾练习　当场重述一处判断</h2>
+<p>挑你表达最不清楚的回答，分成三个短句。第一句限定输入或版本，第二句说明系统会发生什么，第三句给样本或后续验证。比如“在 RR 的同一个事务内，两次普通一致性读使用同一视图。中间别人提交不让第二次普通读直接见到新版。把第二次换成锁定读后按当前状态处理，我会用两个连接分别跑这两条。”这是对同一事实的自然展开。</p>
+<p>再找一个自己可能说错的数字或概念。复杂度里遗漏输出，线程池最大任务数把队列重叠算两次，SQL 时间日界线用了等于，YARN 总等待当作 Spark 所有运行时间，都是本轮可修的点。面试官给了新的证据时就更新答案，无需硬守最初猜测。</p></section><nav class="hero-actions" aria-label="章节导航"><a class="text-link" href="java-backend-interview-21.html">上一章</a><a class="text-link" href="java-backend-interview.html">讲义目录</a><a class="text-link" href="java-backend-interview-23.html">下一章</a></nav>
+      <footer class="page-footer">
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-25</span>
+        <a href="index.html">回到总览</a>
+      </footer>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

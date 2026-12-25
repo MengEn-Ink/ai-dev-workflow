@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《Java 后端开发面试讲义》">
+  <title>第三十四章　字节面经重点题 Java 手撕 · DeliveryAI 知识体系</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/aihero-theme.css">
+</head>
+<body data-page="java-backend-interview-34">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="回到总览">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text"><strong>DeliveryAI</strong><span>/knowledge</span></span>
+      </a>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
+      <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="book.html">全书</a><a class="nav-link" href="index.html">总览</a><a class="nav-link" href="evaluation.html">Agent 评测</a><a class="nav-link" href="e2e.html">端到端测试</a><a class="nav-link" href="architecture.html">技术架构</a><a class="nav-link" href="customer-service.html">智能客服</a><a class="nav-link" href="tech-background.html">知识库</a><a class="nav-link active" href="interview.html">面试</a></nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索页面、章节、关键词…" autocomplete="off" aria-label="搜索资料">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="切换主题">◐</button>
+        <button class="icon-button" id="printButton" type="button" aria-label="打印本页">⎙</button>
+      </div>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">全书</div><a class="side-link" href="book.html">全书目录</a><a class="side-link" href="book-01-foundations.html">01 基础</a><a class="side-link" href="book-02-context.html">02 上下文</a><a class="side-link" href="book-03-runtime.html">03 运行时</a><a class="side-link" href="book-04-orchestration.html">04 编排</a><a class="side-link" href="book-05-quality.html">05 评测与 E2E</a><a class="side-link" href="book-06-deliveryai.html">06 项目实战</a><a class="side-link" href="book-07-interview.html">07 面试与复盘</a><a class="side-link" href="book-appendix.html">附录</a></div><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a><a class="side-link" href="knowledge-map.html">页面体系</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a><a class="side-link" href="architecture-cloud.html">公有云与私有化</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a><a class="side-link" href="agent-dev-evaluation-a-side.html">A 面四维</a><a class="side-link" href="java-backend-interview.html">Java 后端面试讲义</a></div></nav>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">LC 3　最长无重复子串</a></li><li class="toc-l2"><a href="#sec-2">LC 146　手写双链表和哈希映射</a></li><li class="toc-l2"><a href="#sec-3">LC 25　链表每 K 个反转</a></li><li class="toc-l2"><a href="#sec-4">LC 42　接雨水的双指针实现</a></li><li class="toc-l2"><a href="#sec-5">LC 105　由前序和中序重建树</a></li><li class="toc-l2"><a href="#sec-6">LC 155　最小栈</a></li><li class="toc-l2"><a href="#sec-7">LC 15　三数之和</a></li><li class="toc-l2"><a href="#sec-8">LC 79 变形　允许重复走格</a></li><li class="toc-l2"><a href="#sec-9">LC 207　课程表与两轮调度</a></li></ul></nav></div>
+      </div>
+    </aside>
+    <main class="content" id="mainContent">
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA BACKEND</span><h1>第三十四章　字节面经重点题 Java 手撕</h1><p class="page-lead">《Java 后端开发面试讲义》</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>34 / 34</strong><span>章节</span></div></div></aside></header><section class="doc-part"><p>先在白板写结构和不变量，再补代码。以下片段可以放进同一个 Java 类，节点类型使用本章的简化定义。继续练扩展的题面和出处见 <a href="java-backend-interview-33.html">牛客面经对照</a>。</p>
+<h2 id="sec-1">LC 3　最长无重复子串</h2>
+<p>遍历至右端前，窗口内没有重复。已经离开窗口的旧位置不会让左端退回。以下以 Java UTF-16 代码单元计数，与题目常用输入一致。若字符合同为 Unicode 码点，需要改用码点序列和对应的长度。</p>
+<div class="code-wrap"><pre><code class="language-java">static int longestWithoutRepeat(String text) {
+    var last = new java.util.HashMap&lt;Character, Integer&gt;();
+    int left = 0;
+    int best = 0;
+    for (int right = 0; right &lt; text.length(); right++) {
+        char current = text.charAt(right);
+        Integer previous = last.put(current, right);
+        if (previous != null) {
+            left = Math.max(left, previous + 1);
+        }
+        best = Math.max(best, right - left + 1);
+    }
+    return best;
+}</code></pre></div>
+<p>验算 <code>abba</code> 得 2，<code>pwwkew</code> 得 3，空串得 0。追问如果要返回首次出现的最长区间，可以只在长度严格超过最佳值时保存起点。固定小字符集可用数组减少哈希与装箱开销。 <a href="https://leetcode.cn/problems/longest-substring-without-repeating-characters/" target="_blank" rel="noreferrer">力扣 LC 3</a></p>
+<h2 id="sec-2">LC 146　手写双链表和哈希映射</h2>
+<p>入口处定义好最靠近 head 的真实节点最新，最靠近 tail 的节点最旧。两个哨兵简化摘链，不占容量。以下示例使用整数键值，未命中返回 -1。题面若允许实际值为 -1，API 应另给缺失表示。</p>
+<div class="code-wrap"><pre><code class="language-java">static final class IntLru {
+    static final class Entry {
+        final int key;
+        int value;
+        Entry prev;
+        Entry next;
+
+        Entry(int key, int value) {
+            this.key = key;
+            this.value = value;
+        }
+    }
+
+    private final int capacity;
+    private final java.util.Map&lt;Integer, Entry&gt; byKey = new java.util.HashMap&lt;&gt;();
+    private final Entry head = new Entry(0, 0);
+    private final Entry tail = new Entry(0, 0);
+
+    IntLru(int capacity) {
+        if (capacity &lt; 0) throw new IllegalArgumentException("capacity");
+        this.capacity = capacity;
+        head.next = tail;
+        tail.prev = head;
+    }
+
+    int get(int key) {
+        Entry entry = byKey.get(key);
+        if (entry == null) return -1;
+        unlink(entry);
+        pushFront(entry);
+        return entry.value;
+    }
+
+    void put(int key, int value) {
+        Entry entry = byKey.get(key);
+        if (entry != null) {
+            entry.value = value;
+            unlink(entry);
+        } else {
+            entry = new Entry(key, value);
+            byKey.put(key, entry);
+        }
+        pushFront(entry);
+        if (byKey.size() &gt; capacity) {
+            Entry oldest = tail.prev;
+            unlink(oldest);
+            byKey.remove(oldest.key);
+        }
+    }
+
+    private void unlink(Entry entry) {
+        entry.prev.next = entry.next;
+        entry.next.prev = entry.prev;
+    }
+
+    private void pushFront(Entry entry) {
+        entry.prev = head;
+        entry.next = head.next;
+        head.next.prev = entry;
+        head.next = entry;
+    }
+}</code></pre></div>
+<p>容量 2 的顺序用 put A、put B、get A、put C，预期 B 被淘汰。重复更新 A 不增加容量。容量为 0 时每次新写立即淘汰。线程安全版需要把映射与链表视为同一组状态，get 也会改链表。 <a href="https://leetcode.cn/problems/lru-cache/" target="_blank" rel="noreferrer">力扣 LC 146</a></p>
+<h2 id="sec-3">LC 25　链表每 K 个反转</h2>
+<p>假设 k 大于等于 1。小组反转前先验证能找到组尾，剩余节点数量不够时直接保留。让反转的初始后继指向下一组，就能在一轮反转中接好组后的部分。</p>
+<div class="code-wrap"><pre><code class="language-java">static final class Link {
+    final int value;
+    Link next;
+
+    Link(int value, Link next) {
+        this.value = value;
+        this.next = next;
+    }
+}
+
+static Link reverseKGroup(Link head, int k) {
+    Link sentinel = new Link(0, head);
+    Link before = sentinel;
+    while (true) {
+        Link end = before;
+        for (int i = 0; i &lt; k &amp;&amp; end != null; i++) {
+            end = end.next;
+        }
+        if (end == null) return sentinel.next;
+        Link first = before.next;
+        Link after = end.next;
+        Link previous = after;
+        Link current = first;
+        while (current != after) {
+            Link next = current.next;
+            current.next = previous;
+            previous = current;
+            current = next;
+        }
+        before.next = end;
+        before = first;
+    }
+}</code></pre></div>
+<p><code>1,2,3,4,5</code> 按三组应得到 <code>3,2,1,4,5</code>。k 等于 1 时保留原序。长度比 k 小时不能偷偷翻转尾巴。每个节点仅参与常数次探测和更新，总时间 <code>O(n)</code>，额外空间 <code>O(1)</code>。 <a href="https://leetcode.cn/problems/reverse-nodes-in-k-group/" target="_blank" rel="noreferrer">力扣 LC 25</a></p>
+<h2 id="sec-4">LC 42　接雨水的双指针实现</h2>
+<p>从左右向中间缩。每轮先计入两侧当前高度。较低最高边对应的一侧有一条已知足够高的另一边，因此水面已经确定，可以立即结算。</p>
+<div class="code-wrap"><pre><code class="language-java">static int trappedWater(int[] heights) {
+    int left = 0;
+    int right = heights.length - 1;
+    int leftMax = 0;
+    int rightMax = 0;
+    int volume = 0;
+    while (left &lt;= right) {
+        leftMax = Math.max(leftMax, heights[left]);
+        rightMax = Math.max(rightMax, heights[right]);
+        if (leftMax &lt;= rightMax) {
+            volume += leftMax - heights[left++];
+        } else {
+            volume += rightMax - heights[right--];
+        }
+    }
+    return volume;
+}</code></pre></div>
+<p><code>[4,2,0,3,2,5]</code> 得 9，单调递增柱得 0。峰值很大且总水量可能越过 int 的一般输入应改用 long。若面试官指定单调栈，说明相邻槽底结算的是两个边界之间的一层高度差。 <a href="https://leetcode.cn/problems/trapping-rain-water/" target="_blank" rel="noreferrer">力扣 LC 42</a></p>
+<h2 id="sec-5">LC 105　由前序和中序重建树</h2>
+<p>题设值互不重复，两组遍历一致。递归同时传前序起点、中序起点及子树大小。定位根的中序位置就能得出左树大小。把下标写成具体参数，便于面试时核对左树和右树的范围。</p>
+<div class="code-wrap"><pre><code class="language-java">static final class Tree {
+    final int value;
+    Tree left;
+    Tree right;
+
+    Tree(int value) {
+        this.value = value;
+    }
+}
+
+static Tree treeFromTraversals(int[] preorder, int[] inorder) {
+    var inPosition = new java.util.HashMap&lt;Integer, Integer&gt;();
+    for (int i = 0; i &lt; inorder.length; i++) {
+        inPosition.put(inorder[i], i);
+    }
+    return buildSubtree(preorder, inPosition, 0, 0, preorder.length);
+}
+
+static Tree buildSubtree(
+        int[] preorder, java.util.Map&lt;Integer, Integer&gt; inPosition,
+        int preStart, int inStart, int length) {
+    if (length == 0) return null;
+    Tree root = new Tree(preorder[preStart]);
+    int split = inPosition.get(root.value);
+    int leftSize = split - inStart;
+    root.left = buildSubtree(preorder, inPosition, preStart + 1, inStart, leftSize);
+    root.right = buildSubtree(preorder, inPosition, preStart + 1 + leftSize,
+        split + 1, length - 1 - leftSize);
+    return root;
+}</code></pre></div>
+<p>用前序 <code>[3,9,20,15,7]</code> 和中序 <code>[9,3,15,20,7]</code> 检查两层。左树为空时，右树前序应从根后第一个位置开始。树退化时递归深度可到 n，超深输入考虑迭代。 <a href="https://leetcode.cn/problems/construct-binary-tree-from-preorder-and-inorder-traversal/" target="_blank" rel="noreferrer">力扣 LC 105</a></p>
+<h2 id="sec-6">LC 155　最小栈</h2>
+<p>每个元素存它压入时的栈整体最小值，重复最小值会随着各元素一起生存和弹出。以下沿用题目保证查询和弹出时栈非空的合同。</p>
+<div class="code-wrap"><pre><code class="language-java">static final class MinStack {
+    private record Entry(int value, int minimum) {}
+
+    private final java.util.ArrayDeque&lt;Entry&gt; entries = new java.util.ArrayDeque&lt;&gt;();
+
+    void push(int value) {
+        int minimum = entries.isEmpty() ? value : Math.min(value, getMin());
+        entries.push(new Entry(value, minimum));
+    }
+
+    void pop() {
+        entries.pop();
+    }
+
+    int top() {
+        return entries.element().value();
+    }
+
+    int getMin() {
+        return entries.element().minimum();
+    }
+}</code></pre></div>
+<p>依次放入 2、1、1，弹一个 1 后最小仍为 1。再次弹出后回到 2。算术差分压缩方法要注意溢出，现场用这一版更容易解释。 <a href="https://leetcode.cn/problems/min-stack/" target="_blank" rel="noreferrer">力扣 LC 155</a></p>
+<h2 id="sec-7">LC 15　三数之和</h2>
+<p>先排序。固定 i 后只保留 i 后面的范围，左右端的移动由和的符号决定。使用 long 保存三个整数的和，支持比原题更广的取值。这里会重新排列输入，若要求保留输入先拷贝。</p>
+<div class="code-wrap"><pre><code class="language-java">static java.util.List&lt;java.util.List&lt;Integer&gt;&gt; zeroTriples(int[] values) {
+    java.util.Arrays.sort(values);
+    var result = new java.util.ArrayList&lt;java.util.List&lt;Integer&gt;&gt;();
+    for (int i = 0; i + 2 &lt; values.length &amp;&amp; values[i] &lt;= 0; i++) {
+        if (i &gt; 0 &amp;&amp; values[i] == values[i - 1]) continue;
+        int left = i + 1;
+        int right = values.length - 1;
+        while (left &lt; right) {
+            long sum = (long) values[i] + values[left] + values[right];
+            if (sum &lt; 0) {
+                left++;
+            } else if (sum &gt; 0) {
+                right--;
+            } else {
+                result.add(java.util.List.of(values[i], values[left], values[right]));
+                int usedLeft = values[left];
+                int usedRight = values[right];
+                while (left &lt; right &amp;&amp; values[left] == usedLeft) left++;
+                while (left &lt; right &amp;&amp; values[right] == usedRight) right--;
+            }
+        }
+    }
+    return result;
+}</code></pre></div>
+<p>全零时只有一组。输入 <code>[-1,0,1,2,-1,-4]</code> 应得到两组。追问不同任务若数值相同但身份不同，必须先把去重口径改成题目要的结果，不能复用按值跳过的逻辑。 <a href="https://leetcode.cn/problems/3sum/" target="_blank" rel="noreferrer">力扣 LC 15</a></p>
+<h2 id="sec-8">LC 79 变形　允许重复走格</h2>
+<p>这一版采用面经里的复用条件，一个格子能在同一条路径使用多次。状态收窄到格子和词下标。从词尾向前滚动，当前格字符匹配且相邻一格可完成下一层时就可行。假设棋盘非空且规则，采用四向邻接。</p>
+<div class="code-wrap"><pre><code class="language-java">static boolean wordWithReuse(char[][] board, String word) {
+    if (word.isEmpty()) return true;
+    int rows = board.length;
+    int cols = board[0].length;
+    boolean[][] next = new boolean[rows][cols];
+    boolean[][] current = new boolean[rows][cols];
+    for (int pos = word.length() - 1; pos &gt;= 0; pos--) {
+        for (int r = 0; r &lt; rows; r++) {
+            for (int c = 0; c &lt; cols; c++) {
+                current[r][c] = board[r][c] == word.charAt(pos) &amp;&amp;
+                    (pos == word.length() - 1 ||
+                     (r &gt; 0 &amp;&amp; next[r - 1][c]) ||
+                     (r + 1 &lt; rows &amp;&amp; next[r + 1][c]) ||
+                     (c &gt; 0 &amp;&amp; next[r][c - 1]) ||
+                     (c + 1 &lt; cols &amp;&amp; next[r][c + 1]));
+            }
+        }
+        boolean[][] swap = next;
+        next = current;
+        current = swap;
+    }
+    for (boolean[] row : next) {
+        for (boolean value : row) {
+            if (value) return true;
+        }
+    }
+    return false;
+}</code></pre></div>
+<p>棋盘只有一行 AB 时，ABA 可以通过。AA 在四向邻接且没有自环时不通过。禁止复用的原题不能使用这个状态，应回到带路径标记的 DFS。 <a href="https://leetcode.cn/problems/word-search/" target="_blank" rel="noreferrer">力扣 LC 79</a> · <a href="https://www.nowcoder.com/feed/main/detail/a3711bc9e3484103af2aaf130e3a6364" target="_blank" rel="noreferrer">牛客变题来源</a></p>
+<h2 id="sec-9">LC 207　课程表与两轮调度</h2>
+<p>第 13 章的 <code>taskOrder</code> 已给出拓扑排序代码。力扣先修关系的含义是后一个课程先修，因此输入 <code>[course, prerequisite]</code> 应加边 <code>prerequisite -&gt; course</code>。如果只判断有无环，边全部反向仍保留环，所以单靠布尔返回可能没发现读反。把题目改成返回可运行顺序，再用 0 先于 1 的小例子验证才看得出方向错误。</p>
+<p>再追问实际执行。静态拓扑顺序只证明可以执行，真实调度应在上游业务提交成功后才释放后继，消息重复也不可多减入度。使用一张菱形依赖图，两个前置只有一个成功时，汇合节点仍不能运行。 <a href="java-backend-interview-13.html">算法实战</a> · <a href="https://leetcode.cn/problems/course-schedule/" target="_blank" rel="noreferrer">力扣 LC 207</a></p></section><nav class="hero-actions" aria-label="章节导航"><a class="text-link" href="java-backend-interview-33.html">上一章</a><a class="text-link" href="java-backend-interview.html">讲义目录</a></nav>
+      <footer class="page-footer">
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-25</span>
+        <a href="index.html">回到总览</a>
+      </footer>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《Java 后端开发面试讲义》">
+  <title>第二章　Java 并发、线程池与 JVM · DeliveryAI 知识体系</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/aihero-theme.css">
+</head>
+<body data-page="java-backend-interview-02">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="回到总览">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text"><strong>DeliveryAI</strong><span>/knowledge</span></span>
+      </a>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
+      <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="book.html">全书</a><a class="nav-link" href="index.html">总览</a><a class="nav-link" href="evaluation.html">Agent 评测</a><a class="nav-link" href="e2e.html">端到端测试</a><a class="nav-link" href="architecture.html">技术架构</a><a class="nav-link" href="customer-service.html">智能客服</a><a class="nav-link" href="tech-background.html">知识库</a><a class="nav-link active" href="interview.html">面试</a></nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索页面、章节、关键词…" autocomplete="off" aria-label="搜索资料">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="切换主题">◐</button>
+        <button class="icon-button" id="printButton" type="button" aria-label="打印本页">⎙</button>
+      </div>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">全书</div><a class="side-link" href="book.html">全书目录</a><a class="side-link" href="book-01-foundations.html">01 基础</a><a class="side-link" href="book-02-context.html">02 上下文</a><a class="side-link" href="book-03-runtime.html">03 运行时</a><a class="side-link" href="book-04-orchestration.html">04 编排</a><a class="side-link" href="book-05-quality.html">05 评测与 E2E</a><a class="side-link" href="book-06-deliveryai.html">06 项目实战</a><a class="side-link" href="book-07-interview.html">07 面试与复盘</a><a class="side-link" href="book-appendix.html">附录</a></div><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a><a class="side-link" href="knowledge-map.html">页面体系</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a><a class="side-link" href="architecture-cloud.html">公有云与私有化</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a><a class="side-link" href="agent-dev-evaluation-a-side.html">A 面四维</a><a class="side-link" href="java-backend-interview.html">Java 后端面试讲义</a></div></nav>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">01 可见性、原子性和有序性怎么区分？【必会】</a></li><li class="toc-l2"><a href="#sec-2">02 volatile、synchronized、Lock 和原子变量怎么选？【必会】</a></li><li class="toc-l2"><a href="#sec-3">03 wait、sleep、Condition 和中断有什么区别？【常见】</a></li><li class="toc-l2"><a href="#sec-4">04 死锁如何判断和治理？【必会】</a></li><li class="toc-l2"><a href="#sec-5">05 ThreadPoolExecutor 的提交顺序是什么？【必会】</a></li><li class="toc-l2"><a href="#sec-6">06 线程池怎么估大小，为什么 P99 会跳？【必会】</a></li><li class="toc-l2"><a href="#sec-7">07 Future、CompletableFuture 的异常与超时怎么处理？【常见】</a></li><li class="toc-l2"><a href="#sec-8">08 ThreadLocal 为什么会串请求？【必会】</a></li><li class="toc-l2"><a href="#sec-9">09 虚拟线程能解决什么？【常见】</a></li><li class="toc-l2"><a href="#sec-10">10 JVM 内存区域和故障怎么对应？【必会】</a></li><li class="toc-l2"><a href="#sec-11">11 类加载与双亲委派怎么讲？【常见】</a></li><li class="toc-l2"><a href="#sec-12">12 GC 如何判断对象存活，怎么定位暂停？【必会】</a></li><li class="toc-l2"><a href="#sec-13">13 值泄漏与业务大对象怎么排？【常见】</a></li><li class="toc-l2"><a href="#sec-14">14 一道并发排障题怎么从证据收尾？【必会】</a></li><li class="toc-l2"><a href="#sec-15">查阅资料</a></li></ul></nav></div>
+      </div>
+    </aside>
+    <main class="content" id="mainContent">
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA BACKEND</span><h1>第二章　Java 并发、线程池与 JVM</h1><p class="page-lead">《Java 后端开发面试讲义》</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>2 / 34</strong><span>章节</span></div></div></aside></header><section class="doc-part"><p>“线程安全”需要说明哪个状态、哪些操作和哪段时间内的不变量。先找共享变量及所有写路径，再决定是否用同步、不可变对象、消息传递或数据库约束。JVM 题则先分清规范中的运行时区域和 HotSpot 实际实现。</p>
+<h2 id="sec-1">01 可见性、原子性和有序性怎么区分？【必会】</h2>
+<p>一个线程修改停止标志，另一个线程何时能依照该修改退出，是可见性问题。两个线程都在做加一，能否保证总共增加两次，是原子性问题。一个线程先写对象字段再发布引用，另一个线程见到引用后能否依照同一顺序观察到字段，是排序及发布问题。</p>
+<p>Java 内存模型用 happens-before 描述跨线程的保证。常用边包括同一监视器的解锁到随后加锁，同一个 volatile 字段的写到随后读，线程启动之前的动作到被启动线程的动作，以及线程动作到另一线程从成功的 join 返回。它们通过传递性组合起来。面试中可以直接说出每一条边来自哪里。</p>
+<p><strong>追问。</strong> 把配置对象引用声明为 volatile，构造好不可变配置后整体替换，读者读到新引用时可以观察到发布前的状态。随后修改其中的 HashMap 已是另一组动作，仍需要独立同步。读者在一条逻辑操作里可以先捕获一次引用，避免前后两次读取来自不同版本配置。</p>
+<h2 id="sec-2">02 volatile、synchronized、Lock 和原子变量怎么选？【必会】</h2>
+<p>volatile 适合独立的开关、状态快照引用等。对 volatile 整数的 <code>count++</code> 仍包含读、加、写，两个线程都可能读到相同旧值。AtomicInteger 的原子更新可表达一个值上的比较交换。多字段联动或检查后写入的区间，往往适合用同一把锁围住整个不变量。</p>
+<p><code>synchronized</code> 在退出同步块时释放监视器，代码短、边界清楚。ReentrantLock 提供可中断获取、定时尝试和多个条件队列等选择，必须在成功取得锁后用 <code>finally</code> 释放。阻塞上锁不适合环绕远端调用，先尝试把会网络等待的动作移出临界区，再把状态一致性用条件更新表达出来。</p>
+<p><strong>追问。</strong> CAS 在争用时可能反复失败，失败清楚到何时退出比“不阻塞”更重要。若状态可能 A 变 B 又回 A，而业务关心中间发生过更新，要带上版本号。面试举例可用任务从等待到运行又被退回等待的场景。旧工作者看到状态还是等待时，凭版本号知道它已经错过了前一代。</p>
+<h2 id="sec-3">03 wait、sleep、Condition 和中断有什么区别？【常见】</h2>
+<p>在持有对象监视器时调用 <code>wait</code>，线程释放相应的监视器并进入等待，返回之前重新取得锁。Thread.sleep 挂起一段时间，调用者持有的锁仍在手里。条件变量的 await 和 signal 适合用一把显式锁配多组等待条件。等待必须用循环重查谓词，唤醒可能是虚假的，唤醒后资源也可能被别的线程先取走。</p>
+<p><strong>追问。</strong> 生产者消费者可以直接用 BlockingQueue。阻塞 put 会把背压传给调用线程，有超时限制的 offer 则允许上层选择失败或降级。异步任务队列满时，要说明入口线程能不能阻塞。在线页面提交预期低延迟，可以快失败，数据摄入链路则可能接受有界等待。</p>
+<p><strong>中断例。</strong> 线程池关闭时，中断只是协作信号。线程执行的 JDBC 调用是否响应，依赖驱动和调用方式。需要把查询超时、连接读超时和任务状态的取消路径分开。线程向下传递中断后仍应关闭资源，晚到结果的提交要检查任务版本。</p>
+<h2 id="sec-4">04 死锁如何判断和治理？【必会】</h2>
+<p>创建等待图，节点代表线程或事务，边表示正在等另一方持有的资源。互斥、占有且等待、不可剥夺和循环等待同时成立时存在死锁风险。Java 线程转储能帮助确认监视器或部分显式锁形成的循环。数据库锁等待、跨进程资源和网络等待通常还要看数据库或依赖的指标。</p>
+<p><strong>案例。</strong> 同一个租户的两个报表任务批量更新资源，一个先锁 A 再锁 B，另一个先锁 B 再锁 A。把多资源按全局一致顺序排序后加锁，消除这一类循环。缩短事务和临界区，能降低碰撞概率。如果需要并行尝试获取，明确超时后谁回滚和重排。</p>
+<p><strong>追问。</strong> 如何区分死锁和普通线程池饥饿？线程池中所有工作线程都在 <code>join</code> 同一个池等待执行的子任务时，即使没有锁循环，系统也会卡住。线程栈与任务队列能说明工作线程在等什么。修复时把依赖链重组为异步组合，或用独立容量的执行器承载下游阶段。</p>
+<h2 id="sec-5">05 ThreadPoolExecutor 的提交顺序是什么？【必会】</h2>
+<p>一个常用记法是先到核心线程数，再试任务队列，再到最大线程数，最后拒绝。过程中还有池状态检查和入队后的复核。选择无界队列时，在池运行的正常路径中任务通常继续堆到队列，最大线程数很难发挥预期作用。选择同步交接队列时，没有可接活的线程就会推动增加线程或拒绝。</p>
+<p><strong>面试例。</strong> 核心 8、最大 16、队列容量 32，假定池开始为空、任务都足够长且期间无完成，前 8 个创建核心工作线程，后 32 个进入队列，再来的 8 个触发额外线程，第 49 个被拒绝。额外线程可能先执行新提交任务，不能给到达顺序作严格 FIFO 承诺。若有预启动、任务结束或关闭事件，结论需要更新。</p>
+<p><strong>追问。</strong> CallerRuns 可让提交线程亲自做任务，将压力反传到生产者。在 HTTP 服务中由请求线程跑长任务可能拖满接入线程。静默丢弃对要求可查询的业务不可接受。导出任务持久化后，拒绝可留给后台调度器重试，对外已经持有任务凭据。任务尚未持久化时则应明确接单失败。</p>
+<h2 id="sec-6">06 线程池怎么估大小，为什么 P99 会跳？【必会】</h2>
+<p>从目标吞吐、服务时间、阻塞占比、机器核数和下游并发预算出发。CPU 密集型通常先从接近有效 CPU 数试起。I/O 密集可允许更多并发，但数据库连接、服务限额与线程栈内存会形成边界。稳定情况下，Little 定律用平均在途量约等于到达率乘平均停留时间。若每秒稳定完成 200 个任务且每个平均停留 100 毫秒，平均在途约 20，峰值容量仍需要另测。</p>
+<p><strong>追问。</strong> 请求时间可拆成排队、真正执行、依赖等待和传输。平均值可能变化不大，尾部排队已变长。在线服务同时记录提交到开始等待、开始到完成耗时、拒绝和每个下游占用情况。CPU 没满而排队大，先看线程是否都阻塞在连接池、网络或锁。主动减小入口并发有时能把系统拉回正常区间。</p>
+<p><strong>验收。</strong> 压测用到达率控制而不是只用固定并发，并说明样本量与时间窗。分别压正常负载、依赖变慢和流量突增。观察队列持续增长就按过载处理，不能把短时跑完的吞吐当成可长期维持的吞吐。说出一个触发回退的指标，比如连接等待持续超过产品剩余预算。</p>
+<h2 id="sec-7">07 Future、CompletableFuture 的异常与超时怎么处理？【常见】</h2>
+<p>Future 提供结果查询和尽力取消。CompletableFuture 支持组合阶段，<code>thenApply</code> 映射同步结果，<code>thenCompose</code> 把返回异步结果的函数接起来，避免嵌套 future。显式指定执行器能够把阻塞工作和轻量任务隔离。非 Async 的继续阶段可能在完成前置阶段的线程上运行，因而不适合在未知线程做重操作。</p>
+<p><strong>追问。</strong> <code>allOf</code> 返回表示全部阶段完成的 future，子结果仍从各个 future 读取。链路是否允许部分成功取决于业务。给等待设置超时，只让等待方退出或包装阶段异常完成时，远端工作可能还在跑。再发同一操作会增加系统负载，写类操作还需靠幂等契约避免重复。</p>
+<p><strong>示例。</strong> 报表列表并行查任务基本信息和可选统计。基本信息失败则返回可重试错误，统计失败可返回明确的缺失状态。给每个调用分预算，使聚合阶段仍有时间序列化和返回。验证任务取消后，底层 JDBC 是否还有活动查询，以及晚到结果有没有覆盖已完成响应。</p>
+<h2 id="sec-8">08 ThreadLocal 为什么会串请求？【必会】</h2>
+<p>ThreadLocal 把值挂在当前线程的本地映射上。线程池工作线程在不同请求之间复用，一个请求只设置了上下文却没清理，下一个任务可能读取它。常见实现中映射键是弱引用，值可强引用存活直到条目被清理或线程终止。把 ThreadLocal 变量丢掉，并不等于立刻回收 value。</p>
+<p><strong>追问。</strong> 请求入口可以在 try 设置或覆盖上下文，finally 清理。存在嵌套作用域时要恢复外层值。跨线程需要明确传入不可变业务上下文或交给经验证的上下文传播方式，特别是租户、权限与 trace ID。不要直接传递与线程绑定的事务连接。</p>
+<p><strong>复现步骤。</strong> 用一个线程的池，先提交设置租户 A 后抛异常的任务，再提交没有上下文的任务。若第二个读取到 A，说明清理路径缺失。测试同时覆盖普通完成、异常和取消。多线程压测不一定稳定命中同一个工作者，精确可控的复现更有说服力。</p>
+<h2 id="sec-9">09 虚拟线程能解决什么？【常见】</h2>
+<p>Java 21 正式提供虚拟线程。它适合大量以阻塞 I/O 等待为主的独立任务，使每个任务用直观的阻塞式代码同时避免为每个任务长期占用一个平台线程。它不会增加 CPU 计算能力，也不会增加数据库连接、内存或对端限额，仍需在稀缺资源前做并发限制。</p>
+<p><strong>版本边界。</strong> Java 21 中某些在 synchronized 范围内阻塞的操作会固定载体线程，JDK 24 的 JEP 491 改善了由监视器导致的固定问题，原生调用等场景还需按版本查证。面试要先确认团队使用的 JDK、具体驱动与运行方式，再谈迁移。大量每虚拟线程上下文能增加内存成本，连接和缓存对象也不适合不加限额地为每个任务创建。</p>
+<p><strong>实践问法。</strong> 一套 API 已经被 50 个数据库连接限制，改为一万个虚拟线程后吞吐并未明显提高。给出连接等待分布、数据库执行时间与 CPU 占用，说明瓶颈在哪。保留限流和查询超时，按真实到达率比较线程栈内存、处理时间及过载时的拒绝行为。</p>
+<h2 id="sec-10">10 JVM 内存区域和故障怎么对应？【必会】</h2>
+<p>JVM 规范区分线程私有的 PC、栈和本地方法栈，以及共享的堆、方法区等。HotSpot 用 Metaspace 承载相当一部分类型元数据，通常使用本地内存。对象通常从堆的分配路径产生，JIT 的逃逸分析在条件满足时可消除某些分配或进行标量替换。</p>
+<p><strong>故障区别。</strong> StackOverflowError 常见于无限递归或过深调用。Java heap space 看堆上的存活对象和分配速率。Direct buffer memory 检查直接缓冲区，unable to create native thread 同时看进程线程数、系统限制和本地内存。容器达到内存上限被终止时，可能只有外部 OOM 记录。堆上限只是进程总内存的一部分。</p>
+<p><strong>现场。</strong> 进程 RSS 逼近限制，而堆使用保持平稳。先拆线程、直接内存、类元数据、JIT 代码缓存与文件映射，再比较变更前后。开启了 Native Memory Tracking 才能按其支持的项看分项，操作系统工具负责补充整个进程内存视角。保留轻量证据，再做可能影响线上响应的转储。</p>
+<h2 id="sec-11">11 类加载与双亲委派怎么讲？【常见】</h2>
+<p>类从加载、链接到初始化。链接通常解释为验证、准备和解析，解析可以按实现选择时机。初始化会执行静态初始化逻辑，要和加载类的动作区分。类的运行时身份通常由二进制名称和定义它的类加载器共同决定。两个不同加载器定义了同名类，对象未必能互相转换。</p>
+<p><strong>追问。</strong> 双亲委派让加载器先委托父加载器处理，避免同一平台类型在多个空间中各自定义。某些插件或容器使用不同策略实现隔离，框架还可能通过线程上下文类加载器发现服务实现。解释 SPI 时可讲接口由共享加载器定义，实现由插件加载器发现，类型转换需要共享接口处在同一个身份边界。</p>
+<p><strong>排障。</strong> 依赖升级后出 <code>NoSuchMethodError</code>，先找编译期依赖版本，再看运行时 JAR 和实际加载来源。同名类转换异常要打印两个类的加载器。热部署后 Metaspace 只增不降，可查旧类加载器是否仍被线程上下文、定时任务或注册表引用。</p>
+<h2 id="sec-12">12 GC 如何判断对象存活，怎么定位暂停？【必会】</h2>
+<p>常见收集器从 GC Roots 做可达性分析，根可来自线程栈、静态路径和 JNI 等。相互引用的一组对象若从根不可达，仍可被回收。分代回收利用大量对象短命的特点。标记、复制、整理和并发处理的组合因收集器而不同。回答某个参数之前，先说明运行的 JDK 和实际选择的收集器。</p>
+<p>G1 以 Region 管理堆，结合年轻代回收、并发标记、混合回收等过程。暂停目标是一种收集器努力达到的目标，实际暂停取决于分配压力、对象存活、跨区引用等因素。ZGC 面向低暂停场景，需要对吞吐、可用 CPU、内存余量和版本能力测量。JDK 21 支持分代 ZGC 的选择，更高版本的默认模式需查发行说明。</p>
+<p><strong>诊断。</strong> 用 GC 日志对齐请求尾延迟，先看暂停起止和持续时间，再看回收前后用量、分配速率和长寿命对象增长。暂停密集但每次回收得掉许多对象，关注过大分配率。回收后基线持续抬升，关注对象残留、缓存无界和真实存活数据。CPU 打满也可能来自非 GC 线程，不能仅依据日志出现频繁就归因。</p>
+<h2 id="sec-13">13 值泄漏与业务大对象怎么排？【常见】</h2>
+<p>延迟升高且堆基线持续上涨时，先确认业务量与请求类型是否变化，再看对象分布和引用链。类直方图说明什么对象多，堆快照与 dominator tree 能帮助看某个对象保留了多少内存、从哪条引用路径活着。线上抓全堆可能产生暂停、大文件和敏感内容，应根据环境授权与实例负载做选择。</p>
+<p><strong>案例。</strong> 导出完成后 Future 结果长期放在全局 Map 中，结果携带整份文件内容。即使任务不再运行，Map 仍保留字节数组。改为保留任务 ID、状态和结果定位符，并由持久化状态提供查询。删除映射条目的策略与结果可查询期限分开，压测覆盖任务失败、取消和重试留下的条目。</p>
+<p><strong>追问。</strong> 增大堆后故障出现更晚，说明缓冲空间变大，但还需比较回收后基线。若是一次峰值超过上限，流式改造能降低峰值。若是缓存长期保留大量对象，需要容量契约与逐出。判断两类问题靠跨时间的迹象，不靠一张截图。</p>
+<h2 id="sec-14">14 一道并发排障题怎么从证据收尾？【必会】</h2>
+<p>面试样例是导出服务发布后 P99 从 200 毫秒升到 2 秒。先问是否整个系统还是某接口、是否跨租户、吞吐和成功率如何。若接口接单本身慢，拆应用排队、数据库连接等待、SQL 执行和事务提交。若任务完成慢，拆接单到领单和领单到上传。把发布版本与变化时间并排，看退回后症状是否随之消失。</p>
+<p>看到线程池满，要给出工作线程栈。假设多数线程在等待数据库连接，SQL 单次执行不变，连接持有时间增长。接着追持有者，发现事务中调用了远端存储。短期可限住导出并发。长期将远端 I/O 移到事务外，以可重试状态与产物版本承接失败，数据库连接只覆盖必要的写入。</p>
+<p><strong>验收。</strong> 复现时同时控制导出负载和存储延迟。对比事务长度、连接等待、在线读写 P99 与失败率。单独模拟上传成功但写完成状态失败，确认回查和重试时的状态一致。用这几个数形成从观察到验证的完整解释。</p>
+<h2 id="sec-15">查阅资料</h2>
+<ul class="md-list"><li><a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html" target="_blank" rel="noreferrer">Java 内存模型和线程</a></li><li><a href="https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.5" target="_blank" rel="noreferrer">JVM 运行时数据区</a></li><li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html" target="_blank" rel="noreferrer">ThreadPoolExecutor</a></li><li><a href="https://openjdk.org/jeps/444" target="_blank" rel="noreferrer">虚拟线程 JEP 444</a></li><li><a href="https://openjdk.org/jeps/491" target="_blank" rel="noreferrer">JDK 24 监视器与虚拟线程 JEP 491</a></li><li><a href="https://docs.oracle.com/en/java/javase/21/gctuning/" target="_blank" rel="noreferrer">Java 21 GC 调优指南</a></li></ul></section><nav class="hero-actions" aria-label="章节导航"><a class="text-link" href="java-backend-interview-01.html">上一章</a><a class="text-link" href="java-backend-interview.html">讲义目录</a><a class="text-link" href="java-backend-interview-03.html">下一章</a></nav>
+      <footer class="page-footer">
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-25</span>
+        <a href="index.html">回到总览</a>
+      </footer>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《Java 后端开发面试讲义》">
+  <title>第十一章　大数据加分项：Spark、YARN 与任务排查 · DeliveryAI 知识体系</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/aihero-theme.css">
+</head>
+<body data-page="java-backend-interview-11">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="回到总览">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text"><strong>DeliveryAI</strong><span>/knowledge</span></span>
+      </a>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
+      <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="book.html">全书</a><a class="nav-link" href="index.html">总览</a><a class="nav-link" href="evaluation.html">Agent 评测</a><a class="nav-link" href="e2e.html">端到端测试</a><a class="nav-link" href="architecture.html">技术架构</a><a class="nav-link" href="customer-service.html">智能客服</a><a class="nav-link" href="tech-background.html">知识库</a><a class="nav-link active" href="interview.html">面试</a></nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索页面、章节、关键词…" autocomplete="off" aria-label="搜索资料">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="切换主题">◐</button>
+        <button class="icon-button" id="printButton" type="button" aria-label="打印本页">⎙</button>
+      </div>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">全书</div><a class="side-link" href="book.html">全书目录</a><a class="side-link" href="book-01-foundations.html">01 基础</a><a class="side-link" href="book-02-context.html">02 上下文</a><a class="side-link" href="book-03-runtime.html">03 运行时</a><a class="side-link" href="book-04-orchestration.html">04 编排</a><a class="side-link" href="book-05-quality.html">05 评测与 E2E</a><a class="side-link" href="book-06-deliveryai.html">06 项目实战</a><a class="side-link" href="book-07-interview.html">07 面试与复盘</a><a class="side-link" href="book-appendix.html">附录</a></div><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a><a class="side-link" href="knowledge-map.html">页面体系</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a><a class="side-link" href="architecture-cloud.html">公有云与私有化</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a><a class="side-link" href="agent-dev-evaluation-a-side.html">A 面四维</a><a class="side-link" href="java-backend-interview.html">Java 后端面试讲义</a></div></nav>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">01 Spark Driver、Executor、Job、Stage、Task 有什么关系？【加分】</a></li><li class="toc-l2"><a href="#sec-2">02 窄依赖、宽依赖、shuffle 为什么重要？【加分】</a></li><li class="toc-l2"><a href="#sec-3">03 RDD、DataFrame 和 Spark SQL 怎么回答？【加分】</a></li><li class="toc-l2"><a href="#sec-4">04 Spark 的惰性计算、缓存、checkpoint 区别【加分】</a></li><li class="toc-l2"><a href="#sec-5">05 Spark SQL 常见连接策略如何比较？【加分】</a></li><li class="toc-l2"><a href="#sec-6">06 AQE 能帮助什么，限制是什么？【加分】</a></li><li class="toc-l2"><a href="#sec-7">07 Spark 数据倾斜如何诊断和验证？【加分】</a></li><li class="toc-l2"><a href="#sec-8">08 YARN 的组件和应用生命周期怎么讲？【加分】</a></li><li class="toc-l2"><a href="#sec-9">09 容器超内存与 Java 堆溢出怎么区分？【加分】</a></li><li class="toc-l2"><a href="#sec-10">10 repartition、coalesce 与输出文件数有什么关系？【加分】</a></li><li class="toc-l2"><a href="#sec-11">11 Spark 任务超时怎么分三层排？【加分】</a></li><li class="toc-l2"><a href="#sec-12">12 后端怎么提交大数据任务并取回结果？【加分】</a></li><li class="toc-l2"><a href="#sec-13">查阅资料</a></li></ul></nav></div>
+      </div>
+    </aside>
+    <main class="content" id="mainContent">
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA BACKEND</span><h1>第十一章　大数据加分项：Spark、YARN 与任务排查</h1><p class="page-lead">《Java 后端开发面试讲义》</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>11 / 34</strong><span>章节</span></div></div></aside></header><section class="doc-part"><p>用同一个练习把框架串起来：一周的导出事件在分区表里，Spark 按租户聚合并与维表连接，作业提交到 YARN。讲清从提交、申请资源、读取、shuffle、输出到发布每一段，就能定位常见追问。</p>
+<h2 id="sec-1">01 Spark Driver、Executor、Job、Stage、Task 有什么关系？【加分】</h2>
+<p>Driver 运行应用控制逻辑、生成并调度执行计划，Executor 执行任务、保存必要数据和中间结果。动作触发工作，作业可按 shuffle 等边界切分为 stage，一个 stage 的任务通常针对一个分区执行。Spark SQL 的一次查询可能映射为多个作业，具体看运行时计划和界面。</p>
+<p><strong>追问。</strong> Driver 内存不足和 Executor 内存不足该查哪里？Driver 上对大表执行 collect，可能把大量结果集中到 Driver。Executor 可能因一个分区过大、广播对象、缓存、内存开销或数据倾斜退出。先找报错进程和关联的 stage，核对失败尝试位置。</p>
+<p><strong>练习。</strong> 读取明细、筛选时间、按租户计数、排序并写入输出，标出可能发生 shuffle 的地方。用计划和 UI 核对。单个 SQL 包含聚合和排序时，不要仅凭 SQL 操作数量数 stage，实际框架可以合并或改写。</p>
+<h2 id="sec-2">02 窄依赖、宽依赖、shuffle 为什么重要？【加分】</h2>
+<p>窄依赖常指子分区依赖较少父分区，可以在一个任务链中处理。宽依赖常意味着上游结果需要按规则重新分配，下游某分区可能读取多个上游输出。网络传输、序列化、磁盘溢写和重试范围都会扩大。</p>
+<p><strong>例子。</strong> filter 后直接 map，很多情况下可在相同分区流转。按租户 <code>groupBy</code>，同一租户记录可能来自多个输入分区，通常需要重分区才能合并。支持局部聚合时，先在上游分区压缩中间状态，减少实际传输。</p>
+<p><strong>追问。</strong> 想减少 shuffle，需要保持分区器还是先过滤？看当前数据布局和运算契约。基于兼容分布的连接可能免去部分 exchange，普通文件目录分区也不能自动满足所有键连接要求。查物理计划中的 Exchange、运行实际字节和阶段耗时判断优化效果。</p>
+<h2 id="sec-3">03 RDD、DataFrame 和 Spark SQL 怎么回答？【加分】</h2>
+<p>RDD 暴露弹性的分布式集合，适合对元素和分区做底层操作。DataFrame 带结构和字段类型，SQL 与 DataFrame 计算能让优化器理解表达式、列和关系，应用筛选下推、列裁剪与连接规划。团队数据处理尽量使用引擎能够理解的内建表达式。</p>
+<p><strong>追问。</strong> 用户自定义函数可能增加序列化成本，部分执行方式会跨运行时边界，也会限制优化器对函数的理解。对性能问题先确认函数执行方式与开销，再比较可用的内建函数、列式或批处理方案。改写要测试 NULL、时区、字符编码和异常值。</p>
+<p><strong>实践。</strong> 查上月每租户成功数，SQL 明确分区筛选和所需列。若改到 RDD 后直接把行对象展开再过滤，可能失去一部分下推与列裁剪优势。比较输入扫描字节和反序列化成本，别只数代码行数。</p>
+<h2 id="sec-4">04 Spark 的惰性计算、缓存、checkpoint 区别【加分】</h2>
+<p>许多 transformation 描述转换，不会立即计算，action 触发具体执行。一个结果被多个 action 使用时，若没有复用方式可能重复计算。cache 或 persist 在后续执行时保留计算结果，适合多次使用且能负担存储开销的数据。确认完成后适时释放缓存。</p>
+<p><strong>追问。</strong> checkpoint 把一段计算结果落到约定存储，可截断某些 lineage 或支持特定流式恢复。计算缓存主要为了减少重复开销，丢失后通常可以重新计算。批处理中的检查点和流处理的状态或进度检查点作用不同。</p>
+<p><strong>例子。</strong> 一个三段 SQL 流水只对中间结果调用一次，缓存可能增加写入与常驻开销。一个昂贵的特征预处理结果被十个统计同时读取时，合理缓存有机会有利。对比重复执行时间、缓存存储占用和是否淘汰其他重要对象。</p>
+<h2 id="sec-5">05 Spark SQL 常见连接策略如何比较？【加分】</h2>
+<p>广播哈希连接把可广播侧分发到各执行器，另一侧通常可以减少为连接重分区的需要，常见于大事实连小维度。排序归并连接通常要对连接键分布和排序，适合较大数据的等值连接。实际策略还受连接类型、统计、提示、资源与自适应执行影响。</p>
+<p><strong>追问。</strong> 表压缩后的文件总量很小，具体广播哈希结构可能比它大。广播需要考虑驱动与各执行器内存、实际构造大小和等待，不能靠文件尺寸唯一决策。检查计划的广播侧、实际广播大小和失败位置。</p>
+<p><strong>练习。</strong> 输入事实 400 GB，维表 10 MB，有干净主键。先说明可以验证广播计划，检查是否丢少数维度。随后把维表换到 8 GB，并放入少量重复键。策略会改变，重复键导致的语义仍需独立修正，调连接参数救不了错误粒度。</p>
+<h2 id="sec-6">06 AQE 能帮助什么，限制是什么？【加分】</h2>
+<p>自适应查询执行利用运行时统计调整部分 SQL 物理计划，常见包括合并较小 shuffle 分区、在条件满足时更改连接方式和处理某些 skew join。开关与默认行为以 Spark 版本和任务配置为准。检查最终计划，不能只看执行前的初始计划。</p>
+<p><strong>追问。</strong> 为什么开了 AQE 仍然很慢？可能是阻塞来自前面的大扫描、极端热点不满足适用条件、下游写入才是瓶颈，或重复键导致连接输出实际超大。需要将输入、shuffle、输出各分开。单个超大聚合键也不是任何自动拆分机制都能处理。</p>
+<p><strong>测量。</strong> 固定输入分区、版本和集群条件，记录开关前后的任务分布、实际交换字节、spill、资源和输出结果。不要用同时变化的高峰集群当唯一对照。如果目标是用户更快收到结果，给出端到端而不只是某个 stage 的改善。</p>
+<h2 id="sec-7">07 Spark 数据倾斜如何诊断和验证？【加分】</h2>
+<p>先在相同 stage 中比较任务耗时分位和输入字节。若只有少数任务极大，同时对应 shuffle 读、溢写和 GC 上升，检查高频 key。若数据量接近但某节点异常，则看节点磁盘、网络、资源争用或垃圾回收。长尾不能全部归为数据倾斜。</p>
+<p><strong>处理。</strong> 无意义默认键可以单独走业务路径，热点的合法数据可先尝试局部聚合、隔离处理、适用的自适应机制或确定性加盐。计数和求和可两级合并，精确 distinct 需要合并集合或用不同正确算法，不能简单加总各盐的 distinct。</p>
+<p><strong>例子。</strong> 80% 数据有同一个地域码，目的是按地域求和与平均值。先按地域和盐计算各块总和与计数，再按地域汇总，平均值由总和除总计数得到。不能把各块平均值直接相加或做等权平均。校验全局总行数、分组结果和最长任务变化。</p>
+<h2 id="sec-8">08 YARN 的组件和应用生命周期怎么讲？【加分】</h2>
+<p>ResourceManager 负责集群资源与应用接纳协调，NodeManager 负责节点上的容器与资源执行，ApplicationMaster 代表某个应用协调资源申请和运行。容器可理解为在某节点上分配给应用的一组资源与运行环境。具体资源类型与隔离能力由集群配置决定。</p>
+<p><strong>过程。</strong> 客户端提交后，应用先被接纳，再启动 ApplicationMaster。之后按需求申请并启动容器，执行结束后释放资源与汇报。Spark 在 YARN client 和 cluster 模式下 Driver 所在位置不同，所以驱动日志和客户端进程生命周期的排查位置不同。</p>
+<p><strong>追问。</strong> 作业一直 ACCEPTED，先确认 ApplicationMaster 是否拿到资源、队列和用户限制、集群剩余资源与可满足的请求。已有任务运行但没有 Executor，则检查资源申请大小、队列可用性与失败日志。多个用户同一队列时先看治理边界，不随意加申请量。</p>
+<h2 id="sec-9">09 容器超内存与 Java 堆溢出怎么区分？【加分】</h2>
+<p>Executor 进程除 Java 堆外还有直接缓冲、线程栈、运行时开销、可能的 Python 进程等。YARN 容器因使用超限被结束，报错位置和可见信息可能不同于 Java 堆 OOM。先读实际退出诊断与日志，再向对应进程指标查分项。</p>
+<p><strong>排查。</strong> 同一个 partition 的 task 在不同机器反复失败，优先检查该分区数据量、热点和单条异常大记录。同一节点的多种任务都失败，查节点资源和环境。所有任务都在广播阶段失败，则核对广播端尺寸和配置。选择措施前先画出失败的集中方式。</p>
+<p><strong>追问。</strong> 加内存为什么可能变慢？容器变大后每台机器能放的容器少，整体并行度下降。盲目增大堆可能掩盖过大的单分区或结果聚合。用任务分布和资源等待解释改动，必要时重新选择分区与每执行器核数。</p>
+<h2 id="sec-10">10 repartition、coalesce 与输出文件数有什么关系？【加分】</h2>
+<p>repartition 通常会重新分布数据，适合增加并行度或重新平衡，代价是 shuffle。coalesce 常用于减少分区数且避免强制全量重分布，可能把数据集中到更少任务。有分区写入、文件滚动与输出提交机制时，最终文件数还取决于每任务接触哪些输出分区等因素。</p>
+<p><strong>例子。</strong> 上游几千个分区过滤后只剩少量结果，每个分区写一小份会导致文件过小。可以在末端适度合并。若强行 coalesce 到 1，最终可能只剩一个任务负担整个输出。估算目标每档大小，观察每文件分布而非只看平均。</p>
+<p><strong>追问。</strong> 分区键本身分布不均，直接降低总分区数不一定能改善某个超大输出目录。要看业务分区和引擎执行分区的关系。补数据时目标目录可能已有旧文件，写入模式和发布流程必须保护其他业务分区。</p>
+<h2 id="sec-11">11 Spark 任务超时怎么分三层排？【加分】</h2>
+<p>应用状态先判断等待资源还是已经运行。已运行则找最耗时 job 和 stage，看输入、交换、CPU、GC、spill 和任务分布。数据层查源文件数量、分区裁剪、key 分布、连接放大和下游写入。节点与集群层查资源、网络、磁盘和队列。按时间线定位第一个出现异常的阶段。</p>
+<p><strong>样例。</strong> 同一作业从 15 分钟变 50 分钟，YARN 等待正常，SQL 扫描读大小相近，某 shuffle stage 绝大多数任务 30 秒、三个任务 30 分钟。对比这三个任务的读字节和倾斜键。若发现默认租户键翻倍，优先修数据处理路径。用户需立即恢复时可按确认口径拆任务或分批发布。</p>
+<p><strong>验收。</strong> 保留固定输入、相同集群窗口、版本与执行参数。比较业务输出主键、计量结果、作业完成与最慢任务。只看失败重试次数下降不能证明输出正确。发布地点、可读时刻和依赖同步要回读。</p>
+<h2 id="sec-12">12 后端怎么提交大数据任务并取回结果？【加分】</h2>
+<p>在线服务接受经过校验的任务，持久化参数及可用于恢复的执行标识，再由后台适配器提交计算。提交目标可返回平台应用 ID。网络中断时先按能够验证的关联标识查询已提交作业，避免创建额外的重复计算。计算成功后校验文件、行数和快照，再将结果关联到业务任务。</p>
+<p><strong>追问。</strong> 用户取消任务，平台 cancel 成功回包是否就能宣布取消？需要查询平台终态，考虑平台作业已经完成或正在落结果。业务上用本地状态机表达接受取消，执行器晚到完成时带尝试版本判断能否发布。清理中间产物仍由约定的回收策略处理。</p>
+<p><strong>练习。</strong> 用一个教学程序依次模拟提交 RPC 成功但回包丢失、作业正在排队、运行失败和上传成功但本地状态写失败。给每个阶段的可追踪标识、重试条件和用户状态。这样能把大数据经验与 JD 的 Java 后端必备项接起来。</p>
+<h2 id="sec-13">查阅资料</h2>
+<ul class="md-list"><li><a href="https://spark.apache.org/docs/latest/cluster-overview.html" target="_blank" rel="noreferrer">Spark 集群运行说明</a></li><li><a href="https://spark.apache.org/docs/latest/sql-performance-tuning.html" target="_blank" rel="noreferrer">Spark SQL 性能调优</a></li><li><a href="https://spark.apache.org/docs/latest/running-on-yarn.html" target="_blank" rel="noreferrer">Spark on YARN</a></li><li><a href="https://hadoop.apache.org/docs/stable/hadoop-yarn/hadoop-yarn-site/YARN.html" target="_blank" rel="noreferrer">Hadoop YARN 架构</a></li><li><a href="https://spark.apache.org/docs/latest/rdd-programming-guide.html" target="_blank" rel="noreferrer">Spark RDD 编程指南</a></li></ul></section><nav class="hero-actions" aria-label="章节导航"><a class="text-link" href="java-backend-interview-10.html">上一章</a><a class="text-link" href="java-backend-interview.html">讲义目录</a><a class="text-link" href="java-backend-interview-12.html">下一章</a></nav>
+      <footer class="page-footer">
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-25</span>
+        <a href="index.html">回到总览</a>
+      </footer>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

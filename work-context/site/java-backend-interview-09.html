@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《Java 后端开发面试讲义》">
+  <title>第九章　业务抽象、模块拆分与系统设计 · DeliveryAI 知识体系</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/aihero-theme.css">
+</head>
+<body data-page="java-backend-interview-09">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="回到总览">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text"><strong>DeliveryAI</strong><span>/knowledge</span></span>
+      </a>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
+      <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="book.html">全书</a><a class="nav-link" href="index.html">总览</a><a class="nav-link" href="evaluation.html">Agent 评测</a><a class="nav-link" href="e2e.html">端到端测试</a><a class="nav-link" href="architecture.html">技术架构</a><a class="nav-link" href="customer-service.html">智能客服</a><a class="nav-link" href="tech-background.html">知识库</a><a class="nav-link active" href="interview.html">面试</a></nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索页面、章节、关键词…" autocomplete="off" aria-label="搜索资料">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="切换主题">◐</button>
+        <button class="icon-button" id="printButton" type="button" aria-label="打印本页">⎙</button>
+      </div>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">全书</div><a class="side-link" href="book.html">全书目录</a><a class="side-link" href="book-01-foundations.html">01 基础</a><a class="side-link" href="book-02-context.html">02 上下文</a><a class="side-link" href="book-03-runtime.html">03 运行时</a><a class="side-link" href="book-04-orchestration.html">04 编排</a><a class="side-link" href="book-05-quality.html">05 评测与 E2E</a><a class="side-link" href="book-06-deliveryai.html">06 项目实战</a><a class="side-link" href="book-07-interview.html">07 面试与复盘</a><a class="side-link" href="book-appendix.html">附录</a></div><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a><a class="side-link" href="knowledge-map.html">页面体系</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a><a class="side-link" href="architecture-cloud.html">公有云与私有化</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a><a class="side-link" href="agent-dev-evaluation-a-side.html">A 面四维</a><a class="side-link" href="java-backend-interview.html">Java 后端面试讲义</a></div></nav>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">01 从“做一个报表导出”问到可落地范围【必会】</a></li><li class="toc-l2"><a href="#sec-2">02 怎么识别领域对象、不变量和身份？【必会】</a></li><li class="toc-l2"><a href="#sec-3">03 如何把流程拆成状态机？【必会】</a></li><li class="toc-l2"><a href="#sec-4">04 API 设计要有哪些拿得出手的字段？【必会】</a></li><li class="toc-l2"><a href="#sec-5">05 模块边界和事务边界怎么画？【必会】</a></li><li class="toc-l2"><a href="#sec-6">06 幂等、去重和防重放各问的是什么？【必会】</a></li><li class="toc-l2"><a href="#sec-7">07 能否说消息系统做到 exactly-once？【必会】</a></li><li class="toc-l2"><a href="#sec-8">08 超时、重试、退避和熔断怎么配合？【必会】</a></li><li class="toc-l2"><a href="#sec-9">09 限流、背压、队列与资源预算怎么答？【必会】</a></li><li class="toc-l2"><a href="#sec-10">10 权限、租户隔离和数据范围怎么放进设计？【必会】</a></li><li class="toc-l2"><a href="#sec-11">11 如何设计可观察的服务？【必会】</a></li><li class="toc-l2"><a href="#sec-12">12 为什么做灰度、回退和数据兼容检查？【常见】</a></li><li class="toc-l2"><a href="#sec-13">13 设计面试给出什么结尾？【必会】</a></li><li class="toc-l2"><a href="#sec-14">查阅资料</a></li></ul></nav></div>
+      </div>
+    </aside>
+    <main class="content" id="mainContent">
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA BACKEND</span><h1>第九章　业务抽象、模块拆分与系统设计</h1><p class="page-lead">《Java 后端开发面试讲义》</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>9 / 34</strong><span>章节</span></div></div></aside></header><section class="doc-part"><p>这条 JD 单列“能够对业务逻辑进行合理的抽象和拆分”。可以选一个真实功能，演示从一句含糊需求得到可验证的业务契约。面试回答顺序可以是用户目标、约束与不变量、模型、主流程、失败路径、观测。规模改变再讨论架构变化。</p>
+<h2 id="sec-1">01 从“做一个报表导出”问到可落地范围【必会】</h2>
+<p>先问谁用、导出什么、最大范围、何时拿到、什么情况下能重试以及权限如何继承。报表用户可能要几百行日常核对，也可能要上亿行离线归档，交互与资源模型会完全不同。要确认是每次读当下数据，还是用户选择一个可复现的账期版本。文件过期后能否再次生成，也要归入明确契约。</p>
+<p><strong>示例。</strong> 第一阶段覆盖单租户 CSV，最多导出近三十天，接口在短时间内接单，状态可查询，文件仅对有效授权人开放。输入时间、过滤条件、列选择和快照标识随任务保存。产品可见的成功以文件完整、能下载且满足权限为准。故障处理应允许重试同一接单或者提交一次新的生成，两个动作需要区分。</p>
+<p><strong>追问。</strong> 如果面试官只给五分钟，先拿一个默认规模前提，标出数据量和同步性两处假设，并给一条主流程。之后再问是否需要取消、进度和离线覆盖。清楚的假设比在一开始提出十种架构有效。</p>
+<h2 id="sec-2">02 怎么识别领域对象、不变量和身份？【必会】</h2>
+<p>用业务动作寻找名词和约束。租户定义数据边界，报表定义查询模板，导出任务代表一次被接受的请求，尝试代表一次运行，产物代表某次运行公开的文件。用户重复发同一个幂等键期望找回任务身份，任务重新执行可能得到新的尝试和产物。三种实体的生命周期不同。</p>
+<p><strong>不变量。</strong> 一个租户的一个幂等键只对应一份规范化请求。一个任务只能存在一个对外成功结果。终态不能被旧尝试反写。文件访问要绑定实际对象与当前授权，知道路径不等于获得权限。业务不变量最好落到唯一键、条件更新、对象版本或统一访问判断上。</p>
+<p><strong>追问。</strong> 是否要为尝试建表？如果只要求幂等与恢复，任务表可保存当前编号和最近错误。若要审计、查看每次执行的耗时与输入版本，单独尝试表能对应自然历史。依据业务读写合同选择，暂不引入无法解释用途的实体。</p>
+<h2 id="sec-3">03 如何把流程拆成状态机？【必会】</h2>
+<p>列状态与允许事件。接单后为排队，领到有效执行权后为运行，暂时失败进入等待重试，到时再次领用。结果完成后成功，确认不可恢复则失败。取消可用独立请求态表达协作终止，需与最终写结果竞争。每个事件至少写明前置状态、下一状态、谁发出以及谁能看到。</p>
+<div class="diagram-card mflow-card"><div class="diagram-body"><div class="state-flow"><span class="state-pill accent-amber">QUEUED</span><span class="state-arrow">→</span><span class="state-pill accent-teal">RUNNING</span><span class="state-arrow">→</span><span class="state-pill accent-blue">RETRY_WAIT</span></div><div class="state-branch"><span>↳ RETRY_WAIT → RUNNING（到期重新领取）</span><span>↳ RUNNING → SUCCEEDED（有效尝试提交）</span><span>↳ RUNNING → FAILED（永久失败）</span><span>↳ QUEUED → CANCELLED（取消）</span><span>↳ RUNNING → CANCEL_REQUESTED（请求取消）</span><span>↳ CANCEL_REQUESTED → CANCELLED（确认停止）</span></div></div></div><details class="mermaid-source"><summary>Mermaid 图示源码</summary><pre><code class="language-mermaid">stateDiagram-v2
+    [*] --&gt; QUEUED
+    QUEUED --&gt; RUNNING: 领取
+    RUNNING --&gt; RETRY_WAIT: 暂时失败
+    RETRY_WAIT --&gt; RUNNING: 到期重新领取
+    RUNNING --&gt; SUCCEEDED: 有效尝试提交
+    RUNNING --&gt; FAILED: 永久失败
+    QUEUED --&gt; CANCELLED: 取消
+    RUNNING --&gt; CANCEL_REQUESTED: 请求取消
+    CANCEL_REQUESTED --&gt; CANCELLED: 确认停止</code></pre></details>
+<p><strong>追问。</strong> 图里的箭头落实成什么？状态和版本作为更新条件，受影响行数决定动作是否赢得竞争。尝试版本随授权重发改变，产物路径按版本分离。若成功已提交，取消返回已完成或业务定义的后续撤销动作。若取消先发生，完成提交的前置状态已不成立。</p>
+<p><strong>练习。</strong> 写两个同一请求的并发时序。时序一是取消先于成功提交，最终状态应取消；时序二反过来，最终保留成功。再加一个系统中断使中间状态长期停止的用例，说明谁接手清理和用户何时读到明确结论。</p>
+<h2 id="sec-4">04 API 设计要有哪些拿得出手的字段？【必会】</h2>
+<p>提交请求包含报表标识、时间范围、过滤与格式，幂等键可用协议约定的头或字段传递。响应返回任务 ID、已受理状态和查询路径。状态资源包含公开状态、生成时间、适用的失败码和下载入口。不要把调度器机器地址、内部队列细节等读写耦合到客户端。</p>
+<p><strong>规范化。</strong> 相同逻辑条件可能有不同 JSON 字段顺序。用于幂等冲突判断的摘要可以基于经过验证、补齐默认值并按语义规范化的表示。列表顺序是否重要取决于字段含义。把列顺序排序会改变文件输出，而将互不相关的过滤集合排序可以减少等价请求的误冲突。</p>
+<p><strong>追问。</strong> 键能保留多久？根据客户端可能重试的期限、任务生命周期与容量确定。超出窗口后协议应明确能否以同一键开启新任务。状态查询与下载权限分别校验，时间变化后能否查看旧数据也应有明确规则。延迟事件中记录提出取消的主体，审计与用户体验均可回查。</p>
+<h2 id="sec-5">05 模块边界和事务边界怎么画？【必会】</h2>
+<p>应用接口负责校验格式、认证、映射响应。应用服务组织接单、查询、取消等业务用例。持久化代码负责条件更新与查询，不替调用者决定重试或状态含义。执行器读取固定的任务输入并完成查询和文件输出。通知或审计由完成事实驱动，是否与主流程事务耦合取决于产品保证。</p>
+<p><strong>事务分段。</strong> 接单事务保护任务与待处理记录。领取事务保护状态与版本。外部查询、生成和上传在事务外。完成事务按领取版本写最终状态与事件。端到端不是一个长事务，全过程依靠可恢复的记录连接。</p>
+<p><strong>追问。</strong> 为什么不一上来拆成多服务？当任务量和团队边界尚小，模块化单体能用同数据库事务简化接单和恢复。执行资源干扰在线服务、部署节奏不同或操作权限隔离时，再把执行器独立部署。模块接口先根据真实职责划分，之后物理拆分成本更清楚。</p>
+<h2 id="sec-6">06 幂等、去重和防重放各问的是什么？【必会】</h2>
+<p>幂等保证重复同一动作获得同样业务效果。去重按业务或事件标识识别已经处理的记录，一般用存储约束或可解释的保留范围。重复请求可能带相同键却有不同内容，要返回冲突。仅以相同请求体去重还会误把用户主动发起的两次同样请求视作一次。</p>
+<p><strong>场景。</strong> 数据库落了任务，但返回响应前连接断开。调用方使用原键重试，服务端唯一键约束下读回原任务，返回相同 ID。数据库访问都失败时告诉调用方接单结果未知，可按固定键或任务查询恢复，避免提示它生成一个新键盲目再提交。</p>
+<p><strong>追问。</strong> 消费端怎么防重复通知？用事件业务 ID 去重，并结合目标系统的幂等支持。发送前登记但发送没做完会遗漏，先发送再登记会重复。若目标系统没有相同事件去重能力，需要设计可容忍的业务行为，或让消费者以一次可恢复状态机管理发送。</p>
+<h2 id="sec-7">07 能否说消息系统做到 exactly-once？【必会】</h2>
+<p>先指出作用域。消息协议可能保证特定生产与消费范围内的原子处理或去重，对数据库、HTTP、文件和通知的组合副作用仍需证明。在常见至少一次交付情况下，可靠消费靠确认时机、可重放、不变事件标识和幂等的目标写入。</p>
+<p><strong>时序。</strong> 先写数据库再确认消息。如果写完成后确认失败，队列可能重投。条件写或唯一事件约束可以让第二次看到已完成结果。先确认再写则进程崩溃可能直接丢工作。对于失败多次的消息，按可重试分类及最大次数转入可人工排查的退避或失败状态。</p>
+<p><strong>追问。</strong> 事件顺序如何保证？一般只能在明确分区或实体键内讨论。多个生产者、重试、消费并发都可能改变观察顺序，状态更新用取消与完成的前置版本或序号限制。跨实体聚合写入是否需要全局顺序，先从不变量推导，避免把不必要的全局串行加到系统。</p>
+<h2 id="sec-8">08 超时、重试、退避和熔断怎么配合？【必会】</h2>
+<p>端到端截止时间从入口传入，给下游分配小于剩余量的预算。暂时性错误并且业务安全时才重试，设置次数、退避和随机抖动。多层同时重试可能乘法放大。熔断可以暂时跳过已经持续失败的依赖，给系统留恢复空间。降级要由产品确认可用行为。</p>
+<p><strong>推演。</strong> 一条链路客户端、网关和服务各自最多尝试三次，最坏下游可能收到 27 次尝试。单层负责业务重试，其他层保留必要的连接处理。异步批任务独立存重试计划和次数，在线接口优先快响应。把队列中的重试与新任务分开统计，能发现重试占满全部容量。</p>
+<p><strong>追问。</strong> 读取超时能自动重试吗？先看这个读是否昂贵、当前还剩多少预算、目标依赖是否过载。写操作还要确定相同请求的可重试身份。对业务无效输入、权限拒绝和已知冲突清楚结束，持续重试只会制造噪声。</p>
+<h2 id="sec-9">09 限流、背压、队列与资源预算怎么答？【必会】</h2>
+<p>目标通常是让服务可持续。本地限并发、租户配额、队列长度和每任务最大消耗有不同作用。逐级从接单容量、后台执行器并发、数据库读额度、上传流量找到瓶颈。工作到达率长期超过处理率时，队列一定继续增长。应明确拒绝、等待、转到低优先级和预计恢复条件。</p>
+<p><strong>估算。</strong> 假设正常到达每秒 6 个任务，当前处理每秒 8 个，突发后积压 240 个，若随后稳定回到两者差 2 个每秒，清空约需 120 秒。若有重试和变长工作，处理率还会变化。用户看到的排队时间应通过历史分位数或近似计量给范围。</p>
+<p><strong>追问。</strong> 给租户公平，如何不让一个大任务长期占用？按成本分配令牌，设置每租户同时运行阈值，将任务规模划档，允许有检查点的可暂停任务让出资源。若单个任务必须连续完成，则用最长操作时间、隔离池和队列策略约束最坏影响。</p>
+<h2 id="sec-10">10 权限、租户隔离和数据范围怎么放进设计？【必会】</h2>
+<p>认证回答调用者是谁，授权回答能对哪个实体执行哪些动作。任何任务查询应将租户等约束与任务标识一起校验。读取历史产物时用当前授权还是创建时的快照，取决于数据政策与产品。后台以受控身份执行，携带可复现的数据范围，产物定位符并不自然授权。</p>
+<p><strong>追问。</strong> 直接返回永久对象地址可节省服务端流量，但可能在权限撤回后仍可访问。短期凭证可以缩小窗口，若要求撤销即时生效要通过受控下载代理或适用机制。提交时给用户说明可采用的有效期、打开范围和审批要求。</p>
+<p><strong>测试。</strong> 两个租户创建相同自然任务号，验证查询永远限定租户。撤回某角色授权后验证旧链接行为。对归档文件、临时对象和已取消任务一起测试，避免正常成功路径保护住了，失败产物却能被发现。</p>
+<h2 id="sec-11">11 如何设计可观察的服务？【必会】</h2>
+<p>指标适合聚合趋势，日志适合定位具体事实，链路追踪适合解释跨组件阶段。对导出任务，入口关注接单延迟和错误，队列关注深度与最老等待，执行关注运行阶段耗时和数据量，最终关注成功率、失败原因与有效产物。把用户视角的完成时间和内部某一步耗时分别测。</p>
+<p><strong>追问。</strong> 不要把任务 ID、邮箱、任意错误文本用作高基数标签。请求样本和任务 ID 可进结构日志或 trace，指标尽量用稳定分类。告警先看用户影响，再跟上可诊断信号，例如任务积压增速和最老等待。一次真实事件从受理开始串到完成，才能证实追踪没有断。</p>
+<p><strong>SLO 例。</strong> 成功定义是在十分钟内完成可下载的合规任务。按是否有效、范围是否产品允许、时间窗和失败分类计分母。依赖故障导致愿意接受慢速处理的任务是否满足承诺，需要明确状态码与用户通知。</p>
+<h2 id="sec-12">12 为什么做灰度、回退和数据兼容检查？【常见】</h2>
+<p>新旧版本同跑时，可能共享消息、数据库和产物。先给数据形态兼容演进计划。新增可空字段，旧代码可读，后续双写或回填，验证完整后再收紧约束。若旧状态无法识别新枚举值，可以先预发布读取兼容能力，再开启新状态创建。</p>
+<p><strong>例子。</strong> 新版导出支持分片产物，旧版客户端只认识一个 URL。确认需提供合并版本或者追加字段，同时保留旧行为。回退应用时，如果已经生成新版产物，旧任务查询如何呈现也要说明。二进制可回退和数据可回退是两项验证。</p>
+<p><strong>验收。</strong> 用已有受理任务跨发布边界继续运行，测试新任务、旧任务重试和回退。观测错误率、任务端到端时长、数据库写负载和遗留状态的数量。选择具体回退阈值和执行人，避免事故中临时判断。</p>
+<h2 id="sec-13">13 设计面试给出什么结尾？【必会】</h2>
+<p>说出设计保护的三四项事实。比如同请求不重复接单，后台可以恢复，取消不会被过期工作者反转，文件只有授权用户能拿。交代一处暂时接受的取舍，例如列表进度允许几秒延迟，但接单记录需要立即可查。最后报一组能验证的反例。</p>
+<p><strong>反例清单。</strong> 接单已提交而响应丢失，执行完成但状态提交失败，缓存失效时数据库过载，一个租户连续提交极大任务，旧版本与新版本一起运行。对每个测试明确预期由谁恢复以及用户会看到什么。一句“可以加中间件”无法替代这些动作的说明。</p>
+<h2 id="sec-14">查阅资料</h2>
+<ul class="md-list"><li><a href="https://www.rfc-editor.org/rfc/rfc9110.html" target="_blank" rel="noreferrer">HTTP 语义与状态码</a></li><li><a href="https://opentelemetry.io/docs/concepts/signals/" target="_blank" rel="noreferrer">OpenTelemetry 信号</a></li><li><a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html" target="_blank" rel="noreferrer">MySQL 锁定读</a></li></ul></section><nav class="hero-actions" aria-label="章节导航"><a class="text-link" href="java-backend-interview-08.html">上一章</a><a class="text-link" href="java-backend-interview.html">讲义目录</a><a class="text-link" href="java-backend-interview-10.html">下一章</a></nav>
+      <footer class="page-footer">
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-25</span>
+        <a href="index.html">回到总览</a>
+      </footer>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

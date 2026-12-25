@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《Java 后端开发面试讲义》">
+  <title>第二十七章　综合演练：从题目到验收 · DeliveryAI 知识体系</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/aihero-theme.css">
+</head>
+<body data-page="java-backend-interview-27">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="回到总览">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text"><strong>DeliveryAI</strong><span>/knowledge</span></span>
+      </a>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
+      <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="book.html">全书</a><a class="nav-link" href="index.html">总览</a><a class="nav-link" href="evaluation.html">Agent 评测</a><a class="nav-link" href="e2e.html">端到端测试</a><a class="nav-link" href="architecture.html">技术架构</a><a class="nav-link" href="customer-service.html">智能客服</a><a class="nav-link" href="tech-background.html">知识库</a><a class="nav-link active" href="interview.html">面试</a></nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索页面、章节、关键词…" autocomplete="off" aria-label="搜索资料">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="切换主题">◐</button>
+        <button class="icon-button" id="printButton" type="button" aria-label="打印本页">⎙</button>
+      </div>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">全书</div><a class="side-link" href="book.html">全书目录</a><a class="side-link" href="book-01-foundations.html">01 基础</a><a class="side-link" href="book-02-context.html">02 上下文</a><a class="side-link" href="book-03-runtime.html">03 运行时</a><a class="side-link" href="book-04-orchestration.html">04 编排</a><a class="side-link" href="book-05-quality.html">05 评测与 E2E</a><a class="side-link" href="book-06-deliveryai.html">06 项目实战</a><a class="side-link" href="book-07-interview.html">07 面试与复盘</a><a class="side-link" href="book-appendix.html">附录</a></div><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a><a class="side-link" href="knowledge-map.html">页面体系</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a><a class="side-link" href="architecture-cloud.html">公有云与私有化</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a><a class="side-link" href="agent-dev-evaluation-a-side.html">A 面四维</a><a class="side-link" href="java-backend-interview.html">Java 后端面试讲义</a></div></nav>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">第一题　导出已经上线，现在要允许用户重试</a></li><li class="toc-l2"><a href="#sec-2">第二题　列表分页该换产品方案还是单纯加索引</a></li><li class="toc-l2"><a href="#sec-3">第三题　退出重试循环和通知可靠性</a></li><li class="toc-l2"><a href="#sec-4">第四题　改成 Spark 之后，在线好了，产品仍说没解决</a></li><li class="toc-l2"><a href="#sec-5">第五题　现场写一个变更验收表</a></li><li class="toc-l2"><a href="#sec-6">第六题　候选代码评审的两种合理答案</a></li><li class="toc-l2"><a href="#sec-7">第七题　准备一次回退，技术上能撤回到哪</a></li><li class="toc-l2"><a href="#sec-8">第八题　一次资深追问怎样保持简洁</a></li></ul></nav></div>
+      </div>
+    </aside>
+    <main class="content" id="mainContent">
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA BACKEND</span><h1>第二十七章　综合演练：从题目到验收</h1><p class="page-lead">《Java 后端开发面试讲义》</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>27 / 34</strong><span>章节</span></div></div></aside></header><section class="doc-part"><p>这一轮不按知识点提问。给你的信息可能不完整，有的指标会在答题中补充。可以先把题面翻到一页，计时写结论和证据，再对照答案。对照稿只使用教学设定，个人项目面试用自己的数据和责任范围。</p>
+<h2 id="sec-1">第一题　导出已经上线，现在要允许用户重试</h2>
+<p><strong>题面。</strong> 系统已有任务表和对象存储。任务失败时，前端只能重新提交同样表单。产品希望增加一个重试按钮，过去任务的输入还能查到。现在每次生成的文件路径仅包含任务 ID。</p>
+<p><strong>澄清。</strong> 先确认重试使用原输入还是当前表单，允许重试的状态，是否允许不同授权人重跑，是否还读得到原数据版本，是否有重试次数限制。产品若要求用户编辑条件，新行为应明确为新建任务。旧任务只能解释当时接受的内容，权限变化后是否仍可读需要单独判断。</p>
+<p><strong>数据方案。</strong> 保存原任务 ID 和输入版本，重试申请产生一个新的尝试号。用条件更新保证失败状态才能接受重试，或建立记录请求重试的独立标识防止双击。旧版本工作者即使原来一直在上传，新的文件路径也独立。结果接口根据已确认的指针决定哪份可以下载。没有可靠原输入的历史任务，给出明确不支持或重新生成路径。</p>
+<p><strong>失败时序。</strong> 第一次重试成功提交，响应丢失，用户点相同重试时返回原尝试或清楚提示已在处理。新执行已经成功，旧对象上传晚到时不会覆盖。产品取消新尝试后，先前的失败信息和历史审计仍可查。不能为了重试把原任务整行删除重建，否则旧客户端、通知和用户记录都失去关联。</p>
+<p><strong>验收。</strong> 线程 A、B 同时发重试，只有一次运行资格。老版本工作者在新版本已成功后提交，影响零行。跨租户只能看到不存在或权限拒绝。迁移文件路径后读已有成功任务仍有效。记录可恢复调度、数据库状态和公开对象三层证据。</p>
+<h2 id="sec-2">第二题　列表分页该换产品方案还是单纯加索引</h2>
+<p><strong>题面。</strong> 一个管理页按租户、状态和创建时间查任务，支持从第一页跳到第两千页。新需求要显示全部状态按时间混排。单查询 P99 偶发到秒，明细表有百万级数据。</p>
+<p><strong>第一轮判断。</strong> 拿真实查询和数据分布区分深 offset、多状态全局排序、低选择性的回表或锁等待。检查请求类型占比，有没有少数后台任务重用列表接口扫描全部。索引 <code>(tenant_id, status, created_at, id)</code> 在单状态下自然，跨状态的有序流不等于全局按时间排序。</p>
+<p><strong>方案讨论。</strong> 如果绝大多数人按时间往后看，采用游标分页，保留“跳到日期”与检索过滤。多状态列表可评估租户加时间索引和状态判断，状态很稀疏时，按时间走索引再过滤可能扫描很多候选。用实际分布对比扫描行数。保留任意页码时，给查询深度限制、预计算或另建读模型。</p>
+<p><strong>用户体验。</strong> 游标中绑定租户、返回顺序与筛选，不能换筛选后沿用。对历史翻页声明是否固定快照。状态更新中同一条可能离开过滤集合，用测试重现，不承诺所有分页期间的变化都稳定。前端回上一页可用保存好的游标栈，真正任意页需求需要产品确认。</p>
+<p><strong>验收。</strong> 代表测试包括 20 行结果前跳过多行、相同时间、跨状态、无匹配、其它租户同标识。查扫描与实际耗时，写入增加的索引维护也需要看。对同步列表改动后的响应和后台导出是否仍正确分别验证，避免 UI 优化改变离线查询。</p>
+<h2 id="sec-3">第三题　退出重试循环和通知可靠性</h2>
+<p><strong>题面。</strong> 定时任务每分钟扫描状态失败的消息重发。某外部通知渠道需要维护，之后积压数万条。恢复时同一用户收到了若干封相同通知。</p>
+<p><strong>定位。</strong> 区分重发逻辑每次生成新 ID、通知渠道不支持幂等、多个扫描进程并发、或者本来就是多个业务动作。看业务意图、渠道子任务、渠道回执和本地确认时序。因为发送成功的响应可能丢失，重复和漏发无法仅凭本地一次失败决定。</p>
+<p><strong>止损。</strong> 暂停或限制特定失败渠道，保留意图和待查事件。恢复后先用少量样本回查渠道接收，设置逐步放量，不贴着最大吞吐重试。记录发送状态未知的项目，不要把它们统一重发再告知“之前没送”。</p>
+<p><strong>重构。</strong> 分出可重试错误、永久失败和未知结果。使用间隔、次数上限、随机抖动和最大追溯期。外部支持幂等时使用同一渠道 ID，未知先查回执。没有外部保证时按业务规定接受有限重复风险或引入人工决策。消费者和调度器都沿权威状态推进。</p>
+<p><strong>验收。</strong> 替身渠道记录实际副作用。分别注入未送达、已送达响应丢失、临时不可用、明确拒绝与恢复时队列尖峰。比较有效送达、重复、最老排队和失败原因。用户看到的解释按实际终态回读，内部“请求发出”不等同于用户已收到。</p>
+<h2 id="sec-4">第四题　改成 Spark 之后，在线好了，产品仍说没解决</h2>
+<p><strong>题面。</strong> 基于 MySQL 的历史报表换为 Hive 表和 Spark 批处理。在线写入服务恢复，报表平均生成更稳定。但早上打开看板看到的数据仍然晚，运营说其中一项结果少了。</p>
+<p><strong>拆题。</strong> 先把资源隔离改善、报表时效与数据完整性拆开验收。在线稳定不证明离线口径一致。对齐数据范围、时间、业务粒度、输入版本和事件上传延迟。某指标可能从实时值改到日分区结果，数据延迟如果未明确会影响使用。</p>
+<p><strong>补证据。</strong> 显示生成产物的实际数据截止和版本。核对源位置、落地分区、去重输入、SQL 过滤和任务发布。选出少数明确缺失任务，追一条进入事件事实还是因为分组口径变了。若当天新记录本来要次日落地，明确产品是否需要实时增量补层。</p>
+<p><strong>第二线索。</strong> Spark 作业资源等待与前两周接近，慢在遍历大量小文件。合并下游分区内文件时保持日期边界，给出计划列举、读取任务和端到端完成值。指标少算若来自晚到，应修到达规则与补数流程，不能把合并文件当成数据修复。</p>
+<p><strong>验收。</strong> 选一个已完结历史区间和一个当天持续变化区间。前者按同快照核对精确数据，后者分别验证显示截止、更新同步与晚到追平。把在线与离线的改动在同一结果说明中分别交代，避免只报效果好的指标。</p>
+<h2 id="sec-5">第五题　现场写一个变更验收表</h2>
+<p>题面要求状态更新改用数据库条件写，缓存刷新改到提交之后。用下面的方式在白板上列最小用例，再补两条新旧版本兼容。每行都给触发顺序、权威结果以及外部观察。</p>
+<div class="table-wrap"><table><thead><tr><th>输入或交错</th><th>数据库预期</th><th>缓存或外部预期</th></tr></thead><tbody><tr><th>正常领取并完成</th><td>当前版本为成功</td><td>指向该版本文件</td></tr><tr><th>两工作者同读一个版本</th><td>仅一个领取成功</td><td>只有一个执行资格</td></tr><tr><th>取消在完成提交前</th><td>按契约最终取消</td><td>晚到文件不可下载</td></tr><tr><th>旧读在提交与失效后回填</th><td>保留新版本</td><td>低版本不覆盖，或按时效契约滞后</td></tr><tr><th>数据库提交成功、响应丢失</th><td>同键只有一个任务</td><td>重试按原 ID 查</td></tr><tr><th>旧应用读新应用已完成状态</th><td>旧版能解释最终状态</td><td>下载契约兼容</td></tr></tbody></table></div>
+<p><strong>口述。</strong> 正常路径需要回读真实状态，不只验证方法被调用。竞争路径固定线程交错，才能证明冲突保护。故障路径测试可恢复的起点与终点。后续加一条存储成功、数据库回写失败的样本，用户不能见到未经确认的文件，系统也不因此丢任务。</p>
+<p><strong>补问。</strong> 如果只能上线后核实一个业务指标，选哪个？可选用户能实际下载且截止时限内完成的有效任务比例。诊断指标另保留排队、领取冲突、结果回写失败与旧值命中。测试确定正确性，监控发现实际流量与运行环境偏离。</p>
+<h2 id="sec-6">第六题　候选代码评审的两种合理答案</h2>
+<p><strong>题面。</strong> 同事为了提速，将列表原本的逐行查询改成批量查询，再用 ConcurrentHashMap 缓存结果。接口平均耗时变好，用户偶尔看到上一个租户的显示名称。几条日志没带租户。</p>
+<p><strong>先证伪。</strong> 检查批量 SQL 连接条件、映射键、缓存键和请求上下文。两个租户可有同一内部账号 ID，如果批量按 ID 关联少租户，数据在进入缓存前已错。如果 SQL 正确但缓存 keys 只有 ID，跨租户共享会放大。同一工作线程的 ThreadLocal 未清理是另一个独立来源。</p>
+<p><strong>修复。</strong> 先用两个租户同 ID 的最小反例定位决定性的错误。输入由已确认的授权身份构建，DAO 条件包含租户。进程内缓存键用不可变复合身份。若日志已有任务 ID，只需补不会泄露个人数据的租户作用域与路由等观察。测正常批量性能与隔离，不能因为高风险先把所有批量优化都撤掉却不追原因。</p>
+<p><strong>评审意见示范。</strong> “这一处把用户 ID 单独用作缓存键。同一个 ID 在两租户都可能存在，B 查询会命中 A 刚写的名称。请把租户作用域纳入键，同时加两租户同 ID 的回归样本。结果以用户 B 从真实接口读取的值为准。”这类反馈指出位置、影响、可做的修改与验收。</p>
+<h2 id="sec-7">第七题　准备一次回退，技术上能撤回到哪</h2>
+<p><strong>题面。</strong> 新版本把运行中的重试状态细分为等待、已领、待校验，并引入新格式文件路径。旧客户端只认识运行中、成功和失败。灰度后新的状态已经写进数据库，团队发现某产物工具有缺陷。</p>
+<p><strong>先判断。</strong> 回退有应用实例、数据库状态、对象文件与对外协议四个范围。把新状态映射为旧客户端能理解的公开状态可能是版本兼容设计。旧服务内部若无法识别新记录，即使流量回退也会卡任务。判断新格式文件旧服务是否能读，之前已成功结果能否继续访问。</p>
+<p><strong>行动。</strong> 影响限定在小流量时，先暂停新路径或问题任务，保留已接单记录。具有兼容读能力才回退旧写入，必要时在恢复版本中保留双读。已有不兼容状态不要手工随意改成成功，按实际数据核对任务与产物决定修复。截止时点、受影响租户和新旧路径分别观测。</p>
+<p><strong>补问。</strong> 为何平时提前做迁移测试？兼容风险主要发生在两版并行和回退后读旧数据。让老代码读新应用生成的样本，让新代码恢复旧任务，让当前流量在切换时不丢消息。发布计划应写谁判断回退和哪些事实不能通过代码回退自动恢复。</p>
+<h2 id="sec-8">第八题　一次资深追问怎样保持简洁</h2>
+<p>面试官在任何方案之后只问“你用什么证据证明”。按问题层级回答。如果是数据正确性，给状态不变量和反例。如果是性能，给固定负载、分位与依赖指标。如果是团队决策，给约束、可选解和事实样本。如果是上线效果，给目标环境、版本和时间窗。不要混用压测指标和真实业务使用。</p>
+<p><strong>自测条件变换。</strong> 将单租户换成多租户、同机房换成跨机房、单存储换成数据库和对象、响应丢失换成进程退出。每次只改一个条件，看原来的正确性论证还是否成立。能指出改变的是共享资源、失败窗口还是数据读取范围，说明已经掌握回答的因果。</p>
+<p><strong>练习结束。</strong> 写下三个今天最容易漏的话题，每个附一道明确题、标准答案要点与下一次准备方式。例子是 RR 与锁定读用两个会话验证，导出状态机画成功与取消时序，索引题用相同时间戳分页验证。下次先闭卷回答，再看讲义补上确实忘掉的点。</p></section><nav class="hero-actions" aria-label="章节导航"><a class="text-link" href="java-backend-interview-26.html">上一章</a><a class="text-link" href="java-backend-interview.html">讲义目录</a><a class="text-link" href="java-backend-interview-28.html">下一章</a></nav>
+      <footer class="page-footer">
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-25</span>
+        <a href="index.html">回到总览</a>
+      </footer>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

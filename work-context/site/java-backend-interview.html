@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="逐题复习 LeetCode Hot 100，结合牛客字节后端面经练算法变形、Java 基础和项目追问。">
+  <title>Java 后端开发面试讲义 · DeliveryAI 知识体系</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/aihero-theme.css">
+</head>
+<body data-page="java-backend-interview">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="回到总览">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text"><strong>DeliveryAI</strong><span>/knowledge</span></span>
+      </a>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
+      <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="book.html">全书</a><a class="nav-link" href="index.html">总览</a><a class="nav-link" href="evaluation.html">Agent 评测</a><a class="nav-link" href="e2e.html">端到端测试</a><a class="nav-link" href="architecture.html">技术架构</a><a class="nav-link" href="customer-service.html">智能客服</a><a class="nav-link" href="tech-background.html">知识库</a><a class="nav-link active" href="interview.html">面试</a></nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索页面、章节、关键词…" autocomplete="off" aria-label="搜索资料">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="切换主题">◐</button>
+        <button class="icon-button" id="printButton" type="button" aria-label="打印本页">⎙</button>
+      </div>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">全书</div><a class="side-link" href="book.html">全书目录</a><a class="side-link" href="book-01-foundations.html">01 基础</a><a class="side-link" href="book-02-context.html">02 上下文</a><a class="side-link" href="book-03-runtime.html">03 运行时</a><a class="side-link" href="book-04-orchestration.html">04 编排</a><a class="side-link" href="book-05-quality.html">05 评测与 E2E</a><a class="side-link" href="book-06-deliveryai.html">06 项目实战</a><a class="side-link" href="book-07-interview.html">07 面试与复盘</a><a class="side-link" href="book-appendix.html">附录</a></div><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a><a class="side-link" href="knowledge-map.html">页面体系</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a><a class="side-link" href="architecture-cloud.html">公有云与私有化</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a><a class="side-link" href="agent-dev-evaluation-a-side.html">A 面四维</a><a class="side-link active" aria-current="page" href="java-backend-interview.html">Java 后端面试讲义</a></div></nav>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">先练什么</a></li><li class="toc-l2"><a href="#sec-2">Hot 100 与字节面经</a></li><li class="toc-l2"><a href="#sec-3">核心考点</a></li><li class="toc-l2"><a href="#sec-4">实战与模拟</a></li></ul></nav></div>
+      </div>
+    </aside>
+    <main class="content" id="mainContent">
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">INTERVIEW / JAVA BACKEND</span><h1>Java 后端开发面试讲义</h1><p class="page-lead">逐题复习 LeetCode Hot 100，结合牛客字节后端面经练算法变形、Java 基础和项目追问。</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>34</strong><span>章</span></div><div><strong>100</strong><span>道 Hot 100 题</span></div><div><strong>11 万+</strong><span>正文汉字</span></div></div></aside></header><section class="doc-part"><p>适用岗位要求包括计算机基础、Java、SQL、Spring / Spring Boot、MySQL 和业务逻辑拆分。Redis 出现在技术栈要求中。HDFS、Hive、Spark、YARN 是大数据加分项。文中「必会」「常见」「加分」依据 JD 的措辞和技术关联编排。</p>
+<h2 id="sec-1">先练什么</h2>
+<p>时间紧时，先做 Java 集合、并发、线程池，手写二分、滑动窗口和前缀和。随后口述 Spring 事务，实做 MySQL 联表、分页与两会话练习。用一个自己的项目串起业务拆分、幂等、限流、排障和验证。熟悉 Redis 后，再根据面试方向补 HDFS、Hive、Spark 与 YARN。</p>
+<p>需要按题查时，直接进章节搜索题名。准备口述时先遮住参考答案，按题设说结论、机制、一个反例与验证方式。案例中的数字均用于教学。</p>
+<h2 id="sec-2">Hot 100 与字节面经</h2>
+<p>先看面经对照，选 LRU、K 个一组翻转链表、接雨水、最长无重复子串和课程表闭卷练习，再沿力扣官方分组补齐 100 道题。每道题附原题、做法、复杂度和边界提示。</p>
+<div class="table-wrap"><table><thead><tr><th>章</th><th>主题</th><th>重点</th></tr></thead><tbody><tr><th>30</th><td><a href="java-backend-interview-30.html">Hot 100 上篇</a></td><td>哈希、双指针、滑动窗口、子串、数组、矩阵、链表</td></tr><tr><th>31</th><td><a href="java-backend-interview-31.html">Hot 100 中篇</a></td><td>二叉树、图、回溯、二分查找</td></tr><tr><th>32</th><td><a href="java-backend-interview-32.html">Hot 100 下篇</a></td><td>栈、堆、贪心、动态规划与常用技巧</td></tr><tr><th>33</th><td><a href="java-backend-interview-33.html">牛客字节后端面经对照</a></td><td>面经原文、Hot 100 原题和变题、Java 与大数据追问</td></tr><tr><th>34</th><td><a href="java-backend-interview-34.html">面经重点题 Java 手撕</a></td><td>手写双链表 LRU、K 组翻转、接雨水、建树和单词搜索变形</td></tr></tbody></table></div>
+<h2 id="sec-3">核心考点</h2>
+<div class="table-wrap"><table><thead><tr><th>章</th><th>主题</th><th>重点</th></tr></thead><tbody><tr><th>01</th><td><a href="java-backend-interview-01.html">Java 语言、集合与工程编码</a></td><td>值传递、相等性、HashMap、ConcurrentHashMap、泛型和资源关闭</td></tr><tr><th>02</th><td><a href="java-backend-interview-02.html">Java 并发、线程池与 JVM</a></td><td>内存模型、锁、线程池、ThreadLocal、虚拟线程、GC 和 OOM</td></tr><tr><th>03</th><td><a href="java-backend-interview-03.html">数据结构、算法与现场手撕</a></td><td>二分、双指针、前缀和、链表、堆、树、图、动态规划</td></tr><tr><th>04</th><td><a href="java-backend-interview-04.html">操作系统、Linux 与网络</a></td><td>进程线程、虚拟内存、I/O、多路复用、TCP、HTTP、连接池</td></tr><tr><th>05</th><td><a href="java-backend-interview-05.html">Spring、Spring Boot 与接口工程</a></td><td>IoC、AOP、自调用、事务传播、自动配置、MVC 和测试</td></tr><tr><th>06</th><td><a href="java-backend-interview-06.html">MySQL 索引、SQL 与慢查询</a></td><td>B+ 树、联合索引、执行计划、游标分页、联表、窗口函数</td></tr><tr><th>07</th><td><a href="java-backend-interview-07.html">MySQL 事务、MVCC、锁与恢复</a></td><td>快照读、锁定读、死锁、日志、读写一致性、条件更新</td></tr><tr><th>08</th><td><a href="java-backend-interview-08.html">Redis、缓存与分布式协调</a></td><td>数据结构、过期淘汰、缓存一致性、持久化、集群、锁与限流</td></tr><tr><th>09</th><td><a href="java-backend-interview-09.html">业务抽象、模块拆分与系统设计</a></td><td>API、状态机、幂等、消息、失败恢复、资源预算与灰度</td></tr><tr><th>10</th><td><a href="java-backend-interview-10.html">HDFS、Hive 与数仓 SQL</a></td><td>文件与块、元数据、分区、维度建模、迟到与重算</td></tr><tr><th>11</th><td><a href="java-backend-interview-11.html">Spark、YARN 与任务排查</a></td><td>Shuffle、连接、AQE、数据倾斜、应用调度与资源</td></tr><tr><th>12</th><td><a href="java-backend-interview-12.html">项目深挖、学习能力与沟通</a></td><td>真实职责、量化口径、事故、选型、需求澄清与协作</td></tr></tbody></table></div>
+<h2 id="sec-4">实战与模拟</h2>
+<div class="table-wrap"><table><thead><tr><th>章</th><th>主题</th><th>练习</th></tr></thead><tbody><tr><th>13</th><td><a href="java-backend-interview-13.html">算法实战</a></td><td>Java 代码、输入反例和题型变形</td></tr><tr><th>14</th><td><a href="java-backend-interview-14.html">Java 并发与 JVM 实验</a></td><td>线程池饱和、池内饥饿、取消、上下文和诊断</td></tr><tr><th>15</th><td><a href="java-backend-interview-15.html">SQL 手写实战</a></td><td>小表造数、十道 SQL 题和预期结果</td></tr><tr><th>16</th><td><a href="java-backend-interview-16.html">MySQL 两会话实战</a></td><td>快照、行锁、条件写、领取版本和 outbox</td></tr><tr><th>17</th><td><a href="java-backend-interview-17.html">Spring 和 Java 后端实战</a></td><td>接口、异常、回滚、关停、真实入口和验收</td></tr><tr><th>18</th><td><a href="java-backend-interview-18.html">系统设计案例</a></td><td>导入、配置、预约、同步、排行榜、通知</td></tr><tr><th>19</th><td><a href="java-backend-interview-19.html">线上排障模拟</a></td><td>连接池、锁、缓存、内存、网络、重复任务与数据</td></tr><tr><th>20</th><td><a href="java-backend-interview-20.html">大数据实战</a></td><td>数据样本、事件去重、指标口径、倾斜和补数</td></tr><tr><th>21</th><td><a href="java-backend-interview-21.html">模拟面试一</a></td><td>Java 后端、事务、索引、幂等与业务设计</td></tr><tr><th>22</th><td><a href="java-backend-interview-22.html">模拟面试二</a></td><td>手撕、计算机基础、Java 并发和白板推演</td></tr><tr><th>23</th><td><a href="java-backend-interview-23.html">缓存与协调实战</a></td><td>回填竞态、过期窗口、集群、限流和重放</td></tr><tr><th>24</th><td><a href="java-backend-interview-24.html">网络与容量实战</a></td><td>延迟预算、CPU、带宽、压测和过载恢复</td></tr><tr><th>25</th><td><a href="java-backend-interview-25.html">Java 进阶追问</a></td><td>类型、锁作用域、资源所有权、超时与测试</td></tr><tr><th>26</th><td><a href="java-backend-interview-26.html">数据库进阶追问</a></td><td>唯一键、迁移、归档、读库与备份恢复</td></tr><tr><th>27</th><td><a href="java-backend-interview-27.html">综合演练</a></td><td>需求变更、代码评审、验收与回退</td></tr><tr><th>28</th><td><a href="java-backend-interview-28.html">闭卷混合题</a></td><td>随题设变化调整答案和一周复习计划</td></tr><tr><th>29</th><td><a href="java-backend-interview-29.html">补充追问</a></td><td>有序索引、外部排序、复用运行结果和清理</td></tr></tbody></table></div></section>
+      <footer class="page-footer">
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-25</span>
+        <a href="index.html">回到总览</a>
+      </footer>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

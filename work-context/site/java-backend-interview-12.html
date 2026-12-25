@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《Java 后端开发面试讲义》">
+  <title>第十二章　项目深挖、学习能力与沟通 · DeliveryAI 知识体系</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/aihero-theme.css">
+</head>
+<body data-page="java-backend-interview-12">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="回到总览">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text"><strong>DeliveryAI</strong><span>/knowledge</span></span>
+      </a>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
+      <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="book.html">全书</a><a class="nav-link" href="index.html">总览</a><a class="nav-link" href="evaluation.html">Agent 评测</a><a class="nav-link" href="e2e.html">端到端测试</a><a class="nav-link" href="architecture.html">技术架构</a><a class="nav-link" href="customer-service.html">智能客服</a><a class="nav-link" href="tech-background.html">知识库</a><a class="nav-link active" href="interview.html">面试</a></nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索页面、章节、关键词…" autocomplete="off" aria-label="搜索资料">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="切换主题">◐</button>
+        <button class="icon-button" id="printButton" type="button" aria-label="打印本页">⎙</button>
+      </div>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">全书</div><a class="side-link" href="book.html">全书目录</a><a class="side-link" href="book-01-foundations.html">01 基础</a><a class="side-link" href="book-02-context.html">02 上下文</a><a class="side-link" href="book-03-runtime.html">03 运行时</a><a class="side-link" href="book-04-orchestration.html">04 编排</a><a class="side-link" href="book-05-quality.html">05 评测与 E2E</a><a class="side-link" href="book-06-deliveryai.html">06 项目实战</a><a class="side-link" href="book-07-interview.html">07 面试与复盘</a><a class="side-link" href="book-appendix.html">附录</a></div><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a><a class="side-link" href="knowledge-map.html">页面体系</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a><a class="side-link" href="architecture-cloud.html">公有云与私有化</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a><a class="side-link" href="agent-dev-evaluation-a-side.html">A 面四维</a><a class="side-link" href="java-backend-interview.html">Java 后端面试讲义</a></div></nav>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">01 两分钟介绍项目怎么回答？【必会】</a></li><li class="toc-l2"><a href="#sec-2">02 怎样讲清一个技术选型？【必会】</a></li><li class="toc-l2"><a href="#sec-3">03 没有大型系统经验如何讲一次真实技术改进？【常见】</a></li><li class="toc-l2"><a href="#sec-4">04 被问线上事故，如何组织时间线？【必会】</a></li><li class="toc-l2"><a href="#sec-5">05 需求里哪些问题一次问清楚？【必会】</a></li><li class="toc-l2"><a href="#sec-6">06 怎样解释一次与产品或同事意见不同？【常见】</a></li><li class="toc-l2"><a href="#sec-7">07 学习新技术的例子怎么讲？【常见】</a></li><li class="toc-l2"><a href="#sec-8">08 如何回答“最难的 bug”？【必会】</a></li><li class="toc-l2"><a href="#sec-9">09 如何回答“讲一次交付没达到预期”？【常见】</a></li><li class="toc-l2"><a href="#sec-10">10 简历里的量化指标如何经得起问？【必会】</a></li><li class="toc-l2"><a href="#sec-11">11 怎样描述个人责任、协作和交接？【常见】</a></li><li class="toc-l2"><a href="#sec-12">12 如何回答不了解某个组件？【常见】</a></li><li class="toc-l2"><a href="#sec-13">13 面试自查卡【必会】</a></li></ul></nav></div>
+      </div>
+    </aside>
+    <main class="content" id="mainContent">
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA BACKEND</span><h1>第十二章　项目深挖、学习能力与沟通</h1><p class="page-lead">《Java 后端开发面试讲义》</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>12 / 34</strong><span>章节</span></div></div></aside></header><section class="doc-part"><p>面试中准备两个能经得住追问的故事。一段讲自己负责的后端功能，一段讲定位问题或跨团队协作。口述可按背景、自己职责、关键决策、证据、结果组织。下面的报表场景用于练习，项目名称、职责和真实数字需要用自己的资料替换。</p>
+<h2 id="sec-1">01 两分钟介绍项目怎么回答？【必会】</h2>
+<p>先说用户和问题，例如业务方需要从已有指标平台导出明细核对，早期用同步接口，大查询导致页面超时且重复点按钮。接着说明自己负责接单接口、后台状态和可靠重试。架构用三段说清，接口校验和写任务，执行器按租户预算生成文件，查询接口只公开已完成结果。点出一个难点，例如上传成功与状态提交之间没有共同事务。</p>
+<p>剩下时间用真实证据说明自己做了什么。可以说起初从超时后的任务重复率追到响应丢失，在数据库落唯一键，补并发重复请求和丢响应测试。指标只报道确有记录的时间窗口、分母和量纲。收尾时把上下游负责人、模块职责和验证方式自然带出，面试官能选择继续问。</p>
+<p><strong>追问。</strong> 面试官问“这个项目你负责多少”，可以列自己写过或独立推进的接口、数据模型、测试、上线与排查。别人负责的产品规则和平台组件也说清边界。展示一个设计决定如何在评审中确定，避免只把团队产出全写成自己的贡献。</p>
+<h2 id="sec-2">02 怎样讲清一个技术选型？【必会】</h2>
+<p>先交代约束和当时的选择项。小规模导出已有 MySQL，允许秒级轮询。用任务表和定时扫描可少引入消息依赖，还能在同一事务里保留接单事实。任务量增大后，轮询热点和调度延迟明显，再考察队列的吞吐与可恢复传递。方案选择依据是当前瓶颈与团队能维护的复杂度。</p>
+<p><strong>面试官追问。</strong> 为什么现在可接受轮询？给出扫描区间、频率、每次批大小、对业务库查询的计划和实测影响。为什么将来要换？说明观察哪个指标达到阈值，例如最老任务排队持续超预算，或者多路处理者导致热点锁冲突。将来的触发点是判断依据，无需声称已经发生。</p>
+<p><strong>反问。</strong> 如果当时团队已经稳定运行消息系统，这会怎样改变方案？维护成本降低，可以采用 outbox 和消费者更快唤起任务，仍需本地持久化状态处理丢响应和可查询要求。已有基础能力改变的是成本，核心不变量来自业务。</p>
+<h2 id="sec-3">03 没有大型系统经验如何讲一次真实技术改进？【常见】</h2>
+<p>改进可以小，证据要具体。选一个可复述的问题，比如列表接口在历史多的租户分页很慢。写出输入形态、复现条件、原计划、改动与验证。哪怕只在测试环境做过，也能说明如何发现 offset 扫描、用游标保持顺序、如何处理同一时间戳。把实际未上线的事实也标清楚。</p>
+<p><strong>可练习结构。</strong> 第一句说症状与受影响用户，第二句说数据量和证据，第三句说自己选择的变更及条件，最后一句说结果、限制及验证方式。类似“负责性能优化”信息很少，具体说明“比较二十行输出之前的扫描行，改为时间与主键的严格边界”则便于深挖。</p>
+<p><strong>追问。</strong> 你的优化可推广吗？先说明需要稳定排序和合适索引，并可接受不任意跳页。不应套给所有列表。若排序字段会变化，产品要求强一致翻页，则需要固定快照或物化结果等不同设计。</p>
+<h2 id="sec-4">04 被问线上事故，如何组织时间线？【必会】</h2>
+<p>顺序可以是发现、划定影响、减损、定位、验证、复盘。先说用户看到什么和哪条指标报警。接下来说明如何判断是少数大租户、全部接口或单个发布版本。遇到事实不确定时，先说已经证实的观察，再给正在排查的假设。处理步骤依旧要能说清失败后怎么撤回。</p>
+<p><strong>例子。</strong> 导出排队变长，接单仍正常。看板显示执行中很多线程等连接。确认在线库也出现持有时间上升，追到后台事务包住上传。先降低后台并发保护在线，再把上传移出事务。测试人为延长存储响应，比较连接持有、在线延迟和任务恢复，核对新方案的上传成功但提交失败。</p>
+<p><strong>追问。</strong> 最开始有没有走错方向？可以诚实说最初看慢 SQL，但 SQL 分布没变。那条证据让排查转向连接持有。接着讲补了哪个观察项，避免下次只凭一个总耗时判断。面试官通常在看面对不确定性怎样快速收敛。</p>
+<h2 id="sec-5">05 需求里哪些问题一次问清楚？【必会】</h2>
+<p>问清谁提出、谁使用、成功长什么样、哪些边界不能碰、有哪些外部依赖及现有权限。导出例子可问数据日期口径、明细量、文件类型、授权来源、是否需要恢复或审计、预计什么环境验收。把问题集中在会改变实现的条件上，已明确的小细节直接用现有共识推进。</p>
+<p><strong>沟通样例。</strong> “我按接单后立即返回任务编号理解，文件准备好才能下载。普通任务十分钟内完成。我们先确认两点，超出范围的请求是否直接提示缩短日期，以及用户权限撤回后历史文件是否延续可下载。”这段话给出当前理解、两项决策和影响。</p>
+<p><strong>追问。</strong> 对方一直没给准确数据量怎么办？拿一组明确分档和判断条件，例如以单日明细、极端租户和文件大小分别估计。先实现可验收的最小范围，给待补数据和承担假设的环节。收到实际分布后用相同口径验收容量，不因为先前估算方便就固化成合规上限。</p>
+<h2 id="sec-6">06 怎样解释一次与产品或同事意见不同？【常见】</h2>
+<p>从共同目标说起，比如尽快交付可用导出且避免在线查询被拖慢。收集两边意见和约束，一方希望同步体验，一方看到了大任务现有超时。给出几组样本响应时间，区分特小请求与一般及高量请求，再建议主流程成为异步，产品是否保留轻量快速路径由真实需求决定。</p>
+<p><strong>行为证据。</strong> 说清谁拥有最终决策、你提交了哪些数据或试验，以及采纳后如何跟踪。若最终选了与你最初观点不同的方案，可以讲支持决定和落实风险缓解的动作。讲过程时保留对方当时的合理目标，避免把分歧描述为技术水平差异。</p>
+<p><strong>追问。</strong> 如果对方要硬性上线怎么办？核对日程、至少需要的验收和现有复用能力。对开放范围、权限和稳定性列出真实影响，在授权范围内推进分阶段发布；把需要决定的风险和验证缺口交到有权人手里。上线后按约定回读，确保决策受证据约束。</p>
+<h2 id="sec-7">07 学习新技术的例子怎么讲？【常见】</h2>
+<p>从已有问题出发，而不是单纯列课程。比如读 Spark UI 之前不清楚为什么平均 task 很快而 stage 慢。先学 job、stage、task 和 shuffle，拿小数据制造偏斜，观察每任务输入和长尾，试局部聚合后对账。记录下一次遇到类似情况应先看哪些指标。</p>
+<p><strong>追问。</strong> 你怎么判断资料可信？对版本敏感的行为看官方文档和当前运行配置，必要时看源码或实验。二手文章可帮助发现关键词，最后用可执行反例验证。读到矛盾时记下版本、数据形态、默认开关和实际环境，避免选一个最习惯的答案。</p>
+<p><strong>实用表达。</strong> 说明用了几步把陌生知识接入工作，结果是可重复的，例如做出可运行样例、补上排障说明、帮同事解释平台指标或修复一个边界。一项可展示的产出通常胜过“我学习能力强”。</p>
+<h2 id="sec-8">08 如何回答“最难的 bug”？【必会】</h2>
+<p>选择多次复现失败但有可验证因果的例子。比如缓存偶发旧值几分钟，只看删除成功日志以为是客户端缓存。用带时间和版本的日志重建顺序，确定一次旧读在新值提交、缓存删除后回填。现场说清这条反例为何能满足各系统自己的正常契约，却违反组合后的读一致性要求。</p>
+<p><strong>修复叙述。</strong> 指出许多请求只需要最终一致，关键读仍要立即确认。已确认的路径可用版本屏障、有限 TTL 和可重试失效事件。挑选符合团队复杂度的措施，并写出预期：旧读晚到时缓存版本保持新，故障恢复期间严格读仍读主库。不要承诺缓存实现了无条件强一致。</p>
+<p><strong>追问。</strong> 还剩哪些问题？版本记录如何过期、缓存整体重启怎么补、队列积压如何报警。交代实际做了哪些，设计中还有什么边界。面试官会沿这个回答判断你如何衡量方案收益与维护成本。</p>
+<h2 id="sec-9">09 如何回答“讲一次交付没达到预期”？【常见】</h2>
+<p>挑一个自己拥有明确行动的经历。比如上线先以平均任务时间为指标，没有覆盖极端租户。看到尾部积压后扩大样本，发现大任务长时间占用工作者。先限每租户并发降低影响，再按成本分档，告警同时关注最老等待。描述如何恢复用户体验，重点在接下来形成了哪些可验证的变化。</p>
+<p><strong>可证实细节。</strong> 原定的验收数据集规模，首次发现证据，哪个假设被推翻，最后如何改动看板或日常测试。若方向由别人指出，直接说谁提供了哪类信息，然后讲你如何验证与推进。能清楚区分职责就是可信的协作证据。</p>
+<p><strong>追问。</strong> 下次如何防止发生？把行动变成具体校验，容量样本从平均扩到代表分布和边界，检查多个租户同时提交极限组合，验收最老排队与在线链路。只说“加强测试和沟通”很难支持可执行的改进。</p>
+<h2 id="sec-10">10 简历里的量化指标如何经得起问？【必会】</h2>
+<p>准备原始口径。延迟说明哪个接口、分位、时间段、正常或压测、是否控制样本范围。吞吐说明是接单、完成、总输入还是有效写入。成功率说明分母包括取消和无效请求吗。数据量说明是记录数、原始字节还是压缩后大小。</p>
+<p><strong>排练。</strong> 把一条“性能提升 50%”改成精确表述，例如同一构造数据、同一机器、同一批报表列表，P95 从一个观测值到另一个，负载模式保持一致。若来自练习，清楚说测试环境。若无记录，只写确实知道的方向和证据，不用人为生成基线。</p>
+<p><strong>常见追问。</strong> 假如优化后平均数变好，尾部变差，你怎么决定是否发布？回到服务承诺与用户分布。比较不同流量和租户，大一些样本下看统计稳定性。阈值需要能对用户影响说得通。需要回退时交代状态和数据能否兼容。</p>
+<h2 id="sec-11">11 怎样描述个人责任、协作和交接？【常见】</h2>
+<p>在项目故事中用单数描述自己负责的内容，用团队表述集体职责。把事实说清，例如自己负责接单 API 和幂等设计，运行平台由数据团队提供，双方一起确认任务识别和提交查询接口。结果变更需要负责人明确，所以验收样例应能由另一人复跑。</p>
+<p><strong>交接材料。</strong> 接手人需要入口、依赖、任务状态、失败动作、看板和回退。每条核心规则对应一个可观察结果，例如上传失败一定可从任务状态看到可重试分类。用真实故障演练走一次交接，比写一份长文档就宣布可维护更可靠。</p>
+<p><strong>追问。</strong> 如果下游团队延迟交付怎么办？识别会阻断的最小依赖，先确定契约和注入可替换实现，覆盖已有部分测试。给对方明确需要的动作和截止时间，交付时区分模拟验证与真实联通。</p>
+<h2 id="sec-12">12 如何回答不了解某个组件？【常见】</h2>
+<p>先把经验范围说准确：“我在项目中用过 Spark SQL，YARN 队列是平台配置，我能描述提交和排查流程，没直接管理过集群。”接着从已有知识推导候选，标明需要核对的行为。比如应用停在 ACCEPTED 可先查资源接纳与 ApplicationMaster，查看日志前不猜具体集群原因。</p>
+<p><strong>迁移题。</strong> 从 MySQL 慢查询迁移到 Spark SQL，通用思路是对齐结果粒度、看计划、找扫描放大；Spark 还要关注分区分布、shuffle、资源和重试。列出自己已用过的能力，再给最小可验证实验。这样既能展示学习路径，也不会把概念知识说成真实生产经验。</p>
+<p><strong>避免背稿。</strong> 给口述留一处自然停顿供追问，听完问题后先复述范围。有条件时说怎样现场验证。面试中不会一个术语不等于不会做事，能被验证的推理过程才容易进一步讨论。</p>
+<h2 id="sec-13">13 面试自查卡【必会】</h2>
+<p>准备一页个人项目事实表。每条只留一句项目背景、自己边界、关键选择、证据来源与下一层追问。主故事可以练三种时长：三十秒讲用户问题，两分钟讲系统与贡献，五分钟加失败和验证。记录几个真实数字并标口径，细项在需要时检索。</p>
+<p>找同伴连续追问五次“怎么知道”，分别用日志、数据、事务时序、测试或当事方确认等证据回答。对无法验证的推断保留限定词。还有时间可以重新画一遍项目关键流程，删掉和当前故事无关的中间件，确保听到一半进来的面试官也能跟上。</p>
+<p><strong>行为复盘问题。</strong> 你最初可能漏了哪一种用户？上线后首先查什么？哪个决定以后会变化？哪些东西是他人负责或已存在？根据 JD 把能够证明业务拆分、计算机基础和后端交付的片段挑出来。</p></section><nav class="hero-actions" aria-label="章节导航"><a class="text-link" href="java-backend-interview-11.html">上一章</a><a class="text-link" href="java-backend-interview.html">讲义目录</a><a class="text-link" href="java-backend-interview-13.html">下一章</a></nav>
+      <footer class="page-footer">
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-25</span>
+        <a href="index.html">回到总览</a>
+      </footer>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

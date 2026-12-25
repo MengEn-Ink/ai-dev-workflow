@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《Java 后端开发面试讲义》">
+  <title>第三章　数据结构、算法与现场手撕 · DeliveryAI 知识体系</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/aihero-theme.css">
+</head>
+<body data-page="java-backend-interview-03">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="回到总览">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text"><strong>DeliveryAI</strong><span>/knowledge</span></span>
+      </a>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
+      <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="book.html">全书</a><a class="nav-link" href="index.html">总览</a><a class="nav-link" href="evaluation.html">Agent 评测</a><a class="nav-link" href="e2e.html">端到端测试</a><a class="nav-link" href="architecture.html">技术架构</a><a class="nav-link" href="customer-service.html">智能客服</a><a class="nav-link" href="tech-background.html">知识库</a><a class="nav-link active" href="interview.html">面试</a></nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索页面、章节、关键词…" autocomplete="off" aria-label="搜索资料">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="切换主题">◐</button>
+        <button class="icon-button" id="printButton" type="button" aria-label="打印本页">⎙</button>
+      </div>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">全书</div><a class="side-link" href="book.html">全书目录</a><a class="side-link" href="book-01-foundations.html">01 基础</a><a class="side-link" href="book-02-context.html">02 上下文</a><a class="side-link" href="book-03-runtime.html">03 运行时</a><a class="side-link" href="book-04-orchestration.html">04 编排</a><a class="side-link" href="book-05-quality.html">05 评测与 E2E</a><a class="side-link" href="book-06-deliveryai.html">06 项目实战</a><a class="side-link" href="book-07-interview.html">07 面试与复盘</a><a class="side-link" href="book-appendix.html">附录</a></div><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a><a class="side-link" href="knowledge-map.html">页面体系</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a><a class="side-link" href="architecture-cloud.html">公有云与私有化</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a><a class="side-link" href="agent-dev-evaluation-a-side.html">A 面四维</a><a class="side-link" href="java-backend-interview.html">Java 后端面试讲义</a></div></nav>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">01 复杂度：为什么数组追加常数摊还？【必会】</a></li><li class="toc-l2"><a href="#sec-2">02 哈希表：两数之和与去重窗口【必会】</a></li><li class="toc-l2"><a href="#sec-3">03 二分查找：第一个满足条件的位置【必会】</a></li><li class="toc-l2"><a href="#sec-4">04 滑动窗口：最长无重复子串【必会】</a></li><li class="toc-l2"><a href="#sec-5">05 前缀和：有多少子数组和等于目标？【必会】</a></li><li class="toc-l2"><a href="#sec-6">06 链表：反转、判环、相交该怎么画？【必会】</a></li><li class="toc-l2"><a href="#sec-7">07 栈与单调栈：括号和下一个更大元素【必会】</a></li><li class="toc-l2"><a href="#sec-8">08 队列、单调队列与滑动最大值【常见】</a></li><li class="toc-l2"><a href="#sec-9">09 堆、Top K 与多路归并【必会】</a></li><li class="toc-l2"><a href="#sec-10">10 树：DFS、BFS、BST 和最近公共祖先【必会】</a></li><li class="toc-l2"><a href="#sec-11">11 图：拓扑排序、BFS 和并查集【必会】</a></li><li class="toc-l2"><a href="#sec-12">12 排序、区间与贪心有什么常见追问？【必会】</a></li><li class="toc-l2"><a href="#sec-13">13 动态规划：从状态和转移开始【必会】</a></li><li class="toc-l2"><a href="#sec-14">14 回溯与剪枝应该何时终止？【常见】</a></li><li class="toc-l2"><a href="#sec-15">15 现场用 Java 写一个实现【必会】</a></li><li class="toc-l2"><a href="#sec-16">16 后端面试里算法如何接到业务？【常见】</a></li></ul></nav></div>
+      </div>
+    </aside>
+    <main class="content" id="mainContent">
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA BACKEND</span><h1>第三章　数据结构、算法与现场手撕</h1><p class="page-lead">《Java 后端开发面试讲义》</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>3 / 34</strong><span>章节</span></div></div></aside></header><section class="doc-part"><p>一道白板题可以用四步回答。先确认输入约束和返回契约，再说解法为什么覆盖所有合法答案，接着手写并过一遍边界，最后给时间和空间。以下题目按思路编排，可以用 Java 练习，不依赖某个平台的题号。</p>
+<h2 id="sec-1">01 复杂度：为什么数组追加常数摊还？【必会】</h2>
+<p>追加到未满的数组只写一个位置。容量满时搬动全部旧元素，某次追加会花线性时间。如果按固定大于一的倍数扩容，历次搬动规模构成几何级数，总和与最终元素数同阶。以容量翻倍为例，从 1 扩到 2、4、8，复制分别发生在容量 1、2、4 等位置。追加 n 次的总成本是 <code>O(n)</code>，所以每次的摊还成本 <code>O(1)</code>。</p>
+<p><strong>追问。</strong> 每次只加一个容量时，搬动次数是从 1 加到 n 的前缀和，总成本 <code>O(n²)</code>。摊还复杂度也没有承诺任意单次延迟恒定。若题目要求单次延迟可预测，可以预留容量、分段存储或采用专门的增量扩容结构。面试说出确切的约束和旧容量序列，比只说“均摊”更有信息。</p>
+<p><strong>复习。</strong> 连续两个遍历分别 <code>O(n)</code> 和 <code>O(m)</code>，合计 <code>O(n+m)</code>。嵌套循环如果内部指针总共只前进 n 次，未必 <code>O(n²)</code>。递归额外空间包括调用栈。返回全部组合时，输出本身可能是指数级，把输出空间与算法辅助空间分别报告。</p>
+<h2 id="sec-2">02 哈希表：两数之和与去重窗口【必会】</h2>
+<p>从左到右遍历，查前缀中是否出现目标减当前值，命中返回索引，否则存当前值与位置。先查再存能够避免同一个索引被用两次。遍历到当前位置时，所有比它小的索引已被处理。如果存在一组答案，在处理其右边索引时必然能查到左项。哈希表平均时间 <code>O(n)</code>，额外空间 <code>O(n)</code>。</p>
+<p><strong>追问。</strong> 如果要求返回所有不同值对，存储和去重按值处理。如果目标是按索引枚举全部对，重复值可能产生大量答案，此时用位置列表并计入输出成本。输入是 32 位整数时，目标减当前值可能溢出，可在 long 上运算并采用相同类型的键。已排序的输入可以讨论两端指针，代价是对输入有序性的依赖。</p>
+<p><strong>窗口去重。</strong> 若只需发现同值是否在最近 k 个位置内出现，维护最后位置或滑动集合。到达索引 i 时，差值恰好 k 是否算命中取决于题目对距离的定义。若使用集合且遇到重复后继续处理，移除窗口左端时可能误删右侧同值，需要计数或确保在首次命中即结束。测试 k 为零、数组长度为一和两个相邻相等的值。</p>
+<h2 id="sec-3">03 二分查找：第一个满足条件的位置【必会】</h2>
+<p>把题改写为从假到真的单调谓词。用左闭右开的区间保留候选位置。中点满足条件时把右端缩到中点，仍保留该位置的可能性。中点不满足时从左侧排除到中点，左端变为中点加一。相遇位置是第一个真值或数组末尾哨兵。用 <code>lo + (hi - lo) / 2</code> 计算在合法范围内的中点。</p>
+<p><strong>手推。</strong> 有序数组为 2、2、4、4、8，找第一个不少于 4 的位置。起始区间 <code>[0,5)</code>，中点 2 命中，右端改为 2。区间 <code>[0,2)</code> 中点 1 不命中，左端改为 2。答案是索引 2。把谓词改成大于 4，可得到索引 4，两者相减等于 4 的出现次数。</p>
+<p><strong>追问。</strong> 二分答案题先证明单调。例如每天能装运的上限越高，在固定顺序下所需天数不会增加。标出可行上下界，估算每次检查的成本，总时间为检查成本乘搜索轮数。拿题目的极值验证边界，若元素是 <code>int</code>，用 <code>long</code> 保存总和等中间值。</p>
+<h2 id="sec-4">04 滑动窗口：最长无重复子串【必会】</h2>
+<p>保持窗口内元素无重复，用哈希记录每个字符的最近位置。右端读到重复字符，把左端更新到旧位置加一与当前左端的较大者。左端永不后退，是线性复杂度的原因。记录窗口长度最大值。若输入合同是普通小写字母，可用固定大小的数组替代哈希。如果按 Unicode 码点计数，需按码点遍历并保持一致的位置单位。</p>
+<p><strong>手推。</strong> 输入 <code>abba</code>。看到第二个 b 时左端跳到索引 2，随后看到 a 时上一次 a 在索引 0，已落在窗口外，左端保持 2。这是面试最容易漏掉的情况。测试空串、全部相同、全不同以及重复字符在窗口外的情况。</p>
+<p><strong>追问。</strong> 为什么和不超过阈值的最长子数组只在非负数组上可直接滑动？右端增加非负数时和不降，左端丢掉非负数时和不升。允许负数后，右边后续负数可能重新使原窗口可行，提前放弃左端会丢答案。特定目标的精确和可以考虑前缀和加哈希，带不等式的问题按题目进一步确定单调结构。</p>
+<h2 id="sec-5">05 前缀和：有多少子数组和等于目标？【必会】</h2>
+<p>用 <code>prefix[j] - prefix[i]</code> 表示区间和。遍历到当前前缀 p 时，需要的历史前缀值是 p 减目标。累计历史出现次数，再把当前 p 记录进去。把值为零的前缀和初始化为出现一次，表示空前缀。先查询再记录，保证零长度区间没有被误计。</p>
+<p><strong>手推。</strong> 数组 1、-1、1，目标 1。前缀依次为 0、1、0、1。第一个 1 查到一个 0，第二个 0 查不到 -1，最后的 1 查到两个 0，总数为 3。答案和中间前缀用 long 处理可能的溢出。时间平均 <code>O(n)</code>，空间为不同前缀值数量的上界 <code>O(n)</code>。</p>
+<p><strong>题型变化。</strong> 若问存在与否，集合足够。若问最短和为目标，保存每个前缀的最近索引。若问最长和为目标，保存最早索引。若问和可被 k 整除，统计归一后的余数，Java 对负数取模时应用一致的非负余数。先明确 k 是否可为零，范围决定判断分支。</p>
+<h2 id="sec-6">06 链表：反转、判环、相交该怎么画？【必会】</h2>
+<p>反转单链表时维护已反转前缀的头和未处理后缀的头。每步暂存后继，把当前节点指向已处理前缀，再推进两个指针。若先覆盖 next，后面的链条就丢了。空链和单节点自然结束，复杂度 <code>O(n)</code> 时间与 <code>O(1)</code> 辅助空间。</p>
+<p><strong>判环。</strong> 快指针每次两步，慢指针一步。有环并都进入环后，相对距离每次缩短一格，最终相遇。求入口时把其中一个移回头，两个同速走。若从头到入口距离为 a，入口到相遇点 b，环长 c，快慢距离差为 c 的倍数，可得 a+b 是 c 的倍数，因此两者在入口会合。</p>
+<p><strong>相交。</strong> 对无环链表，两指针走到尾端后各从另一链表头开始，两者最终走等长的总路径并相遇，或同时到空。相交判断是节点引用相同。链有环时要另分入口相同、入口不同但共享环以及不共享环。面试先确认题目的无环保证，不必一上来展开全部变种。</p>
+<h2 id="sec-7">07 栈与单调栈：括号和下一个更大元素【必会】</h2>
+<p>括号匹配用栈保留未配对的左括号。读到右括号时，若栈空或栈顶种类不同立刻失败。读完栈空才有效。只包含单一括号时可以用计数，多个种类必须保存顺序。输入允许其他字符时，先确认是忽略还是判非法。</p>
+<p><strong>下一个更大值。</strong> 栈保存尚未找到答案的索引，值按需要维护为非严格递减。新值更大时，反复弹掉栈顶并把当前索引写作答案。首次弹出时，当前值是从该索引向右第一个达到条件的值。每个索引入栈一次、出栈最多一次，整体 <code>O(n)</code>。严格更大与大于等于分别对应不同的弹出条件。</p>
+<p><strong>扩展。</strong> 柱状图最大矩形依次确定每根柱子能作为最低高度覆盖的边界。处理相同高度时统一归属规则，避免遗漏横跨重复段的宽度。用零高度哨兵清掉剩余栈或循环后单独处理。计算面积时检查高度乘宽度的整数范围。</p>
+<h2 id="sec-8">08 队列、单调队列与滑动最大值【常见】</h2>
+<p>固定大小窗口最大值维护一个队列，头部保存当前最有希望的最大值索引。每步先驱逐越界索引，再从尾部删掉比当前值更小或在不需要保留最早位置时不大于当前值的索引。较新的更大值存活时间更长，在两个索引同时有效时一定占优，被淘汰的元素无须再考虑。</p>
+<p><strong>追问。</strong> 小根或大根堆也能做，但通常需要惰性删过期元素，堆中可能保留暂时没到顶的旧项。用带位置的索引堆主动删除时，空间界和复杂度与简单优先队列不同。单调队列每元素最多进出一次，时间 <code>O(n)</code>，空间 <code>O(k)</code>。</p>
+<p><strong>手推。</strong> 对 4、2、2、5、1，窗口 k 为 3。三个窗口最大值依次是 4、5、5。若题目同时要求最大值最早索引，遇到两个相等的 2 时保留先出现者直到越界。强调存索引，值相同仍能准确知道哪一个过期。</p>
+<h2 id="sec-9">09 堆、Top K 与多路归并【必会】</h2>
+<p>流式维护最大的 k 项时用大小为 k 的小根堆，堆顶是已保留候选中最小者。新值高于堆顶才替换。逐项处理后的不变量是堆保留当前前缀最大的 k 项或全部不足 k 的项。总成本 <code>O(n log k)</code>，空间 <code>O(k)</code>，如果要有序输出还需排序或反复弹出。</p>
+<p><strong>追问。</strong> 静态数组只要第 k 大，可以用快速选择，典型随机化实现期望 <code>O(n)</code>，最坏情况下可能退化。值域很小可用计数，内存预算由值域决定。Top K 按频次统计时还需要全量频次表或近似结构，不能只把新出现的键直接扔进固定大小的堆。</p>
+<p><strong>多路归并。</strong> 每个有序输入先放一项，堆顶是所有未输出最小项。弹出后只补同一路的下一项，输入总长 n、路数 k 时 <code>O(n log k)</code> 时间与 <code>O(k)</code> 额外堆空间。稳定归并要给同值明确来源优先级和原序号。输入流结束后停止补充，并处理空流。</p>
+<h2 id="sec-10">10 树：DFS、BFS、BST 和最近公共祖先【必会】</h2>
+<p>DFS 适合需要从子树回传高度、路径存在或聚合结果的题。BFS 逐层扫描，适合层序和无权距离。递归 DFS 需要 <code>O(h)</code> 栈空间，最坏退化为链时 h 接近 n。BFS 空间随最大层宽增长。面试先写清空节点返回值和递归函数的语义，再组合左右结果。</p>
+<p><strong>验证 BST。</strong> 当前节点既要满足父节点约束，也必须满足全部祖先带下来的上下界。仅和直接左右孩子比较会接受错误树。也可以判断中序遍历是否严格递增。重复键是否允许、允许放哪一侧应该问清。使用可空边界或者更宽数值类型，避免边界哨兵与合法值冲突。</p>
+<p><strong>最近公共祖先。</strong> 普通二叉树递归找两个目标，若两边都返回候选，当前点就是分叉点。若一边有候选，把它继续向上返回。目标保证都存在时可以这样收尾。如果允许目标缺失，递归同时回传找到目标的位图或计数，否则只找到一个目标也可能误给答案。BST 场景可利用值的方向收窄搜索。</p>
+<h2 id="sec-11">11 图：拓扑排序、BFS 和并查集【必会】</h2>
+<p>有向依赖的拓扑排序用入度表和零入度队列。弹出节点时减少每条出边终点的入度，降为零就入队。处理数量少于节点总数说明存在有向环。时间 <code>O(V+E)</code>，空间包括邻接表与队列。如果需要确定性输出，可对零入度候选用优先队列，说明额外成本。</p>
+<p><strong>无权最短路。</strong> BFS 从起点按层扩展，同一节点第一次入队时已有最少边数，标记可在入队时完成，避免多条路径把同一节点重复放进队列。带非负权用 Dijkstra，并说明优先队列弹到的是候选距离，过旧候选要跳过。存在负边时要根据问题换算法。零一权图可用双端队列做专门优化。</p>
+<p><strong>并查集。</strong> 动态添加无向边并判断连通可维护集合代表，路径压缩配合按秩或按大小合并，以逆阿克曼函数计的单次摊还成本在实用规模下很低。在线删除边通常不能沿用这一套简单结构。依赖执行有方向，不能用并查集替代拓扑排序。给出一条菱形有向无环图，说明为什么丢掉方向会误判。</p>
+<h2 id="sec-12">12 排序、区间与贪心有什么常见追问？【必会】</h2>
+<p>归并排序使用合并操作，按常见实现 <code>O(n log n)</code> 时间，数组实现需辅助缓冲区，等值时优先取左侧可稳定。快速排序通常原地分区程度更高，平均 <code>O(n log n)</code>，选择极端枢轴可能退化。堆排序提供 <code>O(n log n)</code> 最坏时间，常见实现不稳定。业务应用优先使用标准库，并说明原始类型数组、对象数组和具体 API 的契约可能不同。</p>
+<p><strong>区间合并。</strong> 按起点排序，维护当前区间的右端。新起点与当前右端重叠时取更大的右边界，否则输出当前区间并开启下一段。闭区间在相同端点相交，半开区间视业务是否合并相邻状态而定。测试包含关系、相等起点和零长度区间。</p>
+<p><strong>区间选择。</strong> 选最多互不重叠区间时，按最早结束贪心能为后续留下最多空间。正确性用交换论证解释，即在任意最优解中把第一个区间换为更早结束的候选，不会妨碍之后的选择。区间附收益时最早结束不一定最大收益，可按结束排序，结合前驱位置做动态规划。</p>
+<h2 id="sec-13">13 动态规划：从状态和转移开始【必会】</h2>
+<p>动态规划要解释子问题为何可复用。先定义状态表示的精确范围，再给从旧状态到新状态的表达式，最后说明初值、遍历顺序与答案所在位置。不可达状态用独立标志或适当的哨兵，参加加法前判断，避免溢出变成可达。</p>
+<p><strong>例一。</strong> 零一背包用 <code>dp[c]</code> 表示处理完当前物品后容量上限 c 可达到的最大收益。逐个物品处理时容量从大到小更新，保证读到的是上一轮较小容量。若从小到大，同一轮刚更新的状态可能再次使用当前物品，语义变成允许重复选。</p>
+<p><strong>例二。</strong> 最长公共子序列用两个前缀长度作下标。末尾相同可从斜上方加一，不同则从去掉其中一个末尾的两个状态取最大。如果只要长度可压到一行，需要保留更新前的斜上状态。若要输出一个具体序列，可以保留转移选择或用专门的恢复方法。</p>
+<p><strong>验证。</strong> 对短数组用穷举写独立测试，随机生成输入比较。给面试官说明状态有多少个、每个状态计算多长。把“时间 <code>O(n²)</code>”落到状态数量与每格计算上，换维度后容易推导新复杂度。</p>
+<h2 id="sec-14">14 回溯与剪枝应该何时终止？【常见】</h2>
+<p>回溯一个调用表示已经确定的前缀和可选范围。选择后递归，返回后撤销。到达完整答案时保存当前位置的副本，不能把同一可变列表的引用放进结果。组合中用单调起点避免顺序重复，排列中常用 <code>used</code> 数组记录已经占用的元素位置。</p>
+<p><strong>追问。</strong> 重复值的组合可以先排序，在同一层跳过相同值候选，即前一个同值已经在本层作为第一个元素试过。跨层仍可按剩余元素使用另一个同值。在存在负数时，用当前和大于目标剪枝通常不具备单调依据。给出剪枝为什么不会删合法解的说明。</p>
+<p><strong>复杂度。</strong> n 个不同元素的全排列有 <code>n!</code> 个结果，每个要保存 n 个元素，输出规模至少 <code>O(n·n!)</code>。递归深度 <code>O(n)</code>，临时状态也可 <code>O(n)</code>。超过可接受输出规模的业务要支持分页、限制和计数查询，不能盼着优化常数就把全部结果放进内存。</p>
+<h2 id="sec-15">15 现场用 Java 写一个实现【必会】</h2>
+<p>下面实现返回有序整数数组中第一个大于等于目标的位置，允许返回长度。先注明输入有序、数组非空引用，调用者是否允许传入空数组有独立约定。</p>
+<div class="code-wrap"><pre><code class="language-java">static int lowerBound(int[] values, int target) {
+    int lo = 0;
+    int hi = values.length;
+    while (lo &lt; hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (values[mid] &gt;= target) {
+            hi = mid;
+        } else {
+            lo = mid + 1;
+        }
+    }
+    return lo;
+}</code></pre></div>
+<p>写完按顺序跑空数组、单元素命中与错过、全部小于、全部大于、重复值。若题目要求返回是否存在，从结果判断 <code>i &lt; values.length &amp;&amp; values[i] == target</code>。如果传入未排序数组，校验有序需要线性成本，题目通常把有序性作为前置条件。</p>
+<p><strong>追问。</strong> 把这个思路用于日志时间轴时，比较依据可能是时间戳与序号的组合。二分仍要求底层数据在查询期间保持可依赖的顺序。数据库范围扫描可利用索引，但不能用数组随机访问的复杂度机械推导整条查询耗时。</p>
+<h2 id="sec-16">16 后端面试里算法如何接到业务？【常见】</h2>
+<p>导出任务过多时，先限定要维护的是每个租户等候队列、跨租户公平调度，还是全局最早截止时间。三个需求对应的数据结构不同。先进先出可以一条队列，最早截止使用优先队列，租户公平可以维护每租户队列和活跃租户轮转。删除过期任务时，状态索引和队列之间的关联也要说清。</p>
+<p>离线合并多个有序文件，用多路堆式归并，不需要把所有文件放进内存。每一路的读缓冲要受总内存限制。归并失败后如果需要续跑，应记录输出分片和每一路读取位置的契约。若输入源重写或删除，位置可能失效，先固定输入快照或版本。</p>
+<p><strong>追问。</strong> 两种设计都号称 <code>O(n log k)</code>，为什么实际吞吐差很多？比较磁盘读写模式、窗口批大小、对象分配、缓存局部性和比较器成本。用小样本验证正确性，再用更接近真实分布的测试比较读取字节和排序时间。</p></section><nav class="hero-actions" aria-label="章节导航"><a class="text-link" href="java-backend-interview-02.html">上一章</a><a class="text-link" href="java-backend-interview.html">讲义目录</a><a class="text-link" href="java-backend-interview-04.html">下一章</a></nav>
+      <footer class="page-footer">
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-25</span>
+        <a href="index.html">回到总览</a>
+      </footer>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

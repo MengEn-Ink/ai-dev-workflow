@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《Java 后端开发面试讲义》">
+  <title>第三十一章　LeetCode 热题 100 中篇｜树、图、回溯与二分 · DeliveryAI 知识体系</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/aihero-theme.css">
+</head>
+<body data-page="java-backend-interview-31">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="回到总览">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text"><strong>DeliveryAI</strong><span>/knowledge</span></span>
+      </a>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
+      <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="book.html">全书</a><a class="nav-link" href="index.html">总览</a><a class="nav-link" href="evaluation.html">Agent 评测</a><a class="nav-link" href="e2e.html">端到端测试</a><a class="nav-link" href="architecture.html">技术架构</a><a class="nav-link" href="customer-service.html">智能客服</a><a class="nav-link" href="tech-background.html">知识库</a><a class="nav-link active" href="interview.html">面试</a></nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索页面、章节、关键词…" autocomplete="off" aria-label="搜索资料">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="切换主题">◐</button>
+        <button class="icon-button" id="printButton" type="button" aria-label="打印本页">⎙</button>
+      </div>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">全书</div><a class="side-link" href="book.html">全书目录</a><a class="side-link" href="book-01-foundations.html">01 基础</a><a class="side-link" href="book-02-context.html">02 上下文</a><a class="side-link" href="book-03-runtime.html">03 运行时</a><a class="side-link" href="book-04-orchestration.html">04 编排</a><a class="side-link" href="book-05-quality.html">05 评测与 E2E</a><a class="side-link" href="book-06-deliveryai.html">06 项目实战</a><a class="side-link" href="book-07-interview.html">07 面试与复盘</a><a class="side-link" href="book-appendix.html">附录</a></div><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a><a class="side-link" href="knowledge-map.html">页面体系</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a><a class="side-link" href="architecture-cloud.html">公有云与私有化</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a><a class="side-link" href="agent-dev-evaluation-a-side.html">A 面四维</a><a class="side-link" href="java-backend-interview.html">Java 后端面试讲义</a></div></nav>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">二叉树</a></li><li class="toc-l3"><a href="#sec-2">LC 94 二叉树的中序遍历</a></li><li class="toc-l3"><a href="#sec-3">LC 104 二叉树的最大深度</a></li><li class="toc-l3"><a href="#sec-4">LC 226 翻转二叉树</a></li><li class="toc-l3"><a href="#sec-5">LC 101 对称二叉树</a></li><li class="toc-l3"><a href="#sec-6">LC 543 二叉树的直径</a></li><li class="toc-l3"><a href="#sec-7">LC 102 二叉树的层序遍历</a></li><li class="toc-l3"><a href="#sec-8">LC 108 将有序数组转换为二叉搜索树</a></li><li class="toc-l3"><a href="#sec-9">LC 98 验证二叉搜索树</a></li><li class="toc-l3"><a href="#sec-10">LC 230 二叉搜索树中第 K 小的元素</a></li><li class="toc-l3"><a href="#sec-11">LC 199 二叉树的右视图</a></li><li class="toc-l3"><a href="#sec-12">LC 114 二叉树展开为链表</a></li><li class="toc-l3"><a href="#sec-13">LC 105 从前序与中序遍历序列构造二叉树</a></li><li class="toc-l3"><a href="#sec-14">LC 437 路径总和 III</a></li><li class="toc-l3"><a href="#sec-15">LC 236 二叉树的最近公共祖先</a></li><li class="toc-l3"><a href="#sec-16">LC 124 二叉树中的最大路径和</a></li><li class="toc-l2"><a href="#sec-17">图论</a></li><li class="toc-l3"><a href="#sec-18">LC 200 岛屿数量</a></li><li class="toc-l3"><a href="#sec-19">LC 994 腐烂的橘子</a></li><li class="toc-l3"><a href="#sec-20">LC 207 课程表</a></li><li class="toc-l3"><a href="#sec-21">LC 208 实现 Trie（前缀树）</a></li><li class="toc-l2"><a href="#sec-22">回溯</a></li><li class="toc-l3"><a href="#sec-23">LC 46 全排列</a></li><li class="toc-l3"><a href="#sec-24">LC 78 子集</a></li><li class="toc-l3"><a href="#sec-25">LC 17 电话号码的字母组合</a></li><li class="toc-l3"><a href="#sec-26">LC 39 组合总和</a></li><li class="toc-l3"><a href="#sec-27">LC 22 括号生成</a></li><li class="toc-l3"><a href="#sec-28">LC 79 单词搜索</a></li><li class="toc-l3"><a href="#sec-29">LC 131 分割回文串</a></li><li class="toc-l3"><a href="#sec-30">LC 51 N 皇后</a></li><li class="toc-l2"><a href="#sec-31">二分查找</a></li><li class="toc-l3"><a href="#sec-32">LC 35 搜索插入位置</a></li><li class="toc-l3"><a href="#sec-33">LC 74 搜索二维矩阵</a></li><li class="toc-l3"><a href="#sec-34">LC 34 在排序数组中查找元素的第一个和最后一个位置</a></li><li class="toc-l3"><a href="#sec-35">LC 33 搜索旋转排序数组</a></li><li class="toc-l3"><a href="#sec-36">LC 153 寻找旋转排序数组中的最小值</a></li><li class="toc-l3"><a href="#sec-37">LC 4 寻找两个正序数组的中位数</a></li></ul></nav></div>
+      </div>
+    </aside>
+    <main class="content" id="mainContent">
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA BACKEND</span><h1>第三十一章　LeetCode 热题 100 中篇｜树、图、回溯与二分</h1><p class="page-lead">《Java 后端开发面试讲义》</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>31 / 34</strong><span>章节</span></div></div></aside></header><section class="doc-part"><p>树题先定义递归的返回值，图题先确认方向与边权，回溯要说清何时撤销。二分题最好先用一句话说出被保留区间里有什么。 <a href="https://leetcode.cn/studyplan/top-100-liked/" target="_blank" rel="noreferrer">力扣官方 Hot 100</a></p>
+<h2 id="sec-1">二叉树</h2>
+<h3 id="sec-2">LC 94 二叉树的中序遍历</h3>
+<p><strong>简单。</strong> 用显式栈模拟左、根、右。先沿左边入栈，取栈顶后输出并转右子树。用只有右链和只有左链的树检查退出条件。若追问 <code>O(1)</code> 额外空间，可说 Morris 通过临时线索返回，并要恢复树。</p>
+<p><strong>复杂度。</strong> <code>O(n)</code> 时间，<code>O(h)</code> 栈空间，另计输出。 <a href="https://leetcode.cn/problems/binary-tree-inorder-traversal/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-3">LC 104 二叉树的最大深度</h3>
+<p><strong>简单。</strong> 空树高度为 0，节点高度为 1 加左右子树高度较大者。题目按节点数计，若改按边计初值要改。退化长链有递归深度风险，可用层序逐层计数。</p>
+<p><strong>复杂度。</strong> <code>O(n)</code> 时间，DFS <code>O(h)</code> 空间，层序 <code>O(最大层宽)</code>。 <a href="https://leetcode.cn/problems/maximum-depth-of-binary-tree/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-4">LC 226 翻转二叉树</h3>
+<p><strong>简单。</strong> 处理每个节点时交换左右子引用，然后按相同规则处理原左右子树，返回根。翻转会修改原树，若调用方还依赖原树就创建新节点。对空树和一侧缺孩子的树验证。</p>
+<p><strong>复杂度。</strong> <code>O(n)</code> 时间，递归 <code>O(h)</code> 空间。 <a href="https://leetcode.cn/problems/invert-binary-tree/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-5">LC 101 对称二叉树</h3>
+<p><strong>简单。</strong> 比较两棵树的镜像对应关系。两个位置都空则相等；一个空或值不同则失败；接着交叉比较左对右、右对左。仅比较某一层值集合会丢失结构，试两树同值但缺失位置不同的例子。</p>
+<p><strong>复杂度。</strong> <code>O(n)</code> 时间，递归 <code>O(h)</code> 空间。 <a href="https://leetcode.cn/problems/symmetric-tree/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-6">LC 543 二叉树的直径</h3>
+<p><strong>简单。</strong> 递归回传向下一条边的最大高度；以当前节点为最高点的直径候选是左右高度之和。全局更新候选后只回传一侧。题目直径按边数计，单节点答案为零，最长路径可以不经过根。</p>
+<p><strong>复杂度。</strong> <code>O(n)</code> 时间，<code>O(h)</code> 空间。 <a href="https://leetcode.cn/problems/diameter-of-binary-tree/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-7">LC 102 二叉树的层序遍历</h3>
+<p><strong>中等。</strong> BFS 每轮固定当前队列长度，处理这一层后才进入下一层。用空树、单一长链和不平衡树确认层边界。要求锯齿输出时仍按相同顺序扩展节点，只改变每层结果的写入顺序。</p>
+<p><strong>复杂度。</strong> <code>O(n)</code> 时间，<code>O(最大层宽)</code> 空间，另计输出。 <a href="https://leetcode.cn/problems/binary-tree-level-order-traversal/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-8">LC 108 将有序数组转换为二叉搜索树</h3>
+<p><strong>简单。</strong> 对有序数组用中点建根，左区间和右区间递归建树，子树大小相近使高度平衡。用索引边界而不是切片复制，区间为空直接返回。偶数长度取任意合适中点都能满足平衡要求。</p>
+<p><strong>复杂度。</strong> <code>O(n)</code> 时间，<code>O(log n)</code> 栈空间，另计树。 <a href="https://leetcode.cn/problems/convert-sorted-array-to-binary-search-tree/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-9">LC 98 验证二叉搜索树</h3>
+<p><strong>中等。</strong> 把祖先施加的开区间向下传，当前值须同时过上下界。或者做中序遍历并判断严格递增。只比父子会漏祖先约束，用根 5、右孩子 7、7 的左孩子 4 测。不要用合法最小值作边界哨兵。</p>
+<p><strong>复杂度。</strong> <code>O(n)</code> 时间，<code>O(h)</code> 空间。 <a href="https://leetcode.cn/problems/validate-binary-search-tree/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-10">LC 230 二叉搜索树中第 K 小的元素</h3>
+<p><strong>中等。</strong> 中序从小到大，迭代访问到第 k 个时返回。若频繁查询不同 k，在每个节点维护左子树或整棵子树的大小，查找时可以按左树数量跳分支，修改时要同时维护元数据。</p>
+<p><strong>复杂度。</strong> 单次遍历 <code>O(h+k)</code> 时间、<code>O(h)</code> 空间。 <a href="https://leetcode.cn/problems/kth-smallest-element-in-a-bst/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-11">LC 199 二叉树的右视图</h3>
+<p><strong>中等。</strong> 层序处理每层，取该层最后出队节点；若按右优先 DFS，则每层首次看到的节点可直接记作结果。右子树并不一定覆盖所有层，深处可能需要左侧。</p>
+<p><strong>复杂度。</strong> <code>O(n)</code> 时间，层序 <code>O(最大层宽)</code>，DFS <code>O(h)</code>。 <a href="https://leetcode.cn/problems/binary-tree-right-side-view/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-12">LC 114 二叉树展开为链表</h3>
+<p><strong>中等。</strong> 一种原地做法是对当前节点，将原右子树接到左子树的最右节点，然后左树移为右树，左指针清空。这样沿右指针保持前序。先保存原右子树防止断链，用左链和带左右子树的例子核对。</p>
+<p><strong>复杂度。</strong> <code>O(n)</code> 时间，<code>O(1)</code> 额外空间。 <a href="https://leetcode.cn/problems/flatten-binary-tree-to-linked-list/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-13">LC 105 从前序与中序遍历序列构造二叉树</h3>
+<p><strong>中等。</strong> 前序第一个是根，在中序中查位置，左边长度决定前序里左段的范围。用值到中序下标映射，避免反复扫描。原题值互异才能据此唯一定位，多值重复时需额外身份或定义可行解。</p>
+<p><strong>复杂度。</strong> <code>O(n)</code> 时间，<code>O(n)</code> 空间含映射和栈。 <a href="https://leetcode.cn/problems/construct-binary-tree-from-preorder-and-inorder-traversal/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-14">LC 437 路径总和 III</h3>
+<p><strong>中等。</strong> DFS 带从根到当前点的前缀和。在当前递归路径上找差为目标的历史前缀频次。进入时增加，离开时减一，频次归零就删除键。这样不会误读兄弟分支的计数，表中也只保留当前路径的前缀。用 long 保存前缀和。</p>
+<p><strong>复杂度。</strong> 平均 <code>O(n)</code> 时间，<code>O(h)</code> 空间。 <a href="https://leetcode.cn/problems/path-sum-iii/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-15">LC 236 二叉树的最近公共祖先</h3>
+<p><strong>中等。</strong> 左右递归返回发现的目标节点或已确定的祖先。有两边命中时当前就是分叉点；当前即为目标时直接返回，适用两目标均存在的题设。若可能缺失目标，要额外回传命中情况。</p>
+<p><strong>复杂度。</strong> <code>O(n)</code> 时间，<code>O(h)</code> 空间。 <a href="https://leetcode.cn/problems/lowest-common-ancestor-of-a-binary-tree/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-16">LC 124 二叉树中的最大路径和</h3>
+<p><strong>困难。</strong> 从节点向上只回传能延伸的一条最大收益分支；为全局答案评估当前值加左右正收益。全负树的答案是最大单节点值，不能初始化成零。测试最优路径不含整树根的情况。</p>
+<p><strong>复杂度。</strong> <code>O(n)</code> 时间，<code>O(h)</code> 空间。 <a href="https://leetcode.cn/problems/binary-tree-maximum-path-sum/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h2 id="sec-17">图论</h2>
+<h3 id="sec-18">LC 200 岛屿数量</h3>
+<p><strong>中等。</strong> 扫网格，每遇未访问陆地就加一个岛，并用 BFS 或 DFS 标记整个四向连通块。若允许改网格，可原地标记；否则保留访问表。明确对角邻接默认为不同岛，深网格用迭代避免栈溢出。</p>
+<p><strong>复杂度。</strong> <code>O(mn)</code> 时间，最坏 <code>O(mn)</code> 辅助空间。 <a href="https://leetcode.cn/problems/number-of-islands/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-19">LC 994 腐烂的橘子</h3>
+<p><strong>中等。</strong> 把所有已腐烂格同时入队作为第零分钟，然后分层扩散。保留新鲜数，同一格在入队时立刻改状态，防止重复计时。初始没新鲜格结果为零，传播结束后还有新鲜则不可达。</p>
+<p><strong>复杂度。</strong> <code>O(mn)</code> 时间和最坏队列空间。 <a href="https://leetcode.cn/problems/rotting-oranges/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-20">LC 207 课程表</h3>
+<p><strong>中等。</strong> 将先修课指向后继，维护每个节点还未满足的前置数。不断取零入度节点并释放后继，处理数少于总数意味着有环。若题目要求提交依赖图并拒绝环，可以给剩余集合或进一步还原一条环。</p>
+<p><strong>复杂度。</strong> <code>O(V+E)</code> 时间和空间。 <a href="https://leetcode.cn/problems/course-schedule/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-21">LC 208 实现 Trie（前缀树）</h3>
+<p><strong>中等。</strong> 节点存字符边和完整词标记，搜索完整词要检查末节点标记，判断前缀只检查路径。固定小写字母可用 26 格数组，稀疏或大字符集可用映射。重复插入同词是否累计频次由接口定义。</p>
+<p><strong>复杂度。</strong> 单次插入或查询 <code>O(L)</code>，空间取决于前缀节点及子边布局。 <a href="https://leetcode.cn/problems/implement-trie-prefix-tree/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h2 id="sec-22">回溯</h2>
+<h3 id="sec-23">LC 46 全排列</h3>
+<p><strong>中等。</strong> 用前缀和 used 数组表示已选下标，选择后递归、返回后撤销，达到长度时复制结果。原题元素互异。若允许重复值，需要排序并按同层规则剪枝，不能按值直接标全局使用。</p>
+<p><strong>复杂度。</strong> <code>O(n·n!)</code> 时间，<code>O(n)</code> 辅助空间，另计输出。 <a href="https://leetcode.cn/problems/permutations/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-24">LC 78 子集</h3>
+<p><strong>中等。</strong> 每一层选择一个元素放入或不放，或用起始下标递增枚举。空集必须加入，复制当前结果避免所有答案指向同一个列表。若元素重复，要求唯一集合则在同层跳过重复选择。</p>
+<p><strong>复杂度。</strong> <code>O(n·2ⁿ)</code> 时间，<code>O(n)</code> 辅助空间，另计输出。 <a href="https://leetcode.cn/problems/subsets/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-25">LC 17 电话号码的字母组合</h3>
+<p><strong>中等。</strong> 递归层对应电话号码下一位，每层枚举该位对应字母，以缓冲区或字符数组保存已选。空输入按原题返回空列表。数字 7 与 9 有四个选项，不能固定每层都按三个估复杂度。</p>
+<p><strong>复杂度。</strong> 若组合数为 P，<code>O(nP)</code> 时间，<code>O(n)</code> 辅助空间。 <a href="https://leetcode.cn/problems/letter-combinations-of-a-phone-number/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-26">LC 39 组合总和</h3>
+<p><strong>中等。</strong> 递归带起始下标与剩余目标。选候选 j 后从 j 继续，表示可重复使用，按非降顺序去掉重复排列。候选为正数时，排序后超剩余目标可剪枝；允许零或负数时递归深度和正确性都要重审。</p>
+<p><strong>复杂度。</strong> 随目标、候选和搜索节点数变化，辅助栈按最小正数估深度，结果另计。 <a href="https://leetcode.cn/problems/combination-sum/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-27">LC 22 括号生成</h3>
+<p><strong>中等。</strong> 维护已用左、右括号数。左未到上限可以放左，右少于左才可放右，达到总长度复制结果。由任一前缀右括号不超过左保证有效。不能简单按两个字符全排列再筛。</p>
+<p><strong>复杂度。</strong> 输出数是第 n 个卡特兰数 Cn，<code>O(n·Cn)</code> 时间，<code>O(n)</code> 辅助空间。 <a href="https://leetcode.cn/problems/generate-parentheses/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-28">LC 79 单词搜索</h3>
+<p><strong>中等。</strong> 从每个匹配首字符的格出发 DFS，带单词位置和当前路径访问标记。匹配后标记，退出时恢复；两个不同起点可重新使用棋盘。原题一条路径内不能复用格，面经放开复用时应相应去掉路径标记。</p>
+<p><strong>复杂度。</strong> 长度 L 时粗上界 <code>O(mn·4^L)</code>，原地标记的辅助栈 <code>O(L)</code>。 <a href="https://leetcode.cn/problems/word-search/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-29">LC 131 分割回文串</h3>
+<p><strong>中等。</strong> 从当前起点枚举结束位置，只继续回文段，到完整切分保存副本。可以先计算 isPalindrome，再让回溯常数判断该段。全相同字符有指数级切分，复杂度须计入输出。</p>
+<p><strong>复杂度。</strong> 预处理 <code>O(n²)</code>，最坏总时间 <code>O(n²+n·2ⁿ)</code>，辅助 <code>O(n²)</code>。 <a href="https://leetcode.cn/problems/palindrome-partitioning/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-30">LC 51 N 皇后</h3>
+<p><strong>困难。</strong> 逐行放皇后，分别记录列、行加列、行减列的占用。放置和撤销要同步维护三类约束，输出棋盘时复制状态。追问只计数时可省结果构造，用位掩码表示可用列。</p>
+<p><strong>复杂度。</strong> 搜索上界 <code>O(n·n!)</code> 加输出构造，辅助 <code>O(n)</code>。 <a href="https://leetcode.cn/problems/n-queens/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h2 id="sec-31">二分查找</h2>
+<h3 id="sec-32">LC 35 搜索插入位置</h3>
+<p><strong>简单。</strong> 找第一个大于等于目标的位置。左闭右开，满足条件令右端到中点，不满足令左端到中点加一。全部小于时返回 n，恰好是插入末尾。测试 n 为零和目标小于首项。</p>
+<p><strong>复杂度。</strong> <code>O(log n)</code> 时间，<code>O(1)</code> 空间。 <a href="https://leetcode.cn/problems/search-insert-position/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-33">LC 74 搜索二维矩阵</h3>
+<p><strong>中等。</strong> 题设每行递增，且下一行首项大于上一行末项，可以把矩阵看成有序一维序列。中点用列数做除法和取余映回坐标。矩阵尺寸乘积可能超 int 的一般场景用 long。</p>
+<p><strong>复杂度。</strong> <code>O(log(mn))</code> 时间，<code>O(1)</code> 空间。 <a href="https://leetcode.cn/problems/search-a-2d-matrix/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-34">LC 34 在排序数组中查找元素的第一个和最后一个位置</h3>
+<p><strong>中等。</strong> 分别求第一个大于等于 target 和第一个严格大于 target。若首位置已越界或不等于目标返回缺失，否则第二位置减一为末尾。以严格比较求右界可避开 target+1 溢出。</p>
+<p><strong>复杂度。</strong> <code>O(log n)</code> 时间，<code>O(1)</code> 空间。 <a href="https://leetcode.cn/problems/find-first-and-last-position-of-element-in-sorted-array/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-35">LC 33 搜索旋转排序数组</h3>
+<p><strong>中等。</strong> 无重复的旋转数组，当前搜索区间的两半至少一半有序。确定有序半边后用其边界判目标是否在内，保留对应区间。若允许重复，相同边界可能遮住旋转位置，最坏会退化。</p>
+<p><strong>复杂度。</strong> 原题 <code>O(log n)</code> 时间，<code>O(1)</code> 空间。 <a href="https://leetcode.cn/problems/search-in-rotated-sorted-array/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-36">LC 153 寻找旋转排序数组中的最小值</h3>
+<p><strong>中等。</strong> 把中点与右端比较。若中点比右端大，最小值一定在中点右边，否则最小值在含中点的左侧。保持答案在闭区间内，直到两端相遇。数组未旋转时自然收缩至下标零。</p>
+<p><strong>复杂度。</strong> <code>O(log n)</code> 时间，<code>O(1)</code> 空间。 <a href="https://leetcode.cn/problems/find-minimum-in-rotated-sorted-array/" target="_blank" rel="noreferrer">力扣原题</a></p>
+<h3 id="sec-37">LC 4 寻找两个正序数组的中位数</h3>
+<p><strong>困难。</strong> 在较短数组上二分切分位置，另一数组的切分由左边总元素数决定。若任一左侧最大超过另一右侧最小，就移动相应切分。满足顺序后按总长度奇偶取邻边，中间两数求和先用宽类型。</p>
+<p><strong>复杂度。</strong> <code>O(log(min(m,n)+1))</code> 时间，<code>O(1)</code> 空间。 <a href="https://leetcode.cn/problems/median-of-two-sorted-arrays/" target="_blank" rel="noreferrer">力扣原题</a></p></section><nav class="hero-actions" aria-label="章节导航"><a class="text-link" href="java-backend-interview-30.html">上一章</a><a class="text-link" href="java-backend-interview.html">讲义目录</a><a class="text-link" href="java-backend-interview-32.html">下一章</a></nav>
+      <footer class="page-footer">
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-25</span>
+        <a href="index.html">回到总览</a>
+      </footer>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

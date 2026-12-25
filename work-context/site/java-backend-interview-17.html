@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《Java 后端开发面试讲义》">
+  <title>第十七章　Spring 和 Java 后端实战：从需求到可测接口 · DeliveryAI 知识体系</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/aihero-theme.css">
+</head>
+<body data-page="java-backend-interview-17">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="回到总览">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text"><strong>DeliveryAI</strong><span>/knowledge</span></span>
+      </a>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
+      <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="book.html">全书</a><a class="nav-link" href="index.html">总览</a><a class="nav-link" href="evaluation.html">Agent 评测</a><a class="nav-link" href="e2e.html">端到端测试</a><a class="nav-link" href="architecture.html">技术架构</a><a class="nav-link" href="customer-service.html">智能客服</a><a class="nav-link" href="tech-background.html">知识库</a><a class="nav-link active" href="interview.html">面试</a></nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索页面、章节、关键词…" autocomplete="off" aria-label="搜索资料">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="切换主题">◐</button>
+        <button class="icon-button" id="printButton" type="button" aria-label="打印本页">⎙</button>
+      </div>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">全书</div><a class="side-link" href="book.html">全书目录</a><a class="side-link" href="book-01-foundations.html">01 基础</a><a class="side-link" href="book-02-context.html">02 上下文</a><a class="side-link" href="book-03-runtime.html">03 运行时</a><a class="side-link" href="book-04-orchestration.html">04 编排</a><a class="side-link" href="book-05-quality.html">05 评测与 E2E</a><a class="side-link" href="book-06-deliveryai.html">06 项目实战</a><a class="side-link" href="book-07-interview.html">07 面试与复盘</a><a class="side-link" href="book-appendix.html">附录</a></div><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a><a class="side-link" href="knowledge-map.html">页面体系</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a><a class="side-link" href="architecture-cloud.html">公有云与私有化</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a><a class="side-link" href="agent-dev-evaluation-a-side.html">A 面四维</a><a class="side-link" href="java-backend-interview.html">Java 后端面试讲义</a></div></nav>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">练习 1　接单契约按用户动作拆</a></li><li class="toc-l2"><a href="#sec-2">练习 2　拆一个不必要的抽象，再加一个有用的抽象</a></li><li class="toc-l2"><a href="#sec-3">练习 3　自调用问题用测试证明</a></li><li class="toc-l2"><a href="#sec-4">练习 4　访问配置后实际注入了哪个 Bean？</a></li><li class="toc-l2"><a href="#sec-5">练习 5　长任务的进程关闭怎么验</a></li><li class="toc-l2"><a href="#sec-6">练习 6　事务补偿如何覆盖提交后故障</a></li><li class="toc-l2"><a href="#sec-7">练习 7　HTTP 错误映射和回放</a></li><li class="toc-l2"><a href="#sec-8">练习 8　分页与过滤的输入细节</a></li><li class="toc-l2"><a href="#sec-9">练习 9　重试和异步配置走真实入口</a></li><li class="toc-l2"><a href="#sec-10">练习 10　一次可复现的端到端测试长什么样</a></li><li class="toc-l2"><a href="#sec-11">练习 11　性能和正确性如何一起验收</a></li><li class="toc-l2"><a href="#sec-12">练习 12　一次代码评审怎么提问题</a></li></ul></nav></div>
+      </div>
+    </aside>
+    <main class="content" id="mainContent">
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA BACKEND</span><h1>第十七章　Spring 和 Java 后端实战：从需求到可测接口</h1><p class="page-lead">《Java 后端开发面试讲义》</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>17 / 34</strong><span>章节</span></div></div></aside></header><section class="doc-part"><p>准备一个只做“接受处理请求并查询结果”的小服务。下面是结构和验证设计，包名、数据驱动与测试注解按本机 Spring Boot 版本补齐。讨论的重点是各个正常入口如何经过真实代理、数据库约束和响应映射。</p>
+<h2 id="sec-1">练习 1　接单契约按用户动作拆</h2>
+<p>提交接口接收 <code>POST /exports</code>，请求体包括报表类型、开始日期、结束日期和可选列顺序，另带业务幂等键。校验包括起止范围、最大天数、报表是否可用和创建者是否拥有范围。确认有效时返回已受理和任务标识。查询接口根据任务标识与当前主体验证权限，公开排队、处理、完成、失败和取消。</p>
+<p><strong>追问。</strong> 为什么校验日期与检查报表归属不放一起？首者只需要请求字段，后者依赖业务配置与用户身份。要清楚区分“某字段无效”和“当前租户无权限读这张表”。归属判断用服务器从登录信息获得的租户，调用者即使传了 tenant 字段也不能凭它扩大范围。</p>
+<p><strong>测试。</strong> 准备允许发起的普通用户、仅可查看的用户和另一个租户。对每个角色列预期：创建、看状态、重试、取消和下载分别允许哪些。对不知任务编号的用户，响应正文和时间分布不应轻易泄露存在性，产品可统一返回未找到。</p>
+<h2 id="sec-2">练习 2　拆一个不必要的抽象，再加一个有用的抽象</h2>
+<p>初稿有 FormatFactory、CsvStrategy 和 CsvRowAdapter，但系统只有 CSV 一种格式，且没有多来源或行为选择。可以直接由导出执行器调用明确的 CSV 写入部件，保留行编码与存储接口两个自然职责。等到真正出现随机访问格式和流式格式时，再决定共享接口能否表达两类资源生命周期。</p>
+<p>相反，提交任务时控制器直接拼接筛选、数据库表名和租户条件，每次修改都要同步另一处重试路径。把规范化命令作为应用边界，入口统一创建，重试读取原命令，能去掉实际重复。运行期需要选择查询参数时，模板注册应有明确允许列表和输入列声明。</p>
+<p><strong>复述。</strong> 讲一个抽象的名字时，顺便给出两个使用方或者一个明确的复杂边界。只有一个简单取值而无职责交叉时，直接放在调用处容易读。领域规则已被好好命名的函数表达后，控制器也能维持简洁。</p>
+<h2 id="sec-3">练习 3　自调用问题用测试证明</h2>
+<p>编写一个导入服务，公开 <code>importPart()</code> 直接使用 <code>this.writePart()</code>，目标方法有事务注解。<code>writePart()</code> 先插入 x 再抛出运行时异常。调用者在 Spring 上下文中从外部调用未标注事务的 importPart。是否留下 x 取决于连接配置与访问方式，常见自动提交设置里的写可能留下。随后把 writePart 移到独立受管 Bean，通过注入对象从外部调用，再检查回滚后 x 缺席。</p>
+<p><strong>实验条件。</strong> 测试方法本身不包事务，避免掩盖。入口之间用不同 ID，防止先前留下的行干扰。进一步加一个外层已有事务的版本。外层事务会影响数据库写入，纵使内层自调用没有应用其传播属性。面试用这三个对照说明到底是哪层不生效。</p>
+<p><strong>改法。</strong> 对需要独立记录审计的业务，先明确它是记录真实提交还是记录尝试。只有要求外层失败后也可保留尝试时，考虑独立事务并预算连接。如果只是写主任务和主任务事件，放在同一个事务更符合共同成功语义。</p>
+<h2 id="sec-4">练习 4　访问配置后实际注入了哪个 Bean？</h2>
+<p>应用有本地和对象存储两种结果仓库。配置可按 <code>exports.storage.mode</code> 决定加载哪一个。设计一个上下文测试，分别设两个值，验证只有预期实现可注入。缺属性是合理默认、失败启动或用本地模式，都要定义。在目标版本条件配置错误时，关注匹配报告和实际属性来源。</p>
+<p><strong>常见失败。</strong> 测试用了 mock 仓库，接口测试可以过，但运行 profile 没有加载任何真实仓库。另一个方向是两个实现同时注册，运行时报非唯一 Bean。不能只用添加 Primary 盖住本来的条件错误，先问是否本来就应允许两种仓库同时存在以及调用者选哪种。</p>
+<p><strong>发布验证。</strong> 回读部署中实际 env 和版本，只显示非敏感模式和数据范围。启动验收包括创建指定桶的临时文件、读取和清理。若只支持最终状态查询而存储不可用，定义就绪行为，看任务是否允许接单以及失败状态是否仍可查询。</p>
+<h2 id="sec-5">练习 5　长任务的进程关闭怎么验</h2>
+<p>让后台任务领取成功后卡在第一个 I/O。触发应用正常停机，验证实例先停止领新任务，再给正在运行的工作有限退出时间。即便真正运行的线程被终止，数据库中已接受的任务仍可由其他实例在超期后恢复。提交结果时验证旧尝试是否还能成为可见产物。</p>
+<p><strong>对照。</strong> 另一种部署只运行单实例。停机期间没有执行器时，任务状态仍留在数据层，重启时扫描器恢复。等待期可能比高可用部署长。应告知用户状态和估计等待机制，接口不能将“已出队但进程退出”解释为成功。</p>
+<p><strong>追问。</strong> 如果有人要求不停机等全部任务结束，极大任务可能持续数小时，平台关闭期限更短。可在小范围任务上等待，其他任务使用检查点或重试。如果计算端能够接管执行且上传可恢复，优先利用其能力并区分外部任务是否仍在运行。</p>
+<h2 id="sec-6">练习 6　事务补偿如何覆盖提交后故障</h2>
+<p>定义两次短事务。事务一创建任务与待启动事件，事务二由运行者确认结果并写完成事件。上传动作在中间。模拟异常顺序后验收数据库状态、外部对象与通知。上传成功，事务二没开始时，应用重启可以从尝试版本回查真实对象；允许重试生成时使用新的尝试目录。任一方式必须避免公开半成品。</p>
+<p><strong>看边界。</strong> 事务二写任务成功，但写完成事件失败，整个本地事务应回滚。若通知平台收到两次事件，只有消费者和通知系统都遵循相同幂等身份时才可保证用户只收到一次。没有此保证时要给出发生重复的范围与设计选择。</p>
+<p><strong>测试接口。</strong> 可以从真实 HTTP 请求提交，随后通过数据库或测试管理入口注入一次故障，最终轮询到正确状态。不要让测试通过替换整个应用服务直接改数据库结果，覆盖正常执行路径以及提交边界才有证明力。</p>
+<h2 id="sec-7">练习 7　HTTP 错误映射和回放</h2>
+<p>准备六组请求：格式损坏 JSON、结束早于开始、时间过大、读跨租户结果、同键换条件、暂时没有数据库连接。为每种选状态码、稳定错误码与用户可采取的动作。把数据库提交结果未知单独覆盖，调用者可以按相同幂等身份回查。API 文档要讲哪些操作可自动重试。</p>
+<p><strong>对照题。</strong> 报表文件开始往 HTTP 流里写后遇到存储读失败，统一异常处理已经不能改响应状态。可以让客户端基于完整长度或校验识别截断。端到端测试读取完整响应而非只断言 200，覆盖前几块正常但中途断开的路径。</p>
+<p><strong>反例。</strong> 手工将异常消息直接放响应，可能泄露 SQL、底层路径或内部依赖信息。用可公开错误消息与日志私有原因两套字段。日志关联 ID 应由系统产生或入口约束，防止注入和高基数。让测试检查协议是否稳定又有追踪信息。</p>
+<h2 id="sec-8">练习 8　分页与过滤的输入细节</h2>
+<p>约定查询状态接受清楚的集合。没传表示全部可访问状态，传空数组如何定义由接口说明。时间游标包含上页末尾时间和 ID，需绑定租户、列表筛选和排序协议。若服务支持不同版本且保存机密需求，可以用签名编码的游标或服务端持有的标识。游标长度要有界。</p>
+<p><strong>SQL 构造。</strong> tenant_id 必须作为条件，不由客户端传入任意 SQL。已验证的排序字段映射到固定片段，其余值参数绑定。空列表如果表示查不到，及早返回空页。新旧调用方对空值语义可能不同，用已有输入请求建立兼容基线。</p>
+<p><strong>验收。</strong> 利用相同时间戳的任务检测顺序与下一页。修改筛选条件后重用旧游标，应收到协议错误或清楚重置。多个请求并行翻页发生新插入时，保证承诺的稳定字段下不重复旧项。强快照需求需要单独设计，不能以一次成功测试证明。</p>
+<h2 id="sec-9">练习 9　重试和异步配置走真实入口</h2>
+<p>后台执行时把数据库读、外部查询、存储写分开。短暂连接错误只重试确知安全的环节。数据库事务失败在代理返回之后由适当外层重新发起，以便新事务处理。若重试拦截与事务拦截在同一对象，实际 advice 顺序需用目标版本测试，不靠阅读注解顺序猜。</p>
+<p><strong>例子。</strong> 测试让首次写任务发生可重试死锁，第二次成功。记录两次事务是否各自结束，最后只存在一次实际接单。再将异常改为业务冲突，应只尝试一次。外层错误映射在重试终止后生效，不能把第一次失败直接回给客户端同时后台仍悄悄重试同一业务动作。</p>
+<p><strong>异步。</strong> 异步错误有返回 Future、任务轨迹或专用异常处理策略。测试未显式等待异步结果时容易提前通过。使用已完成信号或可控时间上限，失败后核对任务状态与线程上下文清理，避免无界轮询。</p>
+<h2 id="sec-10">练习 10　一次可复现的端到端测试长什么样</h2>
+<p>用真实入口提交一份小报表，保存返回任务号。创建两个执行者尝试领取，断言只有一个获运行权。流式生成文件并发布，轮询到完成后按实际权限下载。解析输出验证关键列、输入版本、行数和摘要。复制同一请求再提交，结果返回原任务，并保证没有第二份有效产物。</p>
+<p>第二条路线故意令第一次上传成功但回写失败。根据所用方案检查重试如何恢复，是否继续读原对象或生成新的版本对象。最终挂上的指针按版本匹配，旧对象不对外可见。清理延迟和调度时间可用短窗口实验，真实线上保留期限按项目决定。</p>
+<p>第三条路线在领取后提出取消。取消先于完成提交时，最后不成功。完成先于取消提交时，最终状态由约定解释。若在本地写测试，显式锁存器比等待固定秒数可靠。三条测试分别覆盖正常、故障回收和竞态，匹配岗位对后端实践的要求。</p>
+<h2 id="sec-11">练习 11　性能和正确性如何一起验收</h2>
+<p>单任务行数从两千增加到十万时，问是内存、网络、连接还是 CPU 先碰限制。测量相同输入、相同峰值并发和固定时段。同步记录堆、连接占用、对象存储写速度与任务完成状态。改流式导出后，同样行数摘要不变、内存峰值降低且更多任务能并行，才能说明改动效果。</p>
+<p><strong>反例。</strong> 为降低内存将每页查完立刻关闭连接，页与页之间的数据却可能变动。用固定数据版本、高水位或允许弱一致取决于契约。拿分页间插入、删除和修改一条记录的样本判断漏行和重复，明确优化有没有改变用户要的结果。</p>
+<p><strong>面试问法。</strong> 请先给出一条你会做的实验、一种可回滚方法、一条失败证据。即使优化点多，也能用这三样把验证讲具体。调参带来的输出变化和对旧客户端的影响都要能回读。</p>
+<h2 id="sec-12">练习 12　一次代码评审怎么提问题</h2>
+<p>面对一个将请求 ID 直接作为对象文件名的实现，检视全链路。ID 是否能跨租户撞、是否存在路径分隔符、是否允许覆盖尝试、文件在哪里公开、取消时如何隐藏。选择最关键问题说明后果，例如同租户重复计算的两个工作者写同一对象，旧对象晚到覆盖新对象。</p>
+<p>好的修改建议包含位置、可以复现的时序和期望，例如改为任务 ID 加尝试版本生成路径，公开指针只由数据库条件更新产生。验证旧工作者返回不覆盖。语言风格问题放后面，优先业务可见错误、数据冲突、兼容和恢复。面试时给出一条具体意见以及作者修改后如何验。</p></section><nav class="hero-actions" aria-label="章节导航"><a class="text-link" href="java-backend-interview-16.html">上一章</a><a class="text-link" href="java-backend-interview.html">讲义目录</a><a class="text-link" href="java-backend-interview-18.html">下一章</a></nav>
+      <footer class="page-footer">
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-25</span>
+        <a href="index.html">回到总览</a>
+      </footer>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

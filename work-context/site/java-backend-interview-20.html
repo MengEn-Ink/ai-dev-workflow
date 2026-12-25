@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《Java 后端开发面试讲义》">
+  <title>第二十章　大数据实战：样本、口径和作业复盘 · DeliveryAI 知识体系</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/aihero-theme.css">
+</head>
+<body data-page="java-backend-interview-20">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="回到总览">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text"><strong>DeliveryAI</strong><span>/knowledge</span></span>
+      </a>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
+      <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="book.html">全书</a><a class="nav-link" href="index.html">总览</a><a class="nav-link" href="evaluation.html">Agent 评测</a><a class="nav-link" href="e2e.html">端到端测试</a><a class="nav-link" href="architecture.html">技术架构</a><a class="nav-link" href="customer-service.html">智能客服</a><a class="nav-link" href="tech-background.html">知识库</a><a class="nav-link active" href="interview.html">面试</a></nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索页面、章节、关键词…" autocomplete="off" aria-label="搜索资料">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="切换主题">◐</button>
+        <button class="icon-button" id="printButton" type="button" aria-label="打印本页">⎙</button>
+      </div>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">全书</div><a class="side-link" href="book.html">全书目录</a><a class="side-link" href="book-01-foundations.html">01 基础</a><a class="side-link" href="book-02-context.html">02 上下文</a><a class="side-link" href="book-03-runtime.html">03 运行时</a><a class="side-link" href="book-04-orchestration.html">04 编排</a><a class="side-link" href="book-05-quality.html">05 评测与 E2E</a><a class="side-link" href="book-06-deliveryai.html">06 项目实战</a><a class="side-link" href="book-07-interview.html">07 面试与复盘</a><a class="side-link" href="book-appendix.html">附录</a></div><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a><a class="side-link" href="knowledge-map.html">页面体系</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a><a class="side-link" href="architecture-cloud.html">公有云与私有化</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a><a class="side-link" href="agent-dev-evaluation-a-side.html">A 面四维</a><a class="side-link" href="java-backend-interview.html">Java 后端面试讲义</a></div></nav>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">1　从事件建立可对账的事实</a></li><li class="toc-l2"><a href="#sec-2">2　从样本算三种成功量</a></li><li class="toc-l2"><a href="#sec-3">3　写去重与最新状态逻辑</a></li><li class="toc-l2"><a href="#sec-4">4　新增维度版本，预测 LEFT JOIN 结果</a></li><li class="toc-l2"><a href="#sec-5">5　Spark 根据分布计算局部聚合</a></li><li class="toc-l2"><a href="#sec-6">6　连接盐值要保持全部匹配</a></li><li class="toc-l2"><a href="#sec-7">7　文件数、分区和带宽简单估算</a></li><li class="toc-l2"><a href="#sec-8">8　YARN 集群给不出资源，很空也能等</a></li><li class="toc-l2"><a href="#sec-9">9　端到端恢复算清楚影响哪些天</a></li><li class="toc-l2"><a href="#sec-10">10　怎么讲一个完整的大数据加分项目</a></li></ul></nav></div>
+      </div>
+    </aside>
+    <main class="content" id="mainContent">
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA BACKEND</span><h1>第二十章　大数据实战：样本、口径和作业复盘</h1><p class="page-lead">《Java 后端开发面试讲义》</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>20 / 34</strong><span>章节</span></div></div></aside></header><section class="doc-part"><p>下面是一个可以在本地先核对数据结果、再迁到 Spark SQL 或 Hive 的样本。小样本用于确认口径，性能题另外用代表性行数、目录数量和倾斜分布。此处不使用岗位方的真实数据。短写法涉及不同引擎的函数、时间或写入语法时，按实际环境调整。</p>
+<h2 id="sec-1">1　从事件建立可对账的事实</h2>
+<p>任务事件记录至少包含事件 ID、租户、任务 ID、尝试号、类型、业务时间和写入时间。先只看下表。任务 T1 最终成功，T2 第一次失败后重试成功，T3 取消。T2 的成功事件由投递方重复送来，两条的事件 ID 相同。</p>
+<div class="table-wrap"><table class="wide" style="--cols:7"><thead><tr><th>事件</th><th>租户</th><th>任务</th><th>尝试</th><th>类型</th><th>业务日</th><th>到达日</th></tr></thead><tbody><tr><th>E1</th><td>R</td><td>T1</td><td>0</td><td>接单</td><td>一号</td><td>一号</td></tr><tr><th>E2</th><td>R</td><td>T1</td><td>1</td><td>成功</td><td>一号</td><td>一号</td></tr><tr><th>E3</th><td>R</td><td>T2</td><td>0</td><td>接单</td><td>一号</td><td>一号</td></tr><tr><th>E4</th><td>R</td><td>T2</td><td>1</td><td>失败</td><td>一号</td><td>一号</td></tr><tr><th>E5</th><td>R</td><td>T2</td><td>2</td><td>成功</td><td>二号</td><td>三号</td></tr><tr><th>E5</th><td>R</td><td>T2</td><td>2</td><td>成功</td><td>二号</td><td>三号</td></tr><tr><th>E6</th><td>S</td><td>T3</td><td>0</td><td>接单</td><td>二号</td><td>二号</td></tr><tr><th>E7</th><td>S</td><td>T3</td><td>1</td><td>取消</td><td>二号</td><td>二号</td></tr></tbody></table></div>
+<p><strong>第一问。</strong> 原始层七个不同事件，实际收到八条记录。原始层可保留全部以便重放，明细层按稳定事件 ID 或源唯一标识去掉重复。若同事件 ID 却有不同内容，不能随便用最近一条覆盖，要区分合法纠正事件与数据冲突。不同源可能产生相同本地 ID，事件唯一范围包括来源。</p>
+<p><strong>第二问。</strong> 有几次失败？尝试层有 T2 的一次失败。任务终态层最终没有失败任务，只有两个成功与一个取消。某个 SLA 统计一次运行失败是否影响服务承诺，由定义决定。面试说清一行代表事件、尝试还是任务，避免用表面列名推断指标。</p>
+<h2 id="sec-2">2　从样本算三种成功量</h2>
+<p><strong>按完成日。</strong> 一号有 T1，二号有 T2，而三号只是收到 T2 的重复事件，没有新成品。若报表在二号结束生成，T2 尚未到达，按当时观测的二号结果为零。三号补到二号后最终结果为一。两版结果可共存用于解释“当时看到”和“补齐后看到”。</p>
+<p><strong>按接单日最终成功。</strong> 一号接单为 T1、T2，两者最终成功，成功率为二分之二。二号仅 T3，取消是否进入分母是产品选择。若约定进入，二号成功率为零比一。若排除取消，分母为零，通常显示暂无有效任务，不能自动显示百分之零。</p>
+<p><strong>按接单日限时完成。</strong> 例如只统计提交当日结束前完成，则 T1 满足，T2 跨日不满足。要计算分钟级目标，则用真实时间与截止，不根据日期相同猜是否在十分钟以内。三条指标具有不同名字和时间窗口，不应直接比较一个数值判是否修复差异。</p>
+<h2 id="sec-3">3　写去重与最新状态逻辑</h2>
+<p>去重用 ROW_NUMBER 在来源与事件键内排序。若题设允许重发完全相同，可以按首次到达、源顺序或唯一入库序号保留一条。生成任务终态可以按任务分组综合成功、取消与尝试号。不能对所有类型使用“最后到达的原始行是当前任务状态”，因为迟到的旧尝试可能后到。</p>
+<p><strong>时序反例。</strong> 尝试 1 失败发生在一号，尝试 2 二号成功，失败事件因链路延迟到四号才收到。如果按到达时间，任务后来变失败。应按任务状态机、确定性尝试版本和事件序号推导。如果只有少量数据，可把任务的状态变化先做可验证重放，生成明细事实。</p>
+<p><strong>关联检查。</strong> T3 的取消发生于谁授权、是否已经发布结果，可能是状态口径所需。原始事件若缺少动作主体、有效版本等字段，不能靠后续 SQL 猜。对缺失字段需要请求上游补充或在展示里定义为未知。事件 schema 的向后兼容要测试旧版本样本。</p>
+<h2 id="sec-4">4　新增维度版本，预测 LEFT JOIN 结果</h2>
+<p>为租户 R 设一级和二级两个版本，一级从一号起到二号零点结束，二级从二号零点起生效。假设事件时间都在各日中午，E1 至 E4 归一级，E5 归二级。租户 S 没有维度记录，LEFT JOIN 后仍保留 T3 对应事实，把缺失类别标为未知。</p>
+<p>如果写成 <code>event_time BETWEEN valid_from AND valid_to</code> 并且下一版本的开始等于上一版本的结束，正好在二号零点的事实会匹配两行。能换成开始含、结束不含的条件即可表达无缝且互斥的区间。没有结束时间的当前版本要单独处理 NULL。</p>
+<p><strong>追问。</strong> 维度在当天中午发布但实际业务生效时间前移，该如何重算？要交代历史数据口径是使用新看到的校正事实，还是保留此前当时计算结果。输出版本、追溯范围和审批是数据产品契约。脚本修正后按事件主键验证一行只匹配一个有效记录。</p>
+<h2 id="sec-5">5　Spark 根据分布计算局部聚合</h2>
+<p>设有四个输入分区。前两个各含地域 X 一百万条，第三个含 X 五十万，第四个含多个其他地域。若直接按地域聚集所有明细，负责 X 的任务要处理二百五十万条。可合并的聚合能让各分区先计算计数和，跨区只传少量状态。</p>
+<p><strong>样例计算。</strong> X 在三块的总和分别为 300 万、200 万和 250 万，计数为 100 万、100 万和 50 万，总和 750 万，计数 250 万，平均 3。局部平均为 3、2、5，等权平均约 3.33，会错。若各块都是局部最大值，取最大可以得到全局最大。</p>
+<p><strong>追问。</strong> 精确 UV 能否把各分区 distinct 数相加？当同一用户出现在多个分区就重复。可按用户去重后再聚合，或者估算场景明确选择可合并近似结构。是否允许误差、跨分区重叠、内存开销要一起讲。平均、分位与不同值的聚合方式不同。</p>
+<h2 id="sec-6">6　连接盐值要保持全部匹配</h2>
+<p>事实侧的热点租户可基于稳定记录 ID 在四个盐槽分散。维表侧若为唯一的一行，需要为此热点键复制成四个兼容键，每块事实才保留自己的匹配。如果同时给事实与维表一行随机独立加盐，大部分会匹配不上。只对热点做复制，避免平摊开销到所有键。</p>
+<p><strong>复杂情况。</strong> 若维表的那个热点键本身也有多条合法记录，复制维度会增加字节，而真实连接输出可能本来也很大。先问一对多是否需要，能否先聚合或取真正有效一行。如果输出级别天生很大，一个调度参数不能消除产出成本。用盐值规则保证重跑结果一致，便于对账。</p>
+<p><strong>验收。</strong> 比较不加盐和加盐后按键的行数及关键金额，验证未匹配记录处理一致。调优结果记录每个阶段的输出、最大和中位 task 输入，比只看最终耗时更能发现资源偏移。做极端热点与没有热点两个分布，证明逻辑对常规输入也正确。</p>
+<h2 id="sec-7">7　文件数、分区和带宽简单估算</h2>
+<p>假设每天有 96 GB 压缩输出，按 24 个小时分区均匀，每小时 4 GB。期望约 256 MB 一个文件，每小时约 16 个文件，全日约 384 个。真实结果取决于压缩、大小偏斜、实际写任务与滚动规则。近似使用同一十进制或二进制单位，避免跨算。</p>
+<p>假设实际每小时来自 2000 个来源，且每源每小时都写一个文件，一天可有 48000 个，平均每文件约 2 MB。可以在逻辑小时分区保留的前提下合并，处理读列时用列式格式。将所有小时拼成一个大文件会损失分区剪枝和并行。</p>
+<p><strong>调优实验。</strong> 固定总字节，构造 50、500、5000 个文件三组，记录规划和文件列举、扫描 task 数、运行与输出。确认列过滤和目录路径一致。若文件压缩文件多反而读快，查组间压缩比、缓存和物理文件是否不同，控制目标变量后再比较。</p>
+<h2 id="sec-8">8　YARN 集群给不出资源，很空也能等</h2>
+<p>题面给每个 executor 需要 4 核、8 GB 资源，队列剩余 10 核、14 GB。按总资源最多放一组完整请求。进一步如果资源分布为每台都只有 7 GB 空闲，则可能没有任何一台满足单个容器。队列限制、用户上限、调度策略和节点资源形态共同影响分配。</p>
+<p><strong>追加证据。</strong> 当前应用已经运行，ApplicationMaster 占到资源，executor 数仍为零。这与应用连 ApplicationMaster 都没拿到资源不同。先看容器请求和调度诊断，核对每个节点是否符合。有时候申请一个更小形态更易放，但可能降低单任务效率或造成溢写，须看任务需求再调整。</p>
+<p><strong>交流。</strong> 作业在等待时，服务端任务应显示等待资源，用户不需要猜“已接单”“已提交”“已执行”的差异。预计无法在时限内完成就提供取消或延迟说明。不要通过重提多个相同应用试图抢到资源，可能导致全部运行后的重复结果。</p>
+<h2 id="sec-9">9　端到端恢复算清楚影响哪些天</h2>
+<p>作业每天 02:00 处理昨天，允许过去两天数据补到。假设四号恢复时发现三号和二号的源事件出现漏传，两天分区要重算。某指标还用三日滚动窗口，因此日报结果受影响日期可能继续延伸到五号。重跑范围要从依赖和指标窗口推导，不能只补源的两个分区。</p>
+<p><strong>发布顺序。</strong> 先检查事实修复、去重和数据版本，再重算汇总指标。结果输出到独立位置，与既有版本对比差异范围。验证消费方读到的版本与所需时点一致。回退切回已知正确版本并说明陈旧程度，无可用前版时可以暂时标记不可用。</p>
+<p><strong>核对样本。</strong> 选择已知迟到事件 T2 与一个无变化租户，分别验证该改的变、该保留的保留。除了总量还看不同粒度，比如分租户分日任务数、成功率分子分母、运行失败原因。对齐抽样与全量聚合，不把仅抽中正常样本当全量证明。</p>
+<h2 id="sec-10">10　怎么讲一个完整的大数据加分项目</h2>
+<p>先给一个任务身份，从源事件写入、分区生成、作业提交到查询报表沿一次。每段说输入、可回查结果、出错是否重跑，以及用的是 HDFS 还是对象存储、YARN 还是其他模式。把你写过、读过、验证过的动作分开，别用“熟悉全部生态”模糊范围。</p>
+<p><strong>面试官加问。</strong> 你怎么知道优化没有把数据算错？拿同一输入的旧版结果和按业务口径手推的小样本对比，抽取边界和热点。再从实际扫描量、stage 与输出文件数判断性能。宣称线上改善时给自己真正保留的前后证据；实验没有大规模集群，则说明目前只验证到本地逻辑及计划。</p>
+<p><strong>加分表达。</strong> 在线的事务、锁、限流和权限，离线的快照、分区、数据粒度和资源调度分别有主责。连接两边的应用把外部作业状态转成用户可理解的任务状态。面试收束可以用“某任务如何查看、恢复和对账”，比背组件介绍更容易引出自己的贡献。</p></section><nav class="hero-actions" aria-label="章节导航"><a class="text-link" href="java-backend-interview-19.html">上一章</a><a class="text-link" href="java-backend-interview.html">讲义目录</a><a class="text-link" href="java-backend-interview-21.html">下一章</a></nav>
+      <footer class="page-footer">
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-25</span>
+        <a href="index.html">回到总览</a>
+      </footer>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,9 +1,10 @@
 # 面试准备
 
-围绕当前工作整理的面试材料：用流程图讲清全链路，用问答拆实现细节，用开放题接行业资料。
+面试资料包括 Agent 项目问答和 Java 后端通用考点。
 
 | 文档 | 用途 |
 |---|---|
+| [Java 后端开发面试讲义](java-backend/README.md) | 34 章，涵盖 LeetCode Hot 100、牛客字节面经、Java 基础、Spring、MySQL、Redis、业务设计和大数据 |
 | [evaluation-flow.md](evaluation-flow.md) | 评测功能全流程逻辑：三套系统边界、端到端链路、状态机、卡点与面试讲法、数据模型、接口清单 |
 | [evaluation-qa.md](evaluation-qa.md) | 评测实现细节问答：分模块一问一答 + 开放题 + 追问速答 + 数字速查 |
 | [agent-evaluation-practices.md](agent-evaluation-practices.md) | 其他项目评测经验与实现对照：客服平台、离线评测中心、节点评分器池、评测优化、E2E 门禁和公开实践 |

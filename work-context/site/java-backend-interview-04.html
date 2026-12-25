@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《Java 后端开发面试讲义》">
+  <title>第四章　操作系统、Linux 与网络 · DeliveryAI 知识体系</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/aihero-theme.css">
+</head>
+<body data-page="java-backend-interview-04">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="回到总览">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text"><strong>DeliveryAI</strong><span>/knowledge</span></span>
+      </a>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
+      <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="book.html">全书</a><a class="nav-link" href="index.html">总览</a><a class="nav-link" href="evaluation.html">Agent 评测</a><a class="nav-link" href="e2e.html">端到端测试</a><a class="nav-link" href="architecture.html">技术架构</a><a class="nav-link" href="customer-service.html">智能客服</a><a class="nav-link" href="tech-background.html">知识库</a><a class="nav-link active" href="interview.html">面试</a></nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索页面、章节、关键词…" autocomplete="off" aria-label="搜索资料">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="切换主题">◐</button>
+        <button class="icon-button" id="printButton" type="button" aria-label="打印本页">⎙</button>
+      </div>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">全书</div><a class="side-link" href="book.html">全书目录</a><a class="side-link" href="book-01-foundations.html">01 基础</a><a class="side-link" href="book-02-context.html">02 上下文</a><a class="side-link" href="book-03-runtime.html">03 运行时</a><a class="side-link" href="book-04-orchestration.html">04 编排</a><a class="side-link" href="book-05-quality.html">05 评测与 E2E</a><a class="side-link" href="book-06-deliveryai.html">06 项目实战</a><a class="side-link" href="book-07-interview.html">07 面试与复盘</a><a class="side-link" href="book-appendix.html">附录</a></div><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a><a class="side-link" href="knowledge-map.html">页面体系</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a><a class="side-link" href="architecture-cloud.html">公有云与私有化</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a><a class="side-link" href="agent-dev-evaluation-a-side.html">A 面四维</a><a class="side-link" href="java-backend-interview.html">Java 后端面试讲义</a></div></nav>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">01 进程、线程、协程的资源边界是什么？【必会】</a></li><li class="toc-l2"><a href="#sec-2">02 用户态、内核态和上下文切换如何区分？【必会】</a></li><li class="toc-l2"><a href="#sec-3">03 虚拟内存、页表、TLB 和缺页是什么关系？【必会】</a></li><li class="toc-l2"><a href="#sec-4">04 Page Cache、磁盘 I/O 和 fsync 怎么讲？【必会】</a></li><li class="toc-l2"><a href="#sec-5">05 select、poll、epoll 和异步 I/O 怎么区分？【必会】</a></li><li class="toc-l2"><a href="#sec-6">06 TCP 三次握手为什么需要第三次？【必会】</a></li><li class="toc-l2"><a href="#sec-7">07 TCP 关闭、TIME_WAIT、CLOSE_WAIT 如何排查？【必会】</a></li><li class="toc-l2"><a href="#sec-8">08 TCP 流量控制、拥塞控制和粘包怎么讲？【常见】</a></li><li class="toc-l2"><a href="#sec-9">09 HTTP 方法、幂等、状态码和缓存如何回答？【必会】</a></li><li class="toc-l2"><a href="#sec-10">10 DNS、TLS 与连接超时怎么分段？【常见】</a></li><li class="toc-l2"><a href="#sec-11">11 Linux 上 CPU 高怎么查？【必会】</a></li><li class="toc-l2"><a href="#sec-12">12 内存、磁盘和文件描述符问题如何拆？【必会】</a></li><li class="toc-l2"><a href="#sec-13">13 连接池到底在保护什么？【常见】</a></li><li class="toc-l2"><a href="#sec-14">查阅资料</a></li></ul></nav></div>
+      </div>
+    </aside>
+    <main class="content" id="mainContent">
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA BACKEND</span><h1>第四章　操作系统、Linux 与网络</h1><p class="page-lead">《Java 后端开发面试讲义》</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>4 / 34</strong><span>章节</span></div></div></aside></header><section class="doc-part"><p>后端的操作系统题常从概念转到观测。每次解释都可以接上两句：在进程里能看见什么，在操作系统或依赖侧能看见什么。遇到 TCP 超时，先问是连接建立、读响应、请求总预算还是某次重传的时间。</p>
+<h2 id="sec-1">01 进程、线程、协程的资源边界是什么？【必会】</h2>
+<p>进程通常有自己的虚拟地址空间和资源语义。操作系统线程是可调度执行单元，同一进程的线程共享地址空间和文件描述符等资源，各自保留栈、寄存器与调度信息。共享让通信轻便，也让数据竞争和误写影响整个进程。协程通常由语言运行时安排，切换和栈管理方式由具体实现决定。</p>
+<p><strong>追问。</strong> 进程间通信可以走管道、Unix 域套接字、共享内存等。共享内存避免来回拷贝数据的机会更大，但需要显式同步和协议；套接字的消息边界由类型和协议决定。崩溃隔离、部署方式和数据传输量共同决定选择。线程内可见性用语言模型解释，不能单靠“共享内存”推断安全。</p>
+<p><strong>示例。</strong> 报表执行器和接口接单进程分开，执行器 OOM 不会直接把接口进程一起拖死。两者共享数据库时，连接和磁盘仍存在竞争。资源隔离要数共享依赖的限额，再验证在线吞吐在离线高峰下是否保持稳定。</p>
+<h2 id="sec-2">02 用户态、内核态和上下文切换如何区分？【必会】</h2>
+<p>系统调用让用户态程序请求内核代做特权操作。典型例子有读写文件或创建套接字。进入内核执行后可以返回同一个线程，这一次模式切换不等于调度了另一个线程。上下文切换需要保存当前任务的执行状态并恢复另一个任务，具体开销受地址空间、缓存、TLB 和 CPU 实现等因素影响。</p>
+<p><strong>追问。</strong> 频繁小包、小文件写可能带来高系统调用开销，批处理和缓冲可减少次数，但增加单条延迟和失败时未刷新的窗口。写应用日志时解释什么时候 flush，什么时候保证业务记录持久。系统调用数、上下文切换数和 p99 应一起观察。</p>
+<p><strong>排查。</strong> 系统态 CPU 高时按线程和进程拆分，查是否发生大量网络处理、文件读写和内核锁竞争。大量进程在运行队列未必意味着业务 CPU 用满，容器 CPU quota 节流也可能限制实际可调度时间。把宿主机、容器与 JVM 口径分开。</p>
+<h2 id="sec-3">03 虚拟内存、页表、TLB 和缺页是什么关系？【必会】</h2>
+<p>程序发出的虚拟地址以页为单位映射到物理页框。内存管理单元按页表做转换，TLB 缓存部分转换结果。访问时如果页表状态要求处理，就产生缺页异常，由内核建立映射、加载数据或拒绝非法访问。缺页并不总从磁盘读取，例如首次访问匿名内存可在内核帮助下建立零页或分配页。</p>
+<p><strong>追问。</strong> 进程地址空间的大小和常驻物理内存需求不同。堆预留的虚拟空间可能很大，实际触达的页才进入常驻。共享库页可能被多进程映射，直接累加各自 RSS 会重复计算。容器 OOM 的判断涉及 cgroup 统计和限制，不能用进程堆使用量代替。</p>
+<p><strong>场景。</strong> 某次导出页缓存冷了，读取开始后 major fault 或存储读明显增多。和 GC 同时间发生时，先对齐实际 I/O、缓存命中及暂停日志的时间。确认瓶颈是文件读取或映射缺页后，再选顺序预读、减少扫描范围或保留热点数据。</p>
+<h2 id="sec-4">04 Page Cache、磁盘 I/O 和 fsync 怎么讲？【必会】</h2>
+<p>普通文件写入通常先进入内核页缓存，成功返回表示数据被接受到相应层。后台回写可能稍后才发生。应用需要明确耐久保证时，通常要结合适当的同步调用、文件系统和设备语义。新增文件、原子重命名和目录项耐久性需要在针对使用情境和操作系统的方案里分别核实。</p>
+<p><strong>追问。</strong> 为什么随机读和顺序读差很多？介质有不同的顺序成本，顺序模式有助于预读、合并和缓存局部性。SSD 缓和机械寻道成本，但 IOPS、队列深度、放大和接口带宽仍有影响。数据库构造页缓冲池还有自己的缓存和刷写机制，应从数据库指标看实际读放大。</p>
+<p><strong>工程例。</strong> 报表文件先写临时产物，确认完整性后发布定位符。应用被杀时可能留下临时文件，清理器根据任务版本与保留时间识别。对本地文件和对象存储分别写测试，原子 rename 的本地假设不能搬到普通的对象存储复制再删除操作。</p>
+<h2 id="sec-5">05 select、poll、epoll 和异步 I/O 怎么区分？【必会】</h2>
+<p>I/O 多路复用让一个等待线程关注许多描述符。select 常见使用位集合，poll 传描述符数组，两者通常每次提交关注列表并扫描结果。epoll 维护注册关注集合，通过就绪事件返回，常适合连接多、每轮活跃子集较小的情况。就绪意味着操作可以尝试，读取或写入仍由应用发起。</p>
+<p><strong>边缘触发。</strong> 事件在状态变化时报告。非阻塞描述符上的典型消费方式是循环读到 EAGAIN，再回到事件循环。若只读一小段，剩余数据可能不产生想要的下一次通知。水平触发会持续报告就绪，处理模型较直观，仍应避免一个连接独占执行时间。</p>
+<p><strong>追问。</strong> 事件循环中做阻塞 SQL，会让同一个循环上的连接一起受影响。把阻塞工作放到单独的、有界的执行器，配合完成回调归还事件循环。容量方案按实际并发、可用 CPU 和下游资源去定。出现连接多但事件迟迟不处理时，指标要分就绪、任务得到调度、实际读写三段。</p>
+<h2 id="sec-6">06 TCP 三次握手为什么需要第三次？【必会】</h2>
+<p>典型连接建立交换 SYN、SYN-ACK 和 ACK。双方借此同步初始序列号，并确认彼此方向可达。第三次确认让服务端知道客户端已经见到服务端的序列号交换。解释旧的连接请求迟到时，也从连接状态和序列号校验入手。</p>
+<p><strong>追问。</strong> 连接可能因为 DNS、TCP、TLS、代理队列中的任一段变慢。握手本身成功不表示应用一定受理请求。减少高频短连接可以使用连接池和 HTTP 持久连接，仍要检查池等待、连接是否空闲被回收、协议多路复用能力及重试。</p>
+<p><strong>拿数据。</strong> 用客户端分段计时、代理指标、服务端访问记录或多点抓包区分建立连接超时和等待首字节。服务端没收到应用请求，不意味着 TCP 没握手。反过来，客户端超时也不能据此认定服务端没有写入。</p>
+<h2 id="sec-7">07 TCP 关闭、TIME_WAIT、CLOSE_WAIT 如何排查？【必会】</h2>
+<p>TCP 双向流可各自关闭，因此常见时序有两个方向的 FIN 与 ACK，报文可能合并。主动关闭一侧通常会经过 TIME_WAIT，允许对端重传 FIN 时重新确认，也让旧连接的报文等一段时间消退。CLOSE_WAIT 表示本端已经收到对端 FIN，应用还没有完成本端关闭。</p>
+<p><strong>追问。</strong> TIME_WAIT 很多先看连接创建率、方向、端口和复用配置，短连接峰值中的大量 TIME_WAIT 可以是正常现象。CLOSE_WAIT 持续堆积更应找未关闭 socket 的路径。查错误分支、读流提前退出、HTTP 响应体没关闭以及客户端连接池管理。</p>
+<p><strong>边界。</strong> 连接断开并不能证明服务端业务动作失败。数据库刚提交、HTTP 响应尚未送达时，客户端可见网络错误。对写操作用请求标识查询或重试同一幂等键。网络关闭状态的解释和业务最终状态的恢复是两项工作。</p>
+<h2 id="sec-8">08 TCP 流量控制、拥塞控制和粘包怎么讲？【常见】</h2>
+<p>接收窗口反映对端能接纳多少尚未确认的数据，主要关心接收侧容量。拥塞窗口根据网络反馈调节发送端在途量，主要关心路径拥塞。实际可发送量还受当前已在途数据等因素限制。重传、延迟和吞吐受实现、网络与窗口变化共同影响。</p>
+<p>TCP 提供有序字节流。一次 write 可能被对端分多次读取，多次 write 也可能一次读到。应用协议要定义消息边界，例如长度前缀、分隔符或固定长度头。对长度做入口校验，有界缓存，并处理半包、连包、非法长度和关闭时剩余不完整数据。</p>
+<p><strong>追问。</strong> 一个 2 MB 响应卡住同一 TCP 连接上的其他流，原因可能含应用发送队列、协议调度和 TCP 丢包导致的序列等待。识别是 HTTP/1.1、HTTP/2 还是 HTTP/3，不能把某一层复用解决方案泛化到所有阻塞。</p>
+<h2 id="sec-9">09 HTTP 方法、幂等、状态码和缓存如何回答？【必会】</h2>
+<p>语义上幂等指重复相同请求的预期服务器效果与一次相同，响应码可以不同。典型例子是 DELETE 第一次返回成功，第二次可以返回不存在，资源最终都不存在。POST 可以在应用契约里加幂等键实现特定操作的重试安全。GET 用于读取，大规模导出如果接单会创建任务，用 POST 更容易表达操作效果。</p>
+<p><strong>状态。</strong> 接受任务但没处理完成可以返回 202，并给任务查询凭据。重复键的请求体不同，可返回明确冲突。请求太多时区分请求频率超限与服务过载，按设计返回合适错误和可重试信息。权限错误、参数错误和依赖短暂失败分别约定。</p>
+<p><strong>缓存题。</strong> 缓存活多久由明确的响应头和代理规则控制。条件请求可使用 ETag 与 If-None-Match，匹配时返回 304。资源对不同权限主体返回不同内容时要特别检查共享缓存键和是否允许缓存。任务文件的临时下载链接和任务查询响应可以采用不同缓存策略。</p>
+<h2 id="sec-10">10 DNS、TLS 与连接超时怎么分段？【常见】</h2>
+<p>客户端请求一个域名通常先经过本地与递归解析，可能命中缓存。随后建立连接，HTTPS 还要完成相应的安全握手，信任验证依赖主机名、证书链等。DNS 解析成功、TLS 建连成功、应用认证成功互相独立。按客户端埋点区分 DNS 时间、连接时间、安全握手时间、首字节和下载完成。</p>
+<p><strong>追问。</strong> DNS 变更后有些实例仍用旧地址，可能是解析缓存、运行时缓存或连接池旧连接仍存活。查每个实例实际连接地址、建连时间和使用的解析器。用小范围流量确认旧实例被正确摘除，观察老连接自然结束和新请求切换。</p>
+<p><strong>超时。</strong> 单次读超时和请求端到端截止时间不同。每次读取少量数据可能一直刷新读超时，但总请求已经太慢。为整个业务请求传递截止时间，在下游分配不超过剩余量的预算。记录超时原因与阶段，便于排除盲目重试。</p>
+<h2 id="sec-11">11 Linux 上 CPU 高怎么查？【必会】</h2>
+<p>先确认变化的时间窗口、服务比例、吞吐和节点是否共享负载，再按进程、线程拆。CPU 高与负载度量高不是同义，高负载可能包含等待 I/O 的任务。定位 Java 线程时按操作系统线程 ID 与线程转储对应，或用经授权的 JFR 等采样工具，判断热栈是序列化、计算循环、GC 还是锁自旋。</p>
+<p><strong>判断。</strong> 用户态 CPU 高并且热点集中在 JSON 序列化，先看负载变化和对象体积。系统态 CPU 高且网络小包成倍增长，核对系统调用和包速率。CPU 节流变多时先核查容器配额。若某个线程池增加线程后总吞吐下降，查看上下文切换和争用，减少无有效工作的并发。</p>
+<p><strong>临时处理。</strong> 排查期间先保护在线流量，可限制大报表、暂停非紧急批任务或执行已有发布回退方案。再用同版本代码和受控输入复现。清楚说明能从已有证据确认到哪一步，避免把多个同时发生的变化合并成一个根因。</p>
+<h2 id="sec-12">12 内存、磁盘和文件描述符问题如何拆？【必会】</h2>
+<p>内存先看总体限制、RSS 趋势、回收压力与活跃分项。磁盘先分剩余字节、inode、读写吞吐、延迟、队列深度和实际数据路径。文件描述符耗尽时查打开的 socket、文件、管道与限制。许多“偶发网络错误”可以来自无法建立新的描述符，并不一定是网络链路故障。</p>
+<p><strong>案例。</strong> 磁盘容量面板显示足够，应用创建临时文件却失败。核对挂载点和原始错误码，若 inode 耗尽，查大量小文件与清理周期。另一个例子是删除大日志后空间还没回来，进程可能仍打开已删除文件，需要让写入方按正常机制重新打开日志。</p>
+<p><strong>答题练习。</strong> 描述一次排障时说出哪个指标首先异常、按什么粒度下钻、验证了哪些可能。用可回查的时间线把“重启后好了”与“重启释放了资源”分开。继续找出资源增长路径，并验证故意触发异常时也能释放资源。</p>
+<h2 id="sec-13">13 连接池到底在保护什么？【常见】</h2>
+<p>连接池复用建立成本较高的连接，并限制应用对依赖的同时占用。等待连接本身可能耗尽请求预算，所以要观察活跃、空闲、排队、获得连接等待及长时间持有。多个应用实例的池上限相加，才接近数据库或依赖的总压力。给在线与后台任务分池可以改善隔离，但总连接预算仍要合并。</p>
+<p><strong>推演。</strong> 10 个实例每个配置 40 条连接，潜在连接量约 400。数据库能够持续处理的查询并发可能远低于最大连接数。增加池会把应用排队迁到数据库排队，尾部仍可能变长。看查询实际执行和锁等待，选择较早的限流点保护共享库。</p>
+<p><strong>练习。</strong> 若事务里做了慢 SQL 加三次 HTTP 调用，分别标出连接什么时刻获取、什么时候释放。把远端调用迁出事务后，用具体状态和重试测试保护业务不变量。连接池图应该同时显示平均持有时间降低和等待降幅，才能解释改动的收益。</p>
+<h2 id="sec-14">查阅资料</h2>
+<ul class="md-list"><li><a href="https://man7.org/linux/man-pages/man7/epoll.7.html" target="_blank" rel="noreferrer">Linux epoll 手册</a></li><li><a href="https://docs.kernel.org/filesystems/proc.html" target="_blank" rel="noreferrer">Linux /proc 文件系统</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc9293.html" target="_blank" rel="noreferrer">TCP 规范 RFC 9293</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc9110.html" target="_blank" rel="noreferrer">HTTP 语义 RFC 9110</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc9111.html" target="_blank" rel="noreferrer">HTTP 缓存 RFC 9111</a></li></ul></section><nav class="hero-actions" aria-label="章节导航"><a class="text-link" href="java-backend-interview-03.html">上一章</a><a class="text-link" href="java-backend-interview.html">讲义目录</a><a class="text-link" href="java-backend-interview-05.html">下一章</a></nav>
+      <footer class="page-footer">
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-25</span>
+        <a href="index.html">回到总览</a>
+      </footer>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

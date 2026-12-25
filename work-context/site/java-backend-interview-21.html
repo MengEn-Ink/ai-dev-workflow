@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《Java 后端开发面试讲义》">
+  <title>第二十一章　模拟面试一：Java 后端与业务设计 · DeliveryAI 知识体系</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/aihero-theme.css">
+</head>
+<body data-page="java-backend-interview-21">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="回到总览">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text"><strong>DeliveryAI</strong><span>/knowledge</span></span>
+      </a>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
+      <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="book.html">全书</a><a class="nav-link" href="index.html">总览</a><a class="nav-link" href="evaluation.html">Agent 评测</a><a class="nav-link" href="e2e.html">端到端测试</a><a class="nav-link" href="architecture.html">技术架构</a><a class="nav-link" href="customer-service.html">智能客服</a><a class="nav-link" href="tech-background.html">知识库</a><a class="nav-link active" href="interview.html">面试</a></nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索页面、章节、关键词…" autocomplete="off" aria-label="搜索资料">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="切换主题">◐</button>
+        <button class="icon-button" id="printButton" type="button" aria-label="打印本页">⎙</button>
+      </div>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">全书</div><a class="side-link" href="book.html">全书目录</a><a class="side-link" href="book-01-foundations.html">01 基础</a><a class="side-link" href="book-02-context.html">02 上下文</a><a class="side-link" href="book-03-runtime.html">03 运行时</a><a class="side-link" href="book-04-orchestration.html">04 编排</a><a class="side-link" href="book-05-quality.html">05 评测与 E2E</a><a class="side-link" href="book-06-deliveryai.html">06 项目实战</a><a class="side-link" href="book-07-interview.html">07 面试与复盘</a><a class="side-link" href="book-appendix.html">附录</a></div><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a><a class="side-link" href="knowledge-map.html">页面体系</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a><a class="side-link" href="architecture-cloud.html">公有云与私有化</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a><a class="side-link" href="agent-dev-evaluation-a-side.html">A 面四维</a><a class="side-link" href="java-backend-interview.html">Java 后端面试讲义</a></div></nav>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">第一段　项目和业务规模</a></li><li class="toc-l2"><a href="#sec-2">第二段　请求与幂等</a></li><li class="toc-l2"><a href="#sec-3">第三段　Spring 与事务</a></li><li class="toc-l2"><a href="#sec-4">第四段　SQL 与索引</a></li><li class="toc-l2"><a href="#sec-5">第五段　并发、过载和可见结果</a></li><li class="toc-l2"><a href="#sec-6">第六段　Redis 与大数据追问</a></li><li class="toc-l2"><a href="#sec-7">第七段　现场追加限制</a></li><li class="toc-l2"><a href="#sec-8">第八段　口述评分</a></li><li class="toc-l2"><a href="#sec-9">复盘示例</a></li></ul></nav></div>
+      </div>
+    </aside>
+    <main class="content" id="mainContent">
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA BACKEND</span><h1>第二十一章　模拟面试一：Java 后端与业务设计</h1><p class="page-lead">《Java 后端开发面试讲义》</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>21 / 34</strong><span>章节</span></div></div></aside></header><section class="doc-part"><p>建议练四十五到六十分钟。第一次只看问题，限时口述。第二次对照参考作答，给自己补上遗漏的输入、失败窗口与证据。以下对话是按 JD 编排的模拟题。</p>
+<h2 id="sec-1">第一段　项目和业务规模</h2>
+<p><strong>面试官：介绍一个你熟悉的后端模块。</strong> 用自己的项目回答。参考组织是用户需要什么、旧做法卡在哪、自己做了哪些工作。一个合理的教学回答是：“业务方要导出明细核对账目，原接口在同一请求里查询和生成。大任务超过页面预算，用户重复点击又会产生相同工作。我负责把接单改成持久化的异步任务，定义状态和幂等键，支持按权限查询结果。”</p>
+<p><strong>面试官：你说的大任务具体多大？</strong> 合格回答有可靠口径，例如按明细行数分档，结合文件大小与计算时间。没有真实数字时可以说“当时只留了输入样本与耗时对比，没记录全量分位数”。然后说明现有证据能支持到哪里。如果这是产品题，拿题设估量，声明默认最大行数和 P95 预算。</p>
+<p><strong>面试官：为什么不直接提高网关超时？</strong> 提高网关预算可以缓解少量正常慢请求，但请求线程、连接、客户端与存储可能仍被长时间占用。重复提交和断线恢复还需要单独解决。异步使任务可查询、可限流；产品若有很小的结果可提供同步预览，生成完整文件用异步流程。</p>
+<p><strong>面试官：举一个你做的不只是写接口的动作。</strong> 展示如何选主键或业务键、写两会话回归、验证发布、同下游确认失败协议。用一句话说改动和观察指标，再问面试官是否要展开。专业能力应通过你能说明的决策和实物表达。</p>
+<h2 id="sec-2">第二段　请求与幂等</h2>
+<p><strong>面试官：同一个请求，两次创建怎么办？</strong> 客户端把一次用户动作绑定一个幂等键，服务端将租户与键作为唯一约束。保存规范化请求摘要。并发进来时最终只能创建一条，相同摘要返回同任务，不同摘要冲突。一般先尝试原子写，重复后读回。不能把“先查有没有”当并发保障。</p>
+<p><strong>面试官：数据库返回成功，但 HTTP 写失败。</strong> 已接受事实在库里。客户端以同键重试就能查询原任务，响应可能从排队推进到了运行。网关不要换键代重试，客户端需要保存键的生命周期。后端日志能用键和任务 ID 关联，不能只根据丢失的响应判断是否应创建。</p>
+<p><strong>面试官：如果同一个用户两天后真想导出同样内容呢？</strong> 新的用户动作使用新键。旧键可用期限基于产品重试窗口和记录保存。参数相同不天然意味着同一动作。若请求语义要求返回固定数据快照，还要将请求采用的快照版本冻结。重新执行同一任务和新创建任务有不同的身份。</p>
+<p><strong>面试官：哪里处理租户隔离？</strong> 认证主体决定可访问租户，创建与查询的数据库条件带租户。二级索引和唯一键带相应作用域。后台从已验证任务命令继承数据范围。产物版本指针和下载授权分别校验，测试另一个主体知道任务号时依然不可访问。</p>
+<h2 id="sec-3">第三段　Spring 与事务</h2>
+<p><strong>面试官：你的事务标在哪个方法？</strong> 接单在短事务内写任务与事件；领取只变状态与版本；完成时写结果和完成事件。应用调用真正通过受管代理。外部数据查询、任务轮询、对象上传放在短事务外，通过持久化任务状态衔接。若一个方法自调用带注解的内部方法，不会重新应用该注解。</p>
+<p><strong>面试官：方法里抛 IOException 会回滚吗？</strong> 先说明使用哪种默认规则。在一般配置下受检异常需要明确的回滚规则，运行时异常与 Error 默认回滚。若应用捕获后正常返回，通常不会靠异常触发外部代理回滚。可以为支付或数据库操作定义需要撤销的异常范围，并使用真实事务测试证明是否留下行。</p>
+<p><strong>面试官：使用 REQUIRES_NEW 写审计有什么风险？</strong> 该操作能独立提交，外层回滚后它仍保留。如果要审计实际成功，那就表达错误；如果记录曾经尝试则可能合适。外层事务暂停仍可能占用其连接，内层取另一连接，高并发会放大池等待。测试审计行内容与连接容量要分开。</p>
+<p><strong>面试官：你如何知道注解真的生效？</strong> 在真实上下文从外部调用，测试本身不包住被测事务，使执行在写后抛出指定异常。结束后另用独立读事务验证。建立自调用、外部代理调用、已有外事务三种变体，就能定位到真实失效范围。</p>
+<h2 id="sec-4">第四段　SQL 与索引</h2>
+<p><strong>面试官：列表怎么建索引？</strong> 按租户筛选，创建时间和 ID 降序列表，先看 <code>(tenant_id, created_at, id)</code> 能否支持范围和排序。状态常为单等值时可评估带状态的索引。取得同时间戳下一页用复合排序边界。吐出字段尽量与前台需要一致。</p>
+<p><strong>面试官：你新加的索引为何没有被用？</strong> 确认统计、租户选择性、排序和读取列，索引扫描加回表的估算可能比全扫慢。对代表参数跑执行计划，看候选键、选定键、扫描行数、循环和回表。小样本没用索引并不表示大数据也不会用。大查询不要在受影响主库盲目执行分析。</p>
+<p><strong>面试官：成功次数如何包括没有成功的账号？</strong> 账号驱动 LEFT JOIN 任务，在连接条件筛成功，按租户和账号聚合，COUNT 右表非空主键。零任务账号得到零。若连接时漏租户，会把另一个租户相同 ID 的任务算进来。再连登录明细应先聚合，防止一对多相乘。</p>
+<p><strong>面试官：怎么防止两个线程一起领取同一条？</strong> 更新条件带当前状态和版本，执行 SQL 后检查受影响行数。只允许成功者运行。恢复重新领时版本递增，旧工作者无法提交。锁定读是另一种方式，领取和运行事务应分离。并发条件更新靠数据库，多个 JVM 的锁本身没有共同作用域。</p>
+<h2 id="sec-5">第五段　并发、过载和可见结果</h2>
+<p><strong>面试官：用一个线程池跑所有工作行不行？</strong> 小系统可以先按工作特征避免共享资源互相拖累。如果在线与后台都必须使用同一数据库，连接预算要整体控制。若执行池内有任务等待同池子任务会饥饿。选择拒绝策略时考虑后台任务是否已经落库，以及在线请求能否继续及时接单。</p>
+<p><strong>面试官：正常 8 个任务每秒，最多处理 10 个，现在积了 600 个，多久恢复？</strong> 若此后稳定到达 8、有效处理 10，净减 2 每秒，约 300 秒。这个估计没考虑变化的任务成本、重复重试、暂停与新突发。监控最老等待与净增速，并预估不同租户的实际体验。</p>
+<p><strong>面试官：上传完数据库写失败呢？</strong> 完成事实还没确认。执行者可以带任务和尝试版本回查该对象，根据状态尝试提交，或用新的尝试生成新版本。公开结果只能由已提交指针确定。若旧工作者恢复，版本条件拒绝它更新状态；它的独立对象可以按保留协议清理。</p>
+<p><strong>面试官：取消与成功一起发生怎么办？</strong> 两个状态转移竞争。取消先通过前置状态，完成就不成立；成功先通过，取消按协议返回已完成。外部调用已开始时不保证立即消失，执行器协作停止并保留用户可看到的取消阶段。数据库、对象和取消后的计算资源都分别要检查。</p>
+<h2 id="sec-6">第六段　Redis 与大数据追问</h2>
+<p><strong>面试官：在这个模块里 Redis 用哪？</strong> 用于允许短滞后的查询加速、热点状态读或有界限流。数据库保存唯一键和任务状态。对刚创建的任务需要立即确认可以读主库，不能任由旧缓存给出不存在。热点过期使用合并或预刷新，整体故障时先保护事实源。</p>
+<p><strong>面试官：缓存更新为什么要在数据库提交后？</strong> 变更只有提交成功后才能作为事实。删除仍可能失败，旧读晚到仍可能重新回填。可用可重试失效事件加版本，严格读按明确依赖走权威数据。选择需要的陈旧边界后设计验证时序。只背双删名称不能解释所有并发窗口。</p>
+<p><strong>面试官：你为什么不让 MySQL 直接跑所有报表？</strong> 事务服务面向低延迟读写，多维历史扫描可能消耗 I/O、连接与缓冲池。大任务可用 Hive 表和 Spark 做适合的离线计算。在离线快照和用户时间口径上有滞后，需要给截止时点。小明细与强读后写要求仍可以保留在事务库。</p>
+<p><strong>面试官：Spark 执行变慢你看哪？</strong> 先看排队还是运行。如果在运行，查看耗时的 stage、输入、shuffle、spill 和长尾任务。相同 key 对应极大输入时查倾斜；相同节点多个任务异常要看资源。优化后既验业务输出，也验耗时与资源。</p>
+<h2 id="sec-7">第七段　现场追加限制</h2>
+<p><strong>限制 A。</strong> “不能加新的中间件。”用任务表、状态机和定时扫描交付有限规模的可恢复实现。outbox 可以是同库事件表，消费可先由现有后台处理。交代索引、扫描频率和什么时候现有成本撑不住即可。控单次锁窗口、保证重启恢复，满足前面的业务标准。</p>
+<p><strong>限制 B。</strong> “所有导出都必须读点击时的版本。”把输入版本固定在接单记录。对持续变化的表，定义能重复读取的数据快照或按版本的离线结果。如果业务无法提供快照能力，不能只保存时间戳就宣称重现。验证修改业务数据后旧任务重跑是否仍得原结果。</p>
+<p><strong>限制 C。</strong> “导出失败后能点重试和重新导出。”前者针对已有任务，在允许状态和权限下创建新尝试，保留原输入。后者代表新的用户动作，可能使用新数据或参数，创建新任务。两个按钮、两个接口或请求字段都要把身份与行为区别清楚。</p>
+<p><strong>限制 D。</strong> “现在只有两天开发。”明确小范围交付。先交付真实接单、条件状态、限量执行、失败可查和权限。长任务恢复可通过现有扫描，后续再做详尽进度、分片与通知。给出必须用例、剩余待办和重用的已有能力。避免省掉保护数据正确性的约束来换工期。</p>
+<h2 id="sec-8">第八段　口述评分</h2>
+<p>第一档只背名词，例如 HashMap、AOP、MVCC、Redis。第二档可以说明一次访问如何走，但失败时不知谁恢复。第三档能给出业务不变量、一次具体竞态、状态推进的最终证据。第四档能随加码重新计算约束，把设计复杂度和团队维护能力一起说明。</p>
+<p>做完录音后自评五项：问题和规模有没有先讲，职责是否真实可判断，技术机制有没有用户场景，失败与恢复是否自洽，验证数据是否能追溯。挑两处说起来拗口的回答重新组织，尽量让句子从用户动作到资源状态连起来。</p>
+<h2 id="sec-9">复盘示例</h2>
+<p>如果你在第二段回答“Redis 锁防重”却没有谈库内唯一约束，补上缓存故障、TTL 过期和主从切换三个问题，再重新回答同键等价。若在第三段把所有步骤作为一个事务，画出存储写完数据库挂掉和数据库已提交响应丢失两个窗口。若在第四段只说“加索引”，让自己写实际条件和排序并说索引能够覆盖哪些列。</p>
+<p>复盘只修三个错误，每个点写一段三十秒可复述的答案。下一轮随机更换题设，例如部署实例从一台到十台，数据量增长、报表改按外部快照或增加取消。观察哪些既有回答可以保留，哪些前提发生变化。</p></section><nav class="hero-actions" aria-label="章节导航"><a class="text-link" href="java-backend-interview-20.html">上一章</a><a class="text-link" href="java-backend-interview.html">讲义目录</a><a class="text-link" href="java-backend-interview-22.html">下一章</a></nav>
+      <footer class="page-footer">
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-25</span>
+        <a href="index.html">回到总览</a>
+      </footer>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

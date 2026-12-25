@@ -24,7 +24,8 @@
 | DeliveryAI 技术架构 | [技术架构与实现细节](docs/architecture/deliveryai-architecture.md) · [公有云与私有化部署架构](docs/architecture/deliveryai-public-cloud-architecture.md) · [项目介绍](docs/projects/deliveryai.md) | 六仓地图、控制面 / 执行面、Workflow、AgentSession / Turn、Daemon、模型网关、多租户、Artifact、评测与 E2E 接入；公有云 / 私有化部署、Manager、SSO、Sandbox 与系统集成、客户账号资源与鉴权 |
 | 智能客服资料 | [智能客服实践](docs/research/ai-customer-service-practice.md) · [RAG 链路拆解](docs/research/rag-knowledge-retrieval-dialogue.md) · [AI 工作流平台退潮](docs/research/ai-workflow-platform-shift.md) · [2026 智能客服格局](docs/research/customer-service-landscape-2026.md) | 四阶段演进、RAG → 生产级 Harness、电商与本地生活差异、记忆 / 评测 / 沙箱；RAG 对话入口、三索引、Rerank、角标溯源、缓存与降级 |
 | 技术背景与名词 | [背景技术讲解](docs/knowledge/tech-background.md) · [技术名词表](docs/knowledge/tech-glossary.md) | FaaS、沙箱、Turn、Harness、RAG、Lease、Outbox、Artifact 等概念与项目用法 |
-| 页面体系 | [页面体系与知识地图](docs/knowledge/knowledge-system.md) · [知识站总览](site/index.html) | 36 个功能页的分组、图示约定、阅读路径、生成流水线与维护清单 |
+| Java 后端开发面试 | [讲义目录](docs/interview/java-backend/README.md) · [在线阅读](https://mengen-ink.github.io/ai-dev-workflow/java-backend-interview.html) | 34 章，含 LeetCode Hot 100、牛客字节面经、Java、数据库、系统设计和大数据 |
+| 页面体系 | [页面体系与知识地图](docs/knowledge/knowledge-system.md) · [知识站总览](site/index.html) | 功能页分组、图示约定、阅读路径、生成流水线与维护清单 |
 
 ## 目录
 
@@ -86,4 +87,4 @@ python3 work-context/scripts/build_task_index.py   # 打印任务索引，加 --
 
 ## 规模
 
-公开知识网站 36 页、89 张图示、约 15.7 万中文字符；更新于 2026-12-25。
+公开知识网站 71 页、91 张图示、约 27.7 万中文字符，更新于 2026-12-25。

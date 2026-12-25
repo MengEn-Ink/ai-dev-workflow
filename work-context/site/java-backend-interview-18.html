@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《Java 后端开发面试讲义》">
+  <title>第十八章　系统设计案例：同一个方法换六种业务 · DeliveryAI 知识体系</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/aihero-theme.css">
+</head>
+<body data-page="java-backend-interview-18">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="回到总览">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text"><strong>DeliveryAI</strong><span>/knowledge</span></span>
+      </a>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
+      <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="book.html">全书</a><a class="nav-link" href="index.html">总览</a><a class="nav-link" href="evaluation.html">Agent 评测</a><a class="nav-link" href="e2e.html">端到端测试</a><a class="nav-link" href="architecture.html">技术架构</a><a class="nav-link" href="customer-service.html">智能客服</a><a class="nav-link" href="tech-background.html">知识库</a><a class="nav-link active" href="interview.html">面试</a></nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索页面、章节、关键词…" autocomplete="off" aria-label="搜索资料">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="切换主题">◐</button>
+        <button class="icon-button" id="printButton" type="button" aria-label="打印本页">⎙</button>
+      </div>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">全书</div><a class="side-link" href="book.html">全书目录</a><a class="side-link" href="book-01-foundations.html">01 基础</a><a class="side-link" href="book-02-context.html">02 上下文</a><a class="side-link" href="book-03-runtime.html">03 运行时</a><a class="side-link" href="book-04-orchestration.html">04 编排</a><a class="side-link" href="book-05-quality.html">05 评测与 E2E</a><a class="side-link" href="book-06-deliveryai.html">06 项目实战</a><a class="side-link" href="book-07-interview.html">07 面试与复盘</a><a class="side-link" href="book-appendix.html">附录</a></div><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a><a class="side-link" href="knowledge-map.html">页面体系</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a><a class="side-link" href="architecture-cloud.html">公有云与私有化</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a><a class="side-link" href="agent-dev-evaluation-a-side.html">A 面四维</a><a class="side-link" href="java-backend-interview.html">Java 后端面试讲义</a></div></nav>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">案例一　上传名单并异步导入</a></li><li class="toc-l2"><a href="#sec-2">案例二　中心配置发布与读缓存</a></li><li class="toc-l2"><a href="#sec-3">案例三　资源预约与过期回收</a></li><li class="toc-l2"><a href="#sec-4">案例四　增量同步在线数据到数仓</a></li><li class="toc-l2"><a href="#sec-5">案例五　高并发排行榜</a></li><li class="toc-l2"><a href="#sec-6">案例六　通知平台的可靠投递</a></li><li class="toc-l2"><a href="#sec-7">复盘：六种业务共享哪些问题</a></li></ul></nav></div>
+      </div>
+    </aside>
+    <main class="content" id="mainContent">
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA BACKEND</span><h1>第十八章　系统设计案例：同一个方法换六种业务</h1><p class="page-lead">《Java 后端开发面试讲义》</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>18 / 34</strong><span>章节</span></div></div></aside></header><section class="doc-part"><p>前一章从代码入口验证单个服务。本章换成白板题，用不同业务的核心约束判断设计。数字是题设。讲到性能估算时给单位、统计窗口和能否稳定处理，讲到资源一致性时说业务事实和恢复主体。</p>
+<h2 id="sec-1">案例一　上传名单并异步导入</h2>
+<p><strong>题面。</strong> 用户可上传五十万行名单，后台验证账号和重复项，最终得到通过文件与失败原因。部分失败可以接受。用户不希望刷新页面后丢失处理进度。问怎样设计接单、并发和重试。</p>
+<p>文件上传与任务接受分开。先接收上传对象，按签发凭证限制大小、租户与用途。上传完成时，对象定位与校验摘要作为导入请求输入。数据库保存任务、来源文件和业务规则版本。对相同幂等键比较来源文件与参数；用户可以明确发起一次新导入，相同文件并不自动等于重复操作。</p>
+<p>处理时流式解析 CSV，批次边界用稳定行号或者可复现的分片定义。失败原因输出结构化代码和必要的定位字段，避免暴露基础库内部错误。是否直接写进业务库需要根据部分成功规则决定。可以批提交，记录成功行的自然键或本任务行号以便重试。若用户要求整份名单原子切换，可先写暂存表，校验后以业务版本切换发布。</p>
+<p><strong>追问一。</strong> 多个导入任务同时写同一账号。先定义覆盖、禁止重复或合并规则。保护点应在目标表唯一约束、状态机或持久性版本。把账号详情短期保存在缓存不能承担写唯一约束。分批提交后部分成功也要被状态和报告准确表达。</p>
+<p><strong>追问二。</strong> 工作进度如何算？若文件总行数很快可知，按完成行计；若流式上传文件只知道大小，可标“读入”“校验”“入库”阶段并显示已处理数量。最后一致性检查和失败文件生成可能占时间，百分比显示满格却未完成会误导。将用户进度与内部调度进度分开。</p>
+<p><strong>追问三。</strong> 失败后取消几点可以保证？取消首先停止后续批次，已经提交的行按产品规则保留或生成可撤销结果。执行者每批检查状态，报告要清楚显示已提交数量。若强制回滚全部必须选择中间版本方案，不能承诺撤销已经多事务写入的副作用。</p>
+<h2 id="sec-2">案例二　中心配置发布与读缓存</h2>
+<p><strong>题面。</strong> 团队有几百个 Java 实例读取产品配置，需要在发布后很快生效。少数配置影响结算，普通展示配置允许几十秒滞后。支持版本化回退。</p>
+<p>事实源保存配置版本、作用范围、创建者、验证状态和发布记录。编辑与发布分开，滚动变更时客户端读取一个可解释的快照。配置发布事件只携带必要身份与版本，接收方发现自己落后可以回源拉取。周期对账补漏事件。版本较旧的通知不会覆盖已加载的新版本。</p>
+<p>每个实例把不可变配置对象通过线程安全引用整体替换，单个请求捕获一次快照避免一个计算前后规则不一致。普通读可走进程内缓存，结算请求要求知道结算规则版本。如果请求进来时指定版本，就返回按该版本计算的结果并在账本保存版本。若要立即读取目前已发布事实，可在入口校验当前发布指针；权威访问不可用时按政策失败或使用有限版本。</p>
+<p><strong>追问一。</strong> 人人都收到发布通知才算成功吗？发布事实与实例应用效果分开。发布 API 可返回目标版本，观察系统汇总实例已加载比例、落后时长和异常。真正结算的约定可能要求某些实例未加载不得接流量；一般展示只需 SLA 范围内追平。</p>
+<p><strong>追问二。</strong> 回退到上一个配置是否降低版本号？可发布新的单调记录，它引用旧内容。这样旧消息仍不可能覆盖新发布事实，日志同时保留内容版本与发布序号。回退时演练依赖服务是否理解旧格式和是否已改变持久化数据。</p>
+<p><strong>追问三。</strong> 高峰下一百个实例同时回源。通过通知频道分批、客户端抖动、加载并发、缓存可用时的旧值等控制压力。不能因为异步通知重复而每条都重载全量配置。观察单位时间请求数与业务结果，确认改动解决的是真正压力。</p>
+<h2 id="sec-3">案例三　资源预约与过期回收</h2>
+<p><strong>题面。</strong> 一个共享计算队列有有限预约容量。用户提交任务时预约两小时内有效，执行成功后消耗，过期后释放。请求可能重发，进程可能中断。</p>
+<p>将资源余额和预约记录区分。预约事务检查剩余值满足条件，扣减并写预约行。预约带业务 ID、截止时间、状态和数量。成功消耗与过期释放竞争同一状态。事务中更新预约为新状态，只有更新成功时才能对应改额度。所有终态路径保留一次可审计事件。重复通知不能再次释放。</p>
+<p><strong>容量与公平。</strong> 每个租户设置并发上限和总资源额度，系于确实想公平分配的量，例如任务槽或计算时间。预约时先限制一个动作的占用，再根据策略排队。大的预约可能阻挡很多小的预约，需要产品确定先来先服务、按租户轮转或按成本分档。给出用户看到的等待或拒绝信号。</p>
+<p><strong>追问一。</strong> 扫描过期任务时数据库仍负载高。用状态和截止时间索引，按小批领取，阻塞重试与新预约分流。每次释放必须有额度与预约状态在同事务的保证。宁可延迟释放一小段时间，也要避免已消耗资源被重复退回。</p>
+<p><strong>追问二。</strong> 执行完成回调比截止时间晚一秒。到底算消耗还是过期？先确定业务是否允许宽限期、以数据库提交还是计算结束为判断时间。需要允许晚到证明时，可追加一个待确认阶段和可信执行证据。仅让执行者携带自己机器时间会引入漂移与伪终态。</p>
+<p><strong>追问三。</strong> Redis TTL 自动回收够吗？删除某个键不自动原子地退还数据库额度，也不能生成完整审计。使用缓存快速读取等待状态可以，最终状态和额度变更需由拥有事实的一方解释。恢复流程应能在进程重启扫描未完。</p>
+<h2 id="sec-4">案例四　增量同步在线数据到数仓</h2>
+<p><strong>题面。</strong> 在线任务表持续新增和更新，每天离线看板给运营查看创建量、完成率与失败原因。允许晚到两小时，希望每日报表可重算。</p>
+<p>增量数据从可识别的源位置持续同步，配合初始快照且处理交接时的重复与顺序。落地保存源变更标识、事件时间、写入时间和动作，更新删除规则分开。明细层可按要求还原每次尝试或任务最新状态，输出使用明确粒度。看板按接单日的完结率与按完成日的产出量提供独立指标。</p>
+<p><strong>日界线。</strong> 运营使用本地业务日，事件字段保留统一时间点。从固定时区推导日期。迟到出现在第二天时，按迟到规则回写前一天或保留修正，发布有版本。完成率“截至昨日结束”需要时间视图，不能用当前任务最终状态反算过去时点，除非有可靠事件与截止定义。</p>
+<p><strong>追问一。</strong> 一天读的表分区十万文件。先查真实分区剪枝与文件分布，适度压实，输出对账后再发布。不能只缩输入时间范围让指标少算。小文件与业务粒度应分别治理。</p>
+<p><strong>追问二。</strong> 一位运营发现比在线少 5%。先对齐读取时点、租户范围、时间字段、分区版本和状态口径。对差异按任务 ID 抽样跟源位置、落地、清洗、去重和最终查询路径。止损可以明确数据显示截至某个时点，修复后重新生成并验证后续报表。</p>
+<p><strong>追问三。</strong> 如何保证补数不会把原输出翻倍？以确定的业务分区或版本写入，而不是每次直接追加最终事实。读取者只用已发布的有效版本。重跑后核对明细主键唯一、关联不放大、分子分母一致，记录实际读到版本。</p>
+<h2 id="sec-5">案例五　高并发排行榜</h2>
+<p><strong>题面。</strong> 实时展示近一天贡献分前一百，单用户积分被多人事件更新。积分对账必须准确，榜单允许亚分钟滞后。不同租户相互隔离。</p>
+<p>定义“近一天”是固定业务日还是滚动二十四小时。若固定日，可以按租户与日期保存积分账本并维护一份聚合。滚动窗口还要处理旧事件的移除，可能按时间片聚合、精确差量或权威重新计算。写事件首先用自然唯一标识保证入账一次。Redis ZSet 可作为对外读模型，更新可用确定的实得分和版本，或应用符合并发语义的事件。</p>
+<p><strong>读路径。</strong> 榜首展示只读需要的成员与分数，再批读公共显示信息。用户权限不同则数据范围独立判断。榜单枚举与“某个成员当前名次”是不同接口，除筛选还需定义并列和排序。成员名变化不应触发整份榜单分数重算。</p>
+<p><strong>追问一。</strong> 同一租户流量热点落单 slot。可读侧缓存小榜、给查询限频，或者按成员分片得到候选再合并。若要确定全局同分排序，局部候选和合并器都用相同规则。按加权计分分散到分片之前先决定一个成员完整分数放哪，合并局部排名不等于合并局部计分。</p>
+<p><strong>追问二。</strong> 缓存写成功但 DB 会回滚吗？读模型从已提交账本事件派生，允许短滞后且可由账本重建。发送事件的可靠性靠持久化记录，消费者断开后从进度恢复。验收时让重复、乱序和切换都发生，然后核对特定成员、全局前百、版本和延迟。</p>
+<p><strong>追问三。</strong> 如何估算缓存大小？按活跃成员数、每个元素开销、多个活动日期和副本粗估，再使用实际内存样本。对每租户最大成员数作分档，避免均值低掩盖尾部。用户必须查历史榜时，可将截止榜归档到另一个可查询存储，热数据容量仍可控。</p>
+<h2 id="sec-6">案例六　通知平台的可靠投递</h2>
+<p><strong>题面。</strong> 业务完成后发消息，邮件与站内通知道路不同。业务要求能看到发送状态，允许发送延迟几分钟，重复消息会给用户造成困扰。</p>
+<p>业务方把已完成事实和可发送的通知意图保存下来。通知平台记录消息、目标、渠道、模板版本与意图标识。模板参数冻结在哪一步取决于需求，账单等内容一般要可复现。发送器限频和重试，状态区分等待、发送中、被渠道接受、已投递或不可达，按渠道真实回执定义。渠道接受不保证用户已读。</p>
+<p><strong>可靠性。</strong> 如果渠道支持幂等请求 ID，统一使用通知意图或渠道子任务 ID。外呼成功后状态写失败，需要可查订单或查询回执确认。若渠道既无查询也无幂等，无法只靠本地表把未知反馈同时变成保证送达和保证零重复，产品要选择重试策略和人工介入。</p>
+<p><strong>追问一。</strong> 用户修改通知偏好。已排队消息是否发送取决于政策和提示，查询偏好的时点要写进契约。重要的安全提醒与可选营销通知可用不同策略。处理人员权限隔离，避免查询一条任务就能读全部接收者资料。</p>
+<p><strong>追问二。</strong> 大租户发百万条会怎样？工作队列做租户和渠道并发限制。进入重试时归入适当低优先级，免得持续失败目标拖住其它租户。对同收件人的事件可能合并、聚合摘要或保留严格顺序，具体由产品承诺决定。</p>
+<p><strong>追问三。</strong> 验收哪些数据？通知意图数、渠道接受数、成功回执、状态未决、重复观测和最大等待各有意义。产生重复的注入点是外呼结束前后与响应断连，构造之后回读两侧证据。测试可写替身渠道，让它记录幂等 ID 和实际投递次数，再按同样契约接真实测试通道。</p>
+<h2 id="sec-7">复盘：六种业务共享哪些问题</h2>
+<p>对每个方案反问一次，最重要的一个约束落在哪里，若权威记录与外部副作用之间中断，谁判断继续或停止。再反问该方案依赖了哪些明确的版本和外部能力。最后用一条数据规模变化检验是否需要重新选组件。只要换业务还能清楚解释，说明已经掌握从约束推导实现的方法。</p></section><nav class="hero-actions" aria-label="章节导航"><a class="text-link" href="java-backend-interview-17.html">上一章</a><a class="text-link" href="java-backend-interview.html">讲义目录</a><a class="text-link" href="java-backend-interview-19.html">下一章</a></nav>
+      <footer class="page-footer">
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-25</span>
+        <a href="index.html">回到总览</a>
+      </footer>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
