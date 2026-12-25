@@ -1,0 +1,348 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "https://excalidraw.com",
+  "elements": [
+    {
+      "id": "arrow-1",
+      "type": "arrow",
+      "x": 282,
+      "y": 76,
+      "width": 48,
+      "height": 0,
+      "angle": 0,
+      "strokeColor": "#55738e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1.8,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a0",
+      "roundness": null,
+      "seed": 2047,
+      "version": 4,
+      "versionNonce": 315562689,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1798199732998,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0.5,
+          0
+        ],
+        [
+          47.5,
+          0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": {
+        "elementId": "node-A",
+        "focus": 0,
+        "gap": 1
+      },
+      "endBinding": {
+        "elementId": "node-B",
+        "focus": 0,
+        "gap": 1
+      },
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false
+    },
+    {
+      "id": "arrow-2",
+      "type": "arrow",
+      "x": 588,
+      "y": 76,
+      "width": 48,
+      "height": 0,
+      "angle": 0,
+      "strokeColor": "#55738e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1.8,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a1",
+      "roundness": null,
+      "seed": 2126,
+      "version": 4,
+      "versionNonce": 398859905,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1798199732998,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0.5,
+          0
+        ],
+        [
+          47.5,
+          0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": {
+        "elementId": "node-B",
+        "focus": 0,
+        "gap": 1
+      },
+      "endBinding": {
+        "elementId": "node-C",
+        "focus": 0,
+        "gap": 1
+      },
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false
+    },
+    {
+      "id": "node-A",
+      "type": "rectangle",
+      "x": 8,
+      "y": 19.5,
+      "width": 274,
+      "height": 113,
+      "angle": 0,
+      "strokeColor": "#277660",
+      "backgroundColor": "#eaf6f1",
+      "fillStyle": "solid",
+      "strokeWidth": 1.8,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a2",
+      "roundness": {
+        "type": 3
+      },
+      "seed": 2205,
+      "version": 3,
+      "versionNonce": 1655897007,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "id": "arrow-1",
+          "type": "arrow"
+        },
+        {
+          "type": "text",
+          "id": "HvDJ3IUxGZwH_mKk46gV5"
+        }
+      ],
+      "updated": 1798199732998,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "node-B",
+      "type": "rectangle",
+      "x": 330,
+      "y": 8,
+      "width": 258,
+      "height": 136,
+      "angle": 0,
+      "strokeColor": "#325475",
+      "backgroundColor": "#eef5fc",
+      "fillStyle": "solid",
+      "strokeWidth": 1.8,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a3",
+      "roundness": {
+        "type": 3
+      },
+      "seed": 2284,
+      "version": 4,
+      "versionNonce": 1763515375,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "id": "arrow-1",
+          "type": "arrow"
+        },
+        {
+          "id": "arrow-2",
+          "type": "arrow"
+        },
+        {
+          "type": "text",
+          "id": "cCQgNEz1xSB6f9ZoPKY9R"
+        }
+      ],
+      "updated": 1798199732998,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "node-C",
+      "type": "rectangle",
+      "x": 636,
+      "y": 8,
+      "width": 272,
+      "height": 136,
+      "angle": 0,
+      "strokeColor": "#277660",
+      "backgroundColor": "#eaf6f1",
+      "fillStyle": "solid",
+      "strokeWidth": 1.8,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a4",
+      "roundness": {
+        "type": 3
+      },
+      "seed": 2363,
+      "version": 3,
+      "versionNonce": 1175569935,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "id": "arrow-2",
+          "type": "arrow"
+        },
+        {
+          "type": "text",
+          "id": "wLII3dUVj_WBOIyd2Xbaw"
+        }
+      ],
+      "updated": 1798199732998,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "HvDJ3IUxGZwH_mKk46gV5",
+      "type": "text",
+      "x": 24.031021118164062,
+      "y": 31,
+      "width": 241.93795776367188,
+      "height": 90,
+      "angle": 0,
+      "strokeColor": "#1c334a",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a5",
+      "roundness": null,
+      "seed": 828417633,
+      "version": 3,
+      "versionNonce": 76961281,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1798199732998,
+      "link": null,
+      "locked": false,
+      "text": "阶段一：SOP 知识库 + 意图\n识别\n问题沟通 · 意图识别 · SOP 操\n作 · 方案沟通",
+      "fontSize": 18,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "node-A",
+      "originalText": "阶段一：SOP 知识库 + 意图\n识别\n问题沟通 · 意图识别 · SOP 操\n作 · 方案沟通",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "cCQgNEz1xSB6f9ZoPKY9R",
+      "type": "text",
+      "x": 346.66202545166016,
+      "y": 19.75,
+      "width": 224.6759490966797,
+      "height": 112.5,
+      "angle": 0,
+      "strokeColor": "#1c334a",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a6",
+      "roundness": null,
+      "seed": 1780429377,
+      "version": 3,
+      "versionNonce": 1998767759,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1798199732998,
+      "link": null,
+      "locked": false,
+      "text": "阶段二：大模型 RAG\n多路召回 · SOP 预跑 · SOP\n规则知识\n沟通协商 LLM（多源召回\nRAG）",
+      "fontSize": 18,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "node-B",
+      "originalText": "阶段二：大模型 RAG\n多路召回 · SOP 预跑 · SOP\n规则知识\n沟通协商 LLM（多源召回\nRAG）",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "wLII3dUVj_WBOIyd2Xbaw",
+      "type": "text",
+      "x": 653.947021484375,
+      "y": 19.75,
+      "width": 236.10595703125,
+      "height": 112.5,
+      "angle": 0,
+      "strokeColor": "#1c334a",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a7",
+      "roundness": null,
+      "seed": 1189167649,
+      "version": 3,
+      "versionNonce": 373157345,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1798199732998,
+      "link": null,
+      "locked": false,
+      "text": "阶段三：Multi-Agent\n场景定位 Agent · 方案召回\nAgent\n沟通协商 Agent（方案协商能\n力）",
+      "fontSize": 18,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "node-C",
+      "originalText": "阶段三：Multi-Agent\n场景定位 Agent · 方案召回\nAgent\n沟通协商 Agent（方案协商能\n力）",
+      "autoResize": true,
+      "lineHeight": 1.25
+    }
+  ],
+  "appState": {
+    "viewBackgroundColor": "#ffffff",
+    "gridSize": null
+  },
+  "files": {}
+}

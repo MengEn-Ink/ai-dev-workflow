@@ -43,11 +43,8 @@
 <div class="table-wrap"><table class="wide" style="--cols:4"><thead><tr><th>用途</th><th>回答的问题</th><th>用例特点</th><th>典型结果</th></tr></thead><tbody><tr><th>能力评测</th><td>Agent 能不能做到</td><td>难例、长尾、边界、尚未稳定的能力</td><td>通过率通常较低，用来找提升空间</td></tr><tr><th>回归评测</th><td>原来会做的有没有变差</td><td>已通过的核心场景、线上失败回流、风险场景</td><td>通过率接近 100%，用来防回退</td></tr><tr><th>准出评测</th><td>这一版能不能发布或合入</td><td>关键链路、红线、风险和验收项</td><td>PASS / FAIL / BLOCKED 或人工审批</td></tr></tbody></table></div>
 <p>各项目的共同演进路径也差不多：人工抽检和线上问题 → 固定 Case 集 → 自动评分器 → 版本冻结与配对比较 → shadow 门禁 → 线上指标回读。</p>
 <p><strong>图 1：评测系统的四层结构</strong></p>
-<div class="diagram-card mflow-card"><div class="diagram-body"><div class="mflow-chain is-tb"><div class="flow-node"><span class="mflow-edge-tag">失败样本回流</span><strong>1. 任务与数据</strong><span class="node-desc">真实问题 · 正反例 · 边界 · 风险场景</span></div><div class="flow-arrow" aria-hidden="true">↓</div><div class="flow-node"><strong>2. 执行环境</strong><span class="node-desc">模型 · Prompt · Skill · 工具 · 沙箱 · 用户模拟</span></div><div class="flow-arrow" aria-hidden="true">↓</div><div class="flow-node"><strong>3. 评分器</strong><span class="node-desc">代码规则 · 模型裁判 · 人工校准</span></div><div class="flow-arrow" aria-hidden="true">↓</div><div class="flow-node"><strong>4. 决策与闭环</strong><span class="node-desc">基线对比 · 回归门禁 · 优化建议 · 线上回读</span></div></div></div></div><details class="mermaid-source"><summary>Mermaid 图示源码</summary><pre><code class="language-mermaid">flowchart TB
-  L1["1. 任务与数据&lt;br/&gt;真实问题 · 正反例 · 边界 · 风险场景"] --&gt; L2["2. 执行环境&lt;br/&gt;模型 · Prompt · Skill · 工具 · 沙箱 · 用户模拟"]
-  L2 --&gt; L3["3. 评分器&lt;br/&gt;代码规则 · 模型裁判 · 人工校准"]
-  L3 --&gt; L4["4. 决策与闭环&lt;br/&gt;基线对比 · 回归门禁 · 优化建议 · 线上回读"]
-  L4 -.-&gt;|"失败样本回流"| L1</code></pre></details>
+<figure class="book-figure flowchart-figure"><a href="assets/flowcharts/agent-evaluation-practices-01.png"><img src="assets/flowcharts/agent-evaluation-practices-01.png" alt="0、先看结论" loading="lazy"></a><figcaption>0、先看结论</figcaption></figure>
+<p><a href="assets/flowcharts/agent-evaluation-practices-01.excalidraw">可编辑源文件</a></p>
 <h2 id="sec-2">1、评测对象不同，评法就不同</h2>
 <div class="table-wrap"><table class="wide" style="--cols:4"><thead><tr><th>评测对象</th><th>主要看什么</th><th>常见评分方式</th><th>常见误区</th></tr></thead><tbody><tr><th>单轮问答</th><td>答案正确性、引用是否支撑结论、格式与安全</td><td>精确匹配、规则校验、Rubric、LLM 裁判</td><td>只看答案文本，不看检索证据</td></tr><tr><th>工具调用 / 执行型 Agent</th><td>环境最终状态、测试结果、工具调用是否有效</td><td>单元测试、状态检查、工具参数断言、执行日志</td><td>只看最终回复，不看环境有没有真的改变</td></tr><tr><th>多轮对话 Agent</th><td>任务完成、交互质量、澄清次数、转人工时机</td><td>UserAgent 多轮预演、状态检查、Rubric、人工抽检</td><td>用单轮快照代替多轮过程</td></tr><tr><th>工作流节点 / 需求交付</th><td>节点产物、证据链、门禁结论、一次通过率</td><td>证据驱动的节点评分、门禁评估、报告对比</td><td>把节点都算通过，或把缺证据当成质量失败</td></tr><tr><th>线上服务</th><td>业务结果、风险、成本、时延、用户满意度</td><td>A/B 实验、线上监控、人工抽检、离线评测交叉验证</td><td>用离线高分替代线上验收</td></tr></tbody></table></div>
 <h2 id="sec-3">2、内部项目经验</h2>
@@ -78,46 +75,15 @@
 <h3 id="sec-9">2.6 内部项目横向对比</h3>
 <div class="table-wrap"><table class="wide" style="--cols:6"><thead><tr><th>系统 / 实践</th><th>评测对象</th><th>触发时机</th><th>评分方式</th><th>主要产物</th><th>解决的问题</th></tr></thead><tbody><tr><th>客服平台评测体系</th><td>客服对话、语音、工作流 Agent</td><td>迭代和发布前</td><td>安全测试集、UserAgent 多轮预演、裁判模型、人工校准</td><td>评测报告、风险结论</td><td>安全底线、对话效果、跨场景复用</td></tr><tr><th>离线评测中心</th><td>已完成的 Agent 产物、预置题库、需求快照</td><td>事后或按需</td><td>Prompt / 代码评估器、上游评测引擎</td><td>Task、Case、Report</td><td>可复跑的批量打分</td></tr><tr><th>节点评分器池</th><td>单个工作流节点</td><td>节点完成或门禁时</td><td>Planner + 五档 Rubric + 证据引用</td><td>计划、评分结果、Receipt</td><td>节点级质量判断</td></tr><tr><th>评测优化系统</th><td>问题 → 评测集 → 工作流候选</td><td>人工发起</td><td>基线 / 候选对比、诊断与复评</td><td>优化任务、报告、采纳结果</td><td>从评测走向改进</td></tr><tr><th>E2E 测试体系</th><td>系统级 API / UI 链路</td><td>发布前或持续执行</td><td>断言、三态汇总、白名单</td><td>门禁结果</td><td>发布准入与环境区分</td></tr></tbody></table></div>
 <p><strong>图 2：内部评测体系的分工</strong></p>
-<div class="diagram-card mflow-card"><div class="diagram-body"><div class="mflow"><div class="mflow-group"><div class="mflow-group-title">执行与数据底座</div><div class="mflow-layer"><div class="flow-node"><strong>评测集 / 题库</strong><span class="node-desc">内置 · 自定义 · 需求快照</span></div><div class="flow-node"><strong>执行环境</strong><span class="node-desc">模型 · 工具 · 沙箱 · 工作流</span></div><div class="flow-node"><strong>评估器</strong><span class="node-desc">代码规则 · 模型裁判</span></div></div></div><div class="mflow-group"><div class="mflow-group-title">上层使用方式</div><div class="mflow-layer"><div class="flow-node"><strong>离线评测中心</strong><span class="node-desc">事后批量打分</span></div><div class="flow-node"><strong>节点评分器池</strong><span class="node-desc">单节点 / 单 Case 评估</span></div><div class="flow-node"><strong>评测优化闭环</strong><span class="node-desc">基线 → 诊断 → 候选 → 复评 → 采纳</span></div><div class="flow-node"><strong>E2E 门禁</strong><span class="node-desc">系统链路准出</span></div></div></div><div class="mflow-chain is-tb"><div class="flow-node"><strong>人工采纳</strong></div><div class="flow-node"><strong>PASS / FAIL / BLOCKED</strong></div></div><div class="branch-note"><span>评测集 / 题库 → 离线评测中心</span><span>评测集 / 题库 → 节点评分器池</span><span>评测集 / 题库 → 评测优化闭环</span><span>执行环境 → 离线评测中心</span><span>执行环境 → 节点评分器池</span><span>执行环境 → E2E 门禁</span><span>评估器 → 离线评测中心</span><span>评估器 → 节点评分器池</span><span>评估器 → 评测优化闭环</span><span>评测优化闭环 → 人工采纳</span><span>E2E 门禁 → PASS / FAIL / BLOCKED</span></div></div></div></div><details class="mermaid-source"><summary>Mermaid 图示源码</summary><pre><code class="language-mermaid">flowchart TB
-  subgraph BASE["执行与数据底座"]
-    DS["评测集 / 题库&lt;br/&gt;内置 · 自定义 · 需求快照"]
-    EX["执行环境&lt;br/&gt;模型 · 工具 · 沙箱 · 工作流"]
-    EV["评估器&lt;br/&gt;代码规则 · 模型裁判"]
-  end
-  subgraph USE["上层使用方式"]
-    OFF["离线评测中心&lt;br/&gt;事后批量打分"]
-    NODE["节点评分器池&lt;br/&gt;单节点 / 单 Case 评估"]
-    OPT["评测优化闭环&lt;br/&gt;基线 → 诊断 → 候选 → 复评 → 采纳"]
-    E2E["E2E 门禁&lt;br/&gt;系统链路准出"]
-  end
-  DS --&gt; OFF
-  DS --&gt; NODE
-  DS --&gt; OPT
-  EX --&gt; OFF
-  EX --&gt; NODE
-  EX --&gt; E2E
-  EV --&gt; OFF
-  EV --&gt; NODE
-  EV --&gt; OPT
-  OPT --&gt; ADOPT["人工采纳"]
-  E2E --&gt; GATE["PASS / FAIL / BLOCKED"]</code></pre></details>
+<figure class="book-figure flowchart-figure"><a href="assets/flowcharts/agent-evaluation-practices-02.png"><img src="assets/flowcharts/agent-evaluation-practices-02.png" alt="2.6 内部项目横向对比" loading="lazy"></a><figcaption>2.6 内部项目横向对比</figcaption></figure>
+<p><a href="assets/flowcharts/agent-evaluation-practices-02.excalidraw">可编辑源文件</a></p>
 <h2 id="sec-10">3、公开项目与框架的共性</h2>
 <h3 id="sec-11">3.1 先统一评测语言</h3>
 <p>公开的 Agent 评测实践通常会先约定几个对象：</p>
 <div class="table-wrap"><table><thead><tr><th>对象</th><th>含义</th></tr></thead><tbody><tr><th>Task / Case</th><td>一个任务或测试用例，包含输入和成功标准</td></tr><tr><th>Trial</th><td>对同一个 Task 的一次运行；因为输出有随机性，通常要跑多次</td></tr><tr><th>Grader</th><td>评分逻辑，可以包含多条断言或检查</td></tr><tr><th>Transcript / Trajectory</th><td>一次运行的完整记录：输出、工具调用、推理、中间结果等</td></tr><tr><th>Outcome</th><td>环境在运行结束时的最终状态，不只是最后一句回复</td></tr><tr><th>Harness</th><td>把任务、环境、模型、工具、评分和聚合串起来的执行框架</td></tr><tr><th>Eval suite</th><td>围绕一个能力或业务目标组织的一组 Task</td></tr></tbody></table></div>
 <p><strong>图 3：一次 Agent 评测的完整记录</strong></p>
-<div class="diagram-card mflow-card"><div class="diagram-body"><div class="mflow is-lr"><div class="mflow-col"><div class="flow-node"><strong>Task</strong><span class="node-desc">输入 + 成功标准</span></div></div><div class="mflow-arrow" aria-hidden="true">→</div><div class="mflow-col"><div class="flow-node"><strong>Agent 运行</strong><span class="node-desc">模型 · 工具 · 环境</span></div></div><div class="mflow-arrow" aria-hidden="true">→</div><div class="mflow-col"><div class="flow-node"><strong>Transcript / Trajectory</strong><span class="node-desc">消息 · 工具调用 · 中间结果</span></div><div class="flow-node"><strong>Outcome</strong><span class="node-desc">环境最终状态</span></div></div><div class="mflow-arrow" aria-hidden="true">→</div><div class="mflow-col"><div class="flow-node"><strong>代码评分</strong><span class="node-desc">测试 · 状态检查 · 规则</span></div><div class="flow-node"><strong>模型评分</strong><span class="node-desc">Rubric · 断言 · 对比</span></div><div class="flow-node"><strong>人工校准</strong><span class="node-desc">抽检 · 专家评审</span></div></div><div class="mflow-arrow" aria-hidden="true">→</div><div class="mflow-col"><div class="flow-node"><strong>分数 / 结论</strong></div></div></div></div></div><details class="mermaid-source"><summary>Mermaid 图示源码</summary><pre><code class="language-mermaid">flowchart LR
-  T["Task&lt;br/&gt;输入 + 成功标准"] --&gt; R["Agent 运行&lt;br/&gt;模型 · 工具 · 环境"]
-  R --&gt; TR["Transcript / Trajectory&lt;br/&gt;消息 · 工具调用 · 中间结果"]
-  R --&gt; O["Outcome&lt;br/&gt;环境最终状态"]
-  TR --&gt; G1["代码评分&lt;br/&gt;测试 · 状态检查 · 规则"]
-  O --&gt; G1
-  TR --&gt; G2["模型评分&lt;br/&gt;Rubric · 断言 · 对比"]
-  O --&gt; G2
-  TR --&gt; G3["人工校准&lt;br/&gt;抽检 · 专家评审"]
-  G1 --&gt; S["分数 / 结论"]
-  G2 --&gt; S
-  G3 --&gt; S</code></pre></details>
+<figure class="book-figure flowchart-figure"><a href="assets/flowcharts/agent-evaluation-practices-03.png"><img src="assets/flowcharts/agent-evaluation-practices-03.png" alt="3.1 先统一评测语言" loading="lazy"></a><figcaption>3.1 先统一评测语言</figcaption></figure>
+<p><a href="assets/flowcharts/agent-evaluation-practices-03.excalidraw">可编辑源文件</a></p>
 <h3 id="sec-12">3.2 评分器：代码优先，模型补主观，人做校准</h3>
 <div class="table-wrap"><table class="wide" style="--cols:4"><thead><tr><th>评分器</th><th>适合什么</th><th>优点</th><th>局限</th></tr></thead><tbody><tr><th>代码评分</th><td>测试、状态检查、格式、工具参数、静态分析</td><td>快、便宜、客观、可复现</td><td>对合理但不同的解法容易误杀，难以评价主观质量</td></tr><tr><th>模型评分</th><td>开放式回答、沟通质量、复杂 Rubric、成对比较</td><td>灵活、可扩展、能处理自然语言</td><td>有随机性和偏差，需要人工校准和多次运行</td></tr><tr><th>人工评分</th><td>主观判断、专家评审、校准裁判模型</td><td>最接近真实专家判断</td><td>慢、贵、难规模化</td></tr></tbody></table></div>
 <p>实践里通常组合使用：能写确定性检查的就写代码；需要理解语义和体验的用模型裁判；人工负责校准模型、抽检关键样本和处理争议。评分可以是加权、二值全过或混合阈值，但都要写清楚口径。</p>
@@ -126,11 +92,8 @@
 <ul class="md-list"><li><strong>pass@k</strong>：k 次尝试里至少有 1 次成功。k 越大越高，适合允许重试、允许多个候选方案的场景。</li><li><strong>pass^k</strong>：k 次尝试全部成功。k 越大越低，适合客服等要求稳定、每次都靠谱的场景。</li></ul>
 <p>举例：单次成功率 75%，跑 3 次全部成功的概率约为 <code>0.75³ ≈ 42%</code>。低温度只能降低随机性，不能保证每次一致，所以评测报告要写清楚运行次数、样本量和波动，不能只报一个平均值。</p>
 <p><strong>图 4：pass@k 与 pass^k 的差别</strong></p>
-<div class="diagram-card mflow-card"><div class="diagram-body"><div class="mflow is-lr"><div class="mflow-col"><div class="flow-node"><strong>同一 Task 运行 k 次</strong></div></div><div class="mflow-arrow" aria-hidden="true">→</div><div class="mflow-col"><div class="flow-node"><strong>pass@k</strong><span class="node-desc">至少 1 次成功</span></div><div class="flow-node"><strong>pass^k</strong><span class="node-desc">k 次全部成功</span></div></div><div class="mflow-arrow" aria-hidden="true">→</div><div class="mflow-col"><div class="flow-node"><strong>k 越大越高</strong><span class="node-desc">适合允许重试 / 多方案</span></div><div class="flow-node"><strong>k 越大越低</strong><span class="node-desc">适合要求稳定</span></div></div></div></div></div><details class="mermaid-source"><summary>Mermaid 图示源码</summary><pre><code class="language-mermaid">flowchart LR
-  T["同一 Task 运行 k 次"] --&gt; A["pass@k&lt;br/&gt;至少 1 次成功"]
-  T --&gt; B["pass^k&lt;br/&gt;k 次全部成功"]
-  A --&gt; A1["k 越大越高&lt;br/&gt;适合允许重试 / 多方案"]
-  B --&gt; B1["k 越大越低&lt;br/&gt;适合要求稳定"]</code></pre></details>
+<figure class="book-figure flowchart-figure"><a href="assets/flowcharts/agent-evaluation-practices-04.png"><img src="assets/flowcharts/agent-evaluation-practices-04.png" alt="3.3 非确定性：pass@k 和 pass^k" loading="lazy"></a><figcaption>3.3 非确定性：pass@k 和 pass^k</figcaption></figure>
+<p><a href="assets/flowcharts/agent-evaluation-practices-04.excalidraw">可编辑源文件</a></p>
 <h3 id="sec-14">3.4 能力评测和回归评测要分开</h3>
 <ul class="md-list"><li><strong>能力评测</strong>：挑 Agent 现在做不好的题，通过率低是正常的，目标是找提升空间。</li><li><strong>回归评测</strong>：覆盖已经稳定通过的核心场景，通过率接近 100%，用来发现回退。</li><li><strong>评测饱和</strong>：一个能力评测如果长期 100%，它还能防回归，但已经没有提升信号，需要补更难的题或拆新维度。</li><li><strong>正反例平衡</strong>：只测“应该触发”的场景，会把 Agent 训成“什么都触发”；还要测“不应该触发”的场景。</li><li><strong>从小集开始</strong>：公开实践建议先用 20～50 个来自真实失败的 Task 起步，再逐步扩展；每个 Task 最好有参考解，先证明题可解、评分器配置正确。</li></ul>
 <h3 id="sec-15">3.5 公开项目和框架速览</h3>
@@ -138,15 +101,8 @@
 <h3 id="sec-16">3.6 公开实践里反复出现的八条原则</h3>
 <ol class="md-list"><li><strong>从真实失败开始。</strong> 线上问题、工单、人工抽检比凭空想题更有价值。</li><li><strong>题目要无歧义。</strong> 两个专家应该能独立得出同一个 pass / fail 结论；最好有参考解。</li><li><strong>正反例都要有。</strong> 既测应该做，也测不应该做，避免单向优化。</li><li><strong>环境要隔离。</strong> 每次 Trial 从干净环境开始，避免共享缓存、历史文件或资源不足污染结果。</li><li><strong>优先评结果。</strong> 除非路径本身是要求，否则不要锁死工具调用顺序；复杂任务给部分分。</li><li><strong>裁判要校准。</strong> LLM 裁判要有人工样本、偏差检查、多次运行和“无法判断”出口。</li><li><strong>读 Transcript。</strong> 分数不涨时，先看是 Agent 真错了，还是评分器误杀了正确解法。</li><li><strong>离线评测要接线上。</strong> 离线负责快速迭代和拦截负向实验，线上业务指标负责最终验收。</li></ol>
 <p><strong>图 5：评测数据飞轮</strong></p>
-<div class="diagram-card mflow-card"><div class="diagram-body"><div class="mflow"><div class="mflow-chain is-lr"><div class="flow-node"><span class="mflow-edge-tag">新问题回流</span><strong>线上反馈 / 失败工单 / 人工抽检</strong></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node"><strong>问题归因与脱敏</strong></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node"><strong>沉淀为 Case</strong><span class="node-desc">正例 · 反例 · 边界 · 风险</span></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node"><strong>评测集版本冻结</strong></div></div><div class="mflow-continue" aria-hidden="true">↓</div><div class="mflow-chain is-lr"><div class="flow-node"><strong>离线评测 / 预演 / 回放</strong></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node"><strong>基线对比与门禁</strong></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node"><strong>灰度 / 线上实验</strong></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-node"><strong>业务指标回读</strong></div></div></div></div></div><details class="mermaid-source"><summary>Mermaid 图示源码</summary><pre><code class="language-mermaid">flowchart LR
-  A["线上反馈 / 失败工单 / 人工抽检"] --&gt; B["问题归因与脱敏"]
-  B --&gt; C["沉淀为 Case&lt;br/&gt;正例 · 反例 · 边界 · 风险"]
-  C --&gt; D["评测集版本冻结"]
-  D --&gt; E["离线评测 / 预演 / 回放"]
-  E --&gt; F["基线对比与门禁"]
-  F --&gt; G["灰度 / 线上实验"]
-  G --&gt; H["业务指标回读"]
-  H --&gt;|"新问题回流"| A</code></pre></details>
+<figure class="book-figure flowchart-figure"><a href="assets/flowcharts/agent-evaluation-practices-05.png"><img src="assets/flowcharts/agent-evaluation-practices-05.png" alt="3.6 公开实践里反复出现的八条原则" loading="lazy"></a><figcaption>3.6 公开实践里反复出现的八条原则</figcaption></figure>
+<p><a href="assets/flowcharts/agent-evaluation-practices-05.excalidraw">可编辑源文件</a></p>
 <h3 id="sec-17">3.7 2026 公众号与平台补编要点</h3>
 <p>2026 年下半年公众号、开源社区和工程博客的评测资料，给上面的框架补了六块可落地内容，细节、数字和来源见<a href="evaluation-practices-2026.html">公开资料补编</a>：</p>
 <ul class="md-list"><li><strong>EDD（评测驱动开发）</strong>：先写行为 spec 和 eval，再改 Agent；一次只攻一个行为，留隐藏集，逐项看翻转，只拦重复且明确的回归；把成本和延迟放进模型 / 检索 / 架构选择。</li><li><strong>Judge 元评估</strong>：把 Judge 当被测系统；先收权（代码能判的不给模型、证据核证允许弃权），再校准（人工对齐集、交换顺序、长度控制、多家族投票、ECE 与翻转率）；MT-Bench 的「与人类一致约 85%」和「位置一致性约 65%」是两个指标，不能混为一谈。</li><li><strong>轨迹与证据链</strong>：结果、工具、轨迹三层分开；公众号解读的 Claw-Eval 用「执行轨迹 + 服务端审计日志 + 环境快照」三通道证据，只看输出会漏安全违规；安全做乘性门控，报告 pass@k 与 pass^k。</li><li><strong>RAG 按路由分型</strong>：知识库检索看 Context Precision / Recall / Faithfulness，结构化数据库看查询准确率 + 答案正确性，Agent 路线加路径选择和工具调用准确性；RAG 评测指标要随架构演进。</li><li><strong>可观测与契约层</strong>：OTel + GenAI 语义约定；黄金四指标之外补 Quality / Cost / Safety；先用 <code>skill.md</code> + <code>cases.jsonl</code> + <code>checks.py</code> + <code>eval.yaml</code> 把测试契约写清楚，再做跨载体 ON/OFF 对照和离线 + 在线双环。</li><li><strong>安全合规门禁</strong>：七类风险清单、六类发布门禁用例（正常 / 失败恢复 / 间接注入 / 越权 / 数据外泄 / 资源耗尽）、证据包和风险分级；评测不等于合规。</li></ul>

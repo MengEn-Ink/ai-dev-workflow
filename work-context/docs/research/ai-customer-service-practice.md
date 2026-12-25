@@ -26,13 +26,9 @@
 
 **图 1：智能客服的四个演进阶段**
 
-```mermaid
-flowchart LR
-    A["呼叫中心 / 人工客服<br/>培训上岗 · SOP · 人工处理复杂问题"] --> B["规则机器人<br/>关键词 / FAQ 匹配 · 树状流程"]
-    B --> C["多小模型 Pipeline<br/>意图识别 · 知识映射 · SOP 执行"]
-    C --> D["生成式服务<br/>LLM + RAG + Agent / Harness"]
-    D --> E["规划与执行分离<br/>Planner-Expert-Agent"]
-```
+![二、演进：从呼叫中心到生成式服务](../../site/assets/flowcharts/ai-customer-service-practice-01.png)
+
+[可编辑源文件](../../site/assets/flowcharts/ai-customer-service-practice-01.excalidraw)
 
 | 阶段 | 典型形态 | 解决了什么 | 主要瓶颈 |
 | --- | --- | --- | --- |
@@ -63,20 +59,9 @@ RAG 不是“接一个向量库”就完了。真正花工作量的是多源知�
 
 **图 2：多源知识召回与端到端生成链路**
 
-```mermaid
-flowchart TB
-    Q["用户 query<br/>手动输入 · 猜问 · 卡片点击"] --> GATE{"端到端 LLM 准入"}
-    GATE -->|"不走端到端"| OLD["老链路 / FAQ 答案"]
-    GATE -->|"进入端到端"| RECALL["多路召回与预跑<br/>订单与团购信息 · 文档知识 · 错题本<br/>SOP 预跑答案 · SOP 规则知识 · 详情页图文"]
-    RECALL --> PROMPT["组装 Prompt<br/>角色与任务 · 历史摘要与工单<br/>业务数据 · 知识片段 · 输出与易读性要求"]
-    PROMPT --> LLM["LLM 生成结果"]
-    LLM --> SAFE{"安全拦截<br/>风险词 · 转人工规则 · 内容风控"}
-    SAFE -->|"命中"| HUMAN["转人工 / 业务兜底"]
-    SAFE -->|"通过"| ASSEMBLE["组装答案<br/>按钮 · 富文本 · 多气泡 · 引用卡片"]
-    ASSEMBLE --> OUT["输出给用户"]
-    ASSEMBLE --> CARD["引用信息卡片"]
-    OLD --> OUT
-```
+![1. RAG 先把知识做对](../../site/assets/flowcharts/ai-customer-service-practice-02.png)
+
+[可编辑源文件](../../site/assets/flowcharts/ai-customer-service-practice-02.excalidraw)
 
 **四路知识：**
 
@@ -149,47 +134,9 @@ Harness 需要覆盖的能力诉求：
 
 **图 3：生产级 Harness 总体架构**
 
-```mermaid
-flowchart TB
-    U["用户 / 客服入口"] --> BIZ["业务接入层<br/>鉴权 · 输入风控 · 消息聚合 · 会话映射 · 可信参数 · 结果选择与回写"]
+![2.2 生产级 Harness 总体架构](../../site/assets/flowcharts/ai-customer-service-practice-03.png)
 
-    BIZ --> RUN
-    subgraph HARNESS["执行底座 Harness"]
-        RUN["Agent 运行内核"]
-        HIST["历史 / 摘要 / 检查点 / Resume"]
-        TOOL["工具调用与 MCP<br/>按 Skill 声明开放已授权工具"]
-        OBS["轮次事件 · Trace 观测"]
-        RUN <--> HIST
-        RUN <--> TOOL
-        RUN --> OBS
-    end
-
-    subgraph PLUGIN["业务插件（业务方维护，Harness 调用）"]
-        CP["ContextProvider<br/>补充业务上下文"]
-        IC["Interceptor<br/>模型前外部分流"]
-        PK["Packer / Merge<br/>打包 · 适用时润色 · 合并"]
-    end
-
-    subgraph SKILLSET["Skill 体系"]
-        PL["Planner Skill<br/>执行顺序 · 回复格式 · 结束条件"]
-        IK["意图与知识 Skill<br/>场景识别 · 知识检索"]
-        BS["业务排查 Skill<br/>按需加载 · 声明专属工具"]
-        PL --> IK --> BS
-    end
-
-    RUN --> PL
-    RUN --> CP
-    RUN --> IC
-    RUN --> PK
-    CP --> BIZ
-    TOOL --> MCP["业务工具 / MCP / 数据服务"]
-    IK --> KNOW["知识检索 / 候选场景"]
-    RUN --> MODEL["模型服务"]
-    CFG["配置平台<br/>Prompt · 模型 · Skill · 工具 · 插件快照"] -.-> RUN
-    BIZ <--> S1[("业务会话 / 消息库")]
-    BIZ <--> S2[("业务状态库")]
-    HIST <--> S3[("执行历史 / 摘要 / 执行记录")]
-```
+[可编辑源文件](../../site/assets/flowcharts/ai-customer-service-practice-03.excalidraw)
 
 各模块职责：
 
@@ -218,22 +165,9 @@ flowchart TB
 
 **图 4：老链路请求处理流程**
 
-```mermaid
-flowchart TD
-    S1["1. 接收问题与上下文<br/>业务侧提供历史与可信上下文"] --> S2["2. 问题风控"]
-    S2 --> S3{"3. 是否续接原任务"}
-    S3 -->|"是：选择器 / 文本澄清匹配"| CONT["续接原 Skill 或场景<br/>沿用连续澄清次数"]
-    S3 -->|"否"| S4["4. 新问题识别<br/>外部分流 · 场景识别 · 问题改写"]
-    S4 -->|"命中外部分流"| OUT["提前返回<br/>结束本分支或跳转"]
-    S4 -->|"留在客服"| S5["5. 知识召回<br/>按改写问题与场景检索"]
-    S5 --> S6["6. 知识与业务执行<br/>知识 ReAct → 按需 Skill ReAct"]
-    S6 -->|"信息不足且澄清次数小于 2"| CLAR["返回澄清问题<br/>选择器或纯文本二选一"]
-    S6 --> S7["7. 回复风控"]
-    CONT --> S7
-    S7 --> S8["8. 返回处理结果<br/>答复 / 选择器或纯文本澄清<br/>携带待采纳状态"]
-    CLAR --> S8
-    OUT --> S8
-```
+![2.3 老链路的请求处理流程](../../site/assets/flowcharts/ai-customer-service-practice-04.png)
+
+[可编辑源文件](../../site/assets/flowcharts/ai-customer-service-practice-04.excalidraw)
 
 老链路的主要步骤：
 
@@ -262,35 +196,9 @@ flowchart TD
 
 **图 5：一次客服请求在新链路中的处理流程**
 
-```mermaid
-flowchart TD
-    START["用户消息 / 选择器回调 / 纯文本澄清"] --> AGG{"输入类型"}
-    AGG -->|"普通新咨询"| PREP["业务接入层：输入聚合（最多约 5 秒）<br/>校验身份 · 关联会话 · 输入风控"]
-    AGG -->|"澄清回答"| RESUME["业务接入层：匹配原中断<br/>校验身份与所选记录归属"]
-    PREP --> IC{"Interceptor 外部分流"}
-    IC -->|"命中有效外部业务"| EXTERNAL["结束本次执行<br/>返回结构化分流结果"]
-    IC -->|"未命中 / 分类异常记录后放行"| PLAN["按 Planner 加载意图与知识 Skill<br/>召回候选场景 · 识别场景"]
-    PLAN --> XIAO{"是否转其他业务"}
-    XIAO -->|"是"| XRESULT["在知识检索前结束<br/>返回结构化结果"]
-    XIAO -->|"否"| RETRIEVE["按需检索知识"]
-    RETRIEVE --> NEED{"是否需要业务排查"}
-    NEED -->|"否"| ENOUGH{"信息是否足够"}
-    NEED -->|"是"| BSKILL["加载业务 Skill<br/>按声明开放已授权工具"]
-    BSKILL --> CALL["调用业务工具 / MCP<br/>模型参数 + 可信参数"]
-    CALL --> ENOUGH
-    RESUME --> RESUME2["从检查点恢复原轮<br/>不重新外部分流和场景识别"]
-    RESUME2 --> ENOUGH
-    ENOUGH -->|"信息足够"| GEN["按 Planner 回复格式生成答复"]
-    ENOUGH -->|"不足且连续澄清次数小于 2"| ASK["发起澄清：选择器或纯文本二选一<br/>连续次数加一，保存中断检查点"]
-    ENOUGH -->|"第二次回答后仍不足"| FALLBACK["不发起第三次澄清<br/>说明限制，交业务兜底"]
-    GEN --> PACK["Packer 打包；适用时做一次文本润色"]
-    ASK --> WAIT["返回用户，等待回答"]
-    WAIT -.->|"用户回复"| START
-    PACK --> RESULT["返回业务接入层<br/>风控 · 结果选择 · 采纳 · 回写"]
-    EXTERNAL --> RESULT
-    XRESULT --> RESULT
-    FALLBACK --> RESULT
-```
+![2.4 新链路的请求处理流程](../../site/assets/flowcharts/ai-customer-service-practice-05.png)
+
+[可编辑源文件](../../site/assets/flowcharts/ai-customer-service-practice-05.excalidraw)
 
 新链路与老链路的差异可以概括为几个环节的移位：
 
@@ -383,10 +291,9 @@ Skill 不是一段 Prompt，更是一套包含业务逻辑、特征工程和工�
 
 **图 7：Skill 的设计流程**
 
-```mermaid
-flowchart LR
-    A["明确目标与范围"] --> B["梳理输入特征"] --> C["设计执行逻辑"] --> D["定义工具能力"] --> E["编写 Skill 剧本"] --> F["测试与调优"] --> G["上线与迭代"]
-```
+![3. Skill（剧本）的设计方法](../../site/assets/flowcharts/ai-customer-service-practice-07.png)
+
+[可编辑源文件](../../site/assets/flowcharts/ai-customer-service-practice-07.excalidraw)
 
 **优秀 Skill 的六个核心特征：**
 
@@ -408,26 +315,9 @@ flowchart LR
 
 **图 8：虚拟工具与实体工具的分层**
 
-```mermaid
-flowchart LR
-    subgraph VIRTUAL["虚拟工具层（不直接执行业务操作）"]
-        V1["授权校验工具"]
-        V2["信息采集工具"]
-        V3["信息核对工具"]
-    end
-    subgraph GATE["用户交互层"]
-        CFM["用户确认 / 二次确认"]
-    end
-    subgraph REAL["实体工具层（直接产生业务影响）"]
-        R1["执行操作工具"]
-        R2["转人工工具"]
-    end
-    V1 --> CFM
-    V2 --> CFM
-    V3 --> CFM
-    CFM --> R1
-    CFM --> R2
-```
+![3. Skill（剧本）的设计方法](../../site/assets/flowcharts/ai-customer-service-practice-08.png)
+
+[可编辑源文件](../../site/assets/flowcharts/ai-customer-service-practice-08.excalidraw)
 
 - **虚拟工具**：用于信息采集、状态核验、权限确认，不直接执行业务操作，可以多轮调用、反复确认。
 - **实体工具**：直接执行业务操作，会产生实际业务影响（写入数据、触发赔付、创建工单等），必须在用户明确确认后才能调用。
@@ -467,18 +357,9 @@ flowchart LR
 
 **图 9：Workflow-Agent 与 Planner-Expert-Agent 对比**
 
-```mermaid
-flowchart LR
-    subgraph WF["Workflow-Agent：预定义代码路径"]
-        A1["用户问题"] --> A2["固定步骤 1"] --> A3["固定步骤 2"] --> A4["生成回复"]
-    end
-    subgraph PE["Planner-Expert-Agent：规划与执行分离"]
-        B1["用户问题"] --> B2["Planner：全局规划"]
-        B2 --> B3["Expert：知识 / 工具 / 业务 Skill"]
-        B3 --> B2
-        B2 --> B4["生成最优回复"]
-    end
-```
+![4. 模型、风险防控与 Agent 演进路径](../../site/assets/flowcharts/ai-customer-service-practice-09.png)
+
+[可编辑源文件](../../site/assets/flowcharts/ai-customer-service-practice-09.excalidraw)
 
 - **Workflow-Agent**：流程和回复方案稳定可控，对模型深度思考要求不高，可用工程编排快速实现；缺点是缺少自主规划能力，复杂场景解决能力不足，灵活性差，产品迭代会持续推高系统复杂度。
 - **Planner-Expert-Agent**：任务分为规划与执行两阶段，Planner 具备全局感知和自主规划能力，可与 Expert 动态交互并根据结果决定下一步；控制权和灵活性更高，能通过多轮决策生成更优答案，但强依赖模型能力，模型不足时下限可能低于固定编排。
@@ -512,23 +393,17 @@ flowchart LR
 
 **图 10：本地生活智能客服的服务分层**
 
-```mermaid
-flowchart LR
-    IN["支付成功 / 服务触发"] --> PROACTIVE["主动服务"]
-    PROACTIVE --> AI["智能客服<br/>自助建单 · 其他场景 · 简单场景 · 全托管 · 盯盘模式 · 人工辅助"]
-    AI -->|"跳出 / 复杂场景"| HUMAN["人工托管<br/>盯盘 · 干预 · 协作"]
-    HUMAN -->|"需要流转工单"| TICKET["工单自动化<br/>无感建单 · 工单自动化执行"]
-```
+![本地生活侧建设要点](../../site/assets/flowcharts/ai-customer-service-practice-10.png)
+
+[可编辑源文件](../../site/assets/flowcharts/ai-customer-service-practice-10.excalidraw)
 
 **技术框架经历三个阶段：**
 
 **图 11：本地生活智能客服技术框架的三个阶段**
 
-```mermaid
-flowchart LR
-    A["阶段一：SOP 知识库 + 意图识别<br/>问题沟通 · 意图识别 · SOP 操作 · 方案沟通"] --> B["阶段二：大模型 RAG<br/>多路召回 · SOP 预跑 · SOP 规则知识<br/>沟通协商 LLM（多源召回 RAG）"]
-    B --> C["阶段三：Multi-Agent<br/>场景定位 Agent · 方案召回 Agent<br/>沟通协商 Agent（方案协商能力）"]
-```
+![本地生活侧建设要点](../../site/assets/flowcharts/ai-customer-service-practice-11.png)
+
+[可编辑源文件](../../site/assets/flowcharts/ai-customer-service-practice-11.excalidraw)
 
 - **智能客服指标**：大模型覆盖率 = 大模型接待会话量 / 总智能有效会话量；大模型完结率 = 大模型解决会话量（未转人工）/ 大模型接待会话量；大模型解决率 = 大模型解决会话量 / 总智能有效会话量；智能满意度 = 大模型接待智能参评会话中评价为满意的占比。以满意度为围栏，转人工率下降约 6–7 个百分点。
 - **技术演进**：早期是 SOP 知识库 + 意图识别；随后探索大模型 RAG，先在咨询场景落地再扩全场景；再往后建设智能/人工统一方案库和工具能力，转向 multi-agent，原来的多源召回 RAG 升级为沟通协商 Agent。
@@ -568,11 +443,9 @@ flowchart LR
 
 **图 12：评测体系三阶段演进**
 
-```mermaid
-flowchart LR
-    A["探索期<br/>安全评测守底线<br/>风险场景 · 万级测试集"] --> B["增长期<br/>对话效果评测<br/>UserAgent 多轮预演 · 1:1 环境 · 裁判元评估"]
-    B --> C["爆发期<br/>多 Agent / 语音 / 工作流<br/>框架 · 方法论 · 工程链路复用"]
-```
+![2. 评测体系](../../site/assets/flowcharts/ai-customer-service-practice-12.png)
+
+[可编辑源文件](../../site/assets/flowcharts/ai-customer-service-practice-12.excalidraw)
 
 实践收益：评测从人工做几天缩短到小时级，多数评测需求由非研发自助完成；拟人感和批量评测稳定性大幅提升；离线评测能拦截负向实验、提前发现效果问题。
 
@@ -590,20 +463,9 @@ flowchart LR
 
 **图 13：跨业务共建底座**
 
-```mermaid
-flowchart TB
-    subgraph BASE["跨业务共建底座"]
-        MEM["长短期记忆<br/>会话上下文 · 已确认信息 · 跨会话历史"]
-        EVAL["评测体系<br/>安全评测 · 多轮预演 · 裁判元评估"]
-        SANDBOX["沙箱与灰度<br/>回放 · 试错 · 对比 · 放量 · 回滚"]
-        PROTO["统一协议<br/>会话与消息 · 工具调用 · 插件扩展点 · Trace"]
-    end
-    MEM --> EVAL --> SANDBOX --> PROD["线上服务"]
-    PROD --> MEM
-    PROTO -.-> MEM
-    PROTO -.-> EVAL
-    PROTO -.-> SANDBOX
-```
+![3. 沙箱系统](../../site/assets/flowcharts/ai-customer-service-practice-13.png)
+
+[可编辑源文件](../../site/assets/flowcharts/ai-customer-service-practice-13.excalidraw)
 
 ## 六、交叉核对说明
 

@@ -47,18 +47,26 @@
 <p><strong>窗口去重。</strong> 若只需发现同值是否在最近 k 个位置内出现，维护最后位置或滑动集合。到达索引 i 时，差值恰好 k 是否算命中取决于题目对距离的定义。若使用集合且遇到重复后继续处理，移除窗口左端时可能误删右侧同值，需要计数或确保在首次命中即结束。测试 k 为零、数组长度为一和两个相邻相等的值。</p>
 <h2 id="sec-3">03 二分查找：第一个满足条件的位置【必会】</h2>
 <p>把题改写为从假到真的单调谓词。用左闭右开的区间保留候选位置。中点满足条件时把右端缩到中点，仍保留该位置的可能性。中点不满足时从左侧排除到中点，左端变为中点加一。相遇位置是第一个真值或数组末尾哨兵。用 <code>lo + (hi - lo) / 2</code> 计算在合法范围内的中点。</p>
+<figure class="book-figure flowchart-figure"><a href="assets/flowcharts/algorithm-binary-lower-bound.png"><img src="assets/flowcharts/algorithm-binary-lower-bound.png" alt="二分查找手推：找第一个大于等于 4 的位置" loading="lazy"></a><figcaption>二分查找手推：找第一个大于等于 4 的位置</figcaption></figure>
+<p><a href="assets/flowcharts/algorithm-binary-lower-bound.excalidraw">可编辑源文件</a></p>
 <p><strong>手推。</strong> 有序数组为 2、2、4、4、8，找第一个不少于 4 的位置。起始区间 <code>[0,5)</code>，中点 2 命中，右端改为 2。区间 <code>[0,2)</code> 中点 1 不命中，左端改为 2。答案是索引 2。把谓词改成大于 4，可得到索引 4，两者相减等于 4 的出现次数。</p>
 <p><strong>追问。</strong> 二分答案题先证明单调。例如每天能装运的上限越高，在固定顺序下所需天数不会增加。标出可行上下界，估算每次检查的成本，总时间为检查成本乘搜索轮数。拿题目的极值验证边界，若元素是 <code>int</code>，用 <code>long</code> 保存总和等中间值。</p>
 <h2 id="sec-4">04 滑动窗口：最长无重复子串【必会】</h2>
 <p>保持窗口内元素无重复，用哈希记录每个字符的最近位置。右端读到重复字符，把左端更新到旧位置加一与当前左端的较大者。左端永不后退，是线性复杂度的原因。记录窗口长度最大值。若输入合同是普通小写字母，可用固定大小的数组替代哈希。如果按 Unicode 码点计数，需按码点遍历并保持一致的位置单位。</p>
+<figure class="book-figure flowchart-figure"><a href="assets/flowcharts/algorithm-sliding-window.png"><img src="assets/flowcharts/algorithm-sliding-window.png" alt="滑动窗口手推：abba 的左边界只前进" loading="lazy"></a><figcaption>滑动窗口手推：abba 的左边界只前进</figcaption></figure>
+<p><a href="assets/flowcharts/algorithm-sliding-window.excalidraw">可编辑源文件</a></p>
 <p><strong>手推。</strong> 输入 <code>abba</code>。看到第二个 b 时左端跳到索引 2，随后看到 a 时上一次 a 在索引 0，已落在窗口外，左端保持 2。这是面试最容易漏掉的情况。测试空串、全部相同、全不同以及重复字符在窗口外的情况。</p>
 <p><strong>追问。</strong> 为什么和不超过阈值的最长子数组只在非负数组上可直接滑动？右端增加非负数时和不降，左端丢掉非负数时和不升。允许负数后，右边后续负数可能重新使原窗口可行，提前放弃左端会丢答案。特定目标的精确和可以考虑前缀和加哈希，带不等式的问题按题目进一步确定单调结构。</p>
 <h2 id="sec-5">05 前缀和：有多少子数组和等于目标？【必会】</h2>
 <p>用 <code>prefix[j] - prefix[i]</code> 表示区间和。遍历到当前前缀 p 时，需要的历史前缀值是 p 减目标。累计历史出现次数，再把当前 p 记录进去。把值为零的前缀和初始化为出现一次，表示空前缀。先查询再记录，保证零长度区间没有被误计。</p>
+<figure class="book-figure flowchart-figure"><a href="assets/flowcharts/algorithm-prefix-sum.png"><img src="assets/flowcharts/algorithm-prefix-sum.png" alt="前缀和手推：数组 1、−1、1 中和为 1 的区间" loading="lazy"></a><figcaption>前缀和手推：数组 1、−1、1 中和为 1 的区间</figcaption></figure>
+<p><a href="assets/flowcharts/algorithm-prefix-sum.excalidraw">可编辑源文件</a></p>
 <p><strong>手推。</strong> 数组 1、-1、1，目标 1。前缀依次为 0、1、0、1。第一个 1 查到一个 0，第二个 0 查不到 -1，最后的 1 查到两个 0，总数为 3。答案和中间前缀用 long 处理可能的溢出。时间平均 <code>O(n)</code>，空间为不同前缀值数量的上界 <code>O(n)</code>。</p>
 <p><strong>题型变化。</strong> 若问存在与否，集合足够。若问最短和为目标，保存每个前缀的最近索引。若问最长和为目标，保存最早索引。若问和可被 k 整除，统计归一后的余数，Java 对负数取模时应用一致的非负余数。先明确 k 是否可为零，范围决定判断分支。</p>
 <h2 id="sec-6">06 链表：反转、判环、相交该怎么画？【必会】</h2>
 <p>反转单链表时维护已反转前缀的头和未处理后缀的头。每步暂存后继，把当前节点指向已处理前缀，再推进两个指针。若先覆盖 next，后面的链条就丢了。空链和单节点自然结束，复杂度 <code>O(n)</code> 时间与 <code>O(1)</code> 辅助空间。</p>
+<figure class="book-figure flowchart-figure"><a href="assets/flowcharts/algorithm-reverse-list.png"><img src="assets/flowcharts/algorithm-reverse-list.png" alt="反转链表：保存后继、反转一条边、推进指针" loading="lazy"></a><figcaption>反转链表：保存后继、反转一条边、推进指针</figcaption></figure>
+<p><a href="assets/flowcharts/algorithm-reverse-list.excalidraw">可编辑源文件</a></p>
 <p><strong>判环。</strong> 快指针每次两步，慢指针一步。有环并都进入环后，相对距离每次缩短一格，最终相遇。求入口时把其中一个移回头，两个同速走。若从头到入口距离为 a，入口到相遇点 b，环长 c，快慢距离差为 c 的倍数，可得 a+b 是 c 的倍数，因此两者在入口会合。</p>
 <p><strong>相交。</strong> 对无环链表，两指针走到尾端后各从另一链表头开始，两者最终走等长的总路径并相遇，或同时到空。相交判断是节点引用相同。链有环时要另分入口相同、入口不同但共享环以及不共享环。面试先确认题目的无环保证，不必一上来展开全部变种。</p>
 <h2 id="sec-7">07 栈与单调栈：括号和下一个更大元素【必会】</h2>
@@ -67,6 +75,8 @@
 <p><strong>扩展。</strong> 柱状图最大矩形依次确定每根柱子能作为最低高度覆盖的边界。处理相同高度时统一归属规则，避免遗漏横跨重复段的宽度。用零高度哨兵清掉剩余栈或循环后单独处理。计算面积时检查高度乘宽度的整数范围。</p>
 <h2 id="sec-8">08 队列、单调队列与滑动最大值【常见】</h2>
 <p>固定大小窗口最大值维护一个队列，头部保存当前最有希望的最大值索引。每步先驱逐越界索引，再从尾部删掉比当前值更小或在不需要保留最早位置时不大于当前值的索引。较新的更大值存活时间更长，在两个索引同时有效时一定占优，被淘汰的元素无须再考虑。</p>
+<figure class="book-figure flowchart-figure"><a href="assets/flowcharts/algorithm-monotonic-deque.png"><img src="assets/flowcharts/algorithm-monotonic-deque.png" alt="单调队列手推：窗口最大值与候选索引" loading="lazy"></a><figcaption>单调队列手推：窗口最大值与候选索引</figcaption></figure>
+<p><a href="assets/flowcharts/algorithm-monotonic-deque.excalidraw">可编辑源文件</a></p>
 <p><strong>追问。</strong> 小根或大根堆也能做，但通常需要惰性删过期元素，堆中可能保留暂时没到顶的旧项。用带位置的索引堆主动删除时，空间界和复杂度与简单优先队列不同。单调队列每元素最多进出一次，时间 <code>O(n)</code>，空间 <code>O(k)</code>。</p>
 <p><strong>手推。</strong> 对 4、2、2、5、1，窗口 k 为 3。三个窗口最大值依次是 4、5、5。若题目同时要求最大值最早索引，遇到两个相等的 2 时保留先出现者直到越界。强调存索引，值相同仍能准确知道哪一个过期。</p>
 <h2 id="sec-9">09 堆、Top K 与多路归并【必会】</h2>
@@ -79,6 +89,8 @@
 <p><strong>最近公共祖先。</strong> 普通二叉树递归找两个目标，若两边都返回候选，当前点就是分叉点。若一边有候选，把它继续向上返回。目标保证都存在时可以这样收尾。如果允许目标缺失，递归同时回传找到目标的位图或计数，否则只找到一个目标也可能误给答案。BST 场景可利用值的方向收窄搜索。</p>
 <h2 id="sec-11">11 图：拓扑排序、BFS 和并查集【必会】</h2>
 <p>有向依赖的拓扑排序用入度表和零入度队列。弹出节点时减少每条出边终点的入度，降为零就入队。处理数量少于节点总数说明存在有向环。时间 <code>O(V+E)</code>，空间包括邻接表与队列。如果需要确定性输出，可对零入度候选用优先队列，说明额外成本。</p>
+<figure class="book-figure flowchart-figure"><a href="assets/flowcharts/algorithm-topological-order.png"><img src="assets/flowcharts/algorithm-topological-order.png" alt="拓扑排序：用菱形依赖解释入度和队列" loading="lazy"></a><figcaption>拓扑排序：用菱形依赖解释入度和队列</figcaption></figure>
+<p><a href="assets/flowcharts/algorithm-topological-order.excalidraw">可编辑源文件</a></p>
 <p><strong>无权最短路。</strong> BFS 从起点按层扩展，同一节点第一次入队时已有最少边数，标记可在入队时完成，避免多条路径把同一节点重复放进队列。带非负权用 Dijkstra，并说明优先队列弹到的是候选距离，过旧候选要跳过。存在负边时要根据问题换算法。零一权图可用双端队列做专门优化。</p>
 <p><strong>并查集。</strong> 动态添加无向边并判断连通可维护集合代表，路径压缩配合按秩或按大小合并，以逆阿克曼函数计的单次摊还成本在实用规模下很低。在线删除边通常不能沿用这一套简单结构。依赖执行有方向，不能用并查集替代拓扑排序。给出一条菱形有向无环图，说明为什么丢掉方向会误判。</p>
 <h2 id="sec-12">12 排序、区间与贪心有什么常见追问？【必会】</h2>
@@ -87,6 +99,8 @@
 <p><strong>区间选择。</strong> 选最多互不重叠区间时，按最早结束贪心能为后续留下最多空间。正确性用交换论证解释，即在任意最优解中把第一个区间换为更早结束的候选，不会妨碍之后的选择。区间附收益时最早结束不一定最大收益，可按结束排序，结合前驱位置做动态规划。</p>
 <h2 id="sec-13">13 动态规划：从状态和转移开始【必会】</h2>
 <p>动态规划要解释子问题为何可复用。先定义状态表示的精确范围，再给从旧状态到新状态的表达式，最后说明初值、遍历顺序与答案所在位置。不可达状态用独立标志或适当的哨兵，参加加法前判断，避免溢出变成可达。</p>
+<figure class="book-figure flowchart-figure"><a href="assets/flowcharts/algorithm-knapsack-order.png"><img src="assets/flowcharts/algorithm-knapsack-order.png" alt="零一背包：同一物品倒序更新与正序更新的差别" loading="lazy"></a><figcaption>零一背包：同一物品倒序更新与正序更新的差别</figcaption></figure>
+<p><a href="assets/flowcharts/algorithm-knapsack-order.excalidraw">可编辑源文件</a></p>
 <p><strong>例一。</strong> 零一背包用 <code>dp[c]</code> 表示处理完当前物品后容量上限 c 可达到的最大收益。逐个物品处理时容量从大到小更新，保证读到的是上一轮较小容量。若从小到大，同一轮刚更新的状态可能再次使用当前物品，语义变成允许重复选。</p>
 <p><strong>例二。</strong> 最长公共子序列用两个前缀长度作下标。末尾相同可从斜上方加一，不同则从去掉其中一个末尾的两个状态取最大。如果只要长度可压到一行，需要保留更新前的斜上状态。若要输出一个具体序列，可以保留转移选择或用专门的恢复方法。</p>
 <p><strong>验证。</strong> 对短数组用穷举写独立测试，随机生成输入比较。给面试官说明状态有多少个、每个状态计算多长。把“时间 <code>O(n²)</code>”落到状态数量与每格计算上，换维度后容易推导新复杂度。</p>

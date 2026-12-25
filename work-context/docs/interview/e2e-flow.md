@@ -19,13 +19,9 @@ DeliveryAI E2E 是面向发布准入的系统级质量保障体系：用公开 A
 
 **图 1：E2E 的四层结构**
 
-```mermaid
-flowchart TB
-  F["事实源<br/>IDL pin · Action scope · 环境变量 registry<br/>Ginkgo labels · UI manifest / profile"] --> X["执行<br/>API Ginkgo · UI agent-browser<br/>quality-gate DAG · probe"]
-  X --> E["证据<br/>JSON / JUnit · 截图 · 日志<br/>fixture / cleanup 账本"]
-  E --> D["判定<br/>FINAL_VERDICT · 失败归因<br/>RELEASE_DECISION · 固定报告"]
-  D -.->|"问题回流"| F
-```
+![1. 先看定位](../../site/assets/flowcharts/e2e-flow-01.png)
+
+[可编辑源文件](../../site/assets/flowcharts/e2e-flow-01.excalidraw)
 
 ## 2. 仓库与事实源
 
@@ -47,16 +43,9 @@ flowchart TB
 
 **图 2：API E2E 执行链路**
 
-```mermaid
-flowchart LR
-  C["分环境配置 + EnvRegistry"] --> P["preflight<br/>环境 / 凭据 / 写开关"]
-  P --> M["Manager 服务端签名客户端"]
-  P --> E["EndUser Client<br/>用户级访问令牌默认 · Cookie 兜底"]
-  M --> G["Ginkgo 用例<br/>e2e build tag"]
-  E --> G
-  G --> R["JUnit / Ginkgo JSON"]
-  R --> A["节点归因与 summary"]
-```
+![3. API E2E 链路](../../site/assets/flowcharts/e2e-flow-02.png)
+
+[可编辑源文件](../../site/assets/flowcharts/e2e-flow-02.excalidraw)
 
 ### 3.1 配置与认证
 
@@ -147,14 +136,9 @@ sequenceDiagram
 
 **图 4：固定质量门禁 DAG**
 
-```mermaid
-flowchart LR
-  S["gate-static-readonly"] --> W["gate-write"]
-  S --> L["gate-l3"]
-  W --> J["gate-journey"]
-  L --> J
-  J --> A["gate-aggregate"]
-```
+![5. 质量门禁 DAG](../../site/assets/flowcharts/e2e-flow-04.png)
+
+[可编辑源文件](../../site/assets/flowcharts/e2e-flow-04.excalidraw)
 
 - DAG 由 `qualitygate/` 固定，配置只能提供节点命令和验收标准映射。
 - 每个节点必须写结构化结果，并引用自己预声明、在执行窗口内生成的证据。
@@ -166,16 +150,9 @@ flowchart LR
 
 **图 5：异常结果归因**
 
-```mermaid
-flowchart TD
-  X["异常结果"] --> E{"证据确认外部前置缺失？"}
-  E -->|"是"| ENV["confirmed_environment"]
-  E -->|"否"| T{"证据确认测试实现错误？"}
-  T -->|"是"| TEST["test_issue"]
-  T -->|"否"| P{"稳定复现且违反公开契约？"}
-  P -->|"是"| BUG["confirmed_product_bug"]
-  P -->|"否"| UNK["unconfirmed"]
-```
+![6. 测试事实与发布判断](../../site/assets/flowcharts/e2e-flow-05.png)
+
+[可编辑源文件](../../site/assets/flowcharts/e2e-flow-05.excalidraw)
 
 测试状态和发布判断必须分开：
 

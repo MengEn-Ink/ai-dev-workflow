@@ -39,6 +39,8 @@
       <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA BACKEND</span><h1>第三十四章　字节面经重点题 Java 手撕</h1><p class="page-lead">《Java 后端开发面试讲义》</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>34 / 34</strong><span>章节</span></div></div></aside></header><section class="doc-part"><p>先在白板写结构和不变量，再补代码。以下片段可以放进同一个 Java 类，节点类型使用本章的简化定义。继续练扩展的题面和出处见 <a href="java-backend-interview-33.html">牛客面经对照</a>。</p>
 <h2 id="sec-1">LC 3　最长无重复子串</h2>
 <p>遍历至右端前，窗口内没有重复。已经离开窗口的旧位置不会让左端退回。以下以 Java UTF-16 代码单元计数，与题目常用输入一致。若字符合同为 Unicode 码点，需要改用码点序列和对应的长度。</p>
+<figure class="book-figure flowchart-figure"><a href="assets/flowcharts/algorithm-sliding-window.png"><img src="assets/flowcharts/algorithm-sliding-window.png" alt="滑动窗口手推：abba 的左边界只前进" loading="lazy"></a><figcaption>滑动窗口手推：abba 的左边界只前进</figcaption></figure>
+<p><a href="assets/flowcharts/algorithm-sliding-window.excalidraw">可编辑源文件</a></p>
 <div class="code-wrap"><pre><code class="language-java">static int longestWithoutRepeat(String text) {
     var last = new java.util.HashMap&lt;Character, Integer&gt;();
     int left = 0;
@@ -56,6 +58,8 @@
 <p>验算 <code>abba</code> 得 2，<code>pwwkew</code> 得 3，空串得 0。追问如果要返回首次出现的最长区间，可以只在长度严格超过最佳值时保存起点。固定小字符集可用数组减少哈希与装箱开销。 <a href="https://leetcode.cn/problems/longest-substring-without-repeating-characters/" target="_blank" rel="noreferrer">力扣 LC 3</a></p>
 <h2 id="sec-2">LC 146　手写双链表和哈希映射</h2>
 <p>入口处定义好最靠近 head 的真实节点最新，最靠近 tail 的节点最旧。两个哨兵简化摘链，不占容量。以下示例使用整数键值，未命中返回 -1。题面若允许实际值为 -1，API 应另给缺失表示。</p>
+<figure class="book-figure flowchart-figure"><a href="assets/flowcharts/algorithm-lru.png"><img src="assets/flowcharts/algorithm-lru.png" alt="容量为 2 的 LRU：命中 A 后，写入 C 淘汰 B" loading="lazy"></a><figcaption>容量为 2 的 LRU：命中 A 后，写入 C 淘汰 B</figcaption></figure>
+<p><a href="assets/flowcharts/algorithm-lru.excalidraw">可编辑源文件</a></p>
 <div class="code-wrap"><pre><code class="language-java">static final class IntLru {
     static final class Entry {
         final int key;
@@ -121,6 +125,8 @@
 <p>容量 2 的顺序用 put A、put B、get A、put C，预期 B 被淘汰。重复更新 A 不增加容量。容量为 0 时每次新写立即淘汰。线程安全版需要把映射与链表视为同一组状态，get 也会改链表。 <a href="https://leetcode.cn/problems/lru-cache/" target="_blank" rel="noreferrer">力扣 LC 146</a></p>
 <h2 id="sec-3">LC 25　链表每 K 个反转</h2>
 <p>假设 k 大于等于 1。小组反转前先验证能找到组尾，剩余节点数量不够时直接保留。让反转的初始后继指向下一组，就能在一轮反转中接好组后的部分。</p>
+<figure class="book-figure flowchart-figure"><a href="assets/flowcharts/algorithm-k-group-reversal.png"><img src="assets/flowcharts/algorithm-k-group-reversal.png" alt="链表每两个一组反转，最后一个节点保留原位" loading="lazy"></a><figcaption>链表每两个一组反转，最后一个节点保留原位</figcaption></figure>
+<p><a href="assets/flowcharts/algorithm-k-group-reversal.excalidraw">可编辑源文件</a></p>
 <div class="code-wrap"><pre><code class="language-java">static final class Link {
     final int value;
     Link next;
@@ -293,6 +299,8 @@ static Tree buildSubtree(
 <p>棋盘只有一行 AB 时，ABA 可以通过。AA 在四向邻接且没有自环时不通过。禁止复用的原题不能使用这个状态，应回到带路径标记的 DFS。 <a href="https://leetcode.cn/problems/word-search/" target="_blank" rel="noreferrer">力扣 LC 79</a> · <a href="https://www.nowcoder.com/feed/main/detail/a3711bc9e3484103af2aaf130e3a6364" target="_blank" rel="noreferrer">牛客变题来源</a></p>
 <h2 id="sec-9">LC 207　课程表与两轮调度</h2>
 <p>第 13 章的 <code>taskOrder</code> 已给出拓扑排序代码。力扣先修关系的含义是后一个课程先修，因此输入 <code>[course, prerequisite]</code> 应加边 <code>prerequisite -&gt; course</code>。如果只判断有无环，边全部反向仍保留环，所以单靠布尔返回可能没发现读反。把题目改成返回可运行顺序，再用 0 先于 1 的小例子验证才看得出方向错误。</p>
+<figure class="book-figure flowchart-figure"><a href="assets/flowcharts/algorithm-topological-order.png"><img src="assets/flowcharts/algorithm-topological-order.png" alt="拓扑排序：用菱形依赖解释入度和队列" loading="lazy"></a><figcaption>拓扑排序：用菱形依赖解释入度和队列</figcaption></figure>
+<p><a href="assets/flowcharts/algorithm-topological-order.excalidraw">可编辑源文件</a></p>
 <p>再追问实际执行。静态拓扑顺序只证明可以执行，真实调度应在上游业务提交成功后才释放后继，消息重复也不可多减入度。使用一张菱形依赖图，两个前置只有一个成功时，汇合节点仍不能运行。 <a href="java-backend-interview-13.html">算法实战</a> · <a href="https://leetcode.cn/problems/course-schedule/" target="_blank" rel="noreferrer">力扣 LC 207</a></p></section><nav class="hero-actions" aria-label="章节导航"><a class="text-link" href="java-backend-interview-33.html">上一章</a><a class="text-link" href="java-backend-interview.html">讲义目录</a></nav>
       <footer class="page-footer">
         <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-25</span>

@@ -18,13 +18,9 @@
 
 **图 1：评测系统的四层结构**
 
-```mermaid
-flowchart TB
-  L1["1. 任务与数据<br/>真实问题 · 正反例 · 边界 · 风险场景"] --> L2["2. 执行环境<br/>模型 · Prompt · Skill · 工具 · 沙箱 · 用户模拟"]
-  L2 --> L3["3. 评分器<br/>代码规则 · 模型裁判 · 人工校准"]
-  L3 --> L4["4. 决策与闭环<br/>基线对比 · 回归门禁 · 优化建议 · 线上回读"]
-  L4 -.->|"失败样本回流"| L1
-```
+![0、先看结论](../../site/assets/flowcharts/agent-evaluation-practices-01.png)
+
+[可编辑源文件](../../site/assets/flowcharts/agent-evaluation-practices-01.excalidraw)
 
 ## 1、评测对象不同，评法就不同
 
@@ -124,31 +120,9 @@ flowchart TB
 
 **图 2：内部评测体系的分工**
 
-```mermaid
-flowchart TB
-  subgraph BASE["执行与数据底座"]
-    DS["评测集 / 题库<br/>内置 · 自定义 · 需求快照"]
-    EX["执行环境<br/>模型 · 工具 · 沙箱 · 工作流"]
-    EV["评估器<br/>代码规则 · 模型裁判"]
-  end
-  subgraph USE["上层使用方式"]
-    OFF["离线评测中心<br/>事后批量打分"]
-    NODE["节点评分器池<br/>单节点 / 单 Case 评估"]
-    OPT["评测优化闭环<br/>基线 → 诊断 → 候选 → 复评 → 采纳"]
-    E2E["E2E 门禁<br/>系统链路准出"]
-  end
-  DS --> OFF
-  DS --> NODE
-  DS --> OPT
-  EX --> OFF
-  EX --> NODE
-  EX --> E2E
-  EV --> OFF
-  EV --> NODE
-  EV --> OPT
-  OPT --> ADOPT["人工采纳"]
-  E2E --> GATE["PASS / FAIL / BLOCKED"]
-```
+![2.6 内部项目横向对比](../../site/assets/flowcharts/agent-evaluation-practices-02.png)
+
+[可编辑源文件](../../site/assets/flowcharts/agent-evaluation-practices-02.excalidraw)
 
 ## 3、公开项目与框架的共性
 
@@ -168,20 +142,9 @@ flowchart TB
 
 **图 3：一次 Agent 评测的完整记录**
 
-```mermaid
-flowchart LR
-  T["Task<br/>输入 + 成功标准"] --> R["Agent 运行<br/>模型 · 工具 · 环境"]
-  R --> TR["Transcript / Trajectory<br/>消息 · 工具调用 · 中间结果"]
-  R --> O["Outcome<br/>环境最终状态"]
-  TR --> G1["代码评分<br/>测试 · 状态检查 · 规则"]
-  O --> G1
-  TR --> G2["模型评分<br/>Rubric · 断言 · 对比"]
-  O --> G2
-  TR --> G3["人工校准<br/>抽检 · 专家评审"]
-  G1 --> S["分数 / 结论"]
-  G2 --> S
-  G3 --> S
-```
+![3.1 先统一评测语言](../../site/assets/flowcharts/agent-evaluation-practices-03.png)
+
+[可编辑源文件](../../site/assets/flowcharts/agent-evaluation-practices-03.excalidraw)
 
 ### 3.2 评分器：代码优先，模型补主观，人做校准
 
@@ -204,13 +167,9 @@ flowchart LR
 
 **图 4：pass@k 与 pass^k 的差别**
 
-```mermaid
-flowchart LR
-  T["同一 Task 运行 k 次"] --> A["pass@k<br/>至少 1 次成功"]
-  T --> B["pass^k<br/>k 次全部成功"]
-  A --> A1["k 越大越高<br/>适合允许重试 / 多方案"]
-  B --> B1["k 越大越低<br/>适合要求稳定"]
-```
+![3.3 非确定性：pass@k 和 pass^k](../../site/assets/flowcharts/agent-evaluation-practices-04.png)
+
+[可编辑源文件](../../site/assets/flowcharts/agent-evaluation-practices-04.excalidraw)
 
 ### 3.4 能力评测和回归评测要分开
 
@@ -244,17 +203,9 @@ flowchart LR
 
 **图 5：评测数据飞轮**
 
-```mermaid
-flowchart LR
-  A["线上反馈 / 失败工单 / 人工抽检"] --> B["问题归因与脱敏"]
-  B --> C["沉淀为 Case<br/>正例 · 反例 · 边界 · 风险"]
-  C --> D["评测集版本冻结"]
-  D --> E["离线评测 / 预演 / 回放"]
-  E --> F["基线对比与门禁"]
-  F --> G["灰度 / 线上实验"]
-  G --> H["业务指标回读"]
-  H -->|"新问题回流"| A
-```
+![3.6 公开实践里反复出现的八条原则](../../site/assets/flowcharts/agent-evaluation-practices-05.png)
+
+[可编辑源文件](../../site/assets/flowcharts/agent-evaluation-practices-05.excalidraw)
 
 ### 3.7 2026 公众号与平台补编要点
 

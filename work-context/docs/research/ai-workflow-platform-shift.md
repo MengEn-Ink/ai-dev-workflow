@@ -50,18 +50,9 @@
 
 更准确的说法是：**低代码工作流平台从「人画好流程、模型填节点」变成「Agent 负责决策，Workflow 作为 Skill 或工具被调用」**。行业里流行的公式是 `Agent = Model + Harness`，模型负责推理，Harness 负责上下文、工具、沙箱、权限、观测和评测，价值从画布迁移到模型之外那一层。
 
-```mermaid
-flowchart LR
-    subgraph OLD["画布式平台：人先拆流程"]
-        U1["业务人员"] --> C1["拖拽画布<br/>节点与连线"] --> M1["模型填单个节点"] --> R1["发布 Bot"]
-    end
-    subgraph NEW["Harness 范式：Agent 在循环里决策"]
-        U2["用户说目标"] --> A1["Agent 主循环<br/>规划 / 调工具 / 检查结果"]
-        A1 --> W1["确定性 Workflow / Skill<br/>审批、权限、转人工、校验"]
-        W1 --> A1
-        A1 --> R2["结果校验与交付"]
-    end
-```
+![三、视频观点拆解：哪些成立，哪些说过头](../../site/assets/flowcharts/ai-workflow-platform-shift-01.png)
+
+[可编辑源文件](../../site/assets/flowcharts/ai-workflow-platform-shift-01.excalidraw)
 
 ## 四、为什么会集中退场
 

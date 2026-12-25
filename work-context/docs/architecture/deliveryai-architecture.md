@@ -16,34 +16,9 @@ DeliveryAI 是一套面向企业研发交付的 Agent 平台。它不是“一�
 
 **图 1：DeliveryAI 的产品与工程分层**
 
-```mermaid
-flowchart TB
-  subgraph PRODUCT["产品层"]
-    UI["Manager / EndUser Web / 桌面端"]
-    SPACE["空间 · 成员 · 流程 · 数字助理"]
-    WORK["需求中心 · 自动化 · 通用对话 · 评测中心"]
-  end
-  subgraph CONTROL["控制面"]
-    API["API Server<br/>鉴权 · 领域状态 · 查询 · 幂等"]
-    ORCH["Orchestrator<br/>工作流推进 · 调度 · 事件 · 评估"]
-  end
-  subgraph DATA["执行与数据面"]
-    DAEMON["CLI / Daemon<br/>领取 Turn · 心跳 · 回传"]
-    SANDBOX["Sandbox / 代理服务<br/>Agent 进程 · Skill · 工具"]
-    MODEL["模型服务 / 模型网关"]
-    STORE["MySQL · 对象存储 · 队列 / 缓存"]
-  end
-  UI --> API
-  SPACE --> API
-  WORK --> API
-  API --> STORE
-  API --> ORCH
-  ORCH --> STORE
-  ORCH --> DAEMON
-  DAEMON --> SANDBOX
-  SANDBOX --> MODEL
-  SANDBOX --> API
-```
+![1. 先给结论](../../site/assets/flowcharts/deliveryai-architecture-01.png)
+
+[可编辑源文件](../../site/assets/flowcharts/deliveryai-architecture-01.excalidraw)
 
 ## 2. 产品全景与六仓地图
 
@@ -71,19 +46,9 @@ DeliveryAI 有管理端和用户端两类入口：
 
 **图 2：六仓依赖方向**
 
-```mermaid
-flowchart LR
-  WEB["Web / 桌面端"] --> API["API 服务"]
-  CLI["CLI / Daemon"] --> API
-  E2E["E2E 测试仓库"] --> API
-  API --> NAV["代码检索服务"]
-  API --> DB["MySQL / 对象存储"]
-  API --> ORCH["Orchestrator"]
-  ORCH --> CLI
-  CLI --> PROXY["Sandbox 代理服务"]
-  PROXY --> AGENT["Agent 进程 / 模型"]
-  PROXY --> API
-```
+![2.2 六个核心仓库](../../site/assets/flowcharts/deliveryai-architecture-02.png)
+
+[可编辑源文件](../../site/assets/flowcharts/deliveryai-architecture-02.excalidraw)
 
 这里最容易混的是“控制面”和“执行面”的边界：
 
@@ -107,30 +72,9 @@ DeliveryAI 的领域对象可以分成四组：
 
 **图 3：核心对象关系**
 
-```mermaid
-flowchart TB
-  ACCOUNT["Account 租户"] --> PRODUCT["Product / 空间"]
-  PRODUCT --> MEMBER["ProductUser 成员与角色"]
-  PRODUCT --> FLOW["WorkflowTemplate 流程模板"]
-  PRODUCT --> AGENT["AgentTemplate 数字助理"]
-  PRODUCT --> SKILL["Skill / MCP / Environment"]
-  PRODUCT --> KNOW["Knowledge / 产品上下文"]
-  FLOW --> INSTANCE["WorkflowInstance 流程实例"]
-  INSTANCE --> NODE["WorkflowNode 节点"]
-  NODE --> EXEC["NodeExecution 执行"]
-  EXEC --> TURN["AgentTurn 轮次"]
-  TURN --> SESSION["AgentSession 会话"]
-  TURN --> EVENT["AgentSessionEvent 事件"]
-  TURN --> ARTIFACT["Artifact 产物"]
-  EXEC --> INTERACTION["Interaction 人工交互"]
-  PRODUCT --> TASK["Task / WorkItem 需求任务"]
-  TASK --> INSTANCE
-  PRODUCT --> CONV["Conversation 通用对话"]
-  CONV --> INSTANCE
-  PRODUCT --> AUTO["AutomationConfig 自动化"]
-  AUTO --> INSTANCE
-  INSTANCE --> REPORT["评测 / 报告 / 门禁"]
-```
+![3.1 从“人、空间、流程”到“会话、轮次、产物”](../../site/assets/flowcharts/deliveryai-architecture-03.png)
+
+[可编辑源文件](../../site/assets/flowcharts/deliveryai-architecture-03.excalidraw)
 
 ### 3.2 关键不变量
 
@@ -231,19 +175,9 @@ API 服务使用统一依赖注入容器装配应用服务。业务代码通常�
 
 **图 4：一次 AI 节点执行的状态分层**
 
-```mermaid
-flowchart LR
-  READY["Node ready"] --> EXEC["创建 NodeExecution<br/>+ AgentSession / AgentTurn"]
-  EXEC --> RUN["主 Agent 执行"]
-  RUN -->|"成功"| EVAL["门禁评估<br/>检查结论"]
-  RUN -->|"失败 / 取消"| FAIL["执行失败 / 取消"]
-  EVAL -->|"passed + 允许自动完成"| DONE["节点完成<br/>推进下游"]
-  EVAL -->|"passed + 需人工"| REVIEW["等待人工 Review"]
-  EVAL -->|"failed + 可回滚"| ROLLBACK["回滚到合法上游"]
-  EVAL -->|"failed / 证据不足"| PAUSE["暂停 / 转人工"]
-  REVIEW -->|"人工完成"| DONE
-  ROLLBACK --> READY
-```
+![5.3 DAG 推进、重试、回滚和恢复](../../site/assets/flowcharts/deliveryai-architecture-04.png)
+
+[可编辑源文件](../../site/assets/flowcharts/deliveryai-architecture-04.excalidraw)
 
 ## 6. Agent 执行：Session、Turn、Daemon 与 Sandbox
 

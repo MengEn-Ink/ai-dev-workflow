@@ -47,6 +47,8 @@
 <p><strong>追问。</strong> 是否要为尝试建表？如果只要求幂等与恢复，任务表可保存当前编号和最近错误。若要审计、查看每次执行的耗时与输入版本，单独尝试表能对应自然历史。依据业务读写合同选择，暂不引入无法解释用途的实体。</p>
 <h2 id="sec-3">03 如何把流程拆成状态机？【必会】</h2>
 <p>列状态与允许事件。接单后为排队，领到有效执行权后为运行，暂时失败进入等待重试，到时再次领用。结果完成后成功，确认不可恢复则失败。取消可用独立请求态表达协作终止，需与最终写结果竞争。每个事件至少写明前置状态、下一状态、谁发出以及谁能看到。</p>
+<figure class="book-figure flowchart-figure"><a href="assets/flowcharts/java-report-export-flow.png"><img src="assets/flowcharts/java-report-export-flow.png" alt="报表导出主流程：受理、执行、重试和失败" loading="lazy"></a><figcaption>报表导出主流程：受理、执行、重试和失败</figcaption></figure>
+<p><a href="assets/flowcharts/java-report-export-flow.excalidraw">可编辑源文件</a></p>
 <div class="diagram-card mflow-card"><div class="diagram-body"><div class="state-flow"><span class="state-pill accent-amber">QUEUED</span><span class="state-arrow">→</span><span class="state-pill accent-teal">RUNNING</span><span class="state-arrow">→</span><span class="state-pill accent-blue">RETRY_WAIT</span></div><div class="state-branch"><span>↳ RETRY_WAIT → RUNNING（到期重新领取）</span><span>↳ RUNNING → SUCCEEDED（有效尝试提交）</span><span>↳ RUNNING → FAILED（永久失败）</span><span>↳ QUEUED → CANCELLED（取消）</span><span>↳ RUNNING → CANCEL_REQUESTED（请求取消）</span><span>↳ CANCEL_REQUESTED → CANCELLED（确认停止）</span></div></div></div><details class="mermaid-source"><summary>Mermaid 图示源码</summary><pre><code class="language-mermaid">stateDiagram-v2
     [*] --&gt; QUEUED
     QUEUED --&gt; RUNNING: 领取

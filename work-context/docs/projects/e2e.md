@@ -29,12 +29,9 @@ Manager UI 不在当前 UI E2E 范围内；Manager 管理控制面由 API E2E �
 
 **图 1：DeliveryAI E2E 分层**
 
-```mermaid
-flowchart TB
-  F["事实源<br/>IDL pin · Action scope · EnvRegistry<br/>Ginkgo labels · UI manifest / profile"] --> X["执行<br/>API Ginkgo · UI agent-browser<br/>quality-gate DAG · probe"]
-  X --> E["证据<br/>JUnit / JSON · 截图 · 日志<br/>fixture / cleanup 账本"]
-  E --> D["判定<br/>FINAL_VERDICT · 失败归因<br/>RELEASE_DECISION · 固定报告"]
-```
+![3. 方案总览](../../site/assets/flowcharts/e2e-01.png)
+
+[可编辑源文件](../../site/assets/flowcharts/e2e-01.excalidraw)
 
 | 模块 | 技术栈 / 组成 | 主要职责 |
 |---|---|---|

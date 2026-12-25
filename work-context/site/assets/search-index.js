@@ -1339,7 +1339,7 @@ window.SEARCH_INDEX = [
   {
     "page": "knowledge-map",
     "title": "页面体系与知识地图",
-    "heading": "Q3. 为什么图示要用 HTML / CSS，不用图片？",
+    "heading": "Q3. 怎样打开和修改流程图？",
     "href": "knowledge-map.html#sec-15",
     "level": "3"
   },

@@ -12,18 +12,9 @@
 
 ## 分层
 
-```mermaid
-flowchart TD
-  A[用户目标与授权] --> B[工作流入口]
-  B --> C[workflows 任务模式与阶段]
-  C --> D[skills 通用开发能力]
-  C --> E[adapters 平台契约]
-  D --> F[当前 Coding Agent]
-  E --> F
-  F --> G[真实验证与证据]
-  G --> H[evals 回归与改进]
-  H --> C
-```
+![分层](assets/flowcharts/architecture-01.png)
+
+[可编辑源文件](assets/flowcharts/architecture-01.excalidraw)
 
 | 目录 | 责任 | 排除内容 |
 |---|---|---|

@@ -6,6 +6,10 @@
 
 遍历至右端前，窗口内没有重复。已经离开窗口的旧位置不会让左端退回。以下以 Java UTF-16 代码单元计数，与题目常用输入一致。若字符合同为 Unicode 码点，需要改用码点序列和对应的长度。
 
+![滑动窗口手推：abba 的左边界只前进](../../../site/assets/flowcharts/algorithm-sliding-window.png)
+
+[可编辑源文件](../../../site/assets/flowcharts/algorithm-sliding-window.excalidraw)
+
 ```java
 static int longestWithoutRepeat(String text) {
     var last = new java.util.HashMap<Character, Integer>();
@@ -28,6 +32,10 @@ static int longestWithoutRepeat(String text) {
 ## LC 146　手写双链表和哈希映射
 
 入口处定义好最靠近 head 的真实节点最新，最靠近 tail 的节点最旧。两个哨兵简化摘链，不占容量。以下示例使用整数键值，未命中返回 -1。题面若允许实际值为 -1，API 应另给缺失表示。
+
+![容量为 2 的 LRU：命中 A 后，写入 C 淘汰 B](../../../site/assets/flowcharts/algorithm-lru.png)
+
+[可编辑源文件](../../../site/assets/flowcharts/algorithm-lru.excalidraw)
 
 ```java
 static final class IntLru {
@@ -99,6 +107,10 @@ static final class IntLru {
 ## LC 25　链表每 K 个反转
 
 假设 k 大于等于 1。小组反转前先验证能找到组尾，剩余节点数量不够时直接保留。让反转的初始后继指向下一组，就能在一轮反转中接好组后的部分。
+
+![链表每两个一组反转，最后一个节点保留原位](../../../site/assets/flowcharts/algorithm-k-group-reversal.png)
+
+[可编辑源文件](../../../site/assets/flowcharts/algorithm-k-group-reversal.excalidraw)
 
 ```java
 static final class Link {
@@ -307,5 +319,9 @@ static boolean wordWithReuse(char[][] board, String word) {
 ## LC 207　课程表与两轮调度
 
 第 13 章的 `taskOrder` 已给出拓扑排序代码。力扣先修关系的含义是后一个课程先修，因此输入 `[course, prerequisite]` 应加边 `prerequisite -> course`。如果只判断有无环，边全部反向仍保留环，所以单靠布尔返回可能没发现读反。把题目改成返回可运行顺序，再用 0 先于 1 的小例子验证才看得出方向错误。
+
+![拓扑排序：用菱形依赖解释入度和队列](../../../site/assets/flowcharts/algorithm-topological-order.png)
+
+[可编辑源文件](../../../site/assets/flowcharts/algorithm-topological-order.excalidraw)
 
 再追问实际执行。静态拓扑顺序只证明可以执行，真实调度应在上游业务提交成功后才释放后继，消息重复也不可多减入度。使用一张菱形依赖图，两个前置只有一个成功时，汇合节点仍不能运行。 [算法实战](13-algorithm-lab.md) · [力扣 LC 207](https://leetcode.cn/problems/course-schedule/)

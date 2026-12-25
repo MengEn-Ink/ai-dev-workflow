@@ -6,20 +6,9 @@
 
 这套服务是通用知识问答的 RAG 对话入口，负责「收问题 → 检索知识 → 拼 Prompt → 调模型 → 返回带角标的回答」。这份资料没有涉及意图识别、工具调用、澄清续接、风控和转人工，定位上更接近 RAG 问答底座，而不是业务 Agent。
 
-```mermaid
-flowchart TB
-    Q["对话入口"] --> C{"Redis 缓存命中？"}
-    C -->|"命中"| LLM["拼接 Prompt 调 LLM"]
-    C -->|"未命中"| S["检索服务"]
-    S --> E["Embedding 服务<br/>多查询并行向量化"]
-    S --> ES["Elasticsearch kNN<br/>DOC / WEB / VIDEO"]
-    S --> R["Rerank 服务<br/>精排与加权"]
-    S --> O["对象存储<br/>文档、段落、图片、视频"]
-    S --> LLM
-    LLM --> P["Prompt 模板服务<br/>角色、知识片段、输出要求"]
-    LLM --> A["角标解析与溯源"]
-    A --> OUT["流式 SSE / 非流式 JSON"]
-```
+![一、系统定位](../../site/assets/flowcharts/rag-knowledge-retrieval-dialogue-01.png)
+
+[可编辑源文件](../../site/assets/flowcharts/rag-knowledge-retrieval-dialogue-01.excalidraw)
 
 ### 技术栈
 
@@ -74,29 +63,9 @@ flowchart TB
 
 ### 3、主流程
 
-```mermaid
-flowchart TB
-    A["接收请求<br/>构建查询条件"] --> B{"Redis 缓存命中？"}
-    B -->|"命中"| F["加载 search_result 与 token_info"]
-    B -->|"未命中"| D["预处理搜索数据<br/>国际化、去重、视频提权、词元拼接"]
-    D --> E{"是否带图片 URL？"}
-    E -->|"否"| T["文本检索"]
-    E -->|"是"| P["并行：文本检索 + 图片检索"]
-    T --> G["合并搜索结果"]
-    P --> G
-    G --> H["处理内容类型<br/>图片 / 视频 / 表格标记"]
-    H --> I["拼接 documents 并做 token 截断"]
-    I --> J{"documents 为空？"}
-    J -->|"是"| K["documents 置为「空」<br/>关闭溯源"]
-    J -->|"否"| L["选择模型、创建 LLM 实例"]
-    K --> L
-    L --> M{"流式返回？"}
-    M -->|"是"| S["遍历 chunk：合并角标、解析溯源、构建响应、SSE 下发"]
-    M -->|"否"| N["一次性生成：解析角标、构建响应、返回 JSON"]
-    F --> H
-    S --> O["结束时：角标兜底、收集图片、按溯源开关过滤"]
-    N --> O
-```
+![3、主流程](../../site/assets/flowcharts/rag-knowledge-retrieval-dialogue-02.png)
+
+[可编辑源文件](../../site/assets/flowcharts/rag-knowledge-retrieval-dialogue-02.excalidraw)
 
 要点：
 
@@ -115,26 +84,9 @@ flowchart TB
 
 ### 2、原子检索
 
-```mermaid
-flowchart TB
-    A["原子检索"] --> B["并行向量化<br/>query / original_query / trans_query"]
-    B --> C{"融合搜索 is_merge？"}
-    C -->|"是"| D["一次请求搜 DOC + WEB + VIDEO"]
-    C -->|"否"| E["并行分别搜 DOC / WEB / VIDEO"]
-    D --> F["按 score 排序"]
-    E --> F
-    F --> G{"video_boost 且存在视频结果？"}
-    G -->|"是"| H["仅保留视频结果"]
-    G -->|"否"| I{"精排开关 rank_on-off？"}
-    H --> I
-    I -->|"开启"| J["召回分阈值过滤 → Rerank 精排<br/>更新分数：表格加权、专业词加权"]
-    I -->|"关闭"| L["后置处理"]
-    J --> K{"精排后结果为空？"}
-    K -->|"是"| M["用原始查询重试 Rerank"]
-    K -->|"否"| L
-    M --> L
-    L --> N["填充段落信息<br/>按文档内位置排序"]
-```
+![2、原子检索](../../site/assets/flowcharts/rag-knowledge-retrieval-dialogue-03.png)
+
+[可编辑源文件](../../site/assets/flowcharts/rag-knowledge-retrieval-dialogue-03.excalidraw)
 
 - **向量化**：`query`、`original_query`、`trans_query` 三路并行调用 Embedding，空查询直接返回空列表。
 - **多场景召回**：融合模式下带 `DOC`、`WEB`、`VIDEO` 三个元信息，借 DOC 的 ES 实例一次请求完成（`df_k` 取默认召回数的 3 倍）；独立模式按三种知识类型并行搜索。开启视频提权且存在视频结果时只返回视频。
@@ -144,24 +96,9 @@ flowchart TB
 
 ### 3、复杂问题分析
 
-```mermaid
-flowchart TB
-    A["检索服务"] --> B{"complex_query_analysis=1？"}
-    B -->|"否"| Z["原子检索"]
-    B -->|"是"| C["调用复杂问题分析服务"]
-    C -->|"失败"| Z
-    C --> D["解析 question_type 与问题拆解列表"]
-    D --> E{"简单问题或无子问题？"}
-    E -->|"是"| Z
-    E -->|"否"| F["每个子查询 top_k = min(MAX_CHUNKS / 子查询数, top_k)"]
-    F --> G["并行检索每个子查询"]
-    G --> H["按 segment_id 去重合并"]
-    H --> I["生成增强查询，回写 data.query"]
-    I --> J{"类型为并列或嵌套？"}
-    J -->|"是"| K["推荐更强的模型"]
-    J -->|"否"| L["返回合并结果"]
-    K --> L
-```
+![3、复杂问题分析](../../site/assets/flowcharts/rag-knowledge-retrieval-dialogue-04.png)
+
+[可编辑源文件](../../site/assets/flowcharts/rag-knowledge-retrieval-dialogue-04.excalidraw)
 
 - 拆解失败或非复杂问题都兜底回原子检索，不影响主链路。
 - `MAX_CHUNKS = 24`，子查询越多，单个子查询分到的召回数越少。

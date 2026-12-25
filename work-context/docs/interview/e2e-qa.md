@@ -232,13 +232,9 @@ required 节点只有 `PASSED` 才放行；`NOT_RUN`、缺失、未知、超时�
 
 **图 1：测试事实与发布判断**
 
-```mermaid
-flowchart LR
-  T["测试结果<br/>PASS / FAIL / BLOCKED / FLAKY / SKIPPED"] --> F["FINAL_VERDICT"]
-  F --> R["RELEASE_DECISION"]
-  A["release_assessment<br/>confirmed_product_bug · confirmed_environment<br/>test_issue · unconfirmed"] --> R
-  R --> D["只有 confirmed_product_bug 阻塞发布"]
-```
+![Q45. 为什么要分 FINAL_VERDICT 和 RELEASE_DECISION？](../../site/assets/flowcharts/agent-dev-evaluation-a-side-03.png)
+
+[可编辑源文件](../../site/assets/flowcharts/agent-dev-evaluation-a-side-03.excalidraw)
 
 ### Q46. 四类归因分别是什么？
 

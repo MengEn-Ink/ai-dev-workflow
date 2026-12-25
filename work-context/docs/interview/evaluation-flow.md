@@ -16,21 +16,9 @@
 
 **图 1：评测优化端到端链路（完整版，补上生成、校验和导入细节）**
 
-```mermaid
-flowchart TD
-  Q["问题池<br/>人工录入 · 需求中心节点反馈 · 对话添加"] --> T["创建优化任务<br/>冻结题目 / 目标模板与版本 / 仓库上下文"]
-  T --> G["启动生成<br/>绑定生成对话 · 组装首轮输入"]
-  G --> A["生成 Agent 产出 bundle<br/>manifest.json + validation.json + 评测集 zip"]
-  A --> S["提交产物<br/>校验 manifest / 哈希 / 覆盖全部冻结问题"]
-  S --> I["上传评测集包 → AgentKit 导入<br/>Benchmark / 版本 / Case"]
-  I --> R["READY：可发起工作流优化"]
-  R --> B["baseline-evaluation<br/>基线评测（system 节点）"]
-  B --> AN["analyze-report<br/>诊断 Agent 产出分析报告"]
-  AN --> O["optimize-candidate<br/>优化 Agent 产出候选工作流 + 编辑提案"]
-  O --> E["evaluate-candidate<br/>候选复评（system 节点）"]
-  E --> F["最终报告<br/>comparison + gate_pass_rate + workflow_changes"]
-  F --> AD["人工采纳<br/>改名 · eval→custom · 记录 adopted_workflow_id"]
-```
+![2. 端到端链路](../../site/assets/flowcharts/evaluation-flow-01.png)
+
+[可编辑源文件](../../site/assets/flowcharts/evaluation-flow-01.excalidraw)
 
 整条链路分三段：**生成与导入**（问题池 → 优化任务 → 评测集 READY）、**工作流优化**（基线 → 诊断 → 候选 → 复评 → 最终报告）、**人工采纳**（改名、切来源、写回 ID）。
 
@@ -158,24 +146,9 @@ stateDiagram-v2
 
 **图 2：工作流优化四阶段与页面五步**
 
-```mermaid
-flowchart TB
-  subgraph PAGE["页面五步"]
-    direction LR
-    P1["setup<br/>评测集设置"] --> P2["process<br/>评测过程"] --> P3["suggestions<br/>评测与优化建议"] --> P4["replay<br/>回放与采纳"] --> P5["merged<br/>合入结果"]
-  end
-  subgraph STAGE["后端阶段"]
-    direction LR
-    S1["baseline-evaluation<br/>基线评测"] --> S2["analyze-report<br/>诊断报告"] --> S3["optimize-candidate<br/>优化候选"] --> S4["evaluate-candidate<br/>候选复评"] --> S5["COMPLETED<br/>最终报告"]
-  end
-  P1 -->|"READY 后发起"| S1
-  P2 --- S1
-  P3 --- S2
-  P3 --- S3
-  P4 --- S4
-  P4 --- S5
-  P5 --- S5
-```
+![5. 阶段三：工作流优化（四阶段）](../../site/assets/flowcharts/evaluation-flow-03.png)
+
+[可编辑源文件](../../site/assets/flowcharts/evaluation-flow-03.excalidraw)
 
 ### 诊断师 / 优化师边界
 
@@ -204,19 +177,9 @@ flowchart TB
 
 **图 3：报告生成与可比性校验**
 
-```mermaid
-flowchart TD
-  B["基线评测结果"] --> G["后端组装 ReportDocument"]
-  C["候选复评结果"] --> G
-  G --> C1{"两边报告都可用？"}
-  C1 -->|"否"| NA["不生成 comparison<br/>保留原始报告"]
-  C1 -->|"是"| C2{"同 benchmark ID + 版本？"}
-  C2 -->|"否"| NA
-  C2 -->|"是"| C3{"case 数相同、case 集合一致？"}
-  C3 -->|"否"| NA
-  C3 -->|"是"| CMP["生成 comparison<br/>只列 baseline / candidate / delta"]
-  CMP --> OUT["最终报告<br/>可取时附 gate_pass_rate"]
-```
+![6. 阶段四：报告与对比](../../site/assets/flowcharts/evaluation-flow-04.png)
+
+[可编辑源文件](../../site/assets/flowcharts/evaluation-flow-04.excalidraw)
 
 ## 7. 阶段五：采纳
 

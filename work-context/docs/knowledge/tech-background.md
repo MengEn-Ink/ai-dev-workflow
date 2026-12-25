@@ -308,22 +308,9 @@ RAG 的输出不是“最终答案”，而是“候选知识 + 证据”。模�
 
 ## 17. 一张图记住这些概念
 
-```mermaid
-flowchart TB
-  USER["用户 / 任务 / 自动化"] --> WF["Workflow / DAG"]
-  WF --> NODE["Node / NodeExecution"]
-  NODE --> SESSION["AgentSession"]
-  SESSION --> TURN["AgentTurn"]
-  TURN --> SANDBOX["Sandbox / 代理服务"]
-  SANDBOX --> MODEL["模型 / 模型网关"]
-  SANDBOX --> TOOL["Skill / MCP / Tool"]
-  TURN --> EVENT["Event / Snapshot / Artifact"]
-  EVENT --> EVAL["评测 / 门禁"]
-  EVAL --> DECISION["Release Decision"]
-  STATE["MySQL / Outbox / Lease"] -.-> WF
-  STATE -.-> TURN
-  STATE -.-> EVAL
-```
+![17. 一张图记住这些概念](../../site/assets/flowcharts/tech-background-01.png)
+
+[可编辑源文件](../../site/assets/flowcharts/tech-background-01.excalidraw)
 
 ## 18. 最后记三句话
 

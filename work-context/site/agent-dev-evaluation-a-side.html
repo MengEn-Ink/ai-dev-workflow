@@ -195,16 +195,8 @@ raise StepLimitExceeded()</code></pre></div>
 <p>外部写入有三种结果：成功、明确失败、结果不明。</p>
 <ul class="md-list"><li>发送前失败（RequestNotSent）：撤销本次意图（UploadStarted / ImportStarted 置回 false），可重试。</li><li>平台明确 4xx 拒绝（非 408 / 429）：评测集 FAILED，带错误码和原因，不靠重试修正。</li><li>超时 / 网络错误等结果不明：保留原阶段和已知资源，写 <code>WriteDeadlineMillis</code> 和 ErrorCode 等待对账；有效期内不重试，过期后只有显式重试（retry=true）才清意图重新上传，不自动重建。</li></ul>
 <p><strong>图 1：外部写入三态</strong></p>
-<div class="diagram-card mflow-card"><div class="diagram-body"><div class="mflow"><div class="mflow-layer"><div class="flow-node"><strong>提交外部写入</strong></div></div><div class="mflow-arrow" aria-hidden="true">↓</div><div class="mflow-layer"><div class="flow-node is-decision"><span class="node-kicker">判断</span><strong>调用结果</strong></div></div><div class="mflow-arrow" aria-hidden="true">↓</div><div class="mflow-layer"><div class="flow-node"><span class="mflow-edge-tag">发送前失败</span><strong>RequestNotSent</strong><span class="node-desc">撤销意图，可重试</span></div><div class="flow-node"><span class="mflow-edge-tag">明确 4xx（非 408 / 429）</span><strong>评测集 FAILED</strong><span class="node-desc">记录 ErrorCode</span></div><div class="flow-node"><span class="mflow-edge-tag">超时 / 网络错误</span><strong>结果不明</strong><span class="node-desc">保留阶段与意图，写 deadline</span></div></div><div class="mflow-arrow" aria-hidden="true">↓</div><div class="mflow-layer"><div class="flow-node is-decision"><span class="node-kicker">判断</span><strong>对账结果</strong></div><div class="flow-node"><span class="mflow-edge-tag">显式 retry=true</span><strong>清过期意图</strong><span class="node-desc">重新上传</span></div></div><div class="mflow-arrow" aria-hidden="true">↓</div><div class="mflow-layer"><div class="flow-node"><span class="mflow-edge-tag">确认成功</span><strong>推进到下一阶段</strong></div></div></div><div class="branch-note"><span>对账结果 → 评测集 FAILED（确认失败）</span><span>对账结果 → 结果不明（仍不明）</span></div></div></div><details class="mermaid-source"><summary>Mermaid 图示源码</summary><pre><code class="language-mermaid">flowchart TD
-  W["提交外部写入"] --&gt; R{"调用结果"}
-  R --&gt;|"发送前失败"| N["RequestNotSent&lt;br/&gt;撤销意图，可重试"]
-  R --&gt;|"明确 4xx（非 408 / 429）"| F["评测集 FAILED&lt;br/&gt;记录 ErrorCode"]
-  R --&gt;|"超时 / 网络错误"| U["结果不明&lt;br/&gt;保留阶段与意图，写 deadline"]
-  U --&gt; Q{"对账结果"}
-  Q --&gt;|"确认成功"| S["推进到下一阶段"]
-  Q --&gt;|"确认失败"| F
-  Q --&gt;|"仍不明"| U
-  U --&gt;|"显式 retry=true"| N2["清过期意图&lt;br/&gt;重新上传"]</code></pre></details>
+<figure class="book-figure flowchart-figure"><a href="assets/flowcharts/agent-dev-evaluation-a-side-01.png"><img src="assets/flowcharts/agent-dev-evaluation-a-side-01.png" alt="Q20、外部写入「结果不明」怎么处理？" loading="lazy"></a><figcaption>Q20、外部写入「结果不明」怎么处理？</figcaption></figure>
+<p><a href="assets/flowcharts/agent-dev-evaluation-a-side-01.excalidraw">可编辑源文件</a></p>
 <h5 id="sec-54">Q21、为什么 <code>GetOptimizationTask</code> 里会推进导入？</h5>
 <p>生成 Agent 在提交产物后应该轮询 <code>CheckOptimizationTaskImport</code>，但不能假设它一定会调。<code>GetOptimizationTask</code> 在任务非终态且到期时推进一次导入（每任务 30s 节流，缓存上限 1024），这样前端轮询也能让任务收敛，不需要额外的后台扫描。推进时用任务自己的账号和操作人身份，不继承调用方身份。</p>
 <h5 id="sec-55">Q22、「重新发起」为什么是原地重置，而不是新建任务？</h5>
@@ -232,11 +224,8 @@ raise StepLimitExceeded()</code></pre></div>
 <h5 id="sec-67">Q32、门禁一次通过率的分子分母是什么？</h5>
 <p><code>GateFirstPassRate = FirstPassNodeCount / GateNodeCount</code>。分母是当前工作流实例的全部节点（包括没有门禁记录的节点）；分子是首个门禁判定为 passed 的节点数。<code>FirstPass</code> 当且仅当实例非空且每个节点首次判定都 passed；<code>Nodes</code> 只返回有门禁记录的节点明细。</p>
 <p><strong>图 2：门禁一次通过率的分子分母</strong></p>
-<div class="diagram-card mflow-card"><div class="diagram-body"><div class="mflow is-lr"><div class="mflow-col"><div class="flow-node"><strong>全部实例节点：4 个</strong><span class="node-desc">N1 首次 passed · N2 首次 failed · N3 无门禁记录 · N4 人工 / 跳过</span></div><div class="flow-node"><strong>首次 passed：1 个</strong><span class="node-desc">N1</span></div></div><div class="mflow-arrow" aria-hidden="true">→</div><div class="mflow-col"><div class="flow-node"><strong>分母 = 4</strong></div><div class="flow-node"><strong>分子 = 1</strong></div></div><div class="mflow-arrow" aria-hidden="true">→</div><div class="mflow-col"><div class="flow-node"><strong>GateFirstPassRate = 1 / 4 = 25%</strong><span class="node-desc">FirstPass = false</span></div></div></div></div></div><details class="mermaid-source"><summary>Mermaid 图示源码</summary><pre><code class="language-mermaid">flowchart LR
-  ALL["全部实例节点：4 个&lt;br/&gt;N1 首次 passed · N2 首次 failed&lt;br/&gt;N3 无门禁记录 · N4 人工 / 跳过"] --&gt; DEN["分母 = 4"]
-  PASS["首次 passed：1 个&lt;br/&gt;N1"] --&gt; NUM["分子 = 1"]
-  DEN --&gt; RESULT["GateFirstPassRate = 1 / 4 = 25%&lt;br/&gt;FirstPass = false"]
-  NUM --&gt; RESULT</code></pre></details>
+<figure class="book-figure flowchart-figure"><a href="assets/flowcharts/agent-dev-evaluation-a-side-02.png"><img src="assets/flowcharts/agent-dev-evaluation-a-side-02.png" alt="Q32、门禁一次通过率的分子分母是什么？" loading="lazy"></a><figcaption>Q32、门禁一次通过率的分子分母是什么？</figcaption></figure>
+<p><a href="assets/flowcharts/agent-dev-evaluation-a-side-02.excalidraw">可编辑源文件</a></p>
 <h5 id="sec-68">Q33、为什么要算全部实例节点，而不是只算有门禁记录的节点？</h5>
 <p>只算有记录的节点会虚高：没跑门禁的节点被排除后，比例可能到 100%。把全部实例节点放进分母后，人工、系统、条件分支跳过的节点都算「没通过」，<code>FirstPass</code> 也不会被误判为 true。接口文档明确写了：不能用 <code>Nodes</code> 的长度当分母。</p>
 <h5 id="sec-69">Q34、同一节点多次评估取哪一次？</h5>
@@ -366,11 +355,8 @@ raise StepLimitExceeded()</code></pre></div>
 <h5 id="sec-134">Q45、为什么要分 <code>FINAL_VERDICT</code> 和 <code>RELEASE_DECISION</code>？</h5>
 <p><code>FINAL_VERDICT</code> 记录真实跑出了什么：PASS、FAIL、BLOCKED、FLAKY、SKIPPED 和覆盖完整度；<code>RELEASE_DECISION</code> 再读取异常结果的 <code>release_assessment</code>，决定是否阻塞发布。两者分开，环境问题、测试缺陷和待核查项不会被强行改写成 PASS，也不会自动阻断发布。</p>
 <p><strong>图 1：测试事实与发布判断</strong></p>
-<div class="diagram-card mflow-card"><div class="diagram-body"><div class="mflow is-lr"><div class="mflow-col"><div class="flow-node"><strong>测试结果</strong><span class="node-desc">PASS / FAIL / BLOCKED / FLAKY / SKIPPED</span></div><div class="flow-node"><strong>release_assessment</strong><span class="node-desc">confirmed_product_bug · confirmed_environment · test_issue · unconfirmed</span></div></div><div class="mflow-arrow" aria-hidden="true">→</div><div class="mflow-col"><div class="flow-node"><strong>FINAL_VERDICT</strong></div></div><div class="mflow-arrow" aria-hidden="true">→</div><div class="mflow-col"><div class="flow-node"><strong>RELEASE_DECISION</strong></div></div><div class="mflow-arrow" aria-hidden="true">→</div><div class="mflow-col"><div class="flow-node"><strong>只有 confirmed_product_bug 阻塞发布</strong></div></div></div><div class="branch-note"><span>release_assessment → RELEASE_DECISION</span></div></div></div><details class="mermaid-source"><summary>Mermaid 图示源码</summary><pre><code class="language-mermaid">flowchart LR
-  T["测试结果&lt;br/&gt;PASS / FAIL / BLOCKED / FLAKY / SKIPPED"] --&gt; F["FINAL_VERDICT"]
-  F --&gt; R["RELEASE_DECISION"]
-  A["release_assessment&lt;br/&gt;confirmed_product_bug · confirmed_environment&lt;br/&gt;test_issue · unconfirmed"] --&gt; R
-  R --&gt; D["只有 confirmed_product_bug 阻塞发布"]</code></pre></details>
+<figure class="book-figure flowchart-figure"><a href="assets/flowcharts/agent-dev-evaluation-a-side-03.png"><img src="assets/flowcharts/agent-dev-evaluation-a-side-03.png" alt="Q45、为什么要分 FINAL_VERDICT 和 RELEASE_DECISION？" loading="lazy"></a><figcaption>Q45、为什么要分 FINAL_VERDICT 和 RELEASE_DECISION？</figcaption></figure>
+<p><a href="assets/flowcharts/agent-dev-evaluation-a-side-03.excalidraw">可编辑源文件</a></p>
 <h5 id="sec-135">Q46、四类归因分别是什么？</h5>
 <div class="table-wrap"><table><thead><tr><th>归因</th><th>要求</th><th>发布影响</th></tr></thead><tbody><tr><th><code>confirmed_product_bug</code></th><td>本轮可复现、违反公开契约，排除夹具、权限、模型、环境和执行器问题</td><td>阻塞发布</td></tr><tr><th><code>confirmed_environment</code></th><td>证据确认凭据、权限、配额、依赖或测试环境配置缺失</td><td>保留异常，不自动阻塞</td></tr><tr><th><code>test_issue</code></th><td>证据确认断言、夹具、执行器或报告实现有误</td><td>保留异常，不自动阻塞</td></tr><tr><th><code>unconfirmed</code></th><td>证据不足、偶发未复现或尚未覆盖</td><td>不自动阻塞，但不能声明完整验收通过</td></tr></tbody></table></div>
 <h5 id="sec-136">Q47、为什么不能根据日志关键词或单次 5xx 直接归因？</h5>

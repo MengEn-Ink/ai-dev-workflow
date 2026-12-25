@@ -833,8 +833,9 @@ def render_markdown(
             href, external = resolve_link(src, source_path)
             target = ' target="_blank" rel="noreferrer"' if external else ""
             caption = f"<figcaption>{esc(alt)}</figcaption>" if alt else ""
+            figure_class = "book-figure flowchart-figure" if href.startswith("assets/flowcharts/") else "book-figure"
             out.append(
-                '<figure class="book-figure">'
+                f'<figure class="{figure_class}">'
                 f'<a href="{html.escape(href, quote=True)}"{target}>'
                 f'<img src="{html.escape(href, quote=True)}" alt="{html.escape(alt, quote=True)}" loading="lazy">'
                 "</a>"
@@ -886,20 +887,18 @@ def render_source(part: SourcePart, heading_start: int) -> tuple[str, list[tuple
     return part_title, body_html, toc, next_heading
 
 
-def node(kicker: str, title: str, desc: str, color: str = "teal") -> str:
+def flowchart_asset(name: str, title: str) -> str:
+    asset = f"assets/flowcharts/{name}"
+    elements = json.loads((SITE / f"{asset}.excalidraw").read_text(encoding="utf-8"))["elements"]
+    labels = [element["text"] for element in elements if element["type"] == "text" and not element["isDeleted"]]
+    description = "".join(f'<li>{esc(" · ".join(label.splitlines()))}</li>' for label in labels)
     return (
-        f'<div class="flow-node accent-{color}">'
-        f'<span class="node-kicker">{esc(kicker)}</span>'
-        f'<strong>{esc(title)}</strong>'
-        f'<span class="node-desc">{esc(desc)}</span>'
-        "</div>"
+        '<figure class="book-figure flowchart-figure">'
+        f'<a href="{asset}.png"><img src="{asset}.png" alt="{html.escape(title, quote=True)}" loading="lazy"></a>'
+        f'<figcaption><a href="{asset}.excalidraw" download>可编辑源文件</a></figcaption>'
+        '</figure>'
+        f'<details class="flowchart-text"><summary>图中文字</summary><ul>{description}</ul></details>'
     )
-
-
-def arrow(direction: str = "right", label: str = "") -> str:
-    symbol = "→" if direction == "right" else "↓"
-    label_html = f'<span class="arrow-label">{esc(label)}</span>' if label else ""
-    return f'<div class="flow-arrow" aria-hidden="true">{symbol}{label_html}</div>'
 
 
 def diagram(title: str, kicker: str, body: str, caption: str, badge: str = "") -> str:
@@ -924,30 +923,7 @@ def eval_diagrams() -> str:
         + '<div class="compare-col accent-teal"><span class="col-kicker">人工发起 / 改进</span><h3>评测优化系统</h3><p>问题池 → 评测集 → 基线 / 候选 → 报告 → 人工采纳，把分数接到改动。</p></div>'
         + "</div>"
     )
-    loop = (
-        '<div class="flow-wrap">'
-        + '<div class="flow-row">'
-        + node("1", "问题池", "人工录入 · 节点反馈 · 对话添加", "amber")
-        + arrow("right")
-        + node("2", "优化任务", "冻结题目 · 模板版本 · 仓库上下文", "amber")
-        + arrow("right")
-        + node("3", "评测集", "Harbor zip · 校验 · 导入", "teal")
-        + arrow("right")
-        + node("4", "基线评测", "baseline-evaluation", "teal")
-        + "</div>"
-        + '<div class="flow-row">'
-        + node("5", "诊断报告", "analyze-report · findings", "blue")
-        + arrow("right")
-        + node("6", "优化候选", "optimize-candidate · 独立候选", "blue")
-        + arrow("right")
-        + node("7", "候选复评", "evaluate-candidate", "teal")
-        + arrow("right")
-        + node("8", "最终报告", "comparison · gate_pass_rate · patch", "teal")
-        + arrow("right")
-        + node("9", "人工采纳", "改名 · eval→custom · 写回 ID", "rose")
-        + "</div>"
-        + "</div>"
-    )
+    loop = flowchart_asset("site-eval-02", "评测优化的端到端闭环")
     graders = (
         '<div class="compare-grid three">'
         + '<div class="compare-col accent-teal"><span class="col-kicker">确定性</span><h3>代码评分</h3><p>测试、状态检查、格式、工具参数、静态分析。快、可复现，但对合理变体容易误杀。</p></div>'
@@ -988,19 +964,7 @@ def eval_diagrams() -> str:
         '<div class="compare-col accent-rose"><span class="col-kicker">卡点 6</span><h3>采纳并发 / 重复点击</h3><p>锁任务行 → 锁候选工作流 → 改名、eval→custom、写回 ID；重复调用幂等返回。</p></div>'
         '</div>'
     )
-    answer = (
-        '<div class="flow-wrap"><div class="flow-row">'
-        + node("1", "结论", "先一句话回答是什么 / 为什么", "teal")
-        + arrow("right")
-        + node("2", "背景", "系统边界、参与方和约束", "blue")
-        + arrow("right")
-        + node("3", "实现", "状态机 / 接口 / 数据流 + 例子", "amber")
-        + '</div><div class="mflow-continue" aria-hidden="true">↓</div><div class="flow-row">'
-        + node("4", "验证", "怎么验收、失败怎么恢复", "teal")
-        + arrow("right")
-        + node("5", "取舍 / 风险", "代价、边界、未闭环项", "rose")
-        + "</div></div>"
-    )
+    answer = flowchart_asset("site-eval-06", "面试答题五步")
     return (
         diagram("三套评测系统，别混在一起", "图 01", systems, "离线评测负责打分，节点评估负责执行中的门禁，评测优化负责把问题接到改动与采纳。", "边界")
         + diagram("评测优化的端到端闭环", "图 02", loop, "每一步都有冻结输入和状态；报告由后端生成，comparison 只列 delta，最后由人决定是否采纳。", "闭环")
@@ -1020,38 +984,9 @@ def e2e_diagrams() -> str:
         + '<div class="stack-layer accent-rose"><span class="layer-index">04</span><div><strong>判定</strong><p>FINAL_VERDICT · 失败归因 · RELEASE_DECISION · 固定报告</p></div></div>'
         + "</div>"
     )
-    ui = (
-        '<div class="flow-wrap">'
-        + '<div class="flow-row">'
-        + node("调度侧", "emit-plan", "预检 · 写 plan/index.json · 绝不产出 PASSED", "teal")
-        + arrow("right", "指令包")
-        + node("执行位", "Agent 执行", "按队列串行操作真实页面 · 逐步断言 · 写证据", "amber")
-        + arrow("right", "emit-result")
-        + node("调度侧", "collect", "复用 validate_result · 汇总 summary · 退出码", "blue")
-        + "</div>"
-        + '<div class="branch-note"><span>缺结果 → BLOCKED（退出码 20）</span><span>非法结果 / 伪造 PASSED → FAILED（退出码 1）</span><span>PASSED 必须有本轮证据</span></div>'
-        + "</div>"
-    )
-    dag = (
-        '<div class="dag">'
-        '<div class="dag-row"><div class="dag-node accent-teal">gate-static-readonly</div></div>'
-        '<div class="dag-connector">↓</div>'
-        '<div class="dag-row two"><div class="dag-node accent-amber">gate-write</div><div class="dag-node accent-amber">gate-l3</div></div>'
-        '<div class="dag-connector">↓</div>'
-        '<div class="dag-row"><div class="dag-node accent-blue">gate-journey</div></div>'
-        '<div class="dag-connector">↓</div>'
-        '<div class="dag-row"><div class="dag-node accent-rose">gate-aggregate</div></div>'
-        "</div>"
-    )
-    verdict = (
-        '<div class="verdict-grid">'
-        '<div class="verdict-box accent-teal"><span class="col-kicker">测试事实</span><h3>FINAL_VERDICT</h3><p>PASS / FAIL / BLOCKED / FLAKY / SKIPPED + 覆盖完整度</p></div>'
-        '<div class="verdict-arrow">→</div>'
-        '<div class="verdict-box accent-amber"><span class="col-kicker">异常归因</span><h3>release_assessment</h3><p>product / environment / test_issue / unconfirmed</p></div>'
-        '<div class="verdict-arrow">→</div>'
-        '<div class="verdict-box accent-rose"><span class="col-kicker">发布判断</span><h3>RELEASE_DECISION</h3><p>只有带本轮证据的 confirmed_product_bug 阻塞发布</p></div>'
-        "</div>"
-    )
+    ui = flowchart_asset("site-e2e-02", "UI 两段式 Agent 协议")
+    dag = flowchart_asset("site-e2e-03", "固定质量门禁 DAG")
+    verdict = flowchart_asset("site-e2e-04", "测试事实与发布判断分离")
     return (
         diagram("E2E 的四层结构", "图 01", layers, "测试不是“跑一下”，而是事实源、执行、证据和判定的完整链路。", "分层")
         + diagram("UI 两段式 Agent 协议", "图 02", ui, "调度器不能同步 exec 一个 Agent，所以用文件交接；runner 只校验，不补写 PASS。", "协议")
@@ -1061,38 +996,8 @@ def e2e_diagrams() -> str:
 
 
 def arch_diagrams() -> str:
-    control = (
-        '<div class="flow-wrap">'
-        + '<div class="flow-row">'
-        + node("入口", "Web / 桌面 / CLI / E2E", "统一 Action 网关 · 鉴权 · 查询", "teal")
-        + arrow("right")
-        + node("控制面", "API Server", "领域状态 · 幂等 · 权限 · 查询", "blue")
-        + arrow("right")
-        + node("后台推进", "Orchestrator", "工作流 · 调度 · 事件 · 评估", "blue")
-        + "</div>"
-        + '<div class="flow-row">'
-        + node("执行面", "Daemon", "心跳 · Claim · Lease · 事件", "amber")
-        + arrow("right")
-        + node("执行面", "Sandbox / 代理服务", "Agent 进程 · Skill · MCP · 工具", "amber")
-        + arrow("right")
-        + node("依赖", "模型 / 对象存储 / MySQL", "模型网关 · 产物 · 快照 · 队列", "rose")
-        + "</div>"
-        + "</div>"
-    )
-    domain = (
-        '<div class="flow-wrap">'
-        + '<div class="flow-row">'
-        + node("业务入口", "Task / 自动化 / 对话", "创建或触发工作流实例", "amber")
-        + arrow("right")
-        + node("编排", "WorkflowInstance", "DAG · 节点 · 执行 attempt", "teal")
-        + arrow("right")
-        + node("执行", "AgentSession", "连续 Workspace · 冻结 BootstrapSpec", "blue")
-        + arrow("right")
-        + node("一次调用", "AgentTurn", "Prompt · 输入 · Lease · 终态", "blue")
-        + "</div>"
-        + '<div class="branch-note"><span>Workflow → Agent 单向依赖</span><span>Turn → SessionEvent / Artifact / Gate</span><span>Session 内 EventSeq 严格递增</span></div>'
-        + "</div>"
-    )
+    control = flowchart_asset("site-arch-01", "控制面与执行面")
+    domain = flowchart_asset("site-arch-02", "从需求到 Agent Turn")
     turn = (
         '<div class="state-flow">'
         '<span class="state-pill accent-amber">pending</span><span class="state-arrow">→</span>'
@@ -1118,24 +1023,7 @@ def arch_diagrams() -> str:
 
 
 def cs_diagrams() -> str:
-    rag = (
-        '<div class="flow-wrap">'
-        + '<div class="flow-row">'
-        + node("用户", "Query / 卡片 / 选择器", "口语化 · 省略 · 多诉求", "teal")
-        + arrow("right")
-        + node("接入", "业务接入层", "鉴权 · 风控 · 消息聚合 · 会话映射", "blue")
-        + arrow("right")
-        + node("执行底座", "Harness", "历史 · 检查点 · Skill · 工具 · 观测", "blue")
-        + "</div>"
-        + '<div class="flow-row">'
-        + node("知识", "多路召回", "订单 · 商家知识 · 挖掘答案 · SOP · 错题本", "amber")
-        + arrow("right")
-        + node("模型", "生成与决策", "意图 · 澄清 · 方案 · 工具调用", "amber")
-        + arrow("right")
-        + node("出口", "风控与结果选择", "转人工 · 业务采纳 · 回写", "rose")
-        + "</div>"
-        + "</div>"
-    )
+    rag = flowchart_asset("site-cs-01", "从 RAG 到生产级 Harness")
     stages = (
         '<div class="timeline">'
         '<div class="timeline-item accent-teal"><span class="timeline-dot"></span><div><span class="col-kicker">探索期</span><h3>安全评测守底线</h3><p>多类别风险测试集、风控拦截与止损，先压线上风险浓度。</p></div></div>'
@@ -1143,18 +1031,7 @@ def cs_diagrams() -> str:
         '<div class="timeline-item accent-rose"><span class="timeline-dot"></span><div><span class="col-kicker">爆发期</span><h3>多 Agent 复用</h3><p>语音客服、自动化工作流等场景复用评测框架、方法论和工程链路。</p></div></div>'
         "</div>"
     )
-    tools = (
-        '<div class="flow-wrap">'
-        + '<div class="flow-row">'
-        + node("信息层", "虚拟工具", "授权校验 · 信息采集 · 信息核对", "teal")
-        + arrow("right", "确认")
-        + node("交互层", "用户确认 / 二次确认", "写操作前必须明确确认", "amber")
-        + arrow("right")
-        + node("执行层", "实体工具", "下单 · 退款 · 转人工", "rose")
-        + "</div>"
-        + '<div class="branch-note"><span>宁可多问一次</span><span>不要误操作一次</span><span>工具失败要可回退</span></div>'
-        + "</div>"
-    )
+    tools = flowchart_asset("site-cs-03", "虚拟工具与实体工具")
     return (
         diagram("从 RAG 到生产级 Harness", "图 01", rag, "RAG 解决知识供给，Harness 解决上下文、工具、澄清、观测和灰度；两者缺一不可。", "链路")
         + diagram("客服评测体系三阶段", "图 02", stages, "先安全、再效果、再复用；评测框架和工程链路最终要服务多个场景。", "演进")
@@ -1171,19 +1048,7 @@ def interview_diagrams() -> str:
         '<a class="topic-card accent-rose" href="customer-service.html"><span class="topic-index">04</span><h3>智能客服</h3><p>RAG、Harness、工具、评测、沙箱</p><span class="topic-meta">研究</span></a>'
         "</div>"
     )
-    answer = (
-        '<div class="flow-wrap">'
-        + '<div class="flow-row">'
-        + node("第一步", "结论", "一句话回答是什么 / 为什么", "teal")
-        + arrow("right")
-        + node("第二步", "背景", "边界 · 参与方 · 约束", "blue")
-        + arrow("right")
-        + node("第三步", "实现", "状态机 / 数据流 / 例子", "amber")
-        + arrow("right")
-        + node("第四步", "验证", "验收 · 恢复 · 取舍", "rose")
-        + "</div>"
-        + "</div>"
-    )
+    answer = flowchart_asset("site-interview-02", "面试答题四步法")
     return (
         diagram("四条主题线与 105 个问答", "图 01", map_html, "先选主题，再按“结论 → 背景 → 实现 → 验证”展开；不要从接口名开始背。", "地图")
         + diagram("面试答题四步法", "图 02", answer, "被追问方案取舍时，先讲目标、约束和代价，再讲当前选择。", "模板")
@@ -1213,17 +1078,7 @@ def agent_side_diagrams() -> str:
 
 
 def eval_optimization_diagrams() -> str:
-    stages = (
-        '<div class="flow-wrap"><div class="flow-row">'
-        + node("阶段 1", "baseline-evaluation", "基线评测 · 冻结评测集", "teal")
-        + arrow("right")
-        + node("阶段 2", "analyze-report", "诊断报告 · findings", "blue")
-        + arrow("right")
-        + node("阶段 3", "optimize-candidate", "候选工作流 · 编辑提案", "amber")
-        + arrow("right")
-        + node("阶段 4", "evaluate-candidate", "候选复评 · 最终报告", "rose")
-        + "</div></div>"
-    )
+    stages = flowchart_asset("site-eval-optimization-01", "工作流优化四阶段")
     comparable = (
         '<div class="compare-grid three">'
         '<div class="compare-col accent-teal"><span class="col-kicker">前提 1</span><h3>同 Benchmark</h3><p>benchmark ID + 版本一致，case 数和 case 集合一致。</p></div>'
@@ -1238,41 +1093,13 @@ def eval_optimization_diagrams() -> str:
 
 
 def e2e_ui_diagrams() -> str:
-    body = (
-        '<div class="flow-wrap"><div class="flow-row">'
-        + node("第一段", "emit-plan", "会话预检 · 生成 plan/index.json · 绝不产出 PASSED", "teal")
-        + arrow("right", "指令包")
-        + node("第二段", "Agent 执行", "按队列串行操作真实页面 · 写证据 · emit-result", "amber")
-        + arrow("right", "回传")
-        + node("第三段", "collect", "同一 RunID / profile · validate_result · summary", "blue")
-        + "</div>"
-        + '<div class="branch-note"><span>缺结果 → BLOCKED / 退出码 20</span><span>非法结果 → FAILED / 退出码 1</span><span>PASSED 必须有本轮证据</span></div>'
-        + "</div>"
-    )
+    body = flowchart_asset("site-e2e-ui-01", "UI 两段式 Agent 协议")
     return diagram("UI 两段式 Agent 协议", "图 01", body, "调度器不能同步 exec 一个 Agent，所以用文件交接；runner 只调度和校验，不补写 PASS。", "协议")
 
 
 def e2e_gate_diagrams() -> str:
-    dag = (
-        '<div class="dag">'
-        '<div class="dag-row"><div class="dag-node accent-teal">gate-static-readonly</div></div>'
-        '<div class="dag-connector">↓</div>'
-        '<div class="dag-row two"><div class="dag-node accent-amber">gate-write</div><div class="dag-node accent-amber">gate-l3</div></div>'
-        '<div class="dag-connector">↓</div>'
-        '<div class="dag-row"><div class="dag-node accent-blue">gate-journey</div></div>'
-        '<div class="dag-connector">↓</div>'
-        '<div class="dag-row"><div class="dag-node accent-rose">gate-aggregate</div></div>'
-        "</div>"
-    )
-    verdict = (
-        '<div class="verdict-grid">'
-        '<div class="verdict-box accent-teal"><span class="col-kicker">测试事实</span><h3>FINAL_VERDICT</h3><p>PASS / FAIL / BLOCKED / FLAKY / SKIPPED</p></div>'
-        '<div class="verdict-arrow">→</div>'
-        '<div class="verdict-box accent-amber"><span class="col-kicker">异常归因</span><h3>release_assessment</h3><p>product / environment / test_issue / unconfirmed</p></div>'
-        '<div class="verdict-arrow">→</div>'
-        '<div class="verdict-box accent-rose"><span class="col-kicker">发布判断</span><h3>RELEASE_DECISION</h3><p>只有 confirmed_product_bug 阻塞发布</p></div>'
-        "</div>"
-    )
+    dag = flowchart_asset("site-e2e-03", "固定质量门禁 DAG")
+    verdict = flowchart_asset("site-e2e-gate-02", "测试事实与发布判断")
     return (
         diagram("固定质量门禁 DAG", "图 01", dag, "required 节点只有 PASSED 放行；gate-aggregate 无条件执行并保留上游失败原因。", "门禁")
         + diagram("测试事实与发布判断", "图 02", verdict, "环境问题、测试问题和待核查项保留原始异常，不自动阻塞。", "双层")
@@ -1280,17 +1107,7 @@ def e2e_gate_diagrams() -> str:
 
 
 def arch_execution_diagrams() -> str:
-    domain = (
-        '<div class="flow-wrap"><div class="flow-row">'
-        + node("业务入口", "Task / 自动化 / 对话", "创建工作流实例", "amber")
-        + arrow("right")
-        + node("编排", "WorkflowInstance", "DAG · Node · NodeExecution", "teal")
-        + arrow("right")
-        + node("会话", "AgentSession", "连续 Workspace · 冻结 BootstrapSpec", "blue")
-        + arrow("right")
-        + node("一次调用", "AgentTurn", "Prompt · Lease · Event · 终态", "blue")
-        + "</div></div>"
-    )
+    domain = flowchart_asset("site-arch-execution-01", "从业务入口到 Agent Turn")
     turn = (
         '<div class="state-flow">'
         '<span class="state-pill accent-amber">pending</span><span class="state-arrow">→</span>'
@@ -1314,17 +1131,7 @@ def arch_platform_diagrams() -> str:
         '<div class="tenant-box accent-teal"><span class="col-kicker">资源边界</span><h3>Action / Resource</h3><p>Service 授权 + Repository 作用域 + 异步上下文恢复。</p></div>'
         "</div>"
     )
-    reliability = (
-        '<div class="flow-wrap"><div class="flow-row">'
-        + node("1", "业务状态 + Outbox", "同一事务写状态和待发事件", "teal")
-        + arrow("right")
-        + node("2", "异步投递 / Reconciler", "重试、对账、补偿", "blue")
-        + arrow("right")
-        + node("3", "外部副作用", "创建、回收、通知", "amber")
-        + "</div>"
-        + '<div class="branch-note"><span>幂等键防重复</span><span>CAS / 行锁防并发</span><span>Lease Fencing 防旧执行者</span><span>Checksum 防内容漂移</span></div>'
-        + "</div>"
-    )
+    reliability = flowchart_asset("site-arch-platform-02", "可靠性的四个动作")
     return (
         diagram("多租户三层边界", "图 01", tenant, "AccountID 是一级租户，ProductID 是空间隔离，Action 和 Repository 共同守住资源边界。", "隔离")
         + diagram("可靠性的四个动作", "图 02", reliability, "外部副作用不放进数据库事务；先写意图，再异步执行、对账和补偿。", "可靠性")
@@ -1360,17 +1167,7 @@ def knowledge_diagrams() -> str:
         '<div class="stack-layer accent-rose"><span class="layer-index">04</span><div><strong>质量与决策</strong><p>RAG · Benchmark · Rubric · Judge · E2E · Quality Gate · Release Decision</p></div></div>'
         "</div>"
     )
-    flow = (
-        '<div class="flow-wrap"><div class="flow-row">'
-        + node("请求", "用户 / 任务", "输入 · 上下文 · 权限", "teal")
-        + arrow("right")
-        + node("编排", "Workflow", "DAG · 节点 · 执行", "blue")
-        + arrow("right")
-        + node("执行", "AgentTurn", "Session · Sandbox · 工具", "amber")
-        + arrow("right")
-        + node("结果", "Artifact / Event", "证据 · 快照 · 产物", "rose")
-        + "</div></div>"
-    )
+    flow = flowchart_asset("site-knowledge-02", "一条请求怎么穿过系统")
     return (
         diagram("技术概念的四层结构", "图 01", stack, "从基础设施到执行、Agent 能力，再到质量与决策；先定位层次，再记名词。", "分层")
         + diagram("一条请求怎么穿过系统", "图 02", flow, "FaaS 是短函数，沙箱是隔离环境，Agent 是执行体，Turn 是一次调用。", "链路")
@@ -1422,22 +1219,7 @@ def eval_practices_diagrams() -> str:
 
 
 def eval_public_2026_diagrams() -> str:
-    edd = (
-        '<div class="flow-wrap">'
-        '<div class="flow-row">'
-        + node("1", "行为 Spec", "本次该做 / 不该做 / 保持不变", "teal")
-        + arrow("right")
-        + node("2", "先写 Eval", "输入、断言、参考解、阈值", "teal")
-        + arrow("right")
-        + node("3", "单行为改动", "一次只改一个行为", "amber")
-        + arrow("right")
-        + node("4", "多次运行", "pass@k / pass^k / 翻转", "blue")
-        + arrow("right")
-        + node("5", "隐藏集验收", "调优集与验收集分开", "rose")
-        + "</div>"
-        + '<div class="branch-note"><span>只拦重复且明确的回归</span><span>不因单次波动直接阻断</span><span>把成本和延迟一起看</span></div>'
-        + "</div>"
-    )
+    edd = flowchart_asset("site-eval-public-2026-01", "评测驱动开发（EDD）闭环")
     judge = (
         '<div class="compare-grid three">'
         '<div class="compare-col accent-rose"><span class="col-kicker">偏差来源</span><h3>Judge 也会偏</h3><p>位置、长度、格式、自我偏好和评测意识都会让分数失真。</p></div>'
@@ -1468,19 +1250,7 @@ def eval_public_2026_diagrams() -> str:
 
 
 def architecture_qa_diagrams() -> str:
-    decisions = (
-        '<div class="flow-wrap"><div class="flow-row">'
-        + node("在线请求", "API Server", "鉴权 · 状态 · 查询 · 幂等", "teal")
-        + arrow("right")
-        + node("后台推进", "Orchestrator", "调度 · 事件 · 补偿", "blue")
-        + arrow("right")
-        + node("长任务", "Workflow + Session / Turn", "执行下沉 · 可恢复", "amber")
-        + arrow("right")
-        + node("质量闭环", "评测 / E2E", "改进效果与发布准入分开", "rose")
-        + "</div>"
-        + '<div class="branch-note"><span>请求不阻塞在模型调用</span><span>外部副作用先写意图</span><span>依赖方向单向</span><span>质量判断可审计</span></div>'
-        + "</div>"
-    )
+    decisions = flowchart_asset("site-architecture-qa-01", "架构取舍的决策链")
     risks = (
         '<div class="compare-grid three">'
         '<div class="compare-col accent-amber"><span class="col-kicker">外部依赖</span><h3>夹具与白名单</h3><p>外部系统、MCP、OAuth 和运行态节点不可用时，保留 BLOCKED，不伪造 PASS。</p></div>'
@@ -1516,24 +1286,7 @@ def architecture_project_diagrams() -> str:
 
 
 def architecture_cloud_diagrams() -> str:
-    cloud = (
-        '<div class="flow-wrap">'
-        + '<div class="flow-row">'
-        + node("管理端", "Manager 管理端", "服务状态 · 用户 · 第三方集成 · 模型", "teal")
-        + arrow("right")
-        + node("控制面", "API / Orchestrator", "鉴权 · 空间 · 流程 · Temporal DAG", "blue")
-        + arrow("right")
-        + node("执行面", "AgentKit Sandbox", "Coding Agent · Daemon · Skill", "amber")
-        + "</div>"
-        + '<div class="branch-note"><span>上排：请求与控制流</span><span>下排：支撑资源，不表示先后顺序</span></div>'
-        + '<div class="flow-row">'
-        + node("平台存储", "RDS MySQL / MongoDB", "业务数据 · Session 事件 · 评估事件", "blue")
-        + node("客户资源", "TOS / CR / APMPlus", "Snapshot · 自定义镜像 · Trace", "amber")
-        + node("模型", "火山方舟", "模型调用与用量统计", "rose")
-        + "</div>"
-        + '<div class="branch-note"><span>资源跟着客户账号走</span><span>实例访问经代理层校验</span><span>1.5 当前接入 / 2.0 远期规划</span></div>'
-        + "</div>"
-    )
+    cloud = flowchart_asset("site-architecture-cloud-01", "公有云总体架构")
     auth = (
         '<div class="compare-grid three">'
         '<div class="compare-col accent-teal"><span class="col-kicker">AgentKit</span><h3>沙箱模板 / 实例</h3><p>平台服务 AK/SK 经 STS AssumeRole 创建；实例访问由 DeliveryAI 代理一层校验权限后转发，不暴露 AgentKit 链接。</p></div>'
@@ -1556,26 +1309,7 @@ def architecture_cloud_diagrams() -> str:
 
 
 def cs_rag_diagrams() -> str:
-    main = (
-        '<div class="flow-wrap">'
-        '<div class="flow-row">'
-        + node("入口", "请求", "query · 图片 · 过滤 · 模型", "teal")
-        + arrow("right")
-        + node("缓存", "Redis 命中？", "命中直接取 search_result / token_info", "blue")
-        + arrow("right")
-        + node("预处理", "改写与去重", "国际化 · 视频提权 · 词元拼接", "amber")
-        + arrow("right")
-        + node("检索", "并行搜索", "文本 + 图片 · DOC / WEB / VIDEO", "teal")
-        + "</div>"
-        + '<div class="flow-row">'
-        + node("整理", "内容处理", "图片 / 视频 / 表格 · token 截断", "amber")
-        + arrow("right")
-        + node("生成", "LLM", "Prompt 模板 · 流式 / 非流式", "blue")
-        + arrow("right")
-        + node("出口", "角标与溯源", "合并 · 重排 · 文档 / 段落 / 句子", "rose")
-        + "</div>"
-        + "</div>"
-    )
+    main = flowchart_asset("site-cs-rag-01", "RAG 对话主链路")
     indexes = (
         '<div class="stack">'
         '<div class="stack-layer accent-teal"><span class="layer-index">01</span><div><strong>多场景召回</strong><p>DOC / WEB / VIDEO 三个索引，支持融合搜索或分别搜索；视频提权时只保留视频结果。</p></div></div>'
@@ -1583,17 +1317,7 @@ def cs_rag_diagrams() -> str:
         '<div class="stack-layer accent-rose"><span class="layer-index">03</span><div><strong>过滤与截断</strong><p>阈值、排序、文档聚合、sentence_dedup、top_k，最后按文档内位置稳定排序。</p></div></div>'
         "</div>"
     )
-    citation = (
-        '<div class="flow-wrap"><div class="flow-row">'
-        + node("1", "模型输出", "临时编号可能不连续、乱序或被 chunk 切断", "teal")
-        + arrow("right")
-        + node("2", "跨 chunk 合并", "拼回完整角标 · 去重 · 升序", "blue")
-        + arrow("right")
-        + node("3", "重新编号", "按文档聚合 · 段落 / 句子映射", "amber")
-        + arrow("right")
-        + node("4", "溯源兜底", "越界取最后一条 · 无角标时按开关处理", "rose")
-        + "</div></div>"
-    )
+    citation = flowchart_asset("site-cs-rag-03", "角标与跨 chunk 溯源")
     fallback = (
         '<div class="topic-grid four">'
         '<div class="topic-card accent-teal"><span class="topic-index">01</span><h3>Embedding 异常</h3><p>记录错误码，返回空向量，主流程继续，不把一次向量失败变成整轮崩溃。</p></div>'
@@ -1658,17 +1382,7 @@ def cs_shift_diagrams() -> str:
         '<div class="timeline-item accent-green"><span class="timeline-dot"></span><div><span class="col-kicker">2026-12 / 2027</span><h3>品牌切换与最终下线</h3><p>二手信息称升级为轻量版；新版企业套餐最晚下线日期到 2027-12-31。</p></div></div>'
         "</div>"
     )
-    migration = (
-        '<div class="flow-wrap"><div class="flow-row">'
-        + node("1", "小场景验证", "先用画布验证问题和话术", "teal")
-        + arrow("right")
-        + node("2", "导出资产", "知识 · Prompt · 评测集 · 流程", "amber")
-        + arrow("right")
-        + node("3", "核心自托管", "RAG 知识中台 + 流程集成", "blue")
-        + arrow("right")
-        + node("4", "评测与灰度", "回归 · 线上指标 · 回滚", "rose")
-        + "</div></div>"
-    )
+    migration = flowchart_asset("site-cs-shift-03", "选型与迁移原则")
     return (
         diagram("从画布式平台到 Harness 范式", "图 01", shift, "退潮的是独立画布生意，不是 Workflow；确定性流程会变成 Agent 的 Skill 或工具。", "范式")
         + diagram("平台收缩时间线", "图 02", timeline, "先分清企业版、个人版、渠道和品牌切换；标题里的“下线”往往省略了范围和阶段。", "时间线")
@@ -1689,24 +1403,7 @@ def knowledge_system_diagrams() -> str:
         '<div class="stack-layer accent-amber"><span class="layer-index">08</span><div><strong>面试 · 37 页</strong><p>Agent 面试速查、A 面四维与 Java 后端开发面试讲义。</p></div></div>'
         "</div>"
     )
-    pipeline = (
-        '<div class="flow-wrap">'
-        '<div class="flow-row">'
-        + node("源文档", "Markdown", "docs/ 中的单一事实源", "teal")
-        + arrow("right")
-        + node("生成", "build_site.py", "解析章节 / 表格 / 列表 / Mermaid", "blue")
-        + arrow("right")
-        + node("产物", "36 个 HTML 页面", "页头 · 图示 · 正文 · 目录", "amber")
-        + "</div>"
-        + '<div class="flow-row">'
-        + node("门禁", "make catalog && make check", "结构 · 测试 · 敏感信息", "rose")
-        + arrow("right")
-        + node("部署", "GitHub Actions", "上传 Pages artifact", "blue")
-        + arrow("right")
-        + node("线上", "GitHub Pages", "相对链接 · 子路径访问", "green")
-        + "</div>"
-        + "</div>"
-    )
+    pipeline = flowchart_asset("site-knowledge-system-02", "内容生产与发布流水线")
     paths = (
         '<div class="compare-grid three">'
         '<div class="compare-col accent-teal"><span class="col-kicker">30 分钟</span><h3>面试速览</h3><p>面试速查 → 评测 / E2E 速答表；先能讲清主线和边界。</p></div>'
@@ -1722,19 +1419,7 @@ def knowledge_system_diagrams() -> str:
         '<div class="topic-card accent-rose"><span class="topic-index">04</span><h3>时间线 / 索引</h3><p>看演进和落地节奏；时间线不是性能耗时。</p></div>'
         '</div><div class="branch-note"><span>青绿 = 主链路</span><span>琥珀 = 输入 / 风险</span><span>蓝色 = 平台 / 执行</span><span>玫红 = 决策 / 边界</span></div>'
     )
-    maintain = (
-        '<div class="flow-wrap"><div class="flow-row">'
-        + node("1", "改源文档", "只改 docs/ 中的 Markdown", "teal")
-        + arrow("right")
-        + node("2", "重建站点", "python3 build_site.py", "blue")
-        + arrow("right")
-        + node("3", "本地检查", "断链 · 移动端 · 敏感信息", "amber")
-        + arrow("right")
-        + node("4", "提交推送", "main → Actions", "rose")
-        + arrow("right")
-        + node("5", "线上回读", "HTTP 200 · 页面内容", "green")
-        + "</div></div>"
-    )
+    maintain = flowchart_asset("site-knowledge-system-05", "页面维护闭环")
     return (
         diagram("页面体系：8 个导航组、71 个页面", "图 01", groups, "从全书进入，按学习地图读一遍；也可以按主题全景、实现细节、问答和实践逐层展开。", "地图")
         + diagram("内容生产与发布流水线", "图 02", pipeline, "Markdown 是唯一源文档，HTML 和搜索索引由脚本生成；发布前跑门禁，Pages 只托管静态产物。", "流水线")
@@ -2092,7 +1777,7 @@ def build_home_v2() -> tuple[str, list[tuple[int, str, str]]]:
       <div><strong>71</strong><span>功能页面</span></div>
       <div><strong>277,000+</strong><span>中文字符</span></div>
       <div><strong>105</strong><span>专题问答</span></div>
-      <div><strong>91</strong><span>HTML / CSS 图示</span></div>
+      <div><strong>81</strong><span>可编辑流程图与图解</span></div>
     </div>
   </aside>
 </section>
@@ -2404,26 +2089,7 @@ def book_diagrams() -> str:
         '<figcaption>封面：Agent 工程体系 · 六阶段学习地图</figcaption>'
         '</figure>'
     )
-    roadmap = (
-        '<div class="flow-wrap">'
-        + '<div class="flow-row">'
-        + node("L0", "模型接口", "消息 · Token · Structured Output · Function Calling", "amber")
-        + arrow("right")
-        + node("L1", "单 Agent 与工具", "ReAct · 工具 Schema · 预算 · 停止条件", "amber")
-        + arrow("right")
-        + node("L2", "上下文与记忆", "工作集 · 压缩 · 记忆分层 · RAG · Cache", "teal")
-        + arrow("right")
-        + node("L3", "运行时与 Harness", "Workspace · Checkpoint · 幂等 · 审批 · 沙箱", "teal")
-        + "</div>"
-        + '<div class="flow-row">'
-        + node("L4", "编排与多 Agent", "五种 Workflow · Handoff · MCP / A2A / AG-UI", "blue")
-        + arrow("right")
-        + node("L5", "评测与端到端测试", "评测五层 · 评分器 · Judge 校准 · E2E 门禁", "blue")
-        + arrow("right")
-        + node("+", "前沿专题", "Agent RL · Self-Harness · Dynamic Workflow · CUA", "rose")
-        + "</div>"
-        + "</div>"
-    )
+    roadmap = flowchart_asset("site-book-01", "学习地图：六阶段主线")
     structure = (
         '<div class="stack">'
         + '<div class="stack-layer accent-amber"><span class="layer-index">01</span><div><strong>第一篇 基础：模型接口与单 Agent</strong><p>L0–L1 · 第 1–4 章 · 边界、模型接口、ReAct 循环、工具设计</p></div></div>'
@@ -2460,22 +2126,7 @@ def book_foundations_diagrams() -> str:
         + '<div class="stack-layer accent-green"><span class="layer-index">+</span><div><strong>Harness（更高一层）</strong><p>决定用哪种模式、怎么管上下文和状态、怎么接工具和权限；换框架不清零。</p></div></div>'
         + "</div>"
     )
-    loop = (
-        '<div class="flow-wrap">'
-        + '<div class="flow-row">'
-        + node("1", "build_context", "按预算组装当前工作集", "amber")
-        + arrow("right")
-        + node("2", "model.decide", "输出工具调用或最终答案", "teal")
-        + arrow("right")
-        + node("3", "validate", "Schema、权限、预算、重复检测", "teal")
-        + arrow("right")
-        + node("4", "execute", "带超时执行工具", "blue")
-        + arrow("right")
-        + node("5", "reduce", "把观察写回 state", "blue")
-        + "</div>"
-        + '<div class="branch-note"><span>最终答案 → verify_final → 结束</span><span>步数 / Token / 超时 → 显式退出</span><span>重复调用 → 中断或换策略</span><span>失败分类 → 重试 / 改参 / 转人工</span></div>'
-        + "</div>"
-    )
+    loop = flowchart_asset("site-book-foundations-02", "最小 Agent Loop")
     return (
         comic
         + diagram("四种设计模式与 Harness", "图 01", patterns, "自主性和复杂度从低到高；Harness 不是第五种模式，而是决定用哪种模式的运行时。", "分层")
@@ -2586,15 +2237,7 @@ def book_quality_diagrams() -> str:
         + '<div class="stack-layer accent-rose"><span class="layer-index">04</span><div><strong>判定</strong><p>FINAL_VERDICT、失败归因、RELEASE_DECISION、固定报告。</p></div></div>'
         + "</div>"
     )
-    verdict = (
-        '<div class="verdict-grid">'
-        '<div class="verdict-box accent-teal"><span class="col-kicker">测试事实</span><h3>FINAL_VERDICT</h3><p>PASS / FAIL / BLOCKED / FLAKY / SKIPPED + 覆盖完整度</p></div>'
-        '<div class="verdict-arrow">→</div>'
-        '<div class="verdict-box accent-amber"><span class="col-kicker">异常归因</span><h3>release_assessment</h3><p>product / environment / test_issue / unconfirmed</p></div>'
-        '<div class="verdict-arrow">→</div>'
-        '<div class="verdict-box accent-rose"><span class="col-kicker">发布判断</span><h3>RELEASE_DECISION</h3><p>只有带本轮证据的 confirmed_product_bug 阻塞发布</p></div>'
-        "</div>"
-    )
+    verdict = flowchart_asset("site-e2e-04", "测试事实与发布判断分离")
     return (
         comic
         + diagram("评测的五个层级", "图 01", levels, "只看最终文本会掩盖「碰巧答对」的危险轨迹；五层要分开看。", "五层")
@@ -2604,48 +2247,8 @@ def book_quality_diagrams() -> str:
 
 
 def book_deliveryai_diagrams() -> str:
-    architecture = (
-        '<div class="flow-wrap">'
-        + '<div class="flow-row">'
-        + node("入口", "Manager / EndUser", "Web · 桌面端", "amber")
-        + arrow("right")
-        + node("控制面", "API Server", "鉴权 · 领域状态 · 查询 · 幂等", "teal")
-        + arrow("right")
-        + node("控制面", "Orchestrator", "工作流推进 · 调度 · 事件 · 评估", "teal")
-        + arrow("right")
-        + node("执行面", "CLI / Daemon", "领取 Turn · 心跳 · 回传", "blue")
-        + arrow("right")
-        + node("执行面", "Sandbox / 代理服务", "Agent 进程 · Skill · 工具", "blue")
-        + arrow("right")
-        + node("模型", "模型网关", "协议 · 配额 · 缓存 · 路由", "rose")
-        + "</div>"
-        + '<div class="branch-note"><span>MySQL · 对象存储 · 队列 / 缓存</span><span>Workflow 保存 agent_session_id / agent_turn_id</span><span>Agent 领域不反向依赖 Workflow</span><span>lease + fencing 防重复提交</span></div>'
-        + "</div>"
-    )
-    eval_loop = (
-        '<div class="flow-wrap">'
-        + '<div class="flow-row">'
-        + node("1", "问题池", "人工录入 · 节点反馈 · 对话添加", "amber")
-        + arrow("right")
-        + node("2", "优化任务", "冻结题目 · 模板版本 · 仓库上下文", "amber")
-        + arrow("right")
-        + node("3", "评测集", "Harbor zip · 校验 · 导入", "teal")
-        + arrow("right")
-        + node("4", "基线评测", "baseline-evaluation", "teal")
-        + "</div>"
-        + '<div class="flow-row">'
-        + node("5", "诊断报告", "analyze-report · findings", "blue")
-        + arrow("right")
-        + node("6", "优化候选", "optimize-candidate · 独立候选", "blue")
-        + arrow("right")
-        + node("7", "候选复评", "evaluate-candidate", "teal")
-        + arrow("right")
-        + node("8", "最终报告", "comparison · gate_pass_rate · patch", "teal")
-        + arrow("right")
-        + node("9", "人工采纳", "改名 · eval→custom · 写回 ID", "rose")
-        + "</div>"
-        + "</div>"
-    )
+    architecture = flowchart_asset("site-book-deliveryai-01", "DeliveryAI 控制面与执行面")
+    eval_loop = flowchart_asset("site-eval-02", "评测优化闭环")
     return (
         diagram("DeliveryAI 控制面与执行面", "图 01", architecture, "控制面负责状态与编排，执行面负责 Daemon、Sandbox 和模型调用；所有状态变化都要有幂等和恢复路径。", "架构")
         + diagram("评测优化闭环", "图 02", eval_loop, "每一步都有冻结输入和状态；报告由后端生成，最后由人决定是否采纳。", "闭环")
@@ -2653,19 +2256,7 @@ def book_deliveryai_diagrams() -> str:
 
 
 def book_interview_diagrams() -> str:
-    steps = (
-        '<div class="flow-wrap">'
-        + '<div class="flow-row">'
-        + node("1", "结论", "一句话回答是什么 / 为什么", "amber")
-        + arrow("right")
-        + node("2", "背景", "边界、参与方、约束", "teal")
-        + arrow("right")
-        + node("3", "实现", "一个状态机、接口或数据流", "blue")
-        + arrow("right")
-        + node("4", "验证与取舍", "怎么验收、失败怎么恢复、还有什么风险", "rose")
-        + "</div>"
-        + "</div>"
-    )
+    steps = flowchart_asset("site-book-interview-01", "四步答题法")
     lines = (
         '<div class="compare-grid three">'
         + '<div class="compare-col accent-amber"><span class="col-kicker">01</span><h3>Agent 评测</h3><p>判断 Agent / 工作流有没有变好：问题池 → 评测集 → 基线 / 候选 → 报告 → 采纳。</p></div>'

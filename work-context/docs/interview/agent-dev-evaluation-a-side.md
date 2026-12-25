@@ -478,18 +478,9 @@ LLM-as-a-Judge 常见偏差包括位置偏差、长度偏差、格式偏差、�
 
 **图 1：外部写入三态**
 
-```mermaid
-flowchart TD
-  W["提交外部写入"] --> R{"调用结果"}
-  R -->|"发送前失败"| N["RequestNotSent<br/>撤销意图，可重试"]
-  R -->|"明确 4xx（非 408 / 429）"| F["评测集 FAILED<br/>记录 ErrorCode"]
-  R -->|"超时 / 网络错误"| U["结果不明<br/>保留阶段与意图，写 deadline"]
-  U --> Q{"对账结果"}
-  Q -->|"确认成功"| S["推进到下一阶段"]
-  Q -->|"确认失败"| F
-  Q -->|"仍不明"| U
-  U -->|"显式 retry=true"| N2["清过期意图<br/>重新上传"]
-```
+![Q20、外部写入「结果不明」怎么处理？](../../site/assets/flowcharts/agent-dev-evaluation-a-side-01.png)
+
+[可编辑源文件](../../site/assets/flowcharts/agent-dev-evaluation-a-side-01.excalidraw)
 
 ##### Q21、为什么 `GetOptimizationTask` 里会推进导入？
 
@@ -545,13 +536,9 @@ flowchart TD
 
 **图 2：门禁一次通过率的分子分母**
 
-```mermaid
-flowchart LR
-  ALL["全部实例节点：4 个<br/>N1 首次 passed · N2 首次 failed<br/>N3 无门禁记录 · N4 人工 / 跳过"] --> DEN["分母 = 4"]
-  PASS["首次 passed：1 个<br/>N1"] --> NUM["分子 = 1"]
-  DEN --> RESULT["GateFirstPassRate = 1 / 4 = 25%<br/>FirstPass = false"]
-  NUM --> RESULT
-```
+![Q32、门禁一次通过率的分子分母是什么？](../../site/assets/flowcharts/agent-dev-evaluation-a-side-02.png)
+
+[可编辑源文件](../../site/assets/flowcharts/agent-dev-evaluation-a-side-02.excalidraw)
 
 ##### Q33、为什么要算全部实例节点，而不是只算有门禁记录的节点？
 
@@ -866,13 +853,9 @@ required 节点只有 `PASSED` 才放行；`NOT_RUN`、缺失、未知、超时�
 
 **图 1：测试事实与发布判断**
 
-```mermaid
-flowchart LR
-  T["测试结果<br/>PASS / FAIL / BLOCKED / FLAKY / SKIPPED"] --> F["FINAL_VERDICT"]
-  F --> R["RELEASE_DECISION"]
-  A["release_assessment<br/>confirmed_product_bug · confirmed_environment<br/>test_issue · unconfirmed"] --> R
-  R --> D["只有 confirmed_product_bug 阻塞发布"]
-```
+![Q45、为什么要分 FINAL_VERDICT 和 RELEASE_DECISION？](../../site/assets/flowcharts/agent-dev-evaluation-a-side-03.png)
+
+[可编辑源文件](../../site/assets/flowcharts/agent-dev-evaluation-a-side-03.excalidraw)
 
 ##### Q46、四类归因分别是什么？
 

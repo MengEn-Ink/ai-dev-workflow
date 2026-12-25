@@ -143,18 +143,9 @@ DeliveryAI 是一个多 Agent 协作的研发交付平台。评测优化系统�
 
 **图 1：外部写入三态**
 
-```mermaid
-flowchart TD
-  W["提交外部写入"] --> R{"调用结果"}
-  R -->|"发送前失败"| N["RequestNotSent<br/>撤销意图，可重试"]
-  R -->|"明确 4xx（非 408 / 429）"| F["评测集 FAILED<br/>记录 ErrorCode"]
-  R -->|"超时 / 网络错误"| U["结果不明<br/>保留阶段与意图，写 deadline"]
-  U --> Q{"对账结果"}
-  Q -->|"确认成功"| S["推进到下一阶段"]
-  Q -->|"确认失败"| F
-  Q -->|"仍不明"| U
-  U -->|"显式 retry=true"| N2["清过期意图<br/>重新上传"]
-```
+![Q20. 外部写入「结果不明」怎么处理？](../../site/assets/flowcharts/agent-dev-evaluation-a-side-01.png)
+
+[可编辑源文件](../../site/assets/flowcharts/agent-dev-evaluation-a-side-01.excalidraw)
 
 ### Q21. 为什么 `GetOptimizationTask` 里会推进导入？
 
@@ -210,13 +201,9 @@ flowchart TD
 
 **图 2：门禁一次通过率的分子分母**
 
-```mermaid
-flowchart LR
-  ALL["全部实例节点：4 个<br/>N1 首次 passed · N2 首次 failed<br/>N3 无门禁记录 · N4 人工 / 跳过"] --> DEN["分母 = 4"]
-  PASS["首次 passed：1 个<br/>N1"] --> NUM["分子 = 1"]
-  DEN --> RESULT["GateFirstPassRate = 1 / 4 = 25%<br/>FirstPass = false"]
-  NUM --> RESULT
-```
+![Q32. 门禁一次通过率的分子分母是什么？](../../site/assets/flowcharts/agent-dev-evaluation-a-side-02.png)
+
+[可编辑源文件](../../site/assets/flowcharts/agent-dev-evaluation-a-side-02.excalidraw)
 
 ### Q33. 为什么要算全部实例节点，而不是只算有门禁记录的节点？
 

@@ -1463,7 +1463,8 @@ tbody tr:hover {
 }
 
 .code-wrap,
-.mermaid-source {
+.mermaid-source,
+.flowchart-text {
   margin: 16px 0;
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -1488,7 +1489,8 @@ tbody tr:hover {
   word-break: normal;
 }
 
-.mermaid-source summary {
+.mermaid-source summary,
+.flowchart-text summary {
   padding: 9px 14px;
   cursor: pointer;
   color: var(--muted);
@@ -1497,7 +1499,8 @@ tbody tr:hover {
   user-select: none;
 }
 
-.mermaid-source summary:hover {
+.mermaid-source summary:hover,
+.flowchart-text summary:hover {
   color: var(--ink);
 }
 
@@ -1580,6 +1583,17 @@ tbody tr:hover {
   color: var(--muted);
   font-size: 12px;
   line-height: 1.6;
+}
+
+.flowchart-figure img {
+  width: auto;
+  max-width: 100%;
+  margin-inline: auto;
+  cursor: zoom-in;
+}
+
+.flowchart-figure > a {
+  background: #fff;
 }
 
 @media (max-width: 1180px) {

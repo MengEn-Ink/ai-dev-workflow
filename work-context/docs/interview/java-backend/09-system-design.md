@@ -22,6 +22,10 @@
 
 列状态与允许事件。接单后为排队，领到有效执行权后为运行，暂时失败进入等待重试，到时再次领用。结果完成后成功，确认不可恢复则失败。取消可用独立请求态表达协作终止，需与最终写结果竞争。每个事件至少写明前置状态、下一状态、谁发出以及谁能看到。
 
+![报表导出主流程：受理、执行、重试和失败](../../../site/assets/flowcharts/java-report-export-flow.png)
+
+[可编辑源文件](../../../site/assets/flowcharts/java-report-export-flow.excalidraw)
+
 ```mermaid
 stateDiagram-v2
     [*] --> QUEUED
