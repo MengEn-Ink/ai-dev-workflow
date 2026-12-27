@@ -14,7 +14,7 @@
 
 ## 2. 页面分组与职责
 
-站点按 8 个导航组组织，共 112 个功能页面。
+站点按 8 个导航组组织，共 109 个功能页面。
 
 | 导航组 | 页面数 | 主要回答的问题 | 入口 |
 |---|---:|---|---|
@@ -25,11 +25,11 @@
 | 技术架构 | 6 | 控制面 / 执行面、Workflow、Session / Turn、多租户、可靠性，以及公有云 / 私有化部署怎么落地 | [架构全景](../architecture/deliveryai-architecture.md) |
 | 智能客服 | 5 | RAG、Harness、业务差异、产品格局和平台退潮说明了什么 | [客服全景](../research/ai-customer-service-practice.md) |
 | 知识库 | 2 | FaaS、沙箱、Turn、Lease、Outbox 等概念是什么，怎么在项目里用 | [背景技术](tech-background.md) · [技术名词表](tech-glossary.md) |
-| 面试 | 78 | Agent 项目口述与评测问答、Java 后端讲义、Java 面试全解析专栏 | [面试速查](../interview/interview-cheatsheet.md) · [Java 后端讲义](../interview/java-backend/README.md) · [Java 面试全解析](../interview/java-interview-column/README.md) |
+| 面试 | 75 | Agent 项目口述与评测问答、Java 后端讲义、Java 面试全解析专栏 | [面试速查](../interview/interview-cheatsheet.md) · [Java 后端讲义](../interview/java-backend/README.md) · [Java 面试全解析](../interview/java-interview-column/README.md) |
 
 ### 2.1 页面与图示索引
 
-下表列出各专题入口。Java 后端讲义的 34 章从讲义目录进入，Java 面试全解析的 40 篇从专栏目录进入。
+下表列出各专题入口。Java 后端讲义的 34 章从讲义目录进入，Java 面试全解析的 37 篇从专栏目录进入。
 
 | 页面 | 导航组 | 图示数 | 这页主要回答 |
 |---|---|---:|---|
@@ -70,7 +70,7 @@
 | [面试速查](../../site/interview.html) | 面试 | 2 | 30 秒 / 2 分钟介绍、四步答题法和问答索引 |
 | [A 面四维](../../site/agent-dev-evaluation-a-side.html) | 面试 | 2 | 项目核对、Agent 与评测基础、编程语言、105 道问答题原文 |
 | [Java 后端开发面试讲义](../interview/java-backend/README.md)及 34 章 | 面试 | 2 | Hot 100、牛客字节面经、Java、数据库、系统设计与大数据 |
-| [Java 面试全解析](../interview/java-interview-column/README.md)及 40 篇 | 面试 | 0 | 基础、集合、IO、并发、Spring、MySQL、Redis、设计模式、算法与 JVM |
+| [Java 面试全解析](../interview/java-interview-column/README.md)及 37 篇 | 面试 | 0 | 基础、集合、IO、并发、Spring、MySQL、Redis、设计模式、算法与 JVM |
 
 ## 3. 页面之间的关系
 
@@ -199,9 +199,9 @@ HTML 是生成物。直接改会在下次运行 `build_site.py` 时被覆盖，�
 
 | 项 | 当前值 |
 |---|---|
-| 功能页面 | 112 页 |
+| 功能页面 | 109 页 |
 | 导航组 | 8 组 |
-| 中文字符 | 约 37.3 万 |
+| 中文字符 | 约 36.8 万 |
 | 图示类型 | 流程 / 分层 / 对比 / 状态 / 时间线 / DAG / 时序 |
 | 发布方式 | GitHub Actions → GitHub Pages |
 | 公开地址 | `https://mengen-ink.github.io/ai-dev-workflow/` |

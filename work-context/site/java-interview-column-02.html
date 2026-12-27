@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="发展简史、JDK / JRE / JVM、编译执行与热点代码判定">
-  <title>02　Java 程序是如何执行的 · DeliveryAI 知识体系</title>
+  <meta name="description" content="8 种基本类型、包装类缓存、自动装箱拆箱与相等性">
+  <title>02　基本数据类型和包装类 · DeliveryAI 知识体系</title>
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/aihero-theme.css">
 </head>
@@ -32,111 +32,184 @@
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-inner">
         <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">全书</div><a class="side-link" href="book.html">全书目录</a><a class="side-link" href="book-01-foundations.html">01 基础</a><a class="side-link" href="book-02-context.html">02 上下文</a><a class="side-link" href="book-03-runtime.html">03 运行时</a><a class="side-link" href="book-04-orchestration.html">04 编排</a><a class="side-link" href="book-05-quality.html">05 评测与 E2E</a><a class="side-link" href="book-06-deliveryai.html">06 项目实战</a><a class="side-link" href="book-07-interview.html">07 面试与复盘</a><a class="side-link" href="book-appendix.html">附录</a></div><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a><a class="side-link" href="knowledge-map.html">页面体系</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a><a class="side-link" href="architecture-cloud.html">公有云与私有化</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a><a class="side-link" href="agent-dev-evaluation-a-side.html">A 面四维</a><a class="side-link" href="java-backend-interview.html">Java 后端面试讲义</a><a class="side-link" href="java-interview-column.html">Java 面试全解析</a></div></nav>
-        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">Java 介绍</a></li><li class="toc-l2"><a href="#sec-2">Java 和 JDK 的关系</a></li><li class="toc-l2"><a href="#sec-3">Java 程序是怎么执行的？</a></li><li class="toc-l2"><a href="#sec-4">Java 虚拟机是如何判定热点代码的？</a></li><li class="toc-l3"><a href="#sec-5">1. Java 基础中的核心内容</a></li><li class="toc-l3"><a href="#sec-6">2. 集合</a></li><li class="toc-l3"><a href="#sec-7">3. 多线程</a></li><li class="toc-l3"><a href="#sec-8">4. 热门框架</a></li><li class="toc-l3"><a href="#sec-9">5. 分布式编程</a></li><li class="toc-l3"><a href="#sec-10">6. 数据库</a></li><li class="toc-l3"><a href="#sec-11">7. Java 虚拟机</a></li><li class="toc-l3"><a href="#sec-12">8. 其他</a></li><li class="toc-l2"><a href="#sec-13">相关面试题</a></li><li class="toc-l3"><a href="#sec-14">1. Java 语言都有哪些特点？</a></li><li class="toc-l3"><a href="#sec-15">2. Java 跨平台实现的原理是什么？</a></li><li class="toc-l3"><a href="#sec-16">3. JDK、JRE、JVM 有哪些区别？</a></li><li class="toc-l3"><a href="#sec-17">4. Java 中如何获取明天此刻的时间？</a></li><li class="toc-l3"><a href="#sec-18">5. Java 中如何跳出多重嵌套循环？</a></li><li class="toc-l3"><a href="#sec-19">6. char 变量能不能存贮一个中文汉字？为什么？</a></li><li class="toc-l3"><a href="#sec-20">7. Java 中会存在内存泄漏吗？请简单描述一下。</a></li></ul></nav></div>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">基本数据类型</a></li><li class="toc-l2"><a href="#sec-2">包装类型</a></li><li class="toc-l2"><a href="#sec-3">包装类的注意事项</a></li><li class="toc-l2"><a href="#sec-4">相关面试题</a></li><li class="toc-l3"><a href="#sec-5">1. 以下 Integer 代码输出的结果是？</a></li><li class="toc-l3"><a href="#sec-6">2. 以下 Double 代码输出的结果是？</a></li><li class="toc-l3"><a href="#sec-7">3. 以下程序输出结果是？</a></li><li class="toc-l3"><a href="#sec-8">4. 以下程序执行的结果是？</a></li><li class="toc-l3"><a href="#sec-9">5. 以下程序执行的结果是？</a></li><li class="toc-l3"><a href="#sec-10">6. short s=2;s=s+1; 会报错吗？short s=2;s+=1; 会报错吗？</a></li><li class="toc-l3"><a href="#sec-11">7. float f=3.4; 会报错吗？为什么？</a></li><li class="toc-l3"><a href="#sec-12">8. 为什么需要包装类？</a></li><li class="toc-l3"><a href="#sec-13">9. 基本类 int 和包装类 Integer，在 -128~127 之间都会复用已有的缓存对象，这种说法正确吗？</a></li><li class="toc-l3"><a href="#sec-14">10. 包装类 Double 和 Integer 一样都有高频区域数据缓存，这种说法正确吗？</a></li><li class="toc-l3"><a href="#sec-15">11. 包装类的值比较要使用什么方法？</a></li><li class="toc-l3"><a href="#sec-16">12. 包装类有哪些功能？</a></li><li class="toc-l3"><a href="#sec-17">13. 泛型可以为基本类型吗？为什么？</a></li><li class="toc-l3"><a href="#sec-18">14. 选择包装类还是基本类的原则有哪些？</a></li><li class="toc-l3"><a href="#sec-19">15. 基本数据类型在 JVM 中一定存储在栈中吗？为什么？</a></li><li class="toc-l3"><a href="#sec-20">16. 以下程序执行的结果是？</a></li><li class="toc-l3"><a href="#sec-21">17. 3*0.1==0.3 返回值是多少？</a></li></ul></nav></div>
       </div>
     </aside>
     <main class="content" id="mainContent">
-      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA INTERVIEW · 基础篇</span><h1>02　Java 程序是如何执行的</h1><p class="page-lead">发展简史、JDK / JRE / JVM、编译执行与热点代码判定</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>2 / 40</strong><span>篇</span></div><div><strong>9 分钟</strong><span>预计阅读</span></div><div><strong>15</strong><span>道面试题</span></div></div></aside></header><nav class="chapter-pager compact" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-01.html"><span>← 上一篇</span><strong>01　如何轻松获得 Offer</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-03.html"><span>下一篇 →</span><strong>03　基本数据类型和包装类</strong></a></nav><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图解</span><h2>Java 执行链路</h2></div><span class="diagram-badge">流程</span></div><div class="diagram-body"><div class="flow-wrap"><div class="flow-row"><div class="flow-node accent-teal"><span class="node-kicker">01</span><strong>.java 源码</strong><span class="node-desc">编写 Java 源文件</span></div><div class="flow-arrow">→</div><div class="flow-node accent-amber"><span class="node-kicker">02</span><strong>javac 编译</strong><span class="node-desc">词法 / 语法 / 语义分析</span></div><div class="flow-arrow">→</div><div class="flow-node accent-blue"><span class="node-kicker">03</span><strong>.class 字节码</strong><span class="node-desc">与平台无关的中间码</span></div></div><div class="flow-row"><div class="flow-node accent-teal"><span class="node-kicker">04</span><strong>类加载器</strong><span class="node-desc">装载、验证、准备、解析</span></div><div class="flow-arrow">→</div><div class="flow-node accent-amber"><span class="node-kicker">05</span><strong>解释执行 / JIT</strong><span class="node-desc">热点代码编译优化</span></div><div class="flow-arrow">→</div><div class="flow-node accent-green"><span class="node-kicker">06</span><strong>机器码</strong><span class="node-desc">交给操作系统执行</span></div></div></div></div><p class="diagram-caption">先编译成字节码，再由 JVM 加载与执行；热点代码由 JIT 编译成机器码，兼顾跨平台与性能。</p></section><section class="doc-part"><blockquote><p>说明：原专栏配图所在图床已下线，无法迁移；本节保留完整文字内容，涉及图的结论以正文说明为准。</p></blockquote>
-<p>了解任何一门语言的精髓都是先俯览其全貌，从宏观的视角把握全局，然后再深入每个知识点逐个击破，这样就可以深入而快速的掌握一项技能。同样学习 Java 也是如此，本节就让我们先从整体来看一下 Java 中的精髓。</p>
-<h2 id="sec-1">Java 介绍</h2>
-<p>Java 诞生于 1991 年，Java 的前身叫做 Oak（橡树），但在注册商标的时候，发现这个名字已经被人注册了，后来团队的人就在咖啡馆讨论这件事该怎么办，有人灵机一动说叫 Java 如何，因为当时他们正在喝着一款叫做 Java 的咖啡。就这样，这个后来家喻户晓的名字，竟以这种“随意”的方式诞生了，并一直沿用至今。</p>
-<p>Java 发展历程：</p>
-<ul class="md-list"><li>1990，Sun 成立了“Green Team”项目小组</li><li>1991，Java 语言前身 Oak（橡树）诞生</li><li>1995，Oak 语言更名为 Java</li><li>1996，Java 1.0 发布</li><li>1997，Java 1.1 发布</li><li>1998，Java 1.2 发布</li><li>2000，Java 1.3 发布</li><li>2002，Java 1.4 发布</li><li>2004，Java 5 发布</li><li>2006，Java 6 发布</li><li>2011，Java 7 发布</li><li>2014，Java 8 发布</li><li>2017，Java 9（非长期支持版）发布</li><li>2018.03，Java 10（非长期支持版） 发布</li><li>2018.09，Java 11（长期支持版）发布</li><li>2019.03，Java 12（非长期支持版）发布</li><li>2019.09，Java 13（非长期支持版）发布</li><li>2020.03，Java 14（非长期支持版）发布</li><li>2020.09，Java 15（非长期支持版）发布</li><li>2021.03，Java 16（非长期支持版）发布</li><li>2021.09，Java 17（长期支持版）发布</li><li>2022.03，Java 18（非长期支持版）发布</li><li>2022.09，Java 19（非长期支持版）发布</li><li>2023.03，Java 20（非长期支持版）发布</li><li>2023.09，Java 21（长期支持版）发布</li><li>2024.03，Java 22（非长期支持版）发布</li><li>2024.09，Java 23（非长期支持版）发布</li><li>2025.03，Java 24（非长期支持版）发布</li><li>2025.09，Java 25（长期支持版）发布</li></ul>
-<p>注：长期支持版指的是官方发布版本后的一段时间内，通常以“年”为计数单位，会对此版本进行持续维护和升级。</p>
-<p><strong>版本发布时间</strong></p>
-<p>Java 10 之后，官方改为每半年发布一个特性版本；长期支持版本（LTS）后来调整为每两年发布一次，目前 LTS 版本有 8、11、17、21、25。</p>
-<h2 id="sec-2">Java 和 JDK 的关系</h2>
-<p>JDK（Java Development Kit）Java 开发工具包，它包括：编译器、Java 运行环境（JRE，Java Runtime Environment）、JVM（Java 虚拟机）监控和诊断工具等，而 Java 则表示一种开发语言。</p>
-<h2 id="sec-3">Java 程序是怎么执行的？</h2>
-<p>我们日常的工作中都使用开发工具（IntelliJ IDEA 或 Eclipse 等）可以很方便的调试程序，或者是通过打包工具把项目打包成 jar 包或者 war 包，放入 Tomcat 等 Web 容器中就可以正常运行了，但你有没有想过 Java 程序内部是如何执行的？</p>
-<p>其实不论是在开发工具中运行还是在 Tomcat 中运行，Java 程序的执行流程基本都是相同的，它的执行流程如下：</p>
-<ol class="md-list"><li>先把 Java 代码编译成字节码，也就是把 .java 类型的文件编译成 .class 类型的文件。这个过程的大致执行流程：Java 源代码 -&gt; 词法分析器 -&gt; 语法分析器 -&gt; 语义分析器 -&gt; 字节码生成器 -&gt; 最终生成字节码，其中任何一个节点执行失败就会造成编译失败；</li><li>把 class 文件放置到 Java 虚拟机，这个虚拟机通常指的是 Oracle 官方自带的 HotSpot JVM；</li><li>Java 虚拟机使用类加载器（Class Loader）装载 class 文件；</li><li>类加载完成之后，会进行字节码校验，字节码校验通过之后 JVM 解释器会把字节码翻译成机器码交由操作系统执行。但不是所有代码都是解释执行的，JVM 对此做了优化，比如，以 HotSpot 虚拟机来说，它本身提供了 JIT（Just In Time）也就是我们通常所说的动态编译器，它能够在运行时将热点代码编译为机器码，这个时候字节码就变成了编译执行。</li></ol>
-<p>Java 程序执行流程图如下：</p>
-<h2 id="sec-4">Java 虚拟机是如何判定热点代码的？</h2>
-<p>Java 虚拟机判定热点代码的方式有两种：</p>
-<ul class="md-list"><li>基于采样的热点判定</li></ul>
-<p>主要是虚拟机会周期性的检查各个线程的栈顶，若某个或某些方法经常出现在栈顶，那这个方法就是“热点方法”。这种判定方式的优点是实现简单；缺点是很难精确一个方法的热度，容易受到线程阻塞或外界因素的影响。</p>
-<ul class="md-list"><li>基于计数器的热点判定</li></ul>
-<p>主要就是虚拟机给每一个方法甚至代码块建立了一个计数器，统计方法的执行次数，超过一定的阈值则标记为此方法为热点方法。</p>
-<p>HotSpot 虚拟机使用的基于计数器的热点探测方法。它使用了两类计数器：方法调用计数器和回边计数器，当到达一定的阈值是就会触发 JIT 编译。</p>
-<p>方法调用计数器：在 client 模式下的阈值是 1500 次，Server 是 10000 次，可以通过虚拟机参数：<code>-XX:CompileThreshold=N</code> 对其进行设置。但是 JVM 还存在热度衰减，时间段内调用方法的次数较少，计数器就减小。</p>
-<p>回边计数器：主要统计的是方法中循环体代码执行的次数。</p>
-<p>由上面的知识我们可以看出， <strong>要想做到对 Java 了如指掌，必须要好好学习 Java 虚拟机</strong> ，那除了 Java 虚拟机外，还有哪些知识是面试必考，也是 Java 工程师必须掌握的知识呢？</p>
-<h3 id="sec-5" class="md-q">1. Java 基础中的核心内容</h3>
-<p>字符串和字符串常量池的深入理解、Array 的操作和排序算法、深克隆和浅克隆、各种 IO 操作、反射和动态代理（JDK 自身动态代理和 CGLIB）等。</p>
-<h3 id="sec-6" class="md-q">2. 集合</h3>
-<p>集合和 String 是编程中最常用的数据类型，关于集合的知识也是面试备考的内容，它包含：链表（LinkedList）、TreeSet、栈（Stack）、队列（双端、阻塞、非阻塞队列、延迟队列）、HashMap、TreeMap 等，它们的使用和底层存储数据结构都是热门的面试内容。</p>
-<h3 id="sec-7" class="md-q">3. 多线程</h3>
-<p>多线程使用和线程安全的知识也是必考的面试题目，它包括：死锁、6 种线程池的使用与差异、ThreadLocal、synchronized、Lock、JUC（java.util.concurrent 包）、CAS（Compare and Swap）、ABA 问题等。</p>
-<h3 id="sec-8" class="md-q">4. 热门框架</h3>
-<p>Spring、Spring MVC、MyBatis、SpringBoot</p>
-<h3 id="sec-9" class="md-q">5. 分布式编程</h3>
-<p>消息队列（RabbitMQ、Kafka）、Dubbo、Zookeeper、SpringCloud 等。</p>
-<h3 id="sec-10" class="md-q">6. 数据库</h3>
-<p>MySQL 常用引擎的掌握、MySQL 前缀索引、回表查询、数据存储结构、最左匹配原则、MySQL 的问题分析和排除方案、MySQL 读写分离的实现原理以及 MySQL 的常见优化方案等。 Redis 的使用场景、缓存雪崩和缓存穿透的解决方案、Redis 过期淘汰策略和主从复制的实现方案等。</p>
-<h3 id="sec-11" class="md-q">7. Java 虚拟机</h3>
-<p>虚拟机的组成、垃圾回收算法、各种垃圾回收器的区别、Java 虚拟机分析工具的掌握、垃圾回收器的常用调优参数等。</p>
-<h3 id="sec-12" class="md-q">8. 其他</h3>
-<p>常用算法的掌握、设计模式的理解、网络知识和常见 Linux 命令的掌握等。</p>
-<p>值得庆幸的是以上所有内容都包含在本专栏中，接下来就让我们一起学习，一起构建 Java 的认知体系吧!</p>
-<h2 id="sec-13">相关面试题</h2>
-<h3 id="sec-14" class="md-q">1. Java 语言都有哪些特点？</h3>
-<p>答：Java 语言包含以下特点。</p>
-<ul class="md-list"><li>面向对象，程序容易理解、开发简单、方便；</li><li>跨平台，可运行在不同服务器类型上，比如：Linux、Windows、Mac 等；</li><li>执行性能好，运行效率高；</li><li>提供大量的 API 扩展，语言强大；</li><li>有多线程支持，增加了响应和实时交互的能力；</li><li>安全性好，自带验证机制，确保程序的可靠性和安全性。</li></ul>
-<h3 id="sec-15" class="md-q">2. Java 跨平台实现的原理是什么？</h3>
-<p>答：要了解 Java 跨平台实现原理之前，必须先要了解 Java 的执行过程，Java 的执行过程如下：</p>
-<p>Java 执行流程：Java 源代码（.java）-&gt; 编译 -&gt; Java 字节码（.class） -&gt;通过 JVM（Java 虚拟机）运行 Java 程序。每种类型的服务器都会运行一个 JVM，Java 程序只需要生成 JVM 可以执行的代码即可，JVM 底层屏蔽了不同服务器类型之间的差异，从而可以在不同类型的服务器上运行一套 Java 程序。</p>
-<h3 id="sec-16" class="md-q">3. JDK、JRE、JVM 有哪些区别？</h3>
-<p>答：了解了 JDK、JRE、JVM 的定义也就明白了它们之间的区别，如下所述。</p>
-<ul class="md-list"><li>JDK：Java Development Kit（Java 开发工具包）的简称，提供了 Java 的开发环境和运行环境；</li><li>JRE：Java Runtime Environment（Java 运行环境）的简称，为 Java 的运行提供了所需环境；</li><li>JVM：Java Virtual Machine（Java 虚拟机）的简称，是一种用于计算设备的规范，它是一个虚构出来的计算机，是通过在实际的计算机上仿真模拟各种计算机功能来实现的，简单来说就是所有的 Java 程序都是运行在 JVM（Java 虚拟机）上的。</li></ul>
-<p>总体来说，JDK 提供了一整套的 Java 运行和开发环境，通常使用对象为 Java 的开发者，当然 JDK 也包含了 JRE；而 JRE 为 Java 运行的最小运行单元，一般安装在 Java 服务器上，所以 JDK 和 JRE 可以从用途上进行理解和区分。JVM 不同于 JDK 和 JRE，JVM 是 Java 程序运行的载体，Java 程序只有通过 JVM 才能正常的运行。</p>
-<h3 id="sec-17" class="md-q">4. Java 中如何获取明天此刻的时间？</h3>
-<p>答：JDK 8 之前使用 <code>Calendar.add()</code> 方法获取，代码如下：</p>
-<div class="code-wrap"><pre><code class="language-java">Calendar calendar = Calendar.getInstance();
-calendar.add(Calendar.DATE, 1);
-System.out.println(calendar.getTime());</code></pre></div>
-<p>JDK 8 有两种获取明天时间的方法。</p>
-<p>方法一，使用 <code>LocalDateTime.plusDays()</code> 方法获取，代码如下：</p>
-<div class="code-wrap"><pre><code class="language-java">LocalDateTime today = LocalDateTime.now();
-LocalDateTime tomorrow = today.plusDays(1);
-System.out.println(tomorrow);</code></pre></div>
-<p>方法二，使用 <code>LocalDateTime.minusDays()</code> 方法获取，代码如下：</p>
-<div class="code-wrap"><pre><code class="language-java">LocalDateTime today = LocalDateTime.now();
-LocalDateTime tomorrow = today.minusDays(-1);
-System.out.println(tomorrow);</code></pre></div>
-<p><code>minusDays()</code> 方法为当前时间减去 n 天，传负值就相当于当前时间加 n 天。</p>
-<h3 id="sec-18" class="md-q">5. Java 中如何跳出多重嵌套循环？</h3>
-<p>答：Java 中跳出多重嵌套循环的两种方式。</p>
-<ul class="md-list"><li>方法一：定义一个标号，使用 break 加标号的方式</li><li>方法二：使用全局变量终止循环</li></ul>
-<p>方法一，示例代码：</p>
-<div class="code-wrap"><pre><code class="language-java">myfor:for (int i = 0; i &lt; 100; i++) {
-    for (int j = 0; j &lt; 100; j++) {
-        System.out.println("J:" + j);
-        if (j == 10) {
-            // 跳出多重循环
-            break myfor;
-        }
-    }
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA INTERVIEW · 基础篇</span><h1>02　基本数据类型和包装类</h1><p class="page-lead">8 种基本类型、包装类缓存、自动装箱拆箱与相等性</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>2 / 37</strong><span>篇</span></div><div><strong>7 分钟</strong><span>预计阅读</span></div><div><strong>17</strong><span>道面试题</span></div></div></aside></header><nav class="chapter-pager compact" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-01.html"><span>← 上一篇</span><strong>01　Java 程序是如何执行的</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-03.html"><span>下一篇 →</span><strong>03　深入理解字符串</strong></a></nav><figure class="book-figure comic-figure"><a href="assets/java-interview/integer-cache.webp" target="_blank" rel="noreferrer"><img src="assets/java-interview/integer-cache.webp" alt="Integer 缓存：127 相等，128 不等" loading="lazy"></a><figcaption>缓存区间是 -128 到 127；区间内复用同一对象，超出后各自创建对象，值比较统一用 equals。</figcaption></figure><section class="doc-part"><blockquote><p>说明：原专栏配图所在图床已下线，无法恢复；本节补充了一张原创四格漫画梳理主线，具体细节以正文文字为准。</p></blockquote>
+<h2 id="sec-1">基本数据类型</h2>
+<p>Java 基本数据按类型可以分为四大类：布尔型、整数型、浮点型、字符型，这四大类包含 8 种基本数据类型。</p>
+<ul class="md-list"><li>布尔型：boolean</li><li>整数型：byte、short、int、long</li><li>浮点型：float、double</li><li>字符型：char</li></ul>
+<p>8 种基本类型取值如下：</p>
+<div class="table-wrap"><table class="wide" style="--cols:5"><thead><tr><th>数据类型</th><th>代表含义</th><th>默认值</th><th>取值</th><th>包装类</th></tr></thead><tbody><tr><th>boolean</th><td>布尔型</td><td>false</td><td>0(false) 到 1(true)</td><td>Boolean</td></tr><tr><th>byte</th><td>字节型</td><td>(byte)0</td><td>﹣128 到 127</td><td>Byte</td></tr><tr><th>char</th><td>字符型</td><td>'\u0000'(空)</td><td>'\u0000' 到 '\uFFFF'</td><td>Character</td></tr><tr><th>short</th><td>短整数型</td><td>(short)0</td><td>-2^15 ~ 2^15-1</td><td>Short</td></tr><tr><th>int</th><td>整数型</td><td>0</td><td>-2^31 ~ 2^31-1</td><td>Integer</td></tr><tr><th>long</th><td>长整数型</td><td>0L</td><td>-2^63 ~ 2^63-1</td><td>Long</td></tr><tr><th>float</th><td>单浮点型</td><td>0.0f</td><td>1.4e-45 到 3.4e+38</td><td>Float</td></tr><tr><th>double</th><td>双浮点型</td><td>0.0d</td><td>4.9e-324 到 1.798e+308</td><td>Double</td></tr></tbody></table></div>
+<p>除 char 的包装类 Character 和 int 的包装类 Integer 之外，其他基本数据类型的包装类只需要首字母大写即可。包装类的作用和特点，本文下半部分详细讲解。</p>
+<p>我们可以在代码中，查看某种类型的取值范围，代码如下：</p>
+<div class="code-wrap"><pre><code class="language-java">public static void main(String[] args) {
+    // Byte 取值：-128 ~ 127
+    System.out.println(String.format("Byte 取值：%d ~ %d", Byte.MIN_VALUE, Byte.MAX_VALUE));
+    // Int 取值：-2147483648 ~ 2147483647
+    System.out.println(String.format("Int 取值：%d ~ %d", Integer.MIN_VALUE, Integer.MAX_VALUE));
 }</code></pre></div>
-<p>方法二，示例代码：</p>
-<div class="code-wrap"><pre><code class="language-java">boolean flag = true;
-for (int i = 0; i &lt; 100 &amp;&amp; flag; i++) {
-    for (int j = 0; j &lt; 100; j++) {
-        System.out.println("J:" + j);
-        if (j == 10) {
-            // 跳出多重循环
-            flag = false;
-            break;
-        }
-    }
+<h2 id="sec-2">包装类型</h2>
+<p>我们知道 8 种基本数据类型都有其对应的包装类，因为 Java 的设计思想是万物皆对象，有很多时候我们需要以对象的形式操作某项功能，比如说获取哈希值（hashCode）或获取类（getClass）等。</p>
+<p>那包装类特性有哪些？</p>
+<p><strong>1. 功能丰富</strong></p>
+<p>包装类本质上是一个对象，对象就包含有属性和方法，比如 hashCode、getClass 、max、min 等。</p>
+<p><strong>2. 可定义泛型类型参数</strong></p>
+<p>包装类可以定义泛型，而基本类型不行。</p>
+<p>比如使用 Integer 定义泛型，代码：</p>
+<div class="code-wrap"><pre><code class="language-java">List&lt;Integer&gt; list = new ArrayList&lt;&gt;();</code></pre></div>
+<p>如果使用 int 定义就会报错，代码：</p>
+<div class="code-wrap"><pre><code class="language-text">List list = new ArrayList&lt;&gt;();  // 编译器代码报错</code></pre></div>
+<p><strong>3. 序列化</strong></p>
+<p>因为包装类都实现了 Serializable 接口，所以包装类天然支持序列化和反序列化。比如 Integer 的类图如下：</p>
+<p><strong>4. 类型转换</strong></p>
+<p>包装类提供了类型转换的方法，可以很方便的实现类型之间的转换，比如 Integer 类型转换代码：</p>
+<div class="code-wrap"><pre><code class="language-java">String age = "18";
+int ageInt = Integer.parseInt(age) + 2;
+// 输出结果：20
+System.out.println(ageInt);</code></pre></div>
+<p><strong>5. 高频区间的数据缓存</strong></p>
+<p>此特性为包装类很重要的用途之一，用于高频区间的数据缓存，以 Integer 为例来说，在数值区间为 -128~127 时，会直接复用已有对象，在这区间之外的数字才会在堆上产生。</p>
+<p>我们使用 == 对 Integer 进行验证，代码如下：</p>
+<div class="code-wrap"><pre><code class="language-java">public static void main(String[] args) {
+        // Integer 高频区缓存范围 -128~127
+        Integer num1 = 127;
+        Integer num2 = 127;
+        // Integer 取值 127 == 结果为 true（值127 num1==num2 =&gt; true）
+        System.out.println("值127 num1==num2 =&gt; " + (num1 == num2));
+        Integer num3 = 128;
+        Integer num4 = 128;
+        // Integer 取值 128 == 结果为 false（值128 num3==num4 =&gt; false）
+        System.out.println("值128 num3==num4 =&gt; " + (num3 == num4));
+    }</code></pre></div>
+<p>从上面的代码很明显可以看出，Integer 为 127 时复用了已有对象，当值为 128 时，重新在堆上生成了新对象。</p>
+<p>为什么会产生高频区域数据缓存？我们查看源码就能发现“线索”，源码版本 JDK8，源码如下：</p>
+<div class="code-wrap"><pre><code class="language-java">public static Integer valueOf(int i) {
+  if (i &gt;= IntegerCache.low &amp;&amp; i &lt;= IntegerCache.high)
+    return IntegerCache.cache[i + (-IntegerCache.low)];
+  return new Integer(i);
 }</code></pre></div>
-<h3 id="sec-19" class="md-q">6. char 变量能不能存贮一个中文汉字？为什么？</h3>
-<p>答：char 变量可以存贮一个汉字，因为 Java 中使用的默认编码是 Unicode ，一个 char 类型占 2 个字节（16 bit），所以放一个中文是没问题的。</p>
-<h3 id="sec-20" class="md-q">7. Java 中会存在内存泄漏吗？请简单描述一下。</h3>
-<p>答：一个不再被程序使用的对象或变量一直被占据在内存中就造成了内存泄漏。</p>
-<p>Java 中的内存泄漏的常见情景如下：</p>
-<ul class="md-list"><li>长生命周期对象持有短生命的引用，比如，缓存系统，我们加载了一个对象放在缓存中，然后一直不使用这个缓存，由于缓存的对象一直被缓存引用得不到释放，就造成了内存泄漏；</li><li>各种连接未调用关闭方法，比如，数据库 Connection 连接，未显性地关闭，就会造成内存泄漏；</li><li>内部类持有外部类，如果一个外部类的实例对象的方法返回了一个内部类的实例对象，这个内部类对象被长期引用了，即使那个外部类实例对象不再被使用，但由于内部类持有外部类的实例对象，这个外部类对象将不会被垃圾回收，这也会造成内存泄露；</li><li>改变哈希值，当一个对象被存储进 HashSet 集合中以后，就不能修改这个对象中的那些参与计算哈希值的字段了，否则对象修改后的哈希值与最初存储进 HashSet 集合中时的哈希值就不同了，在这种情况下，即使在 contains 方法使用该对象的当前引用作为的参数去 HashSet 集合中检索对象，也将返回找不到对象的结果，这也会导致无法从 HashSet 集合中单独删除当前对象，造成内存泄露。</li></ul>
-<ul class="md-list"><li><em> </em></li></ul></section><nav class="chapter-pager" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-01.html"><span>← 上一篇</span><strong>01　如何轻松获得 Offer</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-03.html"><span>下一篇 →</span><strong>03　基本数据类型和包装类</strong></a></nav>
+<p>由此可见，高频区域的数值会直接使用已有对象，非高频区域的数值会重新 new 一个新的对象。</p>
+<p>各包装类高频区域的取值范围：</p>
+<ul class="md-list"><li>Boolean：使用静态 final 定义，就会返回静态值</li><li>Byte：缓存区 -128~127</li><li>Short：缓存区 -128~127</li><li>Character：缓存区 0~127</li><li>Long：缓存区 -128~127</li><li>Integer：缓存区 -128~127</li></ul>
+<h2 id="sec-3">包装类的注意事项</h2>
+<ul class="md-list"><li>int 的默认值是 0，而 Integer 的默认值是 null。</li></ul>
+<ul class="md-list"><li>推荐所有包装类对象之间的值比较使用 <code>equals()</code> 方法，因为包装类的非高频区数据会在堆上产生，而高频区又会复用已有对象，这样会导致同样的代码，因为取值的不同，而产生两种截然不同的结果。代码示例：</li></ul>
+<div class="code-wrap"><pre><code class="language-java">public static void main(String[] args) {
+    // Integer 高频区缓存范围 -128~127
+    Integer num1 = 127;
+    Integer num2 = 127;
+    // Integer 取值 127 == 结果为 true（值127 num1==num2 =&gt; true）
+    System.out.println("值127 num1==num2 =&gt; " + (num1 == num2));
+    Integer num3 = 128;
+    Integer num4 = 128;
+    // Integer 取值 128 == 结果为 false（值128 num3==num4 =&gt; false）
+    System.out.println("值128 num3==num4 =&gt; " + (num3 == num4));
+    // Integer 取值 128 equals 结果为 true（值128 num3.equals(num4) =&gt; true）
+    System.out.println("值128 num3.equals(num4) =&gt; " + num3.equals(num4));
+}</code></pre></div>
+<ul class="md-list"><li>Float 和 Double 不会有缓存，其他包装类都有缓存。</li></ul>
+<ul class="md-list"><li>Integer 是唯一一个可以修改缓存范围的包装类，在 VM optons 加入参数：</li></ul>
+<blockquote><p>-XX:AutoBoxCacheMax=666 即修改缓存最大值为 <code>666</code> 。</p></blockquote>
+<p>示例代码如下：</p>
+<div class="code-wrap"><pre><code class="language-java">public static void main(String[] args) {
+    Integer num1 = -128;
+    Integer num2 = -128;
+    System.out.println("值为-128 =&gt; " + (num1 == num2));
+    Integer num3 = 666;
+    Integer num4 = 666;
+    System.out.println("值为666 =&gt; " + (num3 == num4));
+    Integer num5 = 667;
+    Integer num6 = 667;
+    System.out.println("值为667 =&gt; " + (num5 == num6));
+}</code></pre></div>
+<p>执行结果如下：</p>
+<div class="code-wrap"><pre><code class="language-text">值为-128 =&gt; true
+值为666 =&gt; true
+值为667 =&gt; false</code></pre></div>
+<p>由此可见将 Integer 最大缓存修改为 666 之后，667 不会被缓存，而 -128~666 之间的数都被缓存了。</p>
+<h2 id="sec-4">相关面试题</h2>
+<h3 id="sec-5" class="md-q">1. 以下 Integer 代码输出的结果是？</h3>
+<div class="code-wrap"><pre><code class="language-java">Integer age = 10;
+Integer age2 = 10;
+Integer age3 = 133;
+Integer age4 = 133;
+System.out.println((age == age2) + "," + (age3 == age4));</code></pre></div>
+<p>答：<code>true,false</code></p>
+<h3 id="sec-6" class="md-q">2. 以下 Double 代码输出的结果是？</h3>
+<div class="code-wrap"><pre><code class="language-java">Double num = 10d;
+Double num2 = 10d;
+Double num3 = 133d;
+Double num4 = 133d;
+System.out.println((num == num2) + "," + (num3 == num4));</code></pre></div>
+<p>答：<code>false,false</code></p>
+<h3 id="sec-7" class="md-q">3. 以下程序输出结果是？</h3>
+<div class="code-wrap"><pre><code class="language-java">int i = 100;
+Integer j = new Integer(100);
+System.out.println(i == j);
+System.out.println(j.equals(i));</code></pre></div>
+<p>A：true,true B：true,false C：false,true D：false,false</p>
+<p>答：A</p>
+<p>题目分析：有人认为这和 Integer 高速缓存有关系，但你发现把值改为 10000 结果也是 <code>true,true</code>，这是因为 Integer 和 int 比较时，会自动拆箱为 int 相当于两个 int 比较，值一定是 <code>true,true</code>。</p>
+<h3 id="sec-8" class="md-q">4. 以下程序执行的结果是？</h3>
+<div class="code-wrap"><pre><code class="language-java">final int iMax = Integer.MAX_VALUE;
+System.out.println(iMax + 1);</code></pre></div>
+<p>A：2147483648 B：-2147483648 C：程序报错 D：以上都不是</p>
+<p>答：B</p>
+<p>题目解析：这是因为整数在内存中使用的是补码的形式表示，最高位是符号位 0 表示正数，1 表示负数，当执行 +1 时，最高位就变成了 1，结果就成了-2147483648。</p>
+<h3 id="sec-9" class="md-q">5. 以下程序执行的结果是？</h3>
+<div class="code-wrap"><pre><code class="language-java">Set&lt;Short&gt; set = new HashSet&lt;&gt;();
+for (short i = 0; i &lt; 5; i++) {
+    set.add(i);
+    set.remove(i - 1);
+}
+System.out.println(set.size());</code></pre></div>
+<p>A：1 B：0 C：5 D：以上都不是</p>
+<p>答：5</p>
+<p>题目解析：Short 类型 -1 之后转换成了 Int 类型，remove() 的时候在集合中找不到 Int 类型的数据，所以就没有删除任何元素，执行的结果就是 5。</p>
+<h3 id="sec-10" class="md-q">6. short s=2;s=s+1; 会报错吗？short s=2;s+=1; 会报错吗？</h3>
+<p>答：s=s+1 会报错，s+=1 不会报错，因为 s=s+1 会导致 short 类型升级为 int 类型，所以会报错，而 s+=1 还是原来的 short 类型，所以不会报错。</p>
+<h3 id="sec-11" class="md-q">7. float f=3.4; 会报错吗？为什么？</h3>
+<p>答：会报错，因为值 3.4 是 double 类型，float 类型级别小于 double 类型，所以会报错。如下图所示：</p>
+<h3 id="sec-12" class="md-q">8. 为什么需要包装类？</h3>
+<p>答：需要包装类的原因有两个。</p>
+<p>① Java 的设计思想是万物皆对象，包装类体现了面向对象的设计理念；② 包装类包含了很多属性和方法，比基本数据类型功能多，比如提供的获取哈希值（hashCode）或获取类（getClass）的方法等。</p>
+<h3 id="sec-13" class="md-q">9. 基本类 int 和包装类 Integer，在 -128~127 之间都会复用已有的缓存对象，这种说法正确吗？</h3>
+<p>答：不正确，只有包装类高频区域数据才有缓存。</p>
+<h3 id="sec-14" class="md-q">10. 包装类 Double 和 Integer 一样都有高频区域数据缓存，这种说法正确吗？</h3>
+<p>答：不正确，基本数据类型的包装类只有 Double 和 Float 没有高频区域的缓存。</p>
+<h3 id="sec-15" class="md-q">11. 包装类的值比较要使用什么方法？</h3>
+<p>答：包装类因为有高频区域数据缓存，所以推荐使用 equals() 方法进行值比较。</p>
+<h3 id="sec-16" class="md-q">12. 包装类有哪些功能？</h3>
+<p>答：包装类提供的功能有以下几个。</p>
+<ul class="md-list"><li>功能丰富：包装类包含了有 hashCode、getClass 、max、min 等方法；</li><li>可定义泛型类型参数：例如 <code>List&lt;Integer&gt; list = new ArrayList&lt;&gt;();</code> ;</li><li>序列化：包装类实现了 Serializable 接口，所以包装类天然支持序列化和反序列化；</li><li>类型转换：包装类提供了方便的类型转换方法，比如 Integer 的 parseInt() 方法；</li><li>高频区域数据缓存：高频区域可使用已有的缓存对象。</li></ul>
+<p>详见正文“包装类型”部分内容。</p>
+<h3 id="sec-17" class="md-q">13. 泛型可以为基本类型吗？为什么？</h3>
+<p>答：泛型不能使用基本数据类型。泛型在 JVM（Java 虚拟机）编译的时候会类型擦除，比如代码 <code>List&lt;Integer&gt; list</code> 在 JVM 编译的时候会转换为 <code>List list</code> ，因为泛型是在 JDK 5 时提供的，而 JVM 的类型擦除是为了兼容以前代码的一个折中方案，类型擦除之后就变成了 Object，而 Object 不能存储基本数据类型，但可以使用基本数据类型对应的包装类，所以像 <code>List&lt;int&gt; list</code> 这样的代码是不被允许的，编译器阶段会检查报错，而<code>List&lt;Integer&gt; list</code> 是被允许的。</p>
+<h3 id="sec-18" class="md-q">14. 选择包装类还是基本类的原则有哪些？</h3>
+<p>答：我们知道正确的使用包装类，可以提供程序的执行效率，可以使用已有的缓存，一般情况下选择基本数据类型还是包装类原则有以下几个。</p>
+<p>① 所有 POJO 类属性必须使用包装类；② RPC 方法返回值和参数必须使用包装类；③ 所有局部变量推荐使用基本数据类型。</p>
+<h3 id="sec-19" class="md-q">15. 基本数据类型在 JVM 中一定存储在栈中吗？为什么？</h3>
+<p>答：基本数据类型不一定存储在栈中，因为基本类型的存储位置取决于声明的作用域，来看具体的解释。</p>
+<ul class="md-list"><li>当基本数据类型为局部变量的时候，比如在方法中声明的变量，则存放在方法栈中的，当方法结束系统会释放方法栈，在该方法中的变量也会随着栈的销毁而结束，这也是局部变量只能在方法中使用的原因；</li><li>当基本数据类型为全局变量的时候，比如类中的声明的变量，则存储在堆上，因为全局变量不会随着某个方法的执行结束而销毁。</li></ul>
+<h3 id="sec-20" class="md-q">16. 以下程序执行的结果是？</h3>
+<div class="code-wrap"><pre><code class="language-java">Integer i1 = new Integer(10);
+Integer i2 = new Integer(10);
+Integer i3 = Integer.valueOf(10);
+Integer i4 = Integer.valueOf(10);
+System.out.println(i1 == i2);
+System.out.println(i2 == i3);
+System.out.println(i3 == i4);</code></pre></div>
+<p>A：false,false,false B：false,false,true C：false,true,true D：true,false,false</p>
+<p>答：B</p>
+<p>题目解析：new Integer(10) 每次都会创建一个新对象，Integer.valueOf(10) 则会使用缓存池中的对象。</p>
+<h3 id="sec-21" class="md-q">17. 3*0.1==0.3 返回值是多少？</h3>
+<p>答：返回值为：false。</p>
+<p>题目解析：因为有些浮点数不能完全精确的表示出来，如下代码：</p>
+<blockquote><p>System.out.println(3 * 0.1);</p></blockquote>
+<p>返回的结果是：0.30000000000000004。</p>
+<ul class="md-list"><li><em> </em></li></ul></section><nav class="chapter-pager" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-01.html"><span>← 上一篇</span><strong>01　Java 程序是如何执行的</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-03.html"><span>下一篇 →</span><strong>03　深入理解字符串</strong></a></nav>
       <footer class="page-footer">
         <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-27</span>
         <a href="index.html">回到总览</a>

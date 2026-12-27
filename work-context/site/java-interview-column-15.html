@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="泛型优点、通配符、类型擦除和 Iterator / foreach">
-  <title>15　泛型和迭代器 · DeliveryAI 知识体系</title>
+  <meta name="description" content="Queue、Deque、阻塞队列、优先队列与延迟队列">
+  <title>15　数据结构之队列 · DeliveryAI 知识体系</title>
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/aihero-theme.css">
 </head>
@@ -32,162 +32,308 @@
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-inner">
         <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">全书</div><a class="side-link" href="book.html">全书目录</a><a class="side-link" href="book-01-foundations.html">01 基础</a><a class="side-link" href="book-02-context.html">02 上下文</a><a class="side-link" href="book-03-runtime.html">03 运行时</a><a class="side-link" href="book-04-orchestration.html">04 编排</a><a class="side-link" href="book-05-quality.html">05 评测与 E2E</a><a class="side-link" href="book-06-deliveryai.html">06 项目实战</a><a class="side-link" href="book-07-interview.html">07 面试与复盘</a><a class="side-link" href="book-appendix.html">附录</a></div><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a><a class="side-link" href="knowledge-map.html">页面体系</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a><a class="side-link" href="architecture-cloud.html">公有云与私有化</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a><a class="side-link" href="agent-dev-evaluation-a-side.html">A 面四维</a><a class="side-link" href="java-backend-interview.html">Java 后端面试讲义</a><a class="side-link" href="java-interview-column.html">Java 面试全解析</a></div></nav>
-        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">泛型</a></li><li class="toc-l3"><a href="#sec-2">1）为什么要用泛型？</a></li><li class="toc-l3"><a href="#sec-3">2）泛型介绍</a></li><li class="toc-l3"><a href="#sec-4">3）泛型的优点</a></li><li class="toc-l2"><a href="#sec-5">迭代器（Iterator）</a></li><li class="toc-l3"><a href="#sec-6">1）为什么要用迭代器？</a></li><li class="toc-l3"><a href="#sec-7">2）迭代器介绍</a></li><li class="toc-l2"><a href="#sec-8">相关面试题</a></li><li class="toc-l3"><a href="#sec-9">1. 为什么迭代器的 next() 返回的是 Object 类型？</a></li><li class="toc-l3"><a href="#sec-10">2. HashMap 的遍历方式都有几种？</a></li><li class="toc-l3"><a href="#sec-11">3. 以下关于泛型说法错误的是？</a></li><li class="toc-l3"><a href="#sec-12">4. 以下程序执行的结果是什么？</a></li><li class="toc-l3"><a href="#sec-13">5. List&lt;Object&gt; 和 List&lt;?&gt; 有什么区别？</a></li><li class="toc-l3"><a href="#sec-14">6. 可以把 List&lt;String&gt; 赋值给 List&lt;Object&gt; 吗？</a></li><li class="toc-l3"><a href="#sec-15">7. List 和 List&lt;Object&gt; 的区别是什么？</a></li><li class="toc-l3"><a href="#sec-16">8. 以下程序执行的结果是？</a></li><li class="toc-l3"><a href="#sec-17">9. 泛型的工作原理是什么？为什么要有类型擦除？</a></li><li class="toc-l2"><a href="#sec-18">总结</a></li></ul></nav></div>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">队列（Queue）</a></li><li class="toc-l3"><a href="#sec-2">1）Queue 分类</a></li><li class="toc-l3"><a href="#sec-3">2）Queue 方法说明</a></li><li class="toc-l3"><a href="#sec-4">3）Queue 使用实例</a></li><li class="toc-l2"><a href="#sec-5">阻塞队列</a></li><li class="toc-l3"><a href="#sec-6">1）BlockingQueue</a></li><li class="toc-l3"><a href="#sec-7">2）LinkedBlockingQueue</a></li><li class="toc-l3"><a href="#sec-8">3）ArrayBlockingQueue</a></li><li class="toc-l3"><a href="#sec-9">4）DelayQueue</a></li><li class="toc-l2"><a href="#sec-10">非阻塞队列</a></li><li class="toc-l2"><a href="#sec-11">优先级队列</a></li><li class="toc-l2"><a href="#sec-12">相关面试题</a></li><li class="toc-l3"><a href="#sec-13">1. ArrayBlockingQueue 和 LinkedBlockingQueue 的区别是什么？</a></li><li class="toc-l3"><a href="#sec-14">2. LinkedList 中 add() 和 offer() 有什么关系？</a></li><li class="toc-l3"><a href="#sec-15">3. Queue 和 Deque 有什么区别？</a></li><li class="toc-l3"><a href="#sec-16">4. LinkedList 属于一般队列还是双端队列？</a></li><li class="toc-l3"><a href="#sec-17">5. 以下说法错误的是？</a></li><li class="toc-l3"><a href="#sec-18">6. 关于 ArrayBlockingQueue 说法不正确的是？</a></li><li class="toc-l3"><a href="#sec-19">7. 以下程序执行的结果是什么？</a></li><li class="toc-l3"><a href="#sec-20">8. Java 中常见的阻塞队列有哪些？</a></li><li class="toc-l3"><a href="#sec-21">9. 有界队列和无界队列有哪些区别？</a></li><li class="toc-l3"><a href="#sec-22">10. 如何手动实现一个延迟消息队列？</a></li><li class="toc-l2"><a href="#sec-23">总结</a></li></ul></nav></div>
       </div>
     </aside>
     <main class="content" id="mainContent">
-      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA INTERVIEW · 集合与数据结构</span><h1>15　泛型和迭代器</h1><p class="page-lead">泛型优点、通配符、类型擦除和 Iterator / foreach</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>15 / 40</strong><span>篇</span></div><div><strong>4 分钟</strong><span>预计阅读</span></div><div><strong>9</strong><span>道面试题</span></div></div></aside></header><nav class="chapter-pager compact" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-14.html"><span>← 上一篇</span><strong>14　集合详解之 Map</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-16.html"><span>下一篇 →</span><strong>16　数据结构之队列</strong></a></nav><section class="doc-part"><blockquote><p>说明：原专栏配图所在图床已下线，无法迁移；本节保留完整文字内容，涉及图的结论以正文说明为准。</p></blockquote>
-<h2 id="sec-1">泛型</h2>
-<h3 id="sec-2">1）为什么要用泛型？</h3>
-<p>在泛型没有诞生之前，我们经常会遇到这样的问题，如以下代码所示：</p>
-<div class="code-wrap"><pre><code class="language-java">ArrayList arrayList = new ArrayList();
-arrayList.add("Java");
-arrayList.add(24);
-for (int i = 0; i &lt; arrayList.size(); i++) {
-    String str = (String) arrayList.get(i);
-    System.out.println(str);
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA INTERVIEW · 集合与数据结构</span><h1>15　数据结构之队列</h1><p class="page-lead">Queue、Deque、阻塞队列、优先队列与延迟队列</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>15 / 37</strong><span>篇</span></div><div><strong>9 分钟</strong><span>预计阅读</span></div><div><strong>10</strong><span>道面试题</span></div></div></aside></header><nav class="chapter-pager compact" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-14.html"><span>← 上一篇</span><strong>14　泛型和迭代器</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-16.html"><span>下一篇 →</span><strong>16　java.io 包下的类</strong></a></nav><figure class="book-figure comic-figure"><a href="assets/java-interview/queue-family.webp" target="_blank" rel="noreferrer"><img src="assets/java-interview/queue-family.webp" alt="队列家族：普通队列、双端队列、阻塞队列与延迟队列" loading="lazy"></a><figcaption>Queue 先进先出，Deque 两端进出，BlockingQueue 用于生产者消费者，DelayQueue 按到期时间出队。</figcaption></figure><section class="doc-part"><blockquote><p>说明：原专栏配图所在图床已下线，无法恢复；本节补充了一张原创四格漫画梳理主线，具体细节以正文文字为准。</p></blockquote>
+<p>队列（Queue）：与栈相对的一种数据结构，集合（Collection）的一个子类。队列允许在一端进行插入操作，而在另一端进行删除操作的线性表，栈的特点是后进先出，而队列的特点是先进先出。队列的用处很大，比如实现消息队列。</p>
+<p>Queue 类关系图，如下图所示：</p>
+<p>注：为了让读者更直观地理解，上图为精简版的 Queue 类关系图。本文如无特殊说明，内容都是基于 Java 1.8 版本。</p>
+<h2 id="sec-1">队列（Queue）</h2>
+<h3 id="sec-2">1）Queue 分类</h3>
+<p>从上图可以看出 Queue 大体可分为以下三类。</p>
+<ul class="md-list"><li>双端队列：双端队列（Deque）是 Queue 的子类也是 Queue 的补充类，头部和尾部都支持元素插入和获取。</li><li>阻塞队列：阻塞队列指的是在元素操作时（添加或删除），如果没有成功，会阻塞等待执行。例如，当添加元素时，如果队列元素已满，队列会阻塞等待直到有空位时再插入。</li><li>非阻塞队列：非阻塞队列和阻塞队列相反，会直接返回操作的结果，而非阻塞等待。双端队列也属于非阻塞队列。</li></ul>
+<h3 id="sec-3">2）Queue 方法说明</h3>
+<p>Queue 常用方法，如下图所示：</p>
+<p>方法说明：</p>
+<ul class="md-list"><li>add(E)：添加元素到队列尾部，成功返回 true，队列超出时抛出异常；</li><li>offer(E)：添加元素到队列尾部，成功返回 true，队列超出时返回 false；</li><li>remove()：删除元素，成功返回 true，失败返回 false；</li><li>poll()：获取并移除此队列的第一个元素，若队列为空，则返回 null；</li><li>peek()：获取但不移除此队列的第一个元素，若队列为空，则返回 null；</li><li>element()：获取但不移除此队列的第一个元素，若队列为空，则抛异常。</li></ul>
+<h3 id="sec-4">3）Queue 使用实例</h3>
+<div class="code-wrap"><pre><code class="language-java">Queue&lt;String&gt; linkedList = new LinkedList&lt;&gt;();
+linkedList.add("Dog");
+linkedList.add("Camel");
+linkedList.add("Cat");
+while (!linkedList.isEmpty()) {
+    System.out.println(linkedList.poll());
 }</code></pre></div>
-<p>看起来好像没有什么大问题，也能正常编译，但真正运行起来就会报错：</p>
-<blockquote><p>Exception in thread "main" java.lang.ClassCastException: java.lang.Integer cannot be cast to java.lang.String</p></blockquote>
-<blockquote></blockquote>
-<blockquote><p>at xxx(xxx.java:12)</p></blockquote>
-<blockquote></blockquote>
-<blockquote><p>类型转换出错，当我们给 ArrayList 放入不同类型的数据，却使用一种类型进行接收的时候，就会出现很多类似的错误，可能更多的时候，是因为开发人员的不小心导致的。那有没有好的办法可以杜绝此类问题的发生呢？这个时候 Java 语言提供了一个很好的解决方案——“泛型”。</p></blockquote>
-<h3 id="sec-3">2）泛型介绍</h3>
-<p><strong>泛型</strong> ：泛型本质上是类型参数化，解决了不确定对象的类型问题。泛型的使用，请参考以下代码：</p>
-<div class="code-wrap"><pre><code class="language-java">ArrayList&lt;String&gt; arrayList = new ArrayList();
-arrayList.add("Java");</code></pre></div>
-<p>这个时候如果给 arrayList 添加非 String 类型的元素，编译器就会报错，提醒开发人员插入相同类型的元素。</p>
-<p>报错信息如下图所示：</p>
-<p>这样就可以避免开头示例中，类型不一致导致程序运行过程中报错的问题了。</p>
-<h3 id="sec-4">3）泛型的优点</h3>
-<p>泛型的优点主要体现在以下三个方面。</p>
-<ul class="md-list"><li>安全：不用担心程序运行过程中出现类型转换的错误。</li><li>避免了类型转换：如果是非泛型，获取到的元素是 Object 类型的，需要强制类型转换。</li><li>可读性高：编码阶段就明确的知道集合中元素的类型。</li></ul>
-<h2 id="sec-5">迭代器（Iterator）</h2>
-<h3 id="sec-6">1）为什么要用迭代器？</h3>
-<p>我们回想一下，在迭代器（Iterator）没有出现之前，如果要遍历数组和集合，需要使用方法。</p>
-<p>数组遍历，代码如下：</p>
-<div class="code-wrap"><pre><code class="language-java">String[] arr = new String[]{"Java", "Java虚拟机", "Java中文社群"};
-for (int i = 0; i &lt; arr.length; i++) {
-    String item = arr[i];
-}</code></pre></div>
-<p>集合遍历，代码如下：</p>
-<div class="code-wrap"><pre><code class="language-java">List&lt;String&gt; list = new ArrayList&lt;String&gt;() {{
-    add("Java");
-    add("Java虚拟机");
-    add("Java中文社群");
-}};
-for (int i = 0; i &lt; list.size(); i++) {
-    String item = list.get(i);
-}</code></pre></div>
-<p>而迭代器的产生，就是为不同类型的容器遍历，提供标准统一的方法。</p>
-<p>迭代器遍历，代码如下：</p>
-<div class="code-wrap"><pre><code class="language-java">Iterator iterator = list.iterator();
-while (iterator.hasNext()) {
-    Object object = iterator.next();
-    // do something
-}</code></pre></div>
-<p><strong>总结</strong> ：使用了迭代器就可以不用关注容器的内部细节，用同样的方式遍历不同类型的容器。</p>
-<h3 id="sec-7">2）迭代器介绍</h3>
-<p>迭代器是用来遍历容器内所有元素对象的，也是一种常见的设计模式。</p>
-<p>迭代器包含以下四个方法。</p>
-<ul class="md-list"><li>hasNext():boolean —— 容器内是否还有可以访问的元素。</li><li>next():E —— 返回下一个元素。</li><li>remove():void —— 删除当前元素。</li><li>forEachRemaining(Consumer super E&gt;):void —— JDK 8 中添加的，提供一个 lambda 表达式遍历容器元素。</li></ul>
-<p>迭代器使用如下：</p>
-<div class="code-wrap"><pre><code class="language-java">List&lt;String&gt; list = new ArrayList&lt;String&gt;() {{
-    add("Java");
-    add("Java虚拟机");
-    add("Java中文社群");
-}};
-Iterator iterator =  list.iterator();
-// 遍历
-while (iterator.hasNext()){
-    String str = (String) iterator.next();
-    if (str.equals("Java中文社群")){
-        iterator.remove();
-    }
-}
-System.out.println(list);</code></pre></div>
 <p>程序执行结果：</p>
-<div class="code-wrap"><pre><code class="language-text">[Java, Java虚拟机]</code></pre></div>
-<p>forEachRemaining 使用如下：</p>
-<div class="code-wrap"><pre><code class="language-java">List&lt;String&gt; list = new ArrayList&lt;String&gt;() {{
-    add("Java");
-    add("Java虚拟机");
-    add("Java中文社群");
-}};
-// forEachRemaining 使用
-list.iterator().forEachRemaining(item -&gt; System.out.println(item));</code></pre></div>
-<h2 id="sec-8">相关面试题</h2>
-<h3 id="sec-9" class="md-q">1. 为什么迭代器的 next() 返回的是 Object 类型？</h3>
-<p>答：因为迭代器不需要关注容器的内部细节，所以 next() 返回 Object 类型就可以接收任何类型的对象。</p>
-<h3 id="sec-10" class="md-q">2. HashMap 的遍历方式都有几种？</h3>
-<p>答：HashMap 的遍历分为以下四种方式。</p>
-<ul class="md-list"><li>方式一：entrySet 遍历</li><li>方式二：iterator 遍历</li><li>方式三：遍历所有的 key 和 value</li><li>方式四：通过 key 值遍历</li></ul>
-<p>以上方式的代码实现如下：</p>
-<div class="code-wrap"><pre><code class="language-java">Map&lt;String, String&gt; hashMap = new HashMap();
-hashMap.put("name", "老王");
-hashMap.put("sex", "你猜");
-// 方式一：entrySet 遍历
-for (Map.Entry item : hashMap.entrySet()) {
-  System.out.println(item.getKey() + ":" + item.getValue());
+<blockquote><p>Dog</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>Camel</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>Cat</p></blockquote>
+<h2 id="sec-5">阻塞队列</h2>
+<h3 id="sec-6">1）BlockingQueue</h3>
+<p>BlockingQueue 在 java.util.concurrent 包下，其他阻塞类都实现自 BlockingQueue 接口，BlockingQueue 提供了线程安全的队列访问方式，当向队列中插入数据时，如果队列已满，线程则会阻塞等待队列中元素被取出后再插入；当从队列中取数据时，如果队列为空，则线程会阻塞等待队列中有新元素再获取。</p>
+<p>BlockingQueue 核心方法</p>
+<p>插入方法：</p>
+<ul class="md-list"><li>add(E)：添加元素到队列尾部，成功返回 true，队列超出时抛出异常；</li><li>offer(E)：添加元素到队列尾部，成功返回 true，队列超出时返回 false ；</li><li>put(E)：将元素插入到队列的尾部，如果该队列已满，则一直阻塞。 删除方法：</li><li>remove(Object)：移除指定元素，成功返回 true，失败返回 false；</li><li>poll()： 获取并移除队列的第一个元素，如果队列为空，则返回 null；</li><li>take()：获取并移除队列第一个元素，如果没有元素则一直阻塞。 检查方法：</li><li>peek()：获取但不移除队列的第一个元素，若队列为空，则返回 null。</li></ul>
+<h3 id="sec-7">2）LinkedBlockingQueue</h3>
+<p>LinkedBlockingQueue 是一个由链表实现的有界阻塞队列，容量默认值为 Integer.MAX_VALUE，也可以自定义容量，建议指定容量大小，默认大小在添加速度大于删除速度情况下有造成内存溢出的风险，LinkedBlockingQueue 是先进先出的方式存储元素。</p>
+<h3 id="sec-8">3）ArrayBlockingQueue</h3>
+<p>ArrayBlockingQueue 是一个有边界的阻塞队列，它的内部实现是一个数组。它的容量是有限的，我们必须在其初始化的时候指定它的容量大小，容量大小一旦指定就不可改变。</p>
+<p>ArrayBlockingQueue 也是先进先出的方式存储数据，ArrayBlockingQueue 内部的阻塞队列是通过重入锁 ReenterLock 和 Condition 条件队列实现的，因此 ArrayBlockingQueue 中的元素存在公平访问与非公平访问的区别，对于公平访问队列，被阻塞的线程可以按照阻塞的先后顺序访问队列，即先阻塞的线程先访问队列。而非公平队列，当队列可用时，阻塞的线程将进入争夺访问资源的竞争中，也就是说谁先抢到谁就执行，没有固定的先后顺序。</p>
+<p>示例代码如下：</p>
+<div class="code-wrap"><pre><code class="language-java">// 默认非公平阻塞队列
+ArrayBlockingQueue queue = new ArrayBlockingQueue(6);
+// 公平阻塞队列
+ArrayBlockingQueue queue2 = new ArrayBlockingQueue(6,true);
+
+// ArrayBlockingQueue 源码展示
+public ArrayBlockingQueue(int capacity) {
+    this(capacity, false);
 }
-// 方式二：iterator 遍历
-Iterator&lt;Map.Entry&lt;String, String&gt;&gt; iterator = hashMap.entrySet().iterator();
-while (iterator.hasNext()) {
-  Map.Entry&lt;String, String&gt; entry = iterator.next();
-  System.out.println(entry.getKey() + ":" + entry.getValue());
-}
-// 方式三：遍历所有的 key 和 value
-for (Object k : hashMap.keySet()) {
-  // 循环所有的 key
-  System.out.println(k);
-}
-for (Object v : hashMap.values()) {
-  // 循环所有的值
-  System.out.println(v);
-}
-// 方式四：通过 key 值遍历
-for (Object k : hashMap.keySet()) {
-  System.out.println(k + ":" + hashMap.get(k));
+public ArrayBlockingQueue(int capacity, boolean fair) {
+    if (capacity &lt;= 0)
+        throw new IllegalArgumentException();
+    this.items = new Object[capacity];
+    lock = new ReentrantLock(fair);
+    notEmpty = lock.newCondition();
+    notFull =  lock.newCondition();
 }</code></pre></div>
-<h3 id="sec-11" class="md-q">3. 以下关于泛型说法错误的是？</h3>
-<p>A：泛型可以修饰类 B：泛型可以修饰方法 C：泛型不可以修饰接口 D：以上说法全错</p>
-<p>答：选 C，泛型可以修饰类、方法、接口、变量。例如：</p>
-<div class="code-wrap"><pre><code class="language-java">public interface Iterable&lt;T&gt; {
-}</code></pre></div>
-<h3 id="sec-12" class="md-q">4. 以下程序执行的结果是什么？</h3>
-<div class="code-wrap"><pre><code class="language-java">List&lt;String&gt; list = new ArrayList&lt;&gt;();
-List&lt;Integer&gt; list2 = new ArrayList&lt;&gt;();
-System.out.println(list.getClass() == list2.getClass());</code></pre></div>
-<p>答：程序的执行结果是 <code>true</code>。题目解析：Java 中泛型在编译时会进行类型擦除，因此 <code>List&lt;String&gt; list</code> 和 <code>List&lt;Integer&gt; list2</code>类型擦除后的结果都是 java.util.ArrayLis ，进而 list.getClass() == list2.getClass() 的结果也一定是 true。</p>
-<h3 id="sec-13" class="md-q">5. List&lt;Object&gt; 和 List&lt;?&gt; 有什么区别？</h3>
-<p>答：<code>List&lt;?&gt;</code> 可以容纳任意类型，只不过 <code>List&lt;?&gt;</code> 被赋值之后，就不允许添加和修改操作了；而 <code>List&lt;Object&gt;</code> 和<code>List&lt;?&gt;</code> 不同的是它在赋值之后，可以进行添加和修改操作，如下图所示：</p>
-<h3 id="sec-14" class="md-q">6. 可以把 List&lt;String&gt; 赋值给 List&lt;Object&gt; 吗？</h3>
-<p>答：不可以，编译器会报错，如下图所示：</p>
-<h3 id="sec-15" class="md-q">7. List 和 List&lt;Object&gt; 的区别是什么？</h3>
-<p>答： <code>List</code> 和 <code>List&lt;Object&gt;</code> 都能存储任意类型的数据，但 <code>List</code> 和 <code>List&lt;Object&gt;</code>的唯一区别就是，<code>List</code> 不会触发编译器的类型安全检查，比如把 <code>List&lt;String&gt;</code> 赋值给 <code>List</code> 是没有任何问题的，但赋值给<code>List&lt;Object&gt;</code> 就不行，如下图所示：</p>
-<h3 id="sec-16" class="md-q">8. 以下程序执行的结果是？</h3>
-<div class="code-wrap"><pre><code class="language-java">List&lt;String&gt; list = new ArrayList&lt;&gt;();
-list.add("Java");
-list.add("Java虚拟机");
-list.add("Java中文社群");
-Iterator iterator = list.iterator();
-while (iterator.hasNext()) {
-    String str = (String) iterator.next();
-    if (str.equals("Java中文社群")) {
-        iterator.remove();
+<h3 id="sec-9">4）DelayQueue</h3>
+<p>DelayQueue 是一个支持延时获取元素的无界阻塞队列，队列中的元素必须实现 Delayed 接口，在创建元素时可以指定延迟时间，只有到达了延迟的时间之后，才能获取到该元素。</p>
+<p>实现了 Delayed 接口必须重写两个方法 ，getDelay(TimeUnit) 和 compareTo(Delayed)，如下代码所示：</p>
+<div class="code-wrap"><pre><code class="language-java">class DelayElement implements Delayed {
+        @Override
+        // 获取剩余时间
+        public long getDelay(TimeUnit unit) {
+            // do something
+        }
+        @Override
+        // 队列里元素的排序依据
+        public int compareTo(Delayed o) {
+            // do something
+        }
+    }</code></pre></div>
+<p><strong>DelayQueue 使用的完整示例</strong> ，请参考以下代码：</p>
+<div class="code-wrap"><pre><code class="language-java">public class DelayTest {
+    public static void main(String[] args) throws InterruptedException {
+        DelayQueue delayQueue = new DelayQueue();
+        delayQueue.put(new DelayElement(1000));
+        delayQueue.put(new DelayElement(3000));
+        delayQueue.put(new DelayElement(5000));
+        System.out.println("开始时间：" +  DateFormat.getDateTimeInstance().format(new Date()));
+        while (!delayQueue.isEmpty()){
+            System.out.println(delayQueue.take());
+        }
+        System.out.println("结束时间：" +  DateFormat.getDateTimeInstance().format(new Date()));
     }
-}
-while (iterator.hasNext()) {
-    System.out.println(iterator.next());
-}
-System.out.println("Over");</code></pre></div>
-<p>答：程序打印结果是 <code>Over</code>。题目解析：因为第一个 while 循环之后，iterator.hasNext() 返回值就为 false 了，所以不会进入第二个循环，之后打印最后的 Over。</p>
-<h3 id="sec-17" class="md-q">9. 泛型的工作原理是什么？为什么要有类型擦除？</h3>
-<p>答：泛型是通过类型擦除来实现的，类型擦除指的是编译器在编译时，会擦除了所有类型相关的信息，比如 <code>List&lt;String&gt;</code> 在编译后就会变成 <code>List</code>类型，这样做的目的就是确保能和 Java 5 之前的版本（二进制类库）进行兼容。</p>
-<h2 id="sec-18">总结</h2>
-<p>通过本文知道了泛型的优点：安全性、避免类型转换、提高了代码的可读性。泛型的本质是类型参数化，但编译之后会执行类型擦除，这样就可以和 Java 5 之前的二进制类库进行兼容。本文也介绍了迭代器（Iterator）的使用，使用迭代器的好处是不用关注容器的内部细节，用同样的方式遍历不同类型的容器。</p>
-<blockquote><p><a href="https://github.com/vipstone/java-interview/tree/master/interview-code/src/main/java/com/interview" target="_blank" rel="noreferrer">点击此处下载本文源码</a></p></blockquote></section><nav class="chapter-pager" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-14.html"><span>← 上一篇</span><strong>14　集合详解之 Map</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-16.html"><span>下一篇 →</span><strong>16　数据结构之队列</strong></a></nav>
+
+    static class DelayElement implements Delayed {
+        // 延迟截止时间（单面：毫秒）
+        long delayTime = System.currentTimeMillis();
+        public DelayElement(long delayTime) {
+            this.delayTime = (this.delayTime + delayTime);
+        }
+        @Override
+        // 获取剩余时间
+        public long getDelay(TimeUnit unit) {
+            return unit.convert(delayTime - System.currentTimeMillis(), TimeUnit.MILLISECONDS);
+        }
+        @Override
+        // 队列里元素的排序依据
+        public int compareTo(Delayed o) {
+            if (this.getDelay(TimeUnit.MILLISECONDS) &gt; o.getDelay(TimeUnit.MILLISECONDS)) {
+                return 1;
+            } else if (this.getDelay(TimeUnit.MILLISECONDS) &lt; o.getDelay(TimeUnit.MILLISECONDS)) {
+                return -1;
+            } else {
+                return 0;
+            }
+        }
+        @Override
+        public String toString() {
+            return DateFormat.getDateTimeInstance().format(new Date(delayTime));
+        }
+    }
+}</code></pre></div>
+<p>程序执行结果：</p>
+<blockquote><p>开始时间：2019-6-13 20:40:38</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>2019-6-13 20:40:39</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>2019-6-13 20:40:41</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>2019-6-13 20:40:43</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>结束时间：2019-6-13 20:40:43</p></blockquote>
+<h2 id="sec-10">非阻塞队列</h2>
+<p><strong>ConcurrentLinkedQueue</strong>是一个基于链接节点的无界线程安全队列，它采用先进先出的规则对节点进行排序，当我们添加一个元素的时候，它会添加到队列的尾部；当我们获取一个元素时，它会返回队列头部的元素。</p>
+<p>它的入队和出队操作均利用 CAS（Compare And Set）更新，这样允许多个线程并发执行，并且不会因为加锁而阻塞线程，使得并发性能更好。</p>
+<p>ConcurrentLinkedQueue 使用示例：</p>
+<div class="code-wrap"><pre><code class="language-java">ConcurrentLinkedQueue concurrentLinkedQueue = new ConcurrentLinkedQueue();
+concurrentLinkedQueue.add("Dog");
+concurrentLinkedQueue.add("Cat");
+while (!concurrentLinkedQueue.isEmpty()) {
+    System.out.println(concurrentLinkedQueue.poll());
+}</code></pre></div>
+<p>执行结果：</p>
+<blockquote><p>Dog</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>Cat</p></blockquote>
+<p>可以看出不管是阻塞队列还是非阻塞队列，使用方法都是类似的，区别是底层的实现方式。</p>
+<h2 id="sec-11">优先级队列</h2>
+<p><strong>PriorityQueue</strong> 一个基于优先级堆的无界优先级队列。优先级队列的元素按照其自然顺序进行排序，或者根据构造队列时提供的 Comparator 进行排序，具体取决于所使用的构造方法。优先级队列不允许使用 null 元素。</p>
+<p><strong>PriorityQueue 代码使用示例</strong> ：</p>
+<div class="code-wrap"><pre><code class="language-java">Queue&lt;Integer&gt; priorityQueue = new PriorityQueue(new Comparator&lt;Integer&gt;() {
+    @Override
+    public int compare(Integer o1, Integer o2) {
+        // 非自然排序，数字倒序
+        return o2 - o1;
+    }
+});
+priorityQueue.add(3);
+priorityQueue.add(1);
+priorityQueue.add(2);
+while (!priorityQueue.isEmpty()) {
+    Integer i = priorityQueue.poll();
+    System.out.println(i);
+}</code></pre></div>
+<p>程序执行的结果是：</p>
+<blockquote><p>3</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>2</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>1</p></blockquote>
+<p><strong>PriorityQueue 注意的点</strong> ：</p>
+<ul class="md-list"><li>PriorityQueue 是非线程安全的，在多线程情况下可使用 PriorityBlockingQueue 类替代；</li><li>PriorityQueue 不允许插入 null 元素。</li></ul>
+<h2 id="sec-12">相关面试题</h2>
+<h3 id="sec-13" class="md-q">1. ArrayBlockingQueue 和 LinkedBlockingQueue 的区别是什么？</h3>
+<p>答：ArrayBlockingQueue 和 LinkedBlockingQueue 都实现自阻塞队列 BlockingQueue，它们的区别主要体现在以下几个方面：</p>
+<ul class="md-list"><li>ArrayBlockingQueue 使用时必须指定容量值，LinkedBlockingQueue 可以不用指定；</li><li>ArrayBlockingQueue 的最大容量值是使用时指定的，并且指定之后就不允许修改；而 LinkedBlockingQueue 最大的容量为 Integer.MAX_VALUE；</li><li>ArrayBlockingQueue 数据存储容器是采用数组存储的；而 LinkedBlockingQueue 采用的是 Node 节点存储的。</li></ul>
+<h3 id="sec-14" class="md-q">2. LinkedList 中 add() 和 offer() 有什么关系？</h3>
+<p>答：add() 和 offer() 都是添加元素到队列尾部。offer 方法是基于 add 方法实现的，Offer 的源码如下：</p>
+<div class="code-wrap"><pre><code class="language-java">public boolean offer(E e) {
+    return add(e);
+}</code></pre></div>
+<h3 id="sec-15" class="md-q">3. Queue 和 Deque 有什么区别？</h3>
+<p>答：Queue 属于一般队列，Deque 属于双端队列。一般队列是先进先出，也就是只有先进的才能先出；而双端队列则是两端都能插入和删除元素。</p>
+<h3 id="sec-16" class="md-q">4. LinkedList 属于一般队列还是双端队列？</h3>
+<p>答：LinkedList 实现了 Deque 属于双端队列，因此拥有 addFirst(E)、addLast(E)、getFirst()、getLast()等方法。</p>
+<h3 id="sec-17" class="md-q">5. 以下说法错误的是？</h3>
+<p>A：DelayQueue 内部是基于 PriorityQueue 实现的 B：PriorityBlockingQueue 不是先进先出的数据存储方式 C：LinkedBlockingQueue 默认容量是无限大的 D：ArrayBlockingQueue 内部的存储单元是数组，初始化时必须指定队列容量</p>
+<p>答：C</p>
+<p>题目解析：LinkedBlockingQueue 默认容量是 Integer.MAX_VALUE，并不是无限大的。</p>
+<h3 id="sec-18" class="md-q">6. 关于 ArrayBlockingQueue 说法不正确的是？</h3>
+<p>A：ArrayBlockingQueue 是线程安全的 B：ArrayBlockingQueue 元素允许为 null C：ArrayBlockingQueue 主要应用场景是“生产者-消费者”模型 D：ArrayBlockingQueue 必须显示地设置容量</p>
+<p>答：B</p>
+<p>题目解析：ArrayBlockingQueue 不允许元素为 null，如果添加一个 null 元素，会抛 NullPointerException 异常。</p>
+<h3 id="sec-19" class="md-q">7. 以下程序执行的结果是什么？</h3>
+<div class="code-wrap"><pre><code class="language-java">PriorityQueue priorityQueue = new PriorityQueue();
+priorityQueue.add(null);
+System.out.println(priorityQueue.size());</code></pre></div>
+<p>答：程序执行报错，PriorityQueue 不能插入 null。</p>
+<h3 id="sec-20" class="md-q">8. Java 中常见的阻塞队列有哪些？</h3>
+<p>答：Java 中常见的阻塞队列如下：</p>
+<ul class="md-list"><li>ArrayBlockingQueue，由数组结构组成的有界阻塞队列；</li><li>PriorityBlockingQueue，支持优先级排序的无界阻塞队列；</li><li>SynchronousQueue，是一个不存储元素的阻塞队列，会直接将任务交给消费者，必须等队列中的添加元素被消费后才能继续添加新的元素；</li><li>LinkedBlockingQueue，由链表结构组成的阻塞队列；</li><li>DelayQueue，支持延时获取元素的无界阻塞队列。</li></ul>
+<h3 id="sec-21" class="md-q">9. 有界队列和无界队列有哪些区别？</h3>
+<p>答：有界队列和无界队列的区别如下。</p>
+<ul class="md-list"><li>有界队列：有固定大小的队列叫做有界队列，比如：new ArrayBlockingQueue(6)，6 就是队列的大小。</li><li>无界队列：指的是没有设置固定大小的队列，这些队列的特点是可以直接入列，直到溢出。它们并不是真的无界，它们最大值通常为 Integer.MAX_VALUE，只是平常很少能用到这么大的容量（超过 Integer.MAX_VALUE），因此从使用者的体验上，就相当于 “无界”。</li></ul>
+<h3 id="sec-22" class="md-q">10. 如何手动实现一个延迟消息队列？</h3>
+<p>答：说到延迟消息队列，我们应该可以第一时间想到要使用 DelayQueue 延迟队列来解决这个问题。实现思路，消息队列分为生产者和消费者，生产者用于增加消息，消费者用于获取并消费消息，我们只需要生产者把消息放入到 DelayQueue 队列并设置延迟时间，消费者循环使用 take() 阻塞获取消息即可。完整的实现代码如下：</p>
+<div class="code-wrap"><pre><code class="language-java">public class CustomDelayQueue {
+    // 消息编号
+    static AtomicInteger MESSAGENO = new AtomicInteger(1);
+
+    public static void main(String[] args) throws InterruptedException {
+        DelayQueue&lt;DelayedElement&gt; delayQueue = new DelayQueue&lt;&gt;();
+        // 生产者1
+        producer(delayQueue, "生产者1");
+        // 生产者2
+        producer(delayQueue, "生产者2");
+        // 消费者
+        consumer(delayQueue);
+    }
+
+    //生产者
+    private static void producer(DelayQueue&lt;DelayedElement&gt; delayQueue, String name) {
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                while (true) {
+                    // 产生 1~5 秒的随机数
+                    long time = 1000L * (new Random().nextInt(5) + 1);
+                    try {
+                        Thread.sleep(time);
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    }
+                    // 组合消息体
+                    String message = String.format("%s，消息编号：%s 发送时间：%s 延迟：%s 秒",
+                            name, MESSAGENO.getAndIncrement(), DateFormat.getDateTimeInstance().format(new Date()), time / 1000);
+                    // 生产消息
+                    delayQueue.put(new DelayedElement(message, time));
+                }
+            }
+        }).start();
+    }
+
+    //消费者
+    private static void consumer(DelayQueue&lt;DelayedElement&gt; delayQueue) {
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                while (true) {
+                    DelayedElement element = null;
+                    try {
+                        // 消费消息
+                        element = delayQueue.take();
+                        System.out.println(element);
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    }
+                }
+            }
+        }).start();
+    }
+
+    // 延迟队列对象
+    static class DelayedElement implements Delayed {
+        // 过期时间（单位：毫秒）
+        long time = System.currentTimeMillis();
+        // 消息体
+        String message;
+        // 参数：delayTime 延迟时间（单位毫秒）
+        public DelayedElement(String message, long delayTime) {
+            this.time += delayTime;
+            this.message = message;
+        }
+        @Override
+        // 获取过期时间
+        public long getDelay(TimeUnit unit) {
+            return unit.convert(time - System.currentTimeMillis(), TimeUnit.MILLISECONDS);
+        }
+        @Override
+        // 队列元素排序
+        public int compareTo(Delayed o) {
+            if (this.getDelay(TimeUnit.MILLISECONDS) &gt; o.getDelay(TimeUnit.MILLISECONDS))
+                return 1;
+            else if (this.getDelay(TimeUnit.MILLISECONDS) &lt; o.getDelay(TimeUnit.MILLISECONDS))
+                return -1;
+            else
+                return 0;
+        }
+        @Override
+        public String toString() {
+            // 打印消息
+            return message + " |执行时间：" + DateFormat.getDateTimeInstance().format(new Date());
+        }
+    }
+}</code></pre></div>
+<p>以上程序支持多生产者，执行的结果如下：</p>
+<blockquote><p>生产者1，消息编号：1 发送时间：2019-6-12 20:38:37 延迟：2 秒 |执行时间：2019-6-12 20:38:39</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>生产者2，消息编号：2 发送时间：2019-6-12 20:38:37 延迟：2 秒 |执行时间：2019-6-12 20:38:39</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>生产者1，消息编号：3 发送时间：2019-6-12 20:38:41 延迟：4 秒 |执行时间：2019-6-12 20:38:45</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>生产者1，消息编号：5 发送时间：2019-6-12 20:38:43 延迟：2 秒 |执行时间：2019-6-12 20:38:45</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>......</p></blockquote>
+<h2 id="sec-23">总结</h2>
+<p>队列（Queue）按照是否阻塞可分为：阻塞队列 BlockingQueue 和 非阻塞队列。其中，双端队列 Deque 也属于非阻塞队列，双端队列除了拥有队列的先进先出的方法之外，还拥有自己独有的方法，如 addFirst()、addLast()、getFirst()、getLast() 等，支持首尾插入和删除元素。队列中比较常用的两个队列还有 PriorityQueue（优先级队列）和 DelayQueue（延迟队列），可使用延迟队列来实现延迟消息队列，这也是面试中比较常考的问题之一。需要面试朋友对延迟队列一定要做到心中有数，动手写一个消息队列也是非常有必要的。</p>
+<blockquote><p><a href="https://github.com/vipstone/java-interview/tree/master/interview-code/src/main/java/com/interview" target="_blank" rel="noreferrer">点击此处下载本文源码</a></p></blockquote></section><nav class="chapter-pager" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-14.html"><span>← 上一篇</span><strong>14　泛型和迭代器</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-16.html"><span>下一篇 →</span><strong>16　java.io 包下的类</strong></a></nav>
       <footer class="page-footer">
         <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-27</span>
         <a href="index.html">回到总览</a>

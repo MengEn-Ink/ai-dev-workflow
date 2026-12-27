@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="8 种基本类型、包装类缓存、自动装箱拆箱与相等性">
-  <title>03　基本数据类型和包装类 · DeliveryAI 知识体系</title>
+  <meta name="description" content="String 不可变、常量池、StringBuilder / StringBuffer 与常用 API">
+  <title>03　深入理解字符串 · DeliveryAI 知识体系</title>
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/aihero-theme.css">
 </head>
@@ -32,184 +32,223 @@
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-inner">
         <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">全书</div><a class="side-link" href="book.html">全书目录</a><a class="side-link" href="book-01-foundations.html">01 基础</a><a class="side-link" href="book-02-context.html">02 上下文</a><a class="side-link" href="book-03-runtime.html">03 运行时</a><a class="side-link" href="book-04-orchestration.html">04 编排</a><a class="side-link" href="book-05-quality.html">05 评测与 E2E</a><a class="side-link" href="book-06-deliveryai.html">06 项目实战</a><a class="side-link" href="book-07-interview.html">07 面试与复盘</a><a class="side-link" href="book-appendix.html">附录</a></div><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a><a class="side-link" href="knowledge-map.html">页面体系</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a><a class="side-link" href="architecture-cloud.html">公有云与私有化</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a><a class="side-link" href="agent-dev-evaluation-a-side.html">A 面四维</a><a class="side-link" href="java-backend-interview.html">Java 后端面试讲义</a><a class="side-link" href="java-interview-column.html">Java 面试全解析</a></div></nav>
-        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">基本数据类型</a></li><li class="toc-l2"><a href="#sec-2">包装类型</a></li><li class="toc-l2"><a href="#sec-3">包装类的注意事项</a></li><li class="toc-l2"><a href="#sec-4">相关面试题</a></li><li class="toc-l3"><a href="#sec-5">1. 以下 Integer 代码输出的结果是？</a></li><li class="toc-l3"><a href="#sec-6">2. 以下 Double 代码输出的结果是？</a></li><li class="toc-l3"><a href="#sec-7">3. 以下程序输出结果是？</a></li><li class="toc-l3"><a href="#sec-8">4. 以下程序执行的结果是？</a></li><li class="toc-l3"><a href="#sec-9">5. 以下程序执行的结果是？</a></li><li class="toc-l3"><a href="#sec-10">6. short s=2;s=s+1; 会报错吗？short s=2;s+=1; 会报错吗？</a></li><li class="toc-l3"><a href="#sec-11">7. float f=3.4; 会报错吗？为什么？</a></li><li class="toc-l3"><a href="#sec-12">8. 为什么需要包装类？</a></li><li class="toc-l3"><a href="#sec-13">9. 基本类 int 和包装类 Integer，在 -128~127 之间都会复用已有的缓存对象，这种说法正确吗？</a></li><li class="toc-l3"><a href="#sec-14">10. 包装类 Double 和 Integer 一样都有高频区域数据缓存，这种说法正确吗？</a></li><li class="toc-l3"><a href="#sec-15">11. 包装类的值比较要使用什么方法？</a></li><li class="toc-l3"><a href="#sec-16">12. 包装类有哪些功能？</a></li><li class="toc-l3"><a href="#sec-17">13. 泛型可以为基本类型吗？为什么？</a></li><li class="toc-l3"><a href="#sec-18">14. 选择包装类还是基本类的原则有哪些？</a></li><li class="toc-l3"><a href="#sec-19">15. 基本数据类型在 JVM 中一定存储在栈中吗？为什么？</a></li><li class="toc-l3"><a href="#sec-20">16. 以下程序执行的结果是？</a></li><li class="toc-l3"><a href="#sec-21">17. 3*0.1==0.3 返回值是多少？</a></li></ul></nav></div>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">字符串介绍</a></li><li class="toc-l3"><a href="#sec-2">1 String 特性</a></li><li class="toc-l3"><a href="#sec-3">2 字符串创建</a></li><li class="toc-l3"><a href="#sec-4">3 注意事项</a></li><li class="toc-l2"><a href="#sec-5">字符串的使用</a></li><li class="toc-l3"><a href="#sec-6">1 字符串拼加</a></li><li class="toc-l3"><a href="#sec-7">2 JVM 对字符串的优化</a></li><li class="toc-l3"><a href="#sec-8">3 字符串截取</a></li><li class="toc-l3"><a href="#sec-9">4 字符串格式化</a></li><li class="toc-l3"><a href="#sec-10">5 字符对比</a></li><li class="toc-l3"><a href="#sec-11">6 String、StringBuffer、StringBuilder</a></li><li class="toc-l2"><a href="#sec-12">相关面试题</a></li><li class="toc-l3"><a href="#sec-13">1. String 属于基础数据类型吗？</a></li><li class="toc-l3"><a href="#sec-14">2. 以下可以正确获取字符串长度的是？</a></li><li class="toc-l3"><a href="#sec-15">3. "==" 和 equals 的区别是什么？</a></li><li class="toc-l3"><a href="#sec-16">4. 以下代码输出的结果是？</a></li><li class="toc-l3"><a href="#sec-17">5. 以下字符串对比的结果是什么？</a></li><li class="toc-l3"><a href="#sec-18">6. 以下 String 传值修改后执行的结果是什么？</a></li><li class="toc-l3"><a href="#sec-19">7. 以下 StringBuffer 传值修改后的执行结果是什么？</a></li><li class="toc-l3"><a href="#sec-20">8. 以下使用 substring 执行的结果什么？</a></li><li class="toc-l3"><a href="#sec-21">9. 判定字符串是否为空，有几种方式？</a></li><li class="toc-l3"><a href="#sec-22">10. String、StringBuffer、StringBuilder 的区别？</a></li><li class="toc-l3"><a href="#sec-23">11. String 对象的 intern() 有什么作用？</a></li><li class="toc-l3"><a href="#sec-24">12. String s=new String("laowang") 创建了几个对象？</a></li><li class="toc-l3"><a href="#sec-25">13. 什么是字符串常量池？</a></li><li class="toc-l3"><a href="#sec-26">14. String 不可变性都有哪些好处？</a></li><li class="toc-l3"><a href="#sec-27">15. String 是否可以被继承？为什么？</a></li></ul></nav></div>
       </div>
     </aside>
     <main class="content" id="mainContent">
-      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA INTERVIEW · 基础篇</span><h1>03　基本数据类型和包装类</h1><p class="page-lead">8 种基本类型、包装类缓存、自动装箱拆箱与相等性</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>3 / 40</strong><span>篇</span></div><div><strong>7 分钟</strong><span>预计阅读</span></div><div><strong>17</strong><span>道面试题</span></div></div></aside></header><nav class="chapter-pager compact" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-02.html"><span>← 上一篇</span><strong>02　Java 程序是如何执行的</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-04.html"><span>下一篇 →</span><strong>04　深入理解字符串</strong></a></nav><figure class="book-figure comic-figure"><a href="assets/java-interview/ch03-integer-cache.webp" target="_blank" rel="noreferrer"><img src="assets/java-interview/ch03-integer-cache.webp" alt="Integer 缓存：127 相等，128 不等" loading="lazy"></a><figcaption>缓存区间是 -128 到 127；区间内复用同一对象，超出后各自创建对象，值比较统一用 equals。</figcaption></figure><section class="doc-part"><blockquote><p>说明：原专栏配图所在图床已下线，无法恢复；本节补充了一张原创四格漫画梳理主线，具体细节以正文文字为准。</p></blockquote>
-<h2 id="sec-1">基本数据类型</h2>
-<p>Java 基本数据按类型可以分为四大类：布尔型、整数型、浮点型、字符型，这四大类包含 8 种基本数据类型。</p>
-<ul class="md-list"><li>布尔型：boolean</li><li>整数型：byte、short、int、long</li><li>浮点型：float、double</li><li>字符型：char</li></ul>
-<p>8 种基本类型取值如下：</p>
-<div class="table-wrap"><table class="wide" style="--cols:5"><thead><tr><th>数据类型</th><th>代表含义</th><th>默认值</th><th>取值</th><th>包装类</th></tr></thead><tbody><tr><th>boolean</th><td>布尔型</td><td>false</td><td>0(false) 到 1(true)</td><td>Boolean</td></tr><tr><th>byte</th><td>字节型</td><td>(byte)0</td><td>﹣128 到 127</td><td>Byte</td></tr><tr><th>char</th><td>字符型</td><td>'\u0000'(空)</td><td>'\u0000' 到 '\uFFFF'</td><td>Character</td></tr><tr><th>short</th><td>短整数型</td><td>(short)0</td><td>-2^15 ~ 2^15-1</td><td>Short</td></tr><tr><th>int</th><td>整数型</td><td>0</td><td>-2^31 ~ 2^31-1</td><td>Integer</td></tr><tr><th>long</th><td>长整数型</td><td>0L</td><td>-2^63 ~ 2^63-1</td><td>Long</td></tr><tr><th>float</th><td>单浮点型</td><td>0.0f</td><td>1.4e-45 到 3.4e+38</td><td>Float</td></tr><tr><th>double</th><td>双浮点型</td><td>0.0d</td><td>4.9e-324 到 1.798e+308</td><td>Double</td></tr></tbody></table></div>
-<p>除 char 的包装类 Character 和 int 的包装类 Integer 之外，其他基本数据类型的包装类只需要首字母大写即可。包装类的作用和特点，本文下半部分详细讲解。</p>
-<p>我们可以在代码中，查看某种类型的取值范围，代码如下：</p>
-<div class="code-wrap"><pre><code class="language-java">public static void main(String[] args) {
-    // Byte 取值：-128 ~ 127
-    System.out.println(String.format("Byte 取值：%d ~ %d", Byte.MIN_VALUE, Byte.MAX_VALUE));
-    // Int 取值：-2147483648 ~ 2147483647
-    System.out.println(String.format("Int 取值：%d ~ %d", Integer.MIN_VALUE, Integer.MAX_VALUE));
-}</code></pre></div>
-<h2 id="sec-2">包装类型</h2>
-<p>我们知道 8 种基本数据类型都有其对应的包装类，因为 Java 的设计思想是万物皆对象，有很多时候我们需要以对象的形式操作某项功能，比如说获取哈希值（hashCode）或获取类（getClass）等。</p>
-<p>那包装类特性有哪些？</p>
-<p><strong>1. 功能丰富</strong></p>
-<p>包装类本质上是一个对象，对象就包含有属性和方法，比如 hashCode、getClass 、max、min 等。</p>
-<p><strong>2. 可定义泛型类型参数</strong></p>
-<p>包装类可以定义泛型，而基本类型不行。</p>
-<p>比如使用 Integer 定义泛型，代码：</p>
-<div class="code-wrap"><pre><code class="language-java">List&lt;Integer&gt; list = new ArrayList&lt;&gt;();</code></pre></div>
-<p>如果使用 int 定义就会报错，代码：</p>
-<div class="code-wrap"><pre><code class="language-text">List list = new ArrayList&lt;&gt;();  // 编译器代码报错</code></pre></div>
-<p><strong>3. 序列化</strong></p>
-<p>因为包装类都实现了 Serializable 接口，所以包装类天然支持序列化和反序列化。比如 Integer 的类图如下：</p>
-<p><strong>4. 类型转换</strong></p>
-<p>包装类提供了类型转换的方法，可以很方便的实现类型之间的转换，比如 Integer 类型转换代码：</p>
-<div class="code-wrap"><pre><code class="language-java">String age = "18";
-int ageInt = Integer.parseInt(age) + 2;
-// 输出结果：20
-System.out.println(ageInt);</code></pre></div>
-<p><strong>5. 高频区间的数据缓存</strong></p>
-<p>此特性为包装类很重要的用途之一，用于高频区间的数据缓存，以 Integer 为例来说，在数值区间为 -128~127 时，会直接复用已有对象，在这区间之外的数字才会在堆上产生。</p>
-<p>我们使用 == 对 Integer 进行验证，代码如下：</p>
-<div class="code-wrap"><pre><code class="language-java">public static void main(String[] args) {
-        // Integer 高频区缓存范围 -128~127
-        Integer num1 = 127;
-        Integer num2 = 127;
-        // Integer 取值 127 == 结果为 true（值127 num1==num2 =&gt; true）
-        System.out.println("值127 num1==num2 =&gt; " + (num1 == num2));
-        Integer num3 = 128;
-        Integer num4 = 128;
-        // Integer 取值 128 == 结果为 false（值128 num3==num4 =&gt; false）
-        System.out.println("值128 num3==num4 =&gt; " + (num3 == num4));
-    }</code></pre></div>
-<p>从上面的代码很明显可以看出，Integer 为 127 时复用了已有对象，当值为 128 时，重新在堆上生成了新对象。</p>
-<p>为什么会产生高频区域数据缓存？我们查看源码就能发现“线索”，源码版本 JDK8，源码如下：</p>
-<div class="code-wrap"><pre><code class="language-java">public static Integer valueOf(int i) {
-  if (i &gt;= IntegerCache.low &amp;&amp; i &lt;= IntegerCache.high)
-    return IntegerCache.cache[i + (-IntegerCache.low)];
-  return new Integer(i);
-}</code></pre></div>
-<p>由此可见，高频区域的数值会直接使用已有对象，非高频区域的数值会重新 new 一个新的对象。</p>
-<p>各包装类高频区域的取值范围：</p>
-<ul class="md-list"><li>Boolean：使用静态 final 定义，就会返回静态值</li><li>Byte：缓存区 -128~127</li><li>Short：缓存区 -128~127</li><li>Character：缓存区 0~127</li><li>Long：缓存区 -128~127</li><li>Integer：缓存区 -128~127</li></ul>
-<h2 id="sec-3">包装类的注意事项</h2>
-<ul class="md-list"><li>int 的默认值是 0，而 Integer 的默认值是 null。</li></ul>
-<ul class="md-list"><li>推荐所有包装类对象之间的值比较使用 <code>equals()</code> 方法，因为包装类的非高频区数据会在堆上产生，而高频区又会复用已有对象，这样会导致同样的代码，因为取值的不同，而产生两种截然不同的结果。代码示例：</li></ul>
-<div class="code-wrap"><pre><code class="language-java">public static void main(String[] args) {
-    // Integer 高频区缓存范围 -128~127
-    Integer num1 = 127;
-    Integer num2 = 127;
-    // Integer 取值 127 == 结果为 true（值127 num1==num2 =&gt; true）
-    System.out.println("值127 num1==num2 =&gt; " + (num1 == num2));
-    Integer num3 = 128;
-    Integer num4 = 128;
-    // Integer 取值 128 == 结果为 false（值128 num3==num4 =&gt; false）
-    System.out.println("值128 num3==num4 =&gt; " + (num3 == num4));
-    // Integer 取值 128 equals 结果为 true（值128 num3.equals(num4) =&gt; true）
-    System.out.println("值128 num3.equals(num4) =&gt; " + num3.equals(num4));
-}</code></pre></div>
-<ul class="md-list"><li>Float 和 Double 不会有缓存，其他包装类都有缓存。</li></ul>
-<ul class="md-list"><li>Integer 是唯一一个可以修改缓存范围的包装类，在 VM optons 加入参数：</li></ul>
-<blockquote><p>-XX:AutoBoxCacheMax=666 即修改缓存最大值为 <code>666</code> 。</p></blockquote>
-<p>示例代码如下：</p>
-<div class="code-wrap"><pre><code class="language-java">public static void main(String[] args) {
-    Integer num1 = -128;
-    Integer num2 = -128;
-    System.out.println("值为-128 =&gt; " + (num1 == num2));
-    Integer num3 = 666;
-    Integer num4 = 666;
-    System.out.println("值为666 =&gt; " + (num3 == num4));
-    Integer num5 = 667;
-    Integer num6 = 667;
-    System.out.println("值为667 =&gt; " + (num5 == num6));
-}</code></pre></div>
-<p>执行结果如下：</p>
-<div class="code-wrap"><pre><code class="language-text">值为-128 =&gt; true
-值为666 =&gt; true
-值为667 =&gt; false</code></pre></div>
-<p>由此可见将 Integer 最大缓存修改为 666 之后，667 不会被缓存，而 -128~666 之间的数都被缓存了。</p>
-<h2 id="sec-4">相关面试题</h2>
-<h3 id="sec-5" class="md-q">1. 以下 Integer 代码输出的结果是？</h3>
-<div class="code-wrap"><pre><code class="language-java">Integer age = 10;
-Integer age2 = 10;
-Integer age3 = 133;
-Integer age4 = 133;
-System.out.println((age == age2) + "," + (age3 == age4));</code></pre></div>
-<p>答：<code>true,false</code></p>
-<h3 id="sec-6" class="md-q">2. 以下 Double 代码输出的结果是？</h3>
-<div class="code-wrap"><pre><code class="language-java">Double num = 10d;
-Double num2 = 10d;
-Double num3 = 133d;
-Double num4 = 133d;
-System.out.println((num == num2) + "," + (num3 == num4));</code></pre></div>
-<p>答：<code>false,false</code></p>
-<h3 id="sec-7" class="md-q">3. 以下程序输出结果是？</h3>
-<div class="code-wrap"><pre><code class="language-java">int i = 100;
-Integer j = new Integer(100);
-System.out.println(i == j);
-System.out.println(j.equals(i));</code></pre></div>
-<p>A：true,true B：true,false C：false,true D：false,false</p>
-<p>答：A</p>
-<p>题目分析：有人认为这和 Integer 高速缓存有关系，但你发现把值改为 10000 结果也是 <code>true,true</code>，这是因为 Integer 和 int 比较时，会自动拆箱为 int 相当于两个 int 比较，值一定是 <code>true,true</code>。</p>
-<h3 id="sec-8" class="md-q">4. 以下程序执行的结果是？</h3>
-<div class="code-wrap"><pre><code class="language-java">final int iMax = Integer.MAX_VALUE;
-System.out.println(iMax + 1);</code></pre></div>
-<p>A：2147483648 B：-2147483648 C：程序报错 D：以上都不是</p>
-<p>答：B</p>
-<p>题目解析：这是因为整数在内存中使用的是补码的形式表示，最高位是符号位 0 表示正数，1 表示负数，当执行 +1 时，最高位就变成了 1，结果就成了-2147483648。</p>
-<h3 id="sec-9" class="md-q">5. 以下程序执行的结果是？</h3>
-<div class="code-wrap"><pre><code class="language-java">Set&lt;Short&gt; set = new HashSet&lt;&gt;();
-for (short i = 0; i &lt; 5; i++) {
-    set.add(i);
-    set.remove(i - 1);
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA INTERVIEW · 基础篇</span><h1>03　深入理解字符串</h1><p class="page-lead">String 不可变、常量池、StringBuilder / StringBuffer 与常用 API</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>3 / 37</strong><span>篇</span></div><div><strong>7 分钟</strong><span>预计阅读</span></div><div><strong>15</strong><span>道面试题</span></div></div></aside></header><nav class="chapter-pager compact" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-02.html"><span>← 上一篇</span><strong>02　基本数据类型和包装类</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-04.html"><span>下一篇 →</span><strong>04　运算符和流程控制</strong></a></nav><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图解</span><h2>字符串的两种创建方式</h2></div><span class="diagram-badge">对比</span></div><div class="diagram-body"><div class="compare-grid three"><div class="compare-col accent-teal"><span class="col-kicker">字面量</span><h3>String a = "abc"</h3><p>指向字符串常量池中的同一个对象；内容相同时 a == b 通常为 true。</p></div><div class="compare-col accent-amber"><span class="col-kicker">new 创建</span><h3>new String("abc")</h3><p>在堆里新建对象；c == d 为 false，比较内容要用 equals。</p></div><div class="compare-col accent-blue"><span class="col-kicker">怎么比较</span><h3>== vs equals</h3><p>== 比引用地址，equals 比内容；常量池与堆不是一回事。</p></div></div></div><p class="diagram-caption">面试常考：字面量复用常量池对象，new 每次在堆里创建新对象。</p></section><section class="doc-part"><h2 id="sec-1">字符串介绍</h2>
+<p>字符串是程序开发当中，使用最频繁的类型之一，有着与基础类型相同的地位，甚至在 JVM（Java 虚拟机）编译的时候会对字符串做特殊的处理，比如拼加操作可能会被 JVM 直接合成为一个最终的字符串，从而到达高效运行的目的。</p>
+<h3 id="sec-2">1 String 特性</h3>
+<ul class="md-list"><li>String 是标准的不可变类（immutable），对它的任何改动，其实就是创建了一个新对象，再把引用指向该对象；</li><li>String 对象赋值之后就会在常量池中缓存，如果下次创建会判定常量池是否已经有缓存对象，如果有的话直接返回该引用给创建者。</li></ul>
+<h3 id="sec-3">2 字符串创建</h3>
+<p>字符串创建的两种方式：</p>
+<ul class="md-list"><li>String str = "laowang";</li><li>String str = new String("laowang");</li></ul>
+<h3 id="sec-4">3 注意事项</h3>
+<p>查看下面代码：</p>
+<div class="code-wrap"><pre><code class="language-java">String s1 = "laowang";
+String s2 = s1;
+String s3 = new String(s1);
+System.out.println(s1 == s2);
+System.out.println(s1 == s3);</code></pre></div>
+<p>输出结果：<code>true、false</code>。</p>
+<p>为什么会这样？原因是 s3 使用 new String 时一定会在堆中重新创建一个内存区域，而 s2 则会直接使用了 s1 的引用，所以得到的结果也完全不同。</p>
+<h2 id="sec-5">字符串的使用</h2>
+<h3 id="sec-6">1 字符串拼加</h3>
+<p>字符串拼加的几种方式：</p>
+<ul class="md-list"><li>String str = "lao" + "wang";</li><li>String str = "lao"; str += "wang";</li><li>String str = "lao"; String str2 = str + "wang";</li></ul>
+<h3 id="sec-7">2 JVM 对字符串的优化</h3>
+<p>根据前面的知识我们知道，对于 String 的任何操作其实是创建了一个新对象，然后再把引用地址返回该对象，但 JVM 也会对 String 进行特殊处理，以此来提供程序的运行效率，比如以下代码：</p>
+<div class="code-wrap"><pre><code class="language-java">String str = "hi," + "lao" + "wang";</code></pre></div>
+<p>经过 JVM 优化后的代码是这样的：</p>
+<div class="code-wrap"><pre><code class="language-java">String str = "hi,laowang";</code></pre></div>
+<p>验证代码如下：</p>
+<div class="code-wrap"><pre><code class="language-java">String str = "hi," + "lao" + "wang";
+String str2 = "hi,laowang";
+System.out.println(str == str2);</code></pre></div>
+<p>执行的结果：<code>true</code>。</p>
+<p>这就说明 JVM 在某些情况下会特殊处理 String 类型。</p>
+<h3 id="sec-8">3 字符串截取</h3>
+<p>字符串的截取使用 <code>substring()</code> 方法，使用如下：</p>
+<div class="code-wrap"><pre><code class="language-java">String str = "abcdef";
+// 结果：cdef（从下标为2的开始截取到最后，包含开始下标）
+System.out.println(str.substring(2));
+// 结果：cd（从下标为2的开始截取到下标为4的，包含开始下标不包含结束下标）
+System.out.println(str.substring(2,4));</code></pre></div>
+<h3 id="sec-9">4 字符串格式化</h3>
+<p>字符串格式化可以让代码更简洁更直观，比如，“我叫老王，今年 30 岁，喜欢读书”在这条信息中：姓名、年龄、兴趣都是要动态改变的，如果使用“+”号拼接的话很容易出错，这个时候字符串格式化方法 String.format()就派上用场了，代码如下：</p>
+<div class="code-wrap"><pre><code class="language-java">String str = String.format("我叫%s，今年%d岁，喜欢%s", "老王", 30, "读书");</code></pre></div>
+<p>转换符说明列表：</p>
+<div class="table-wrap"><table><thead><tr><th><strong>转换符</strong></th><th><strong>说明</strong></th></tr></thead><tbody><tr><th>%s</th><td>字符串类型</td></tr><tr><th>%d</th><td>整数类型（十进制）</td></tr><tr><th>%c</th><td>字符类型</td></tr><tr><th>%b</th><td>布尔类型</td></tr><tr><th>%x</th><td>整数类型（十六进制）</td></tr><tr><th>%o</th><td>整数类型（八进制）</td></tr><tr><th>%f</th><td>浮点类型</td></tr><tr><th>%a</th><td>浮点类型（十六进制）</td></tr><tr><th>%e</th><td>指数类型</td></tr><tr><th>%%</th><td>百分比类型</td></tr><tr><th>%n</th><td>换行符</td></tr></tbody></table></div>
+<h3 id="sec-10">5 字符对比</h3>
+<p>根据前面的知识我们知道，使用 String 和 new String 声明的对象是不同的，那有没有简单的方法，可以忽略它们的创建方式（有没有 new）而只对比它们的值是否相同呢？答案是肯定的，使用 <code>equals()</code> 方法可以实现，代码如下：</p>
+<div class="code-wrap"><pre><code class="language-java">String s1 = "hi," + "lao" + "wang";
+String s2 = "hi,";
+s2 += "lao";
+s2 += "wang";
+String s3 = "hi,laowang";
+System.out.println(s1.equals(s2)); // true
+System.out.println(s1.equals(s3)); // true
+System.out.println(s2.equals(s3)); // true</code></pre></div>
+<p>以上使用 equals 对比的结果都为 <code>true</code>。</p>
+<p>如果要忽略字符串的大小写对比值可以使用 <code>equalsIgnoreCase()</code>，代码示例：</p>
+<div class="code-wrap"><pre><code class="language-java">String s1 = "Hi,laowang";
+String s2 = "hi,laowang";
+System.out.println(s1.equals(s2)); // false
+System.out.println(s1.equalsIgnoreCase(s2)); // true</code></pre></div>
+<p>s1.equals(s2) 执行的结果为：<code>false</code>，s1.equalsIgnoreCase(s2) 执行的结果为：<code>true</code>。</p>
+<h3 id="sec-11">6 String、StringBuffer、StringBuilder</h3>
+<p>字符串相关类型主要有这三种：String、StringBuffer、StringBuilder，其中 StringBuffer、StringBuilder 都是可以变的字符串类型，StringBuffer 在字符串拼接时使用 synchronized 来保障线程安全，因此在多线程字符串拼接中推荐使用 StringBuffer。</p>
+<p><strong>StringBuffer 使用：</strong></p>
+<div class="code-wrap"><pre><code class="language-java">StringBuffer sf = new StringBuffer("lao");
+// 添加字符串到尾部
+sf.append("wang"); // 执行结果：laowang
+// 插入字符串到到当前字符串下标的位置
+sf.insert(0,"hi,"); // 执行结果：hi,laowang
+// 修改字符中某个下标的值
+sf.setCharAt(0,'H'); // 执行结果：Hi,laowang</code></pre></div>
+<p>StringBuilder 的使用方法和 StringBuffer 一样，它们都继承于 AbstractStringBuilder。</p>
+<h2 id="sec-12">相关面试题</h2>
+<h3 id="sec-13" class="md-q">1. String 属于基础数据类型吗？</h3>
+<p>答：String 不是基础数据类型，它是从堆上分配来的。基础数据类型有 8 个，分别为：boolean、byte、short、int、long、float、double、char。</p>
+<h3 id="sec-14" class="md-q">2. 以下可以正确获取字符串长度的是？</h3>
+<p>A：str.length B：str.size C：str.length()D：str.size()</p>
+<p>答：C</p>
+<p>题目解析：字符串没有 length 属性，只有 <code>length()</code> 方法。</p>
+<h3 id="sec-15" class="md-q">3. "==" 和 equals 的区别是什么？</h3>
+<p>答："==" 对基本类型来说是值比较，对于引用类型来说是比较的是引用；而 equals 默认情况下是引用比较，只是很多类重写了 equals 方法，比如 String、Integer 等把它变成了值比较，所以一般情况下 equals 比较的是值是否相等。</p>
+<p><strong>① "==" 解读</strong></p>
+<p>对于基本类型和引用类型 == 的作用效果是不同的，如下所示：</p>
+<ul class="md-list"><li>基本类型：比较的是值是否相同；</li><li>引用类型：比较的是引用是否相同。</li></ul>
+<p>代码示例：</p>
+<div class="code-wrap"><pre><code class="language-java">String x = "string";
+String y = "string";
+String z = new String("string");
+System.out.println(x==y); // true
+System.out.println(x==z); // false
+System.out.println(x.equals(y)); // true
+System.out.println(x.equals(z)); // true</code></pre></div>
+<p>代码说明：因为 x 和 y 指向的是同一个引用，所以 <code>==</code> 也是 true，而 <code>new String()</code> 方法则重写开辟了内存空间，所以 <code>==</code>结果为 false，而 equals 比较的一直是值，所以结果都为 true。</p>
+<p><strong>② equals 解读</strong></p>
+<p>equals 本质上就是 <code>==</code>，只不过 String 和 Integer 等重写了 equals 方法，把它变成了值比较。看下面的代码就明白了。</p>
+<p>首先来看默认情况下 equals 比较一个有相同值的对象，代码如下：</p>
+<div class="code-wrap"><pre><code class="language-java">class Cat {
+    public Cat(String name) {
+        this.name = name;
+    }
+    private String name;
+    public String getName() {
+        return name;
+    }
+    public void setName(String name) {
+        this.name = name;
+    }
 }
-System.out.println(set.size());</code></pre></div>
-<p>A：1 B：0 C：5 D：以上都不是</p>
-<p>答：5</p>
-<p>题目解析：Short 类型 -1 之后转换成了 Int 类型，remove() 的时候在集合中找不到 Int 类型的数据，所以就没有删除任何元素，执行的结果就是 5。</p>
-<h3 id="sec-10" class="md-q">6. short s=2;s=s+1; 会报错吗？short s=2;s+=1; 会报错吗？</h3>
-<p>答：s=s+1 会报错，s+=1 不会报错，因为 s=s+1 会导致 short 类型升级为 int 类型，所以会报错，而 s+=1 还是原来的 short 类型，所以不会报错。</p>
-<h3 id="sec-11" class="md-q">7. float f=3.4; 会报错吗？为什么？</h3>
-<p>答：会报错，因为值 3.4 是 double 类型，float 类型级别小于 double 类型，所以会报错。如下图所示：</p>
-<h3 id="sec-12" class="md-q">8. 为什么需要包装类？</h3>
-<p>答：需要包装类的原因有两个。</p>
-<p>① Java 的设计思想是万物皆对象，包装类体现了面向对象的设计理念；② 包装类包含了很多属性和方法，比基本数据类型功能多，比如提供的获取哈希值（hashCode）或获取类（getClass）的方法等。</p>
-<h3 id="sec-13" class="md-q">9. 基本类 int 和包装类 Integer，在 -128~127 之间都会复用已有的缓存对象，这种说法正确吗？</h3>
-<p>答：不正确，只有包装类高频区域数据才有缓存。</p>
-<h3 id="sec-14" class="md-q">10. 包装类 Double 和 Integer 一样都有高频区域数据缓存，这种说法正确吗？</h3>
-<p>答：不正确，基本数据类型的包装类只有 Double 和 Float 没有高频区域的缓存。</p>
-<h3 id="sec-15" class="md-q">11. 包装类的值比较要使用什么方法？</h3>
-<p>答：包装类因为有高频区域数据缓存，所以推荐使用 equals() 方法进行值比较。</p>
-<h3 id="sec-16" class="md-q">12. 包装类有哪些功能？</h3>
-<p>答：包装类提供的功能有以下几个。</p>
-<ul class="md-list"><li>功能丰富：包装类包含了有 hashCode、getClass 、max、min 等方法；</li><li>可定义泛型类型参数：例如 <code>List&lt;Integer&gt; list = new ArrayList&lt;&gt;();</code> ;</li><li>序列化：包装类实现了 Serializable 接口，所以包装类天然支持序列化和反序列化；</li><li>类型转换：包装类提供了方便的类型转换方法，比如 Integer 的 parseInt() 方法；</li><li>高频区域数据缓存：高频区域可使用已有的缓存对象。</li></ul>
-<p>详见正文“包装类型”部分内容。</p>
-<h3 id="sec-17" class="md-q">13. 泛型可以为基本类型吗？为什么？</h3>
-<p>答：泛型不能使用基本数据类型。泛型在 JVM（Java 虚拟机）编译的时候会类型擦除，比如代码 <code>List&lt;Integer&gt; list</code> 在 JVM 编译的时候会转换为 <code>List list</code> ，因为泛型是在 JDK 5 时提供的，而 JVM 的类型擦除是为了兼容以前代码的一个折中方案，类型擦除之后就变成了 Object，而 Object 不能存储基本数据类型，但可以使用基本数据类型对应的包装类，所以像 <code>List&lt;int&gt; list</code> 这样的代码是不被允许的，编译器阶段会检查报错，而<code>List&lt;Integer&gt; list</code> 是被允许的。</p>
-<h3 id="sec-18" class="md-q">14. 选择包装类还是基本类的原则有哪些？</h3>
-<p>答：我们知道正确的使用包装类，可以提供程序的执行效率，可以使用已有的缓存，一般情况下选择基本数据类型还是包装类原则有以下几个。</p>
-<p>① 所有 POJO 类属性必须使用包装类；② RPC 方法返回值和参数必须使用包装类；③ 所有局部变量推荐使用基本数据类型。</p>
-<h3 id="sec-19" class="md-q">15. 基本数据类型在 JVM 中一定存储在栈中吗？为什么？</h3>
-<p>答：基本数据类型不一定存储在栈中，因为基本类型的存储位置取决于声明的作用域，来看具体的解释。</p>
-<ul class="md-list"><li>当基本数据类型为局部变量的时候，比如在方法中声明的变量，则存放在方法栈中的，当方法结束系统会释放方法栈，在该方法中的变量也会随着栈的销毁而结束，这也是局部变量只能在方法中使用的原因；</li><li>当基本数据类型为全局变量的时候，比如类中的声明的变量，则存储在堆上，因为全局变量不会随着某个方法的执行结束而销毁。</li></ul>
-<h3 id="sec-20" class="md-q">16. 以下程序执行的结果是？</h3>
-<div class="code-wrap"><pre><code class="language-java">Integer i1 = new Integer(10);
-Integer i2 = new Integer(10);
-Integer i3 = Integer.valueOf(10);
-Integer i4 = Integer.valueOf(10);
-System.out.println(i1 == i2);
-System.out.println(i2 == i3);
-System.out.println(i3 == i4);</code></pre></div>
-<p>A：false,false,false B：false,false,true C：false,true,true D：true,false,false</p>
-<p>答：B</p>
-<p>题目解析：new Integer(10) 每次都会创建一个新对象，Integer.valueOf(10) 则会使用缓存池中的对象。</p>
-<h3 id="sec-21" class="md-q">17. 3*0.1==0.3 返回值是多少？</h3>
-<p>答：返回值为：false。</p>
-<p>题目解析：因为有些浮点数不能完全精确的表示出来，如下代码：</p>
-<blockquote><p>System.out.println(3 * 0.1);</p></blockquote>
-<p>返回的结果是：0.30000000000000004。</p>
-<ul class="md-list"><li><em> </em></li></ul></section><nav class="chapter-pager" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-02.html"><span>← 上一篇</span><strong>02　Java 程序是如何执行的</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-04.html"><span>下一篇 →</span><strong>04　深入理解字符串</strong></a></nav>
+Cat c1 = new Cat("张三");
+Cat c2 = new Cat("张三");
+System.out.println(c1.equals(c2)); // false</code></pre></div>
+<p>输出结果出乎我们的意料，竟然是 false？！</p>
+<p>这是怎么回事，看了 equals 源码就知道了，源码如下：</p>
+<div class="code-wrap"><pre><code class="language-java">public boolean equals(Object obj) {
+    return (this == obj);
+}</code></pre></div>
+<p>原来 equals 本质上就是 <code>==</code>。</p>
+<p>那问题来了，两个相同值的 String 对象，为什么返回的是 true？代码如下：</p>
+<div class="code-wrap"><pre><code class="language-java">String s1 = new String("老王");
+String s2 = new String("老王");
+System.out.println(s1.equals(s2)); // true</code></pre></div>
+<p>同样的，当我们进入 String 的 equals 方法，找到了答案，代码如下：</p>
+<div class="code-wrap"><pre><code class="language-java">public boolean equals(Object anObject) {
+    if (this == anObject) {
+        return true;
+    }
+    if (anObject instanceof String) {
+        String anotherString = (String)anObject;
+        int n = value.length;
+        if (n == anotherString.value.length) {
+            char v1[] = value;
+            char v2[] = anotherString.value;
+            int i = 0;
+            while (n-- != 0) {
+                if (v1[i] != v2[i])
+                    return false;
+                i++;
+            }
+            return true;
+        }
+    }
+    return false;
+}</code></pre></div>
+<p>原来是 String 重写了 Object 的 equals 方法，把引用比较改成了值比较。</p>
+<p>总结来说，"==" 对于基本类型来说是值比较，对于引用类型来说是比较的是引用；而 equals 默认情况下是引用比较，只是很多类重写了 equals 方法，比如 String、Integer 等把它变成了值比较，所以一般情况下 equals 比较的是值是否相等。</p>
+<h3 id="sec-16" class="md-q">4. 以下代码输出的结果是？</h3>
+<div class="code-wrap"><pre><code class="language-java">String str = "laowang";
+str.substring(0,1);
+System.out.println(str);</code></pre></div>
+<p>A：l B：a C：la D：laowang</p>
+<p>答：D</p>
+<p>题目解析：因为 String 的 substring() 方法不会修改原字符串内容，所以结果还是 laowang。</p>
+<h3 id="sec-17" class="md-q">5. 以下字符串对比的结果是什么？</h3>
+<div class="code-wrap"><pre><code class="language-java">String s1 = "hi," + "lao" + "wang";
+String s2 = "hi,";
+s2 += "lao";
+s2 += "wang";
+String s3 = "hi,laowang";
+System.out.println(s1 == s2);
+System.out.println(s1 == s3);
+System.out.println(s2 == s3);</code></pre></div>
+<p>答：false true false</p>
+<p>题目解析：String s1 = "hi," + "lao" + "wang" 代码会被 JVM 优化为：String s1 ="hi,laowang"，这样就和 s3 完全相同，s1 创建的时候会把字符"hi,laowang"放入常量池，s3 创建的时候，常量池中已经存在对应的缓存，会直接把引用返回给 s3，所以 <code>s1==s3</code> 就为 true，而 s2 使用了 <code>+=</code>其引用地址就和其他两个不同。</p>
+<h3 id="sec-18" class="md-q">6. 以下 String 传值修改后执行的结果是什么？</h3>
+<div class="code-wrap"><pre><code class="language-java">public static void main(String[] args) {
+  String str = new String("laowang");
+  change(str);
+  System.out.println(str);
+}
+public static void change(String str) {
+    str = "xiaowang";
+}</code></pre></div>
+<p>答：laowang</p>
+<h3 id="sec-19" class="md-q">7. 以下 StringBuffer 传值修改后的执行结果是什么？</h3>
+<div class="code-wrap"><pre><code class="language-java">public static void main(String[] args) {
+  StringBuffer sf = new StringBuffer("hi,");
+  changeSf(sf);
+  System.out.println(sf);
+}
+public static void changeSf(StringBuffer sf){
+    sf.append("laowang");
+}</code></pre></div>
+<p>答：hi,laowang</p>
+<p>题目解析：String 为不可变类型，在方法内对 String 修改的时候，相当修改传递过来的是一个 String 副本，所以 String 本身的值是不会被修改的，而 StringBuffer 为可变类型，参数传递过来的是对象的引用，对其修改它本身就会发生改变。</p>
+<h3 id="sec-20" class="md-q">8. 以下使用 substring 执行的结果什么？</h3>
+<div class="code-wrap"><pre><code class="language-java">String str = "abcdef";
+System.out.println(str.substring(3, 3));</code></pre></div>
+<p>答：""(空)。</p>
+<h3 id="sec-21" class="md-q">9. 判定字符串是否为空，有几种方式？</h3>
+<p>答：常用的方式有以下两种。</p>
+<ul class="md-list"><li>str.equals("")</li><li>str.length()==0</li></ul>
+<h3 id="sec-22" class="md-q">10. String、StringBuffer、StringBuilder 的区别？</h3>
+<p>答：以下是 String、StringBuffer、StringBuilder 的区别：</p>
+<ul class="md-list"><li>可变性：String 为字符串常量是不可变对象，StringBuffer 与 StringBuilder 为字符串变量是可变对象；</li><li>性能：String 每次修改相当于生成一个新对象，因此性能最低；StringBuffer 使用 synchronized 来保证线程安全，性能优于 String，但不如 StringBuilder；</li><li>线程安全：StringBuilder 为非线程安全类，StringBuffer 为线程安全类。</li></ul>
+<h3 id="sec-23" class="md-q">11. String 对象的 intern() 有什么作用？</h3>
+<p>答：intern() 方法用于查找常量池中是否存在该字符值，如果常量池中不存在则先在常量池中创建，如果已经存在则直接返回。</p>
+<p>示例代码：</p>
+<div class="code-wrap"><pre><code class="language-java">String s = "laowang";
+String s2 = s.intern();
+System.out.println(s == s2); // 返回 true</code></pre></div>
+<h3 id="sec-24" class="md-q">12. String s=new String("laowang") 创建了几个对象？</h3>
+<p>答：总共创建了两个对象，一个是字符串 “laowang”，另一个是指向字符串的变量 s。new String()不管常量池有没有相同的字符串，都会在内存（非字符串常量池）中创建一个新的对象。</p>
+<h3 id="sec-25" class="md-q">13. 什么是字符串常量池？</h3>
+<p>字符串常量池是存储在 Java 堆内存中的字符串池，是为防止每次新建字符串带的时间和空间消耗的一种解决方案。在创建字符串时 JVM 会首先检查字符串常量池，如果字符串已经存在池中，就返回池中的实例引用，如果字符串不在池中，就会实例化一个字符串放到池中并把当前引用指向该字符串。</p>
+<h3 id="sec-26" class="md-q">14. String 不可变性都有哪些好处？</h3>
+<p>答：不可变的好处如下。</p>
+<ul class="md-list"><li>只有当字符串是不可变的，字符串常量池才能实现，字符串池的实现可以在运行时节约很多堆空间，因为不同的字符串变量都指向池中的同一个字符串；</li><li>可以避免一些安全漏洞，比如在 Socket 编程中，主机名和端口都是以字符串的形式传入，因为字符串是不可变的，所以它的值是不可改变的，否则黑客们可以钻到空子，改变字符串指向的对象的值，造成安全漏洞；</li><li>多线程安全，因为字符串是不可变的，所以同一个字符串实例可以被多个线程共享，保证了多线程的安全性；</li><li>适合做缓存的 key，因为字符串是不可变的，所以在它创建的时候哈希值就被缓存了，不需要重新计算速度更快，所以字符串很适合作缓存的中的 key。</li></ul>
+<h3 id="sec-27" class="md-q">15. String 是否可以被继承？为什么？</h3>
+<p>答：String 不能被继承。因为 String 被声明为 final（最终类），所以不能被继承，源码如下（JDK 8）。</p>
+<div class="code-wrap"><pre><code class="language-java">public final class String
+    implements java.io.Serializable, Comparable&lt;String&gt;, CharSequence {
+    //......
+}</code></pre></div>
+<ul class="md-list"><li><em> </em></li></ul></section><nav class="chapter-pager" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-02.html"><span>← 上一篇</span><strong>02　基本数据类型和包装类</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-04.html"><span>下一篇 →</span><strong>04　运算符和流程控制</strong></a></nav>
       <footer class="page-footer">
         <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-27</span>
         <a href="index.html">回到总览</a>

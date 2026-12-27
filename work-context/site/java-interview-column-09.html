@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="类与对象、构造方法、继承、访问修饰符和 Object 常用方法">
-  <title>09　类与 Object · DeliveryAI 知识体系</title>
+  <meta name="description" content="成员 / 静态 / 局部 / 匿名内部类、枚举类及其序列化">
+  <title>09　内部类和枚举 · DeliveryAI 知识体系</title>
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/aihero-theme.css">
 </head>
@@ -32,297 +32,365 @@
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-inner">
         <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">全书</div><a class="side-link" href="book.html">全书目录</a><a class="side-link" href="book-01-foundations.html">01 基础</a><a class="side-link" href="book-02-context.html">02 上下文</a><a class="side-link" href="book-03-runtime.html">03 运行时</a><a class="side-link" href="book-04-orchestration.html">04 编排</a><a class="side-link" href="book-05-quality.html">05 评测与 E2E</a><a class="side-link" href="book-06-deliveryai.html">06 项目实战</a><a class="side-link" href="book-07-interview.html">07 面试与复盘</a><a class="side-link" href="book-appendix.html">附录</a></div><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a><a class="side-link" href="knowledge-map.html">页面体系</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a><a class="side-link" href="architecture-cloud.html">公有云与私有化</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a><a class="side-link" href="agent-dev-evaluation-a-side.html">A 面四维</a><a class="side-link" href="java-backend-interview.html">Java 后端面试讲义</a><a class="side-link" href="java-interview-column.html">Java 面试全解析</a></div></nav>
-        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">类介绍</a></li><li class="toc-l3"><a href="#sec-2">类引用</a></li><li class="toc-l3"><a href="#sec-3">访问修饰符</a></li><li class="toc-l3"><a href="#sec-4">构造方法</a></li><li class="toc-l3"><a href="#sec-5">继承</a></li><li class="toc-l2"><a href="#sec-6">Object</a></li><li class="toc-l2"><a href="#sec-7">相关面试题</a></li><li class="toc-l3"><a href="#sec-8">1. 类的组成部分有哪些？</a></li><li class="toc-l3"><a href="#sec-9">2. 类与对象有哪些区别？</a></li><li class="toc-l3"><a href="#sec-10">3. Java 中可以多继承吗？</a></li><li class="toc-l3"><a href="#sec-11">4. Java 中为什么不能实现多继承？</a></li><li class="toc-l3"><a href="#sec-12">5. 覆盖和重载有哪些区别？</a></li><li class="toc-l3"><a href="#sec-13">6. 以下不属于重载特性的是？</a></li><li class="toc-l3"><a href="#sec-14">7. 为什么方法不能根据返回类型来区分重载？</a></li><li class="toc-l3"><a href="#sec-15">8. 构造方法有哪些特征？</a></li><li class="toc-l3"><a href="#sec-16">9. 构造函数能不能被覆盖？能不能被重载？</a></li><li class="toc-l3"><a href="#sec-17">10. 以下说法正确的是？</a></li><li class="toc-l3"><a href="#sec-18">11. 以下程序执行的结果是？</a></li><li class="toc-l3"><a href="#sec-19">12. 以下程序执行的结果是？</a></li><li class="toc-l3"><a href="#sec-20">13. 以下程序执行的结果是？</a></li><li class="toc-l3"><a href="#sec-21">14. Java 中的 this 和 super 有哪些区别？</a></li><li class="toc-l3"><a href="#sec-22">15. 在静态方法中可以使用 this 或 super 吗？为什么？</a></li><li class="toc-l3"><a href="#sec-23">16. 静态方法的使用需要注意哪些问题？</a></li><li class="toc-l3"><a href="#sec-24">17. final 修饰符的作用有哪些？</a></li><li class="toc-l3"><a href="#sec-25">18. 覆盖 equals() 方法的时候需要遵守哪些规则？</a></li><li class="toc-l3"><a href="#sec-26">19. 在 Object 中 notify() 和 notifyAll() 方法有什么区别？</a></li><li class="toc-l3"><a href="#sec-27">20. 如何使用 clone() 方法？</a></li><li class="toc-l2"><a href="#sec-28">总结</a></li></ul></nav></div>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">内部类</a></li><li class="toc-l3"><a href="#sec-2">成员内部类</a></li><li class="toc-l3"><a href="#sec-9">静态成员内部类</a></li><li class="toc-l3"><a href="#sec-12">局部内部类</a></li><li class="toc-l3"><a href="#sec-16">匿名内部类</a></li><li class="toc-l2"><a href="#sec-20">枚举类</a></li><li class="toc-l3"><a href="#sec-21">枚举类的使用</a></li><li class="toc-l2"><a href="#sec-24">相关面试题</a></li><li class="toc-l3"><a href="#sec-25">1. Java 中的内部类有哪些？</a></li><li class="toc-l3"><a href="#sec-26">2. 以下关于匿名内部类说法错误的是？</a></li><li class="toc-l3"><a href="#sec-27">3. 以下枚举类比较“==”和“equals”结果一致吗？为什么？</a></li><li class="toc-l3"><a href="#sec-28">4. 使用静态内部类的好处有哪些？</a></li><li class="toc-l3"><a href="#sec-29">5. 以下代码执行的结果是？</a></li><li class="toc-l3"><a href="#sec-30">6. 成员内部类和局部内部类有什么区别？</a></li><li class="toc-l3"><a href="#sec-31">7. 为什么要使用内部类？内部类的使用场景有哪些？</a></li><li class="toc-l3"><a href="#sec-32">8. 以下代码执行的结果是？</a></li><li class="toc-l3"><a href="#sec-33">9. 枚举有哪些应用场景？</a></li><li class="toc-l3"><a href="#sec-34">10. 枚举类在 JVM 中是如何实现的？</a></li><li class="toc-l3"><a href="#sec-35">11. 枚举类可以被继承吗？</a></li><li class="toc-l3"><a href="#sec-36">12. 枚举类是否是线程安全的？</a></li><li class="toc-l3"><a href="#sec-37">13. 枚举是否可以被序列化？</a></li><li class="toc-l2"><a href="#sec-38">总结</a></li></ul></nav></div>
       </div>
     </aside>
     <main class="content" id="mainContent">
-      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA INTERVIEW · 基础篇</span><h1>09　类与 Object</h1><p class="page-lead">类与对象、构造方法、继承、访问修饰符和 Object 常用方法</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>9 / 40</strong><span>篇</span></div><div><strong>7 分钟</strong><span>预计阅读</span></div><div><strong>20</strong><span>道面试题</span></div></div></aside></header><nav class="chapter-pager compact" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-08.html"><span>← 上一篇</span><strong>08　数组和排序算法</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-10.html"><span>下一篇 →</span><strong>10　内部类和枚举</strong></a></nav><section class="doc-part"><h2 id="sec-1">类介绍</h2>
-<p>Java 程序是由若干个类组成的，类也是面向对象编程思想的具体实现。</p>
-<p>以下为类的基本使用：</p>
-<div class="code-wrap"><pre><code class="language-java">public class Cat {
-    // 私有属性
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA INTERVIEW · 基础篇</span><h1>09　内部类和枚举</h1><p class="page-lead">成员 / 静态 / 局部 / 匿名内部类、枚举类及其序列化</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>9 / 37</strong><span>篇</span></div><div><strong>7 分钟</strong><span>预计阅读</span></div><div><strong>13</strong><span>道面试题</span></div></div></aside></header><nav class="chapter-pager compact" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-08.html"><span>← 上一篇</span><strong>08　类与 Object</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-10.html"><span>下一篇 →</span><strong>10　抽象类和接口</strong></a></nav><figure class="book-figure comic-figure"><a href="assets/java-interview/inner-classes.webp" target="_blank" rel="noreferrer"><img src="assets/java-interview/inner-classes.webp" alt="内部类四兄弟与枚举" loading="lazy"></a><figcaption>成员内部类、静态内部类、局部内部类、匿名内部类；枚举本质是继承 Enum 的 final 类。</figcaption></figure><section class="doc-part"><blockquote><p>说明：原专栏配图所在图床已下线，无法恢复；本节补充了一张原创四格漫画梳理主线，具体细节以正文文字为准。</p></blockquote>
+<p>内部类不仅经常出现在各种面试题中，还会在 Java 源码中频频出现，因此只有搞明白了 Java 内部类，才能搞定面试和看懂各种 Java 源码。</p>
+<h2 id="sec-1">内部类</h2>
+<p>Java 内部类，分为以下四种：</p>
+<ul class="md-list"><li>成员内部类</li><li>静态成员内部类</li><li>局部内部类</li><li>匿名内部类</li></ul>
+<p>下面分别来看这些内部类的使用。</p>
+<h3 id="sec-2">成员内部类</h3>
+<h4 id="sec-3">定义</h4>
+<p>在一个类中定义了另一个类，则将定义在类中的那个类称之为成员内部类。成员内部类也是最普通的内部类。</p>
+<h4 id="sec-4">使用</h4>
+<p>成员内部类的使用示例如下：</p>
+<div class="code-wrap"><pre><code class="language-java">class Outer {
+    public Outer() {
+        System.out.println("Outer Class.");
+    }
+    class Inner {
+        public void sayHi() {
+            System.out.println("Hi, Inner.");
+        }
+    }
+}</code></pre></div>
+<p>其中 Inner 类则为成员内部类。而成员内部类的创建和使用，请参考以下完整的示例代码：</p>
+<div class="code-wrap"><pre><code class="language-java">class InnerTest {
+    public static void main(String[] args) {
+        Outer out = new Outer();
+        // 创建成员内部类
+        Outer.Inner inner = out.new Inner();
+        inner.sayHi();
+    }
+}
+class Outer {
+    public Outer() {
+        System.out.println("Outer Class.");
+    }
+    class Inner {
+        public void sayHi() {
+            System.out.println("Hi, Inner.");
+        }
+    }
+}</code></pre></div>
+<h4 id="sec-5">成员内部类的创建</h4>
+<p>语法：</p>
+<blockquote><p>Outer.Inner inner = new Outer().new Inner();</p></blockquote>
+<h4 id="sec-6">内部类访问外部类</h4>
+<p>语法：</p>
+<blockquote><p>Outer.this.xxx</p></blockquote>
+<p>代码示例：</p>
+<div class="code-wrap"><pre><code class="language-java">class Outer {
+    private String name = "OuterClass";
+    public void sayHi() {
+        System.out.println("Hi, Outer.");
+    }
+    class Inner {
+        public void sayHi() {
+            // 内部类访问外部类
+            Outer.this.sayHi();
+            System.out.println(Outer.this.name);
+            System.out.println("Hi, Inner.");
+        }
+    }
+}
+class InnerTest {
+    public static void main(String[] args) {
+        Outer.Inner inner =  new Outer().new Inner();
+        inner.sayHi();
+    }
+}</code></pre></div>
+<h4 id="sec-7">外部类访问内部类</h4>
+<p>语法：</p>
+<blockquote><p>new Inner().xxx</p></blockquote>
+<p>代码示例：</p>
+<div class="code-wrap"><pre><code class="language-java">class Outer {
+    public void sayHi() {
+        System.out.println(new Inner().name);
+        System.out.println("Hi, Outer.");
+    }
+    private class Inner {
+        String name = "InnerClass";
+        public void sayHi() {
+            System.out.println("Hi, Inner.");
+        }
+    }
+}
+class InnerTest {
+    public static void main(String[] args) {
+        new Outer().sayHi();
+    }
+}</code></pre></div>
+<h4 id="sec-8">小结</h4>
+<ul class="md-list"><li>成员内部类可直接访问外部类（使用：外部类.this.xxx）；</li><li>外部成员类要访问内部类，必须先建立成员内部类对象；</li><li>成员内部类可使用任意作用域修饰（public、protected、默认、private）；</li><li>成员内部类可访问外部类任何作用域修饰的属性和方法；</li><li>外部类建立成员内部类对象之后，可以访问任何作用域修饰的内部类属性和方法。</li></ul>
+<h3 id="sec-9">静态成员内部类</h3>
+<h4 id="sec-10">定义</h4>
+<p>在一个类中定义了另一个 static 类，则将定义在类中的那个 static 类称之为静态成员内部类。</p>
+<p>静态成员内部类也就是给内部成员类加上 static 修饰符。</p>
+<h4 id="sec-11">使用</h4>
+<p>静态成员内部类的使用示例如下：</p>
+<div class="code-wrap"><pre><code class="language-java">class OuterClass {
+    public OuterClass() {
+        System.out.println("OuterClass Init.");
+    }
+    protected static class InnerClass {
+        public void sayHi() {
+            System.out.println("Hi, InnerClass.");
+        }
+    }
+}
+class InnerClassTest {
+    public static void main(String[] args) {
+        OuterClass.InnerClass innerClass = new OuterClass.InnerClass();
+        innerClass.sayHi();
+    }
+}</code></pre></div>
+<p>与内部成员类的创建方式 new Outer().new Inner() 不同，静态成员内部类可使用 new OuterClass.InnerClass()的方式进行创建。</p>
+<p><strong>注意</strong> ：不能从静态成员内部类中访问非静态外部类对象。</p>
+<h3 id="sec-12">局部内部类</h3>
+<h4 id="sec-13">定义</h4>
+<p>一个类定义在另一个类的局部（方法或者任意作用域），这个类就称之为局部内部类。</p>
+<h4 id="sec-14">使用</h4>
+<p>局部内部类的使用示例如下：</p>
+<div class="code-wrap"><pre><code class="language-java">class OutClass {
+    public void sayHi() {
+        class InnerClass {
+            InnerClass(String name) {
+                System.out.println("InnerClass:" + name);
+            }
+        }
+        System.out.println(new InnerClass("Three"));
+        System.out.println("Hi, OutClass");
+    }
+}
+class OutTest {
+    public static void main(String[] args) {
+        new OutClass().sayHi();
+    }
+}</code></pre></div>
+<h4 id="sec-15">局部内部类特点</h4>
+<ul class="md-list"><li>局部内部类不能使用任何访问修饰符；</li><li>局部类如果在方法中，可以直接使用方法中的变量，不需要通过 OutClass.this.xxx 的方式获得。</li></ul>
+<h3 id="sec-16">匿名内部类</h3>
+<h4 id="sec-17">定义</h4>
+<p>没有名字的内部类就叫做匿名内部类。</p>
+<h4 id="sec-18">使用</h4>
+<p>匿名内部类的使用示例如下：</p>
+<div class="code-wrap"><pre><code class="language-java">interface AnonymityOuter {
+    void hi();
+}
+class AnonymityTest {
+    public static void main(String[] args) {
+        AnonymityOuter anonymityOuter = new AnonymityOuter() {
+            @Override
+            public void hi() {
+                System.out.println("Hi, AnonymityOuter.");
+            }
+        };
+        anonymityOuter.hi();
+    }
+}</code></pre></div>
+<p>其中，new AnonymityOuter() 之后的 {...} 大括号包含的部分就为匿名内部类。</p>
+<h4 id="sec-19">匿名内部类特点</h4>
+<ul class="md-list"><li>匿名内部类必须继承一个父类或者实现一个接口</li><li>匿名内部类不能定义任何静态成员和方法</li><li>匿名内部类中的方法不能是抽象的</li></ul>
+<h2 id="sec-20">枚举类</h2>
+<p>枚举类是 JDK 1.5 引入的新特性，使用关键字“enum”声明。枚举功能虽小，却非常实用，大大方便了程序的开发者。</p>
+<h3 id="sec-21">枚举类的使用</h3>
+<p>请参考以下代码：</p>
+<div class="code-wrap"><pre><code class="language-java">enum ColorEnum {
+    RED,
+    BLUE,
+    YELLOW,
+    GREEN
+}
+class EnumTest {
+    public static void main(String[] args) {
+        ColorEnum color = ColorEnum.GREEN;
+        switch (color) {
+            case RED:
+                System.out.println("Red");
+                break;
+            case BLUE:
+                System.out.println("Blue");
+                break;
+            case YELLOW:
+                System.out.println("Yellow");
+                break;
+            case GREEN:
+                System.out.println("Green");
+                break;
+            default:
+                break;
+        }
+    }
+}</code></pre></div>
+<h4 id="sec-22">枚举类命名规范</h4>
+<p>《阿里巴巴 Java 开发手册》对枚举类的命名规范建议，如下图：</p>
+<h4 id="sec-23">扩展枚举类</h4>
+<p>我们可以自定义一些枚举类方法，扩展枚举类的使用，请参考以下代码：</p>
+<div class="code-wrap"><pre><code class="language-java">enum ColorsEnum {
+    RED("红色", 1),
+    BLUE("蓝色", 2),
+    YELLOW("黄色", 3),
+    GREEN("绿色", 4);
+    ColorsEnum(String name, int index) {
+        this.name = name;
+        this.index = index;
+    }
     private String name;
-    private int age;
-    // 构造方法
-    public Cat() {
-    }
-    // 普通方法
-    public void eat() {
-        System.out.println("吃吃吃");
-    }
-    // 对外包装属性
+    private int index;
     public String getName() {
         return name;
     }
     public void setName(String name) {
         this.name = name;
     }
-    public int getAge() {
-        return age;
+    public int getIndex() {
+        return index;
     }
-    public void setAge(int age) {
-        this.age = age;
+    public void setIndex(int index) {
+        this.index = index;
     }
-}</code></pre></div>
-<h3 id="sec-2">类引用</h3>
-<p>当我们需要使用不同包下的类时，就需要使用 import 导入包或类，这个时候才能正常使用。例如，我们要使用 java.util 下的 ArrayList 就必须使用 <code>import java.util.ArrayList</code>，请参考以下代码：</p>
-<div class="code-wrap"><pre><code class="language-java">// 导入 ArrayList 类
-import java.util.ArrayList;
-class importTest {
+}
+class EnumTest {
     public static void main(String[] args) {
-        ArrayList list = new ArrayList();
+        System.out.println(ColorsEnum.RED.getName());
+        System.out.println(ColorsEnum.RED.getIndex());
     }
 }</code></pre></div>
-<p><strong>类引用的高级用法</strong></p>
-<p>import 还可以导入静态方法和静态域的功能，比如以下代码：</p>
-<div class="code-wrap"><pre><code class="language-java">// 导入 static 静态域的功能
-import static java.lang.System.*;
-class staticTest {
+<p>执行以上代码返回的结果：</p>
+<div class="code-wrap"><pre><code class="language-text">红色
+1</code></pre></div>
+<h2 id="sec-24">相关面试题</h2>
+<h3 id="sec-25" class="md-q">1. Java 中的内部类有哪些？</h3>
+<p>答：内部类包含以下 4 种：</p>
+<ul class="md-list"><li>静态内部类：static class StaticInnerClass{}；</li><li>成员内部类：private class InstanceInnerClass{}；</li><li>局部内部类：定义在方法或者表达式内部；</li><li>匿名内部类：(new Thread(){}).start()。</li></ul>
+<h3 id="sec-26" class="md-q">2. 以下关于匿名内部类说法错误的是？</h3>
+<p>A：匿名内部类必须继承一个父类或者实现一个接口 B：匿名内部类中的方法不能是抽象的 C：匿名内部类可以实现接口的部分抽象方法 D：匿名内部类不能定义任何静态成员和方法</p>
+<p>答：C 题目解析：匿名内部类规定必须实现接口的所有抽象方法，否则程序会报错，如下图所示。</p>
+<h3 id="sec-27" class="md-q">3. 以下枚举类比较“==”和“equals”结果一致吗？为什么？</h3>
+<div class="code-wrap"><pre><code class="language-java">class EnumTest {
     public static void main(String[] args) {
-        out.println("hi");
+        ColorEnum redColor = ColorEnum.RED;
+        ColorEnum redColor2 = ColorEnum.RED;
+        System.out.println(redColor == redColor2);
+        System.out.println(redColor.equals(redColor2));
     }
+}
+enum ColorEnum {
+    RED,
+    BLUE
 }</code></pre></div>
-<p>以上代码也可以顺利的执行，这也是 import 好玩的一个地方。</p>
-<h3 id="sec-3">访问修饰符</h3>
-<p>在 Java 中访问修饰符有以下四种：</p>
-<ul class="md-list"><li>public</li><li>protected</li><li>默认</li><li>private</li></ul>
-<p>具体介绍如下表：</p>
-<div class="table-wrap"><table class="wide" style="--cols:6"><thead><tr><th>访问级别</th><th>访问控制修饰符</th><th>同类</th><th>同包</th><th>子类</th><th>不同的包</th></tr></thead><tbody><tr><th>公开</th><td>public</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><th>受保护</th><td>protected</td><td>✓</td><td>✓</td><td>✓</td><td>×</td></tr><tr><th>默认</th><td>没有访问修饰符</td><td>✓</td><td>✓</td><td>×</td><td>×</td></tr><tr><th>私有</th><td>private</td><td>✓</td><td>×</td><td>×</td><td>×</td></tr></tbody></table></div>
-<p>（1）在开发中要尽可能地加上访问修饰符（提高程序的可读性）；</p>
-<p>（2）无特殊要求的情况下，类内部的变量应该设置为私有的（防止外部篡改）。</p>
-<h3 id="sec-4">构造方法</h3>
-<p>构造方法也叫构造器或构造函数，它的作用是对类进行初始化，比如以下代码：</p>
-<div class="code-wrap"><pre><code class="language-java">class Cat {
-    // 构造方法
-    public Cat(String name, int age) {
-        this.name = name;
-        this.age = age;
+<p>答：结果一致，都是 <code>true</code>。题目分析：因为枚举类重写了 equals 方法，equals 方法里直接使用的 <code>==</code> 比较的，而枚举类不能通过 new 进行创建，使用 ColorEnum.RED 得到的对象，其实使用的是对象的引用地址，所以 <code>==</code> 比较的结果一定是 true。equals 被重写的源码如下图：</p>
+<h3 id="sec-28" class="md-q">4. 使用静态内部类的好处有哪些？</h3>
+<p>答：使用静态内部类的好处如下：作用域不会扩散到包外；</p>
+<ul class="md-list"><li>可以通过“外部类.内部类”的方式直接访问；</li><li>内部类可以访问外部类中的所有静态属性和方法。</li></ul>
+<h3 id="sec-29" class="md-q">5. 以下代码执行的结果是？</h3>
+<div class="code-wrap"><pre><code class="language-java">class OuterClass {
+    String name = "OuterClass";
+    protected static class InnerClass {
+        String name = "InnerClass";
+        public void sayHi() {
+            System.out.println(OuterClass.this.name);
+        }
     }
+}
+class InnerClassTest {
     public static void main(String[] args) {
-        Cat cat = new Cat("喵星人",2);
-        System.out.println(cat.getName());
-        System.out.println(cat.getAge());
-    }
-    private String name;
-    private int age;
-    public String getName() {
-        return name;
-    }
-    public void setName(String name) {
-        this.name = name;
-    }
-    public int getAge() {
-        return age;
-    }
-    public void setAge(int age) {
-        this.age = age;
+        OuterClass.InnerClass innerClass = new OuterClass.InnerClass();
+        innerClass.sayHi();
     }
 }</code></pre></div>
-<p>以上代码执行结果如下：</p>
-<div class="code-wrap"><pre><code class="language-text">喵星人
-2</code></pre></div>
-<p><strong>构造方法五大原则：</strong></p>
-<ol class="md-list"><li>构造方法必须与类同名；</li><li>构造方法的参数可以没有或者有多个；</li><li>构造方法不能有返回值；</li><li>每个类可以有一个或多个构造方法；</li><li>构造方法总是伴随着 new 操作一起使用。</li></ol>
-<h3 id="sec-5">继承</h3>
-<p>用法：使用 extends 关键字来实现类的继承，示例代码如下：</p>
-<div class="code-wrap"><pre><code class="language-java">class Animal {
-    public void eat() {
-        System.out.println("Animal");
+<p>答：程序报错。题目解析：在静态成员内部类中不能直接访问非静态外部类，因此程序会报错。</p>
+<h3 id="sec-30" class="md-q">6. 成员内部类和局部内部类有什么区别？</h3>
+<p>答：内部成员类和局部内部类的区别如下。</p>
+<ul class="md-list"><li>内部成员类可以使用任意访问修饰符，局部内部类不能使用任何访问修饰符；</li><li>局部内部类是声明在外部类的方法或其他作用域范围内的，内部类是直接声明在外部类之中的，与方法和属性平级。</li></ul>
+<h3 id="sec-31" class="md-q">7. 为什么要使用内部类？内部类的使用场景有哪些？</h3>
+<p>答：使用内部类的好处有以下两个。</p>
+<ul class="md-list"><li>可以作为多继承的一种实现方式，最早内部类的实现就是平衡 Java 语言中没有多继承的一种方式；</li><li>方便将存在一定逻辑关系的类组织在一起，又可以对外界隐藏。</li></ul>
+<p>内部类可以作为多继承的一种实现方式进行使用，因为每个内部类都能独立的继承一个类或接口，所以整个类就可以实现多继承。</p>
+<h3 id="sec-32" class="md-q">8. 以下代码执行的结果是？</h3>
+<div class="code-wrap"><pre><code class="language-java">class Outer {
+    public int num = 1;
+    class Inner {
+        public int num = 2;
+        public void show() {
+            int num = 3;
+            System.out.println(num);
+            System.out.println(this.num);
+            System.out.println(Outer.this.num);
+        }
     }
 }
-class Cat extends Animal {
-}
-public class eTest implements Cloneable {
+class InnerTest {
     public static void main(String[] args) {
-        Animal cat = new Cat();
-        cat.eat();
+        new Outer().new Inner().show();
     }
 }</code></pre></div>
-<p>以上程序执行结果：<code>Animal</code></p>
-<p><strong>继承使用技巧：</strong></p>
-<ul class="md-list"><li>将公共的变量或者方法提取到超类中；</li><li>除非所有的方法都有继承的意义，否则不要使用继承；</li><li>在方法覆盖时不要改变原有方法的预期行为。</li></ul>
-<h2 id="sec-6">Object</h2>
-<p>Object 类是 Java 中的一个特殊类，它是所有类的父类，Java 中的类都直接或间接的继承自 Object 类。</p>
-<p>Object 类的常用方法如下：</p>
-<ul class="md-list"><li>equals()：对比两个对象是否相同</li><li>getClass()：返回一个对象的运行时类</li><li>hashCode()：返回该对象的哈希码值</li><li>toString()：返回该对象的字符串描述</li><li>wait()：使当前的线程等待</li><li>notify()：唤醒在此对象监视器上等待的单个线程</li><li>notifyAll()：唤醒在此对象监视器上等待的所有线程</li><li>clone()：克隆一个新对象</li></ul>
-<p>关于更多 Object 的内容，如克隆（深克隆、浅克隆）、线程等待和唤醒，会在后面的章节中详细介绍。</p>
-<h2 id="sec-7">相关面试题</h2>
-<h3 id="sec-8" class="md-q">1. 类的组成部分有哪些？</h3>
-<p>答：在 Java 语言中，类主要是由方法和变量两部分组成。</p>
-<h3 id="sec-9" class="md-q">2. 类与对象有哪些区别？</h3>
-<p>答：类是一个抽象的概念，是对某一事物的描述；而对象是类的实例，是实实在在存在的个体。比如，“人”就是一个类（一个概念），而一个具体的人就是实实在在的一个“对象”。</p>
-<h3 id="sec-10" class="md-q">3. Java 中可以多继承吗？</h3>
-<p>答：Java 中只能单继承，但可以实现多接口。</p>
-<h3 id="sec-11" class="md-q">4. Java 中为什么不能实现多继承？</h3>
-<p>答：从技术的实现角度来说，是为了降低编程的复杂性。假设 A 类中有一个 m() 方法，B 类中也有一个 m() 方法，如果 C 类同时继承 A 类和 B 类，那调用 C 类的 m() 方法时就会产生歧义，这无疑增加了程序开发的复杂性，为了避免这种问题的产生，Java 语言规定不能多继承类，但可以实现多接口。</p>
-<h3 id="sec-12" class="md-q">5. 覆盖和重载有哪些区别？</h3>
-<p>答：覆盖和重载的区别如下：</p>
-<ul class="md-list"><li>覆盖（Override）是指子类对父类方法的一种重写，只能比父类抛出更少的异常，访问权限不能比父类的小，被覆盖的方法不能是 private，否则只是在子类中重新定义了一个方法；</li><li>重载（Overload）表示同一个类中可以有多个名称相同的方法，但这些方法的参数列表各不相同。</li></ul>
-<h3 id="sec-13" class="md-q">6. 以下不属于重载特性的是？</h3>
-<p>A：方法的参数类型不同 B：方法的返回值不同 C：方法的参数个数不同 D：方法的参数顺序不同</p>
-<p>答：B</p>
-<h3 id="sec-14" class="md-q">7. 为什么方法不能根据返回类型来区分重载？</h3>
-<p>答：因为在方法调用时，如果不指定类型信息，编译器就不知道你要调用哪个方法了。比如，以下代码：</p>
-<div class="code-wrap"><pre><code class="language-java">float max(int x,int y);
-int max(int x,int y);
-// 方法调用
-max(1,2);</code></pre></div>
-<p>因为 <code>max(1,2)</code> 没有指定返回值，编译器就不知道要调用哪个方法了。</p>
-<h3 id="sec-15" class="md-q">8. 构造方法有哪些特征？</h3>
-<p>答：构造方法的特征如下：</p>
-<ul class="md-list"><li>构造方法必须与类名相同；</li><li>构造方法没有返回类型（void 也不能有）；</li><li>构造方法不能被继承、覆盖、直接调用；</li><li>类定义时提供了默认的无参构造方法；</li><li>构造方法可以私有，外部无法使用私有构造方法创建对象。</li></ul>
-<h3 id="sec-16" class="md-q">9. 构造函数能不能被覆盖？能不能被重载？</h3>
-<p>答：构造函数可以重载，但不能覆盖。</p>
-<h3 id="sec-17" class="md-q">10. 以下说法正确的是？</h3>
-<p>A：类中的构造方法不能忽略 B：构造方法可以作为普通方法被调用 C：构造方法在对象被 new 时被调用 D：一个类只能有一个构造方法</p>
-<p>答：C</p>
-<h3 id="sec-18" class="md-q">11. 以下程序执行的结果是？</h3>
-<div class="code-wrap"><pre><code class="language-java">class ExecTest {
-    public static void main(String[] args) {
-        Son son = new Son();
-    }
-}
-class Parent{
-    {
-        System.out.print("1");
-    }
-    static{
-        System.out.print("2");
-    }
-    public Parent(){
-        System.out.print("3");
-    }
-}
-class Son extends Parent{
-    {
-        System.out.print("4");
-    }
-    static{
-        System.out.print("5");
-    }
-    public Son(){
-        System.out.print("6");
+<p>答：输出内容如下。</p>
+<div class="code-wrap"><pre><code class="language-text">3
+2
+1</code></pre></div>
+<h3 id="sec-33" class="md-q">9. 枚举有哪些应用场景？</h3>
+<p>答：枚举类的主要应用场景如下：<strong>① 枚举类可作为高级的常量类</strong>示例代码如下：</p>
+<div class="code-wrap"><pre><code class="language-java">public enum Color {
+    RED("#FF0000", "255,0,0"),
+    GREEN("#00FFFF", "0,255,255"),
+    YELLOW("#FFFF00", "255,255,0");
+    String hex, rgb;
+    Color(String hex, String rgb) {
+ this.hex = hex;
+ this.rgb = rgb;
     }
 }</code></pre></div>
-<p>答：打印的结果是：<code>251346</code></p>
-<p>加载顺序如下：</p>
-<ul class="md-list"><li>执行父类的静态成员；</li><li>执行子类的静态成员；</li><li>父类的实例成员和实例初始化；</li><li>执行父类构造方法；</li><li>子类的实例成员和实例初始化；</li><li>子类构造方法。</li></ul>
-<h3 id="sec-19" class="md-q">12. 以下程序执行的结果是？</h3>
-<div class="code-wrap"><pre><code class="language-java">class A {
-    public int x = 0;
-    public static int y = 0;
-    public void m() {
-        System.out.print("A");
-    }
-}
-class B extends A {
-    public int x = 1;
-    public static int y = 2;
-    public void m() {
-        System.out.print("B");
-    }
-    public static void main(String[] args) {
-        A myClass = new B();
-        System.out.print(myClass.x);
-        System.out.print(myClass.y);
-        myClass.m();
-    }
+<p><strong>② 枚举类可方便的用于 switch 判断</strong>示例代码如下：</p>
+<div class="code-wrap"><pre><code class="language-java">switch(color)
+{
+case RED:
+    System.out.println("红灯停");
+    break;
+case GREEN:
+    System.out.println("绿灯行");
+    break;
+case YELLOW:
+    System.out.println("看情况");
+    break;
+default:
+    System.out.println("灯坏了");
 }</code></pre></div>
-<p>答：打印的结果是：<code>00B</code></p>
-<p>题目解析：在 Java 语言中，变量不能被重写。</p>
-<h3 id="sec-20" class="md-q">13. 以下程序执行的结果是？</h3>
-<div class="code-wrap"><pre><code class="language-java">class A {
-    public void m(A a) {
-        System.out.println("AA");
-    }
-    public void m(D d) {
-        System.out.println("AD");
-    }
-}
-class B extends A {
-    @Override
-    public void m(A a) {
-        System.out.println("BA");
-    }
-    public void m(B b) {
-        System.out.println("BD");
-    }
-    public static void main(String[] args) {
-        A a = new B();
-        B b = new B();
-        C c = new C();
-        D d = new D();
-        a.m(a);
-        a.m(b);
-        a.m(c);
-        a.m(d);
-    }
-}
-class C extends B{}
-class D extends B{}</code></pre></div>
-<p>答：打印结果如下。</p>
-<div class="code-wrap"><pre><code class="language-text">BA
-BA
-BA
-AD</code></pre></div>
-<p>题目解析：</p>
-<ul class="md-list"><li>第一个 BA：因为 A 的 m() 方法，被子类 B 重写了，所以输出是：BA；</li><li>第二个 BA：因为 B 是 A 的子类，当调用父类 m() 方法时，发现 m() 方法被 B 类重写了，所以会调用 B 中的 m() 方法，输出就是：BA；</li><li>第三个 BA：因为 C 是 B 的子类，会直接调用 B 的 m() 方法，所以输出就是：BA；</li><li>第四个 AD：因为 D 是 A 的子类，所以会调用 A 的 m() 方法，所以输出就是：AD。</li></ul>
-<h3 id="sec-21" class="md-q">14. Java 中的 this 和 super 有哪些区别？</h3>
-<p>答：this 和 super 都是 Java 中的关键字，起指代作用，在构造方法中必须出现在第一行，它们的区别如下。</p>
-<ul class="md-list"><li>基础概念：this 是访问本类实例属性或方法；super 是子类访问父类中的属性或方法。</li><li>查找范围：this 先查本类，没有的话再查父类；super 直接访问父类。</li><li>使用：this 单独使用时，表示当前对象；super 在子类覆盖父类方法时，访问父类同名方法。</li></ul>
-<h3 id="sec-22" class="md-q">15. 在静态方法中可以使用 this 或 super 吗？为什么？</h3>
-<p>答：在静态方法中不能使用 this 或 super，因为 this 和 super 指代的都是需要被创建出来的对象，而静态方法在类加载的时候就已经创建了，所以没办法在静态方法中使用 this 或 super。</p>
-<h3 id="sec-23" class="md-q">16. 静态方法的使用需要注意哪些问题？</h3>
-<p>答：静态方法的使用需要注意以下两个问题：</p>
-<ul class="md-list"><li>静态方法中不能使用实例成员变量和实例方法；</li><li>静态方法中不能使用 this 和 super。</li></ul>
-<h3 id="sec-24" class="md-q">17. final 修饰符的作用有哪些？</h3>
-<p>答：final 修饰符作用如下：</p>
-<ul class="md-list"><li>被 final 修饰的类不能被继承；</li><li>被 final 修饰的方法不能被重写；</li><li>被 final 修饰的变量不能被修改。</li></ul>
-<h3 id="sec-25" class="md-q">18. 覆盖 equals() 方法的时候需要遵守哪些规则？</h3>
-<p>答：Oracle 官方的文档对于 equals() 重写时制定的规则如下。</p>
-<ul class="md-list"><li>自反性：对于任意非空的引用值 x，x.equals(x) 返回值为真。</li><li>对称性：对于任意非空的引用值 x 和 y，x.equals(y) 必须和 y.equals(x) 返回相同的结果。</li><li>传递性：对于任意的非空引用值 x、y 和 z，如果 x.equals(y) 返回值为真，y.equals(z) 返回值也为真，那么 x.equals(z) 也必须返回值为真。</li><li>一致性：对于任意非空的引用值 x 和 y，无论调用 x.equals(y) 多少次，都要返回相同的结果。在比较的过程中，对象中的数据不能被修改。</li><li>对于任意的非空引用值 x，x.equals(null) 必须返回假。</li></ul>
-<p>此题目不要求记忆，能知道大概即可，属于加分项题目。</p>
-<h3 id="sec-26" class="md-q">19. 在 Object 中 notify() 和 notifyAll() 方法有什么区别？</h3>
-<p>答：notify() 方法随机唤醒一个等待的线程，而 notifyAll() 方法将唤醒所有在等待的线程。</p>
-<h3 id="sec-27" class="md-q">20. 如何使用 clone() 方法？</h3>
-<p>答：如果是同一个类中使用的话，只需要实现 Cloneable 接口，定义或者处理 CloneNotSupportedException 异常即可，请参考以下代码：</p>
-<div class="code-wrap"><pre><code class="language-java">class CloneTest implements Cloneable {
-    int num;
-    public static void main(String[] args) throws CloneNotSupportedException {
-        CloneTest ct = new CloneTest();
-        ct.num = 666;
-        System.out.println(ct.num);
-        CloneTest ct2 = (CloneTest) ct.clone();
-        System.out.println(ct2.num);
-    }
+<h3 id="sec-34" class="md-q">10. 枚举类在 JVM 中是如何实现的？</h3>
+<p>答：枚举类在 JVM（Java 虚拟机） 中其实是通过普通的 static final 形式实现的。题目解析：我们使用 javap 命令来分析枚举类最终编译的结果，查看编译后的结果，就找到了枚举类在 JVM 中的具体实现了。首先定义一个枚举类，代码如下：</p>
+<div class="code-wrap"><pre><code class="language-java">enum DBEnum {
+    ORACLE,
+    DB2,
+    MYSQL,
+    SQLSERVER
 }</code></pre></div>
-<p>如果非内部类调用 clone() 的话，需要重写 clone() 方法，请参考以下代码：</p>
-<div class="code-wrap"><pre><code class="language-java">class CloneTest implements Cloneable {
-    int num;
-    public static void main(String[] args) throws CloneNotSupportedException {
-        CloneTest ct = new CloneTest();
-        ct.num = 666;
-        System.out.println(ct.num);
-        CloneTest ct2 = (CloneTest) ct.clone();
-        System.out.println(ct2.num);
-    }
-    @Override
-    protected Object clone() throws CloneNotSupportedException {
-        return super.clone();
-    }
-}
-public class CloneTest2 {
-    public static void main(String[] args) throws CloneNotSupportedException {
-        CloneTest ct = new CloneTest();
-        ct.num = 666;
-        System.out.println(ct.num);
-        CloneTest ct2 = (CloneTest) ct.clone();
-        System.out.println(ct2.num);
-    }
+<p>再使用命令 <code>javac DBEnum.java</code> 编译 .class 文件，然后再使用命令 <code>javap DBEnum.class</code>，我们看到最终执行的结果如下：</p>
+<div class="code-wrap"><pre><code class="language-java">Compiled from "EnumTest.java"
+final class DBEnum extends java.lang.Enum&lt;DBEnum&gt; {
+public static final DBEnum ORACLE;
+public static final DBEnum DB2;
+public static final DBEnum MYSQL;
+public static final DBEnum SQLSERVER;
+public static DBEnum[] values();
+public static DBEnum valueOf(java.lang.String);
+static {};
 }</code></pre></div>
-<h2 id="sec-28">总结</h2>
-<p>本文我们学习了类的基础用法，类引用：import 和 import static，访问修饰符的作用，构造函数和继承的特点以及使用技巧等，通过这些内容让我们对整个 Java 程序的组成，有了更加清晰直观的印象。</p>
-<blockquote><p><a href="https://github.com/vipstone/java-interview/tree/master/interview-code/src/main/java/com/interview" target="_blank" rel="noreferrer">点击此处下载本讲源码</a></p></blockquote></section><nav class="chapter-pager" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-08.html"><span>← 上一篇</span><strong>08　数组和排序算法</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-10.html"><span>下一篇 →</span><strong>10　内部类和枚举</strong></a></nav>
+<p>由此可以断定，枚举类在 JVM 中的实现也是通过普通的 static final 实现的。</p>
+<h3 id="sec-35" class="md-q">11. 枚举类可以被继承吗？</h3>
+<p>答：不能被继承，因为枚举类编译后的实际代码是 final class 的形式，类被 final 修饰了自然不能被继承。</p>
+<h3 id="sec-36" class="md-q">12. 枚举类是否是线程安全的？</h3>
+<p>答：枚举类是线程安全的，因为枚举类被编译后是 final class 的形式存在的，所以枚举类是线程安全的。</p>
+<h3 id="sec-37" class="md-q">13. 枚举是否可以被序列化？</h3>
+<p>答：枚举是可以被序列化的，Oracle 官方对此给出了说明，内容如下：</p>
+<blockquote><p>Enum constants are serialized differently than ordinary serializable or externalizable objects. The serialized form of an enum constant consists solely of its name; field values of the constant are not transmitted. To serialize an enum constant, ObjectOutputStream writes the string returned by the constant's name method. Like other serializable or externalizable objects,enum constants can function as the targets of back references appearing subsequently in the serialization stream. The process by which enum constants are serialized cannot be customized; any class-specific writeObject and writeReplace methods defined by enum types are ignored during serialization.Similarly, any serialPersistentFields or serialVersionUID field declarations are also ignored--all enum types have a fixed serialVersionUID of 0L</p></blockquote>
+<p>原文地址：<a href="https://docs.oracle.com/javase/8/docs/api/java/io/ObjectOutputStream.html" target="_blank" rel="noreferrer">docs.oracle.com/javase/8/docs/api/java/io/ObjectOutputStream.html</a>大致的意思是说：枚举的序列化和其他普通类的序列化不同，枚举序列化的时候，只是将枚举对象的 name 属性输出到结果中，反序列化的时候则是通过 java.lang.Enum 的 valueOf 方法根据名字查找枚举对象。</p>
+<h2 id="sec-38">总结</h2>
+<p>通过本文我们系统地学习了 Java 的各种内部类：静态内部类、成员内部类、局部内部类、匿名内部类，知道了它们特点和区别，并学习了枚举类了使用，知道了枚举类在编译之后，其实还是普通的最终类（final class）。</p>
+<blockquote><p><a href="https://github.com/vipstone/java-interview/tree/master/interview-code/src/main/java/com/interview" target="_blank" rel="noreferrer">点击此处下载本文源码</a></p></blockquote></section><nav class="chapter-pager" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-08.html"><span>← 上一篇</span><strong>08　类与 Object</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-10.html"><span>下一篇 →</span><strong>10　抽象类和接口</strong></a></nav>
       <footer class="page-footer">
         <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-27</span>
         <a href="index.html">回到总览</a>

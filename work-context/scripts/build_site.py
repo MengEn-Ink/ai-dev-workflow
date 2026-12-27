@@ -35,56 +35,114 @@ def java_column_slug(path: Path) -> str:
 JAVA_COLUMN_COMICS = {
     "README.md": (
         "column-overview.webp",
-        "Java 面试全解析 40 篇学习地图漫画",
+        "Java 面试全解析 37 篇学习地图漫画",
         "先看地图：基础 → 集合 → 并发 → 框架 → 数据库 → 进阶，按顺序推进。",
     ),
-    "03-primitives-wrappers.md": (
-        "ch03-integer-cache.webp",
+    "02-primitives-wrappers.md": (
+        "integer-cache.webp",
         "Integer 缓存：127 相等，128 不等",
         "缓存区间是 -128 到 127；区间内复用同一对象，超出后各自创建对象，值比较统一用 equals。",
     ),
-    "14-map.md": (
-        "ch14-hashmap.webp",
+    "04-operators-flow.md": (
+        "increment-difference.webp",
+        "i++ 和 ++i 的区别：先取值还是先自增",
+        "i++ 先返回旧值再自增，++i 先自增再返回新值；循环边界和表达式里尤其容易出错。",
+    ),
+    "09-inner-enum.md": (
+        "inner-classes.webp",
+        "内部类四兄弟与枚举",
+        "成员内部类、静态内部类、局部内部类、匿名内部类；枚举本质是继承 Enum 的 final 类。",
+    ),
+    "11-clone-serialization.md": (
+        "clone-depth.webp",
+        "浅克隆与深克隆：引用类型复制到哪一层",
+        "浅克隆只复制对象本身，引用字段仍指向原对象；深克隆递归复制引用对象，可用序列化等方式实现。",
+    ),
+    "13-map.md": (
+        "hashmap-structure.webp",
         "HashMap 怎么存数据：哈希找桶、冲突成链、满则扩容",
         "JDK 8 及以后是数组 + 链表 + 红黑树；链表长度达到 8 且容量达到 64 才会树化。",
     ),
-    "20-threadpoolexecutor.md": (
-        "ch20-threadpool.webp",
+    "14-generics-iterator.md": (
+        "generics-erasure.webp",
+        "泛型与类型擦除：编译后类型去哪了",
+        "泛型检查主要发生在编译期，运行前类型参数会被擦除；通配符记住 PECS：生产者 extends，消费者 super。",
+    ),
+    "15-queue.md": (
+        "queue-family.webp",
+        "队列家族：普通队列、双端队列、阻塞队列与延迟队列",
+        "Queue 先进先出，Deque 两端进出，BlockingQueue 用于生产者消费者，DelayQueue 按到期时间出队。",
+    ),
+    "18-thread.md": (
+        "thread-lifecycle.webp",
+        "线程的一生：从新建到终止",
+        "NEW → RUNNABLE → BLOCKED / WAITING / TIMED_WAITING → TERMINATED；创建方式有继承 Thread、实现 Runnable / Callable 和线程池。",
+    ),
+    "19-threadpoolexecutor.md": (
+        "threadpool-flow.webp",
         "线程池接单顺序：核心线程 → 队列 → 非核心线程 → 拒绝策略",
         "任务先交给核心线程，再进队列；队列满了才创建非核心线程，仍放不下才触发拒绝策略。",
     ),
-    "25-locks-cas.md": (
-        "ch25-cas-aba.webp",
+    "22-synchronized-reentrantlock.md": (
+        "sync-vs-reentrantlock.webp",
+        "synchronized 与 ReentrantLock：两把锁怎么选",
+        "synchronized 由 JVM 管理加锁释放；ReentrantLock 是 API 锁，支持公平锁、可中断、超时获取和多个条件队列，但必须手动 unlock。",
+    ),
+    "24-locks-cas.md": (
+        "cas-aba.webp",
         "CAS 与 ABA 陷阱：值回退了，中间却变过",
         "CAS 比较并交换；ABA 问题用版本号解决，Java 提供 AtomicStampedReference。",
     ),
-    "27-springmvc.md": (
-        "ch27-springmvc.webp",
+    "26-springmvc.md": (
+        "springmvc-flow.webp",
         "一次 Spring MVC 请求的旅行",
         "DispatcherServlet 统一调度，HandlerMapping 找处理器，Controller 处理业务，ViewResolver 解析视图。",
     ),
-    "34-redis.md": (
-        "ch34-redis-cache.webp",
+    "27-springboot.md": (
+        "springboot-autoconfig.webp",
+        "Spring Boot 自动配置：约定大于配置",
+        "启动类上的 @SpringBootApplication 组合了配置类、自动配置和组件扫描；starter 引入依赖，内嵌容器让项目可以直接 java -jar 运行。",
+    ),
+    "30-message-queue.md": (
+        "message-queue-flow.webp",
+        "消息队列三段式：生产者、Broker 与消费者",
+        "消息队列解决异步、解耦、削峰；可靠性要看发送确认、Broker 持久化、消费 ACK 与幂等。",
+    ),
+    "31-distributed-framework.md": (
+        "zookeeper-registry.webp",
+        "注册中心：分布式服务的通讯录",
+        "服务提供者注册到 Zookeeper，消费者订阅并拿到地址列表；Dubbo 负责远程调用，Spring Cloud 提供微服务全家桶。",
+    ),
+    "33-redis.md": (
+        "redis-cache.webp",
         "缓存三兄弟：穿透、击穿、雪崩",
         "穿透做空值缓存或布隆过滤器，击穿用互斥锁或逻辑过期，雪崩给过期时间加随机值。",
     ),
-    "37-jvm.md": (
-        "ch37-jvm-memory.webp",
+    "34-design-patterns.md": (
+        "design-patterns.webp",
+        "设计模式四件套：单例、工厂、代理与观察者",
+        "单例控制实例数量，工厂封装对象创建，代理增强访问，观察者处理事件通知；Spring 里到处是它们的身影。",
+    ),
+    "35-algorithms.md": (
+        "binary-search.webp",
+        "二分查找：每次把范围砍一半",
+        "前提是有序；用 left + (right - left) / 2 防溢出，循环条件 left <= right，更新边界别写死。",
+    ),
+    "36-jvm.md": (
+        "jvm-memory.webp",
         "JVM 内存地图：线程私有、线程共享与分代回收",
         "栈私有、堆共享；对象多在 Eden 出生，GC 按分代回收。",
     ),
 }
 
 JAVA_COLUMN_GROUPS = [
-    (1, 1, "开篇"),
-    (2, 12, "基础篇"),
-    (13, 16, "集合与数据结构"),
-    (17, 18, "IO 与代理"),
-    (19, 25, "并发篇"),
-    (26, 30, "框架与数据访问"),
-    (31, 34, "分布式与数据库"),
-    (35, 38, "进阶专题"),
-    (39, 40, "结语与加餐"),
+    (1, 11, "基础篇"),
+    (12, 15, "集合与数据结构"),
+    (16, 17, "IO 与代理"),
+    (18, 24, "并发篇"),
+    (25, 29, "框架与数据访问"),
+    (30, 33, "分布式与数据库"),
+    (34, 37, "进阶专题"),
 ]
 
 
@@ -172,7 +230,7 @@ def _jcompare(cols: list[tuple[str, str, str, str]]) -> str:
 
 
 def java_column_diagrams(filename: str) -> str:
-    if filename == "02-java-execution.md":
+    if filename == "01-java-execution.md":
         return diagram(
             "Java 执行链路",
             "图解",
@@ -187,7 +245,7 @@ def java_column_diagrams(filename: str) -> str:
             "先编译成字节码，再由 JVM 加载与执行；热点代码由 JIT 编译成机器码，兼顾跨平台与性能。",
             "流程",
         )
-    if filename == "04-string.md":
+    if filename == "03-string.md":
         return diagram(
             "字符串的两种创建方式",
             "图解",
@@ -199,7 +257,7 @@ def java_column_diagrams(filename: str) -> str:
             "面试常考：字面量复用常量池对象，new 每次在堆里创建新对象。",
             "对比",
         )
-    if filename == "06-exceptions.md":
+    if filename == "05-exceptions.md":
         return diagram(
             "异常体系速记",
             "图解",
@@ -213,7 +271,7 @@ def java_column_diagrams(filename: str) -> str:
             "先分清 Error 与 Exception，再区分受检异常和 RuntimeException。",
             "层级",
         )
-    if filename == "13-collection.md":
+    if filename == "12-collection.md":
         return diagram(
             "集合体系一张图",
             "图解",
@@ -226,7 +284,7 @@ def java_column_diagrams(filename: str) -> str:
             "Collection 是单列集合根接口；Map 是键值映射，单独成体系，不属于 Collection。",
             "全景",
         )
-    if filename == "17-io.md":
+    if filename == "16-io.md":
         return diagram(
             "BIO、NIO 与 AIO",
             "图解",
@@ -238,7 +296,7 @@ def java_column_diagrams(filename: str) -> str:
             "记住三个关键词：BIO 阻塞、NIO 多路复用、AIO 异步回调。",
             "对比",
         )
-    if filename == "22-threadlocal.md":
+    if filename == "21-threadlocal.md":
         return diagram(
             "ThreadLocal 隔离模型",
             "图解",
@@ -250,7 +308,7 @@ def java_column_diagrams(filename: str) -> str:
             "数据存在每个线程自己的 ThreadLocalMap 里，不是存在 ThreadLocal 对象里。",
             "模型",
         )
-    if filename == "24-juc-tools.md":
+    if filename == "23-juc-tools.md":
         return diagram(
             "四个并发同步工具",
             "图解",
@@ -263,7 +321,7 @@ def java_column_diagrams(filename: str) -> str:
             "都用于线程协作：CountDownLatch 等别人，CyclicBarrier 互相等，Semaphore 管许可，Phaser 分阶段。",
             "对比",
         )
-    if filename == "29-mybatis.md":
+    if filename == "28-mybatis.md":
         return diagram(
             "MyBatis 执行流程",
             "图解",
@@ -278,7 +336,7 @@ def java_column_diagrams(filename: str) -> str:
             "核心对象：SqlSessionFactory 全局唯一，SqlSession 每次请求创建并及时关闭。",
             "流程",
         )
-    if filename == "33-mysql.md":
+    if filename == "32-mysql.md":
         return diagram(
             "索引四件事",
             "图解",
@@ -1726,7 +1784,7 @@ def knowledge_system_diagrams() -> str:
     )
     maintain = flowchart_asset("site-knowledge-system-05", "页面维护闭环")
     return (
-        diagram("页面体系：8 个导航组、112 个页面", "图 01", groups, "从全书进入，按学习地图读一遍；也可以按主题全景、实现细节、问答和实践逐层展开。", "地图")
+        diagram("页面体系：8 个导航组、109 个页面", "图 01", groups, "从全书进入，按学习地图读一遍；也可以按主题全景、实现细节、问答和实践逐层展开。", "地图")
         + diagram("内容生产与发布流水线", "图 02", pipeline, "Markdown 是唯一源文档，HTML 和搜索索引由脚本生成；发布前跑门禁，Pages 只托管静态产物。", "流水线")
         + diagram("三条阅读路径", "图 03", paths, "时间不同，顺序不同；面试速览先背主线，项目深挖看状态机，架构评审先补背景。", "路径")
         + diagram("图示类型与颜色约定", "图 04", legend, "颜色只做辅助，不替代文字；每张图都应有标题、编号、短标签和图注。", "图例")
@@ -2079,7 +2137,7 @@ def build_home_v2() -> tuple[str, list[tuple[int, str, str]]]:
   <aside class="quick-panel">
     <span class="mono-label">KNOWLEDGE SYSTEM</span>
     <div class="quick-stats">
-      <div><strong>112</strong><span>功能页面</span></div>
+      <div><strong>109</strong><span>功能页面</span></div>
       <div><strong>370,000+</strong><span>中文字符</span></div>
       <div><strong>105</strong><span>专题问答</span></div>
       <div><strong>81</strong><span>可编辑流程图与图解</span></div>
@@ -2104,8 +2162,8 @@ def build_home_v2() -> tuple[str, list[tuple[int, str, str]]]:
     <a class="index-row" href="glossary.html"><span class="row-num">07</span><span class="row-main"><strong>技术名词表</strong><span>按平台、Agent、评测、可靠性、智能客服分类的 50+ 名词</span></span><span class="row-arrow">→</span></a>
     <a class="index-row" href="agent-dev-evaluation-a-side.html"><span class="row-num">08</span><span class="row-main"><strong>面试与 A 面四维</strong><span>30 秒 / 2 分钟介绍、四步答题法、A 面四维与 105 个问答索引</span></span><span class="row-arrow">→</span></a>
     <a class="index-row" href="java-backend-interview.html"><span class="row-num">09</span><span class="row-main"><strong>Java 后端开发面试讲义</strong><span>34 章 · LeetCode Hot 100、牛客字节面经与 Java 后端实战</span></span><span class="row-arrow">→</span></a>
-    <a class="index-row" href="java-interview-column.html"><span class="row-num">10</span><span class="row-main"><strong>Java 面试全解析</strong><span>40 篇 · 基础、集合、并发、Spring、MySQL、Redis、JVM 面试题</span></span><span class="row-arrow">→</span></a>
-    <a class="index-row" href="knowledge-map.html"><span class="row-num">11</span><span class="row-main"><strong>页面体系</strong><span>8 个导航组、112 个页面、图示读法、阅读路径和维护闭环</span></span><span class="row-arrow">→</span></a>
+    <a class="index-row" href="java-interview-column.html"><span class="row-num">10</span><span class="row-main"><strong>Java 面试全解析</strong><span>37 篇 · 基础、集合、并发、框架、数据库与 JVM · 19 张漫画 + 9 组讲解图</span></span><span class="row-arrow">→</span></a>
+    <a class="index-row" href="knowledge-map.html"><span class="row-num">11</span><span class="row-main"><strong>页面体系</strong><span>8 个导航组、109 个页面、图示读法、阅读路径和维护闭环</span></span><span class="row-arrow">→</span></a>
   </div>
 </section>
 
@@ -2129,7 +2187,7 @@ def build_home_v2() -> tuple[str, list[tuple[int, str, str]]]:
     <p>截至 2026-12-27。</p>
   </div>
   <div class="timeline compact">
-    <div class="timeline-item accent-amber"><span class="timeline-dot"></span><div><span class="col-kicker">2026-12-27</span><h3>《Java 面试全解析》40 篇上线</h3><p>搬运并校对 40 篇 Java 面试专栏：清理读者群与公众号引流内容，统一标题、表格和代码块格式，新增 40 个章节页、专栏目录，以及 8 张原创四格漫画图解。</p></div></div>
+    <div class="timeline-item accent-amber"><span class="timeline-dot"></span><div><span class="col-kicker">2026-12-27</span><h3>《Java 面试全解析》37 篇技术版上线</h3><p>收敛为 37 篇 Java 技术面试内容，删除开篇推销、鸡汤结语与求职软技能章节并重新编号；补齐 19 张原创四格漫画和 9 组讲解图，原缺图章节全部有图解。</p></div></div>
     <div class="timeline-item accent-teal"><span class="timeline-dot"></span><div><span class="col-kicker">2026-12-25</span><h3>A 面四维与问答题上线</h3><p>新增 Agent 开发 / 评测岗 A 面页面，补齐四维能力拆解、项目事实核对、面试速记，并直接并入 44 道评测问答和 61 道 E2E 问答原文。</p></div></div>
     <div class="timeline-item accent-amber"><span class="timeline-dot"></span><div><span class="col-kicker">2026-12-24</span><h3>《Agent 工程体系》全书上线</h3><p>按 Agent 体系学习地图重排七篇三十章：新增全书目录、七个篇章页和附录；封面与第 1、5 篇用哆啦A梦漫画，技术图用 HTML / CSS 流程图，新增 17 张图示。</p></div></div>
     <div class="timeline-item accent-blue"><span class="timeline-dot"></span><div><span class="col-kicker">2026-12-24</span><h3>页面体系与图示补充</h3><p>新增页面体系与知识地图，补齐评测实践、架构问答、RAG、客服格局和平台退潮等页面的图示与图注。</p></div></div>
@@ -2702,10 +2760,10 @@ def main_v2() -> None:
         "home",
         "页面体系与知识地图",
         "SYSTEM / PAGE MAP",
-        "8 个导航组、112 个页面的分组、图示读法、阅读路径、内容生产流水线和维护清单。",
+        "8 个导航组、109 个页面的分组、图示读法、阅读路径、内容生产流水线和维护清单。",
         [SourcePart(DOCS / "knowledge/knowledge-system.md")],
         knowledge_system_diagrams(),
-        [("112", "功能页面"), ("8", "导航组"), ("7", "图示类型"), ("1", "唯一源文档")],
+        [("109", "功能页面"), ("8", "导航组"), ("7", "图示类型"), ("1", "唯一源文档")],
     )
 
     add(
@@ -3002,10 +3060,10 @@ def main_v2() -> None:
         "interview",
         "Java 面试全解析",
         "INTERVIEW / JAVA COLUMN",
-        "40 篇按「核心知识点 + 相关面试题」组织的 Java 面试专栏：基础、集合、IO、并发、Spring、MySQL、Redis、设计模式、算法与 JVM。",
+        "37 篇聚焦 Java 技术面试的专栏：基础、集合、IO、并发、Spring、MySQL、Redis、设计模式、算法与 JVM，配 19 张原创漫画和 9 组讲解图。",
         [SourcePart(JAVA_COLUMN_DOCS / "README.md")],
         java_column_comic("README.md"),
-        [(str(len(JAVA_COLUMN_CHAPTERS)), "篇"), ("500+", "道面试题"), ("8", "张漫画图解")],
+        [(str(len(JAVA_COLUMN_CHAPTERS)), "篇"), ("500+", "道面试题"), (str(len(JAVA_COLUMN_COMICS) - 1), "张漫画图解")],
     )
     for index, path in enumerate(JAVA_COLUMN_CHAPTERS):
         raw = path.read_text(encoding="utf-8")

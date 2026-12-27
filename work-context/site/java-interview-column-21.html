@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="六种常用线程池的创建方式、适用场景和注意事项">
-  <title>21　线程池之 Executors · DeliveryAI 知识体系</title>
+  <meta name="description" content="ThreadLocal 隔离机制、InheritableThreadLocal 与内存泄漏">
+  <title>21　ThreadLocal 有什么用 · DeliveryAI 知识体系</title>
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/aihero-theme.css">
 </head>
@@ -32,216 +32,177 @@
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-inner">
         <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">全书</div><a class="side-link" href="book.html">全书目录</a><a class="side-link" href="book-01-foundations.html">01 基础</a><a class="side-link" href="book-02-context.html">02 上下文</a><a class="side-link" href="book-03-runtime.html">03 运行时</a><a class="side-link" href="book-04-orchestration.html">04 编排</a><a class="side-link" href="book-05-quality.html">05 评测与 E2E</a><a class="side-link" href="book-06-deliveryai.html">06 项目实战</a><a class="side-link" href="book-07-interview.html">07 面试与复盘</a><a class="side-link" href="book-appendix.html">附录</a></div><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a><a class="side-link" href="knowledge-map.html">页面体系</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a><a class="side-link" href="architecture-cloud.html">公有云与私有化</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a><a class="side-link" href="agent-dev-evaluation-a-side.html">A 面四维</a><a class="side-link" href="java-backend-interview.html">Java 后端面试讲义</a><a class="side-link" href="java-interview-column.html">Java 面试全解析</a></div></nav>
-        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">FixedThreadPool 使用</a></li><li class="toc-l2"><a href="#sec-2">CachedThreadPool 使用</a></li><li class="toc-l2"><a href="#sec-3">SingleThreadExecutor 使用</a></li><li class="toc-l2"><a href="#sec-4">ScheduledThreadPool 使用</a></li><li class="toc-l2"><a href="#sec-5">SingleThreadScheduledExecutor 使用</a></li><li class="toc-l2"><a href="#sec-6">WorkStealingPool 使用</a></li><li class="toc-l2"><a href="#sec-7">ThreadPoolExecutor VS Executors</a></li><li class="toc-l3"><a href="#sec-8">为什么不允许使用 Executors？</a></li><li class="toc-l3"><a href="#sec-9">为什么 Executors 会存在 OOM 的缺陷？</a></li><li class="toc-l2"><a href="#sec-10">相关面试题</a></li><li class="toc-l3"><a href="#sec-11">1. 以下程序会输出什么结果？</a></li><li class="toc-l3"><a href="#sec-12">2. Executors 能创建单线程的线程池吗？怎么创建？</a></li><li class="toc-l3"><a href="#sec-13">3. Executors 中哪个线程适合执行短时间内大量任务？</a></li><li class="toc-l3"><a href="#sec-14">4. 可以执行周期性任务的线程池都有哪些？</a></li><li class="toc-l3"><a href="#sec-15">5. JDK 8 新增了什么线程池？有什么特点？</a></li><li class="toc-l3"><a href="#sec-16">6. newFixedThreadPool 和 ThreadPoolExecutor 有什么关系？</a></li><li class="toc-l3"><a href="#sec-17">7. 单线程的线程池存在的意义是什么？</a></li><li class="toc-l3"><a href="#sec-18">8. 线程池为什么建议使用 ThreadPoolExecutor 创建，而非 Executors？</a></li><li class="toc-l2"><a href="#sec-19">总结</a></li></ul></nav></div>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">ThreadLocal 基础使用</a></li><li class="toc-l2"><a href="#sec-2">ThreadLocal 数据共享</a></li><li class="toc-l2"><a href="#sec-3">ThreadLocal 高级用法</a></li><li class="toc-l3"><a href="#sec-4">内存溢出代码演示</a></li><li class="toc-l3"><a href="#sec-5">内存溢出原理分析</a></li><li class="toc-l3"><a href="#sec-6">ThreadLocal 的正确使用方法</a></li><li class="toc-l2"><a href="#sec-7">相关面试题</a></li><li class="toc-l3"><a href="#sec-8">1. ThreadLocal 为什么是线程安全的？</a></li><li class="toc-l3"><a href="#sec-9">2. ThreadLocal 如何共享数据？</a></li><li class="toc-l3"><a href="#sec-10">3. 以下程序打印的结果是 true 还是 false？</a></li><li class="toc-l3"><a href="#sec-11">4. ThreadLocal 为什么会发生内存溢出？</a></li><li class="toc-l3"><a href="#sec-12">5. 解决 ThreadLocal 内存溢出的关键代码是什么？</a></li><li class="toc-l3"><a href="#sec-13">6. ThreadLocal 和 Synchonized 有什么区别？</a></li><li class="toc-l2"><a href="#sec-14">总结</a></li></ul></nav></div>
       </div>
     </aside>
     <main class="content" id="mainContent">
-      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA INTERVIEW · 并发篇</span><h1>21　线程池之 Executors</h1><p class="page-lead">六种常用线程池的创建方式、适用场景和注意事项</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>21 / 40</strong><span>篇</span></div><div><strong>6 分钟</strong><span>预计阅读</span></div><div><strong>8</strong><span>道面试题</span></div></div></aside></header><nav class="chapter-pager compact" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-20.html"><span>← 上一篇</span><strong>20　线程池之 ThreadPoolExecutor</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-22.html"><span>下一篇 →</span><strong>22　ThreadLocal 有什么用</strong></a></nav><section class="doc-part"><p>线程池的创建分为两种方式：ThreadPoolExecutor 和 Executors，上一节学习了 ThreadPoolExecutor 的使用方式，本节重点来看 Executors 是如何创建线程池的。Executors 可以创建以下六种线程池。</p>
-<ul class="md-list"><li>FixedThreadPool(n)：创建一个数量固定的线程池，超出的任务会在队列中等待空闲的线程，可用于控制程序的最大并发数。</li><li>CachedThreadPool()：短时间内处理大量工作的线程池，会根据任务数量产生对应的线程，并试图缓存线程以便重复使用，如果限制 60 秒没被使用，则会被移除缓存。</li><li>SingleThreadExecutor()：创建一个单线程线程池。</li><li>ScheduledThreadPool(n)：创建一个数量固定的线程池，支持执行定时性或周期性任务。</li><li>SingleThreadScheduledExecutor()：此线程池就是单线程的 newScheduledThreadPool。</li><li>WorkStealingPool(n)：Java 8 新增创建线程池的方法，创建时如果不设置任何参数，则以当前机器处理器个数作为线程个数，此线程池会并行处理任务，不能保证执行顺序。</li></ul>
-<p>下面分别来看以上六种线程池的具体代码使用。</p>
-<h2 id="sec-1">FixedThreadPool 使用</h2>
-<p>创建固定个数的线程池，具体示例如下：</p>
-<div class="code-wrap"><pre><code class="language-java">ExecutorService fixedThreadPool = Executors.newFixedThreadPool(2);
-for (int i = 0; i &lt; 3; i++) {
-    fixedThreadPool.execute(() -&gt; {
-        System.out.println("CurrentTime - " + LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")));
-        try {
-            Thread.sleep(1000);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA INTERVIEW · 并发篇</span><h1>21　ThreadLocal 有什么用</h1><p class="page-lead">ThreadLocal 隔离机制、InheritableThreadLocal 与内存泄漏</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>21 / 37</strong><span>篇</span></div><div><strong>5 分钟</strong><span>预计阅读</span></div><div><strong>6</strong><span>道面试题</span></div></div></aside></header><nav class="chapter-pager compact" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-20.html"><span>← 上一篇</span><strong>20　线程池之 Executors</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-22.html"><span>下一篇 →</span><strong>22　synchronized 和 ReentrantLock</strong></a></nav><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图解</span><h2>ThreadLocal 隔离模型</h2></div><span class="diagram-badge">模型</span></div><div class="diagram-body"><div class="compare-grid three"><div class="compare-col accent-teal"><span class="col-kicker">线程 A</span><h3>ThreadLocalMap</h3><p>每个线程持有自己的 Map，key 是 ThreadLocal 的弱引用，value 是线程副本。</p></div><div class="compare-col accent-amber"><span class="col-kicker">线程 B</span><h3>互不干扰</h3><p>访问同一个 ThreadLocal 也读到自己 Map 中的值，实现线程隔离。</p></div><div class="compare-col accent-rose"><span class="col-kicker">用后清理</span><h3>remove()</h3><p>key 被回收后会留下 value 无法访问，线程池场景尤其要在 finally 中 remove。</p></div></div></div><p class="diagram-caption">数据存在每个线程自己的 ThreadLocalMap 里，不是存在 ThreadLocal 对象里。</p></section><section class="doc-part"><blockquote><p>说明：原专栏配图所在图床已下线，无法恢复；本节补充了原创讲解图梳理主线，具体细节以正文文字为准。</p></blockquote>
+<p><strong>什么是 ThreadLocal？</strong>ThreadLocal 诞生于 JDK 1.2，用于解决多线程间的数据隔离问题。也就是说 ThreadLocal 会为每一个线程创建一个单独的变量副本。</p>
+<p><strong>ThreadLocal 有什么用？</strong></p>
+<p>ThreadLocal 最典型的使用场景有两个：</p>
+<ul class="md-list"><li>ThreadLocal 可以用来管理 Session，因为每个人的信息都是不一样的，所以就很适合用 ThreadLocal 来管理；</li><li>数据库连接，为每一个线程分配一个独立的资源，也适合用 ThreadLocal 来实现。</li></ul>
+<p>其中，ThreadLocal 也被用在很多大型开源框架中，比如 Spring 的事务管理器，还有 Hibernate 的 Session 管理等，既然 ThreadLocal 用途如此广泛，那接下来就让我们共同看看 ThreadLocal 要怎么用？ThreadLocal 使用中要注意什么？以及 ThreadLocal 的存储原理等，一起来看吧。</p>
+<h2 id="sec-1">ThreadLocal 基础使用</h2>
+<p>ThreadLocal 常用方法有 set(T)、get()、remove() 等，具体使用请参考以下代码。</p>
+<div class="code-wrap"><pre><code class="language-java">ThreadLocal threadLocal = new ThreadLocal();
+// 存值
+threadLocal.set(Arrays.asList("老王", "Java 面试题"));
+// 取值
+List list = (List) threadLocal.get();
+System.out.println(list.size());
+System.out.println(threadLocal.get());
+//删除值
+threadLocal.remove();
+System.out.println(threadLocal.get());</code></pre></div>
+<p>以上程序执行结果如下：</p>
+<blockquote><p>2</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>[老王, Java 面试题]</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>null</p></blockquote>
+<p>ThreadLocal 所有方法，如下图所示：</p>
+<h2 id="sec-2">ThreadLocal 数据共享</h2>
+<p>既然 ThreadLocal 设计的初衷是解决线程间信息隔离的，那 ThreadLocal 能不能实现线程间信息共享呢？答案是肯定的，只需要使用 ThreadLocal 的子类 InheritableThreadLocal 就可以轻松实现，来看具体实现代码：</p>
+<div class="code-wrap"><pre><code class="language-java">ThreadLocal inheritableThreadLocal = new InheritableThreadLocal();
+inheritableThreadLocal.set("老王");
+new Thread(() -&gt; System.out.println(inheritableThreadLocal.get())).start();</code></pre></div>
+<p>以上程序执行结果如下：</p>
+<blockquote><p>老王</p></blockquote>
+<p>从以上代码可以看出，主线程和新创建的线程之间实现了信息共享。</p>
+<h2 id="sec-3">ThreadLocal 高级用法</h2>
+<h3 id="sec-4">内存溢出代码演示</h3>
+<p>下面我们用代码实现 ThreadLocal 内存溢出的情况，请参考以下代码。</p>
+<div class="code-wrap"><pre><code class="language-java">class ThreadLocalTest {
+    static ThreadLocal threadLocal = new ThreadLocal();
+    static Integer MOCK_MAX = 10000;
+    static Integer THREAD_MAX = 100;
+    public static void main(String[] args) throws InterruptedException {
+        ExecutorService executorService = Executors.newFixedThreadPool(THREAD_MAX);
+        for (int i = 0; i &lt; THREAD_MAX; i++) {
+            executorService.execute(() -&gt; {
+                threadLocal.set(new ThreadLocalTest().getList());
+                System.out.println(Thread.currentThread().getName());
+            });
+            try {
+                Thread.sleep(1000);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
         }
-    });
-}</code></pre></div>
-<p>以上程序执行结果如下：</p>
-<blockquote><p>CurrentTime - 2019-06-27 20:58:58</p></blockquote>
-<blockquote></blockquote>
-<blockquote><p>CurrentTime - 2019-06-27 20:58:58</p></blockquote>
-<blockquote></blockquote>
-<blockquote><p>CurrentTime - 2019-06-27 20:58:59</p></blockquote>
-<p>根据执行结果可以看出，newFixedThreadPool(2) 确实是创建了两个线程，在执行了一轮（2 次）之后，停了一秒，有了空闲线程，才执行第三次。</p>
-<h2 id="sec-2">CachedThreadPool 使用</h2>
-<p>根据实际需要自动创建带缓存功能的线程池，具体代码如下：</p>
-<div class="code-wrap"><pre><code class="language-java">ExecutorService cachedThreadPool = Executors.newCachedThreadPool();
-for (int i = 0; i &lt; 10; i++) {
-    cachedThreadPool.execute(() -&gt; {
-        System.out.println("CurrentTime - " +
-                           LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")));
-        try {
-            Thread.sleep(1000);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
+        executorService.shutdown();
+    }
+    List getList() {
+        List list = new ArrayList();
+        for (int i = 0; i &lt; MOCK_MAX; i++) {
+            list.add("Version：JDK 8");
+            list.add("ThreadLocal");
+            list.add("Author：老王");
+            list.add("DateTime：" + LocalDateTime.now());
+            list.add("Test：ThreadLocal OOM");
         }
-    });
-}</code></pre></div>
-<p>以上程序执行结果如下：</p>
-<blockquote><p>CurrentTime - 2019-06-27 21:24:46</p></blockquote>
-<blockquote></blockquote>
-<blockquote><p>CurrentTime - 2019-06-27 21:24:46</p></blockquote>
-<blockquote></blockquote>
-<blockquote><p>CurrentTime - 2019-06-27 21:24:46</p></blockquote>
-<blockquote></blockquote>
-<blockquote><p>CurrentTime - 2019-06-27 21:24:46</p></blockquote>
-<blockquote></blockquote>
-<blockquote><p>CurrentTime - 2019-06-27 21:24:46</p></blockquote>
-<blockquote></blockquote>
-<blockquote><p>CurrentTime - 2019-06-27 21:24:46</p></blockquote>
-<blockquote></blockquote>
-<blockquote><p>CurrentTime - 2019-06-27 21:24:46</p></blockquote>
-<blockquote></blockquote>
-<blockquote><p>CurrentTime - 2019-06-27 21:24:46</p></blockquote>
-<blockquote></blockquote>
-<blockquote><p>CurrentTime - 2019-06-27 21:24:46</p></blockquote>
-<blockquote></blockquote>
-<blockquote><p>CurrentTime - 2019-06-27 21:24:46</p></blockquote>
-<p>根据执行结果可以看出，newCachedThreadPool 在短时间内会创建多个线程来处理对应的任务，并试图把它们进行缓存以便重复使用。</p>
-<h2 id="sec-3">SingleThreadExecutor 使用</h2>
-<p>创建单个线程的线程池，具体代码如下：</p>
-<div class="code-wrap"><pre><code class="language-java">ExecutorService singleThreadExecutor = Executors.newSingleThreadExecutor();
-for (int i = 0; i &lt; 3; i++) {
-    singleThreadExecutor.execute(() -&gt; {
-        System.out.println("CurrentTime - " +
-                           LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")));
-        try {
-            Thread.sleep(1000);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
-    });
-}</code></pre></div>
-<p>以上程序执行结果如下：</p>
-<blockquote><p>CurrentTime - 2019-06-27 21:43:34</p></blockquote>
-<blockquote></blockquote>
-<blockquote><p>CurrentTime - 2019-06-27 21:43:35</p></blockquote>
-<blockquote></blockquote>
-<blockquote><p>CurrentTime - 2019-06-27 21:43:36</p></blockquote>
-<h2 id="sec-4">ScheduledThreadPool 使用</h2>
-<p>创建一个可以执行周期性任务的线程池，具体代码如下：</p>
-<div class="code-wrap"><pre><code class="language-java">ScheduledExecutorService scheduledThreadPool = Executors.newScheduledThreadPool(2);
-scheduledThreadPool.schedule(() -&gt; {
-    System.out.println("ThreadPool：" + LocalDateTime.now());
-}, 1L, TimeUnit.SECONDS);
-System.out.println("CurrentTime：" + LocalDateTime.now());</code></pre></div>
-<p>以上程序执行结果如下：</p>
-<blockquote><p>CurrentTime：2019-06-27T21:54:21.881</p></blockquote>
-<blockquote></blockquote>
-<blockquote><p>ThreadPool：2019-06-27T21:54:22.845</p></blockquote>
-<p>根据执行结果可以看出，我们设置的 1 秒后执行的任务生效了。</p>
-<h2 id="sec-5">SingleThreadScheduledExecutor 使用</h2>
-<p>创建一个可以执行周期性任务的单线程池，具体代码如下：</p>
-<div class="code-wrap"><pre><code class="language-java">ScheduledExecutorService singleThreadScheduledExecutor = Executors.newSingleThreadScheduledExecutor();
-singleThreadScheduledExecutor.schedule(() -&gt; {
-    System.out.println("ThreadPool：" + LocalDateTime.now());
-}, 1L, TimeUnit.SECONDS);
-System.out.println("CurrentTime：" + LocalDateTime.now());</code></pre></div>
-<h2 id="sec-6">WorkStealingPool 使用</h2>
-<p>Java 8 新增的创建线程池的方式，可根据当前电脑 CPU 处理器数量生成相应个数的线程池，使用代码如下：</p>
-<div class="code-wrap"><pre><code class="language-java">ExecutorService workStealingPool = Executors.newWorkStealingPool();
-for (int i = 0; i &lt; 5; i++) {
-    int finalNumber = i;
-    workStealingPool.execute(() -&gt; {
-        System.out.println("I：" + finalNumber);
-    });
-}
-Thread.sleep(5000);</code></pre></div>
-<p>以上程序执行结果如下：</p>
-<blockquote><p>I：0</p></blockquote>
-<blockquote></blockquote>
-<blockquote><p>I：3</p></blockquote>
-<blockquote></blockquote>
-<blockquote><p>I：2</p></blockquote>
-<blockquote></blockquote>
-<blockquote><p>I：1</p></blockquote>
-<blockquote></blockquote>
-<blockquote><p>I：4</p></blockquote>
-<p>根据执行结果可以看出，newWorkStealingPool 是并行处理任务的，并不能保证执行顺序。</p>
-<h2 id="sec-7">ThreadPoolExecutor VS Executors</h2>
-<p>ThreadPoolExecutor 和 Executors 都是用来创建线程池的，其中 ThreadPoolExecutor 创建线程池的方式相对传统，而 Executors 提供了更多的线程池类型（6 种），但很不幸的消息是在实际开发中并不推荐使用 Executors 的方式来创建线程池。</p>
-<p>无独有偶《阿里巴巴 Java 开发手册》中对于线程池的创建也是这样规定的，内容如下：</p>
-<blockquote><p>线程池不允许使用 Executors 去创建，而是通过 ThreadPoolExecutor 的方式，这样的处理方式让写的读者更加明确线程池的运行规则，规避资源耗尽的风险。</p></blockquote>
-<blockquote></blockquote>
-<blockquote><p>说明：Executors 返回的线程池对象的弊端如下：</p></blockquote>
-<blockquote></blockquote>
-<blockquote><p>1）FixedThreadPool 和 SingleThreadPool:</p></blockquote>
-<blockquote></blockquote>
-<blockquote><p>允许的请求队列长度为 Integer.MAX_VALUE，可能会堆积大量的请求，从而导致 OOM。</p></blockquote>
-<blockquote></blockquote>
-<blockquote><p>2）CachedThreadPool 和 ScheduledThreadPool:</p></blockquote>
-<blockquote></blockquote>
-<blockquote><p>允许的创建线程数量为 Integer.MAX_VALUE，可能会创建大量的线程，从而导致 OOM。</p></blockquote>
-<p>OOM 是 OutOfMemoryError 的缩写，指内存溢出的意思。</p>
-<h3 id="sec-8">为什么不允许使用 Executors？</h3>
-<p>我们先来看一个简单的例子：</p>
-<div class="code-wrap"><pre><code class="language-java">ExecutorService maxFixedThreadPool =  Executors.newFixedThreadPool(10);
-for (int i = 0; i &lt; Integer.MAX_VALUE; i++) {
-    maxFixedThreadPool.execute(()-&gt;{
-        try {
-            Thread.sleep(1000);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
-    });
-}</code></pre></div>
-<p>之后设置 JVM（Java 虚拟机）的启动参数： <code>-Xmx10m -Xms10m</code> （设置 JVM 最大运行内存等于 10M）运行程序，会抛出 OOM 异常，信息如下：</p>
-<blockquote><p>Exception in thread "main" java.lang.OutOfMemoryError: GC overhead limit exceeded</p></blockquote>
-<blockquote></blockquote>
-<blockquote><p>at java.util.concurrent.LinkedBlockingQueue.offer(LinkedBlockingQueue.java:416)</p></blockquote>
-<blockquote></blockquote>
-<blockquote><p>at java.util.concurrent.ThreadPoolExecutor.execute(ThreadPoolExecutor.java:1371)</p></blockquote>
-<blockquote></blockquote>
-<blockquote><p>at xxx.main(xxx.java:127)</p></blockquote>
-<h3 id="sec-9">为什么 Executors 会存在 OOM 的缺陷？</h3>
-<p>通过以上代码，找到了 FixedThreadPool 的源码，代码如下：</p>
-<div class="code-wrap"><pre><code class="language-java">public static ExecutorService newFixedThreadPool(int nThreads) {
-        return new ThreadPoolExecutor(nThreads, nThreads,
-                                      0L, TimeUnit.MILLISECONDS,
-                                      new LinkedBlockingQueue&lt;Runnable&gt;());
-}</code></pre></div>
-<p>可以看到创建 FixedThreadPool 使用了 LinkedBlockingQueue 作为任务队列，继续查看 LinkedBlockingQueue 的源码就会发现问题的根源，源码如下：</p>
-<div class="code-wrap"><pre><code class="language-java">public LinkedBlockingQueue() {
-    this(Integer.MAX_VALUE);
-}</code></pre></div>
-<p>当使用 LinkedBlockingQueue 并没有给它指定长度的时候，默认长度为 Integer.MAX_VALUE，这样就会导致程序会给线程池队列添加超多个任务，因为任务量太大就有造成 OOM 的风险。</p>
-<h2 id="sec-10">相关面试题</h2>
-<h3 id="sec-11" class="md-q">1. 以下程序会输出什么结果？</h3>
-<div class="code-wrap"><pre><code class="language-java">public static void main(String[] args) {
-    ExecutorService workStealingPool = Executors.newWorkStealingPool();
-    for (int i = 0; i &lt; 5; i++) {
-        int finalNumber = i;
-        workStealingPool.execute(() -&gt; {
-            System.out.print(finalNumber);
-        });
+        return list;
     }
 }</code></pre></div>
-<p>A：不输出任何结果 B：输出 0 到 9 有序数字 C：输出 0 到 9 无需数字 D：以上全对</p>
-<p>答：A 题目解析：newWorkStealingPool 内部实现是 ForkJoinPool，它会随着主程序的退出而退出，因为主程序没有任何休眠和等待操作，程序会一闪而过，不会执行任何信息，所以也就不会输出任何结果。</p>
-<h3 id="sec-12" class="md-q">2. Executors 能创建单线程的线程池吗？怎么创建？</h3>
-<p>答：Executors 可以创建单线程线程池，创建分为两种方式：</p>
-<ul class="md-list"><li>Executors.newSingleThreadExecutor()：创建一个单线程线程池。</li><li>Executors.newSingleThreadScheduledExecutor()：创建一个可以执行周期性任务的单线程池。</li></ul>
-<h3 id="sec-13" class="md-q">3. Executors 中哪个线程适合执行短时间内大量任务？</h3>
-<p>答：newCachedThreadPool()适合处理大量短时间工作任务。它会试图缓存线程并重用，如果没有缓存任务就会新创建任务，如果线程的限制时间超过六十秒，则会被移除线程池，因此它比较适合短时间内处理大量任务。</p>
-<h3 id="sec-14" class="md-q">4. 可以执行周期性任务的线程池都有哪些？</h3>
-<p>答：可执行周期性任务的线程池有两个，分别是：newScheduledThreadPool() 和 newSingleThreadScheduledExecutor()，其中 newSingleThreadScheduledExecutor() 是 newScheduledThreadPool() 的单线程版本。</p>
-<h3 id="sec-15" class="md-q">5. JDK 8 新增了什么线程池？有什么特点？</h3>
-<p>答：JDK 8 新增的线程池是 newWorkStealingPool(n)，如果不指定并发数（也就是不指定 n），newWorkStealingPool() 会根据当前 CPU 处理器数量生成相应个数的线程池。它的特点是并行处理任务的，不能保证任务的执行顺序。</p>
-<h3 id="sec-16" class="md-q">6. newFixedThreadPool 和 ThreadPoolExecutor 有什么关系？</h3>
-<p>答：newFixedThreadPool 是 ThreadPoolExecutor 包装，newFixedThreadPool 底层也是通过 ThreadPoolExecutor 实现的。</p>
-<p>newFixedThreadPool 的实现源码如下：</p>
-<div class="code-wrap"><pre><code class="language-java">public static ExecutorService newFixedThreadPool(int nThreads, ThreadFactory threadFactory) {
-    return new ThreadPoolExecutor(nThreads, nThreads,
-                                  0L, TimeUnit.MILLISECONDS,
-                                  new LinkedBlockingQueue&lt;Runnable&gt;(),
-                                  threadFactory);
+<p>设置 JVM（Java 虚拟机）启动参数 <code>-Xmx=100m</code> （最大运行内存 100 M），运行程序不久后就会出现如下异常：</p>
+<p>此时我们用 VisualVM 观察到程序运行的内存使用情况，发现内存一直在缓慢地上升直到内存超出最大值，从而发生内存溢出的情况。</p>
+<p>内存使用情况，如下图所示：</p>
+<h3 id="sec-5">内存溢出原理分析</h3>
+<p>在开始之前，先来看下 ThreadLocal 是如何存储数据的。首先，找到 ThreadLocal.set() 的源码，代码如下（此源码基于 JDK 8）：</p>
+<div class="code-wrap"><pre><code class="language-java">public void set(T value) {
+    Thread t = Thread.currentThread();
+    ThreadLocalMap map = getMap(t);
+    if (map != null)
+        map.set(this, value);
+    else
+        createMap(t, value);
 }</code></pre></div>
-<h3 id="sec-17" class="md-q">7. 单线程的线程池存在的意义是什么？</h3>
-<p>答：单线程线程池提供了队列功能，如果有多个任务会排队执行，可以保证任务执行的顺序性。单线程线程池也可以重复利用已有线程，减低系统创建和销毁线程的性能开销。</p>
-<h3 id="sec-18" class="md-q">8. 线程池为什么建议使用 ThreadPoolExecutor 创建，而非 Executors？</h3>
-<p>答：使用 ThreadPoolExecutor 能让开发者更加明确线程池的运行规则，避免资源耗尽的风险。</p>
-<p>Executors 返回线程池的缺点如下：</p>
-<ul class="md-list"><li>FixedThreadPool 和 SingleThreadPool 允许请求队列长度为 Integer.MAX_VALUE，可能会堆积大量请求，可能会导致内存溢出；</li><li>CachedThreadPool 和 ScheduledThreadPool 允许创建线程数量为 Integer.MAX_VALUE，创建大量线程，可能会导致内存溢出。</li></ul>
-<h2 id="sec-19">总结</h2>
-<p>Executors 可以创建 6 种不同类型的线程池，其中 newFixedThreadPool()适合执行单位时间内固定的任务数，newCachedThreadPool() 适合短时间内处理大量任务，newSingleThreadExecutor() 和 newSingleThreadScheduledExecutor() 为单线程线程池，而 newSingleThreadScheduledExecutor() 可以执行周期性的任务，是 newScheduledThreadPool(n)的单线程版本，而 newWorkStealingPool() 为 JDK 8 新增的并发线程池，可以根据当前电脑的 CPU 处理数量生成对应数量的线程池，但它的执行为并发执行不能保证任务的执行顺序。</p>
-<blockquote><p>版本提示：JDK 21 起 <code>Executors</code> 新增 <code>newVirtualThreadPerTaskExecutor()</code> 创建虚拟线程池；实际项目通常更推荐直接 <code>new ThreadPoolExecutor(...)</code>，明确核心线程数、最大线程数与有界队列。</p></blockquote>
-<blockquote><p><a href="https://github.com/vipstone/java-interview/tree/master/interview-code/src/main/java/com/interview" target="_blank" rel="noreferrer">点击此处下载本文源码</a></p></blockquote></section><nav class="chapter-pager" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-20.html"><span>← 上一篇</span><strong>20　线程池之 ThreadPoolExecutor</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-22.html"><span>下一篇 →</span><strong>22　ThreadLocal 有什么用</strong></a></nav>
+<p>可以看出 ThreadLocal 首先获取到 ThreadLocalMap 对象，然后再执行 ThreadLocalMap.set()方法，进而打开此方法的源码，代码如下：</p>
+<div class="code-wrap"><pre><code class="language-java">private void set(ThreadLocal&lt;?&gt; key, Object value) {
+    Entry[] tab = table;
+    int len = tab.length;
+    int i = key.threadLocalHashCode &amp; (len-1);
+    for (Entry e = tab[i];
+         e != null;
+         e = tab[i = nextIndex(i, len)]) {
+        ThreadLocal&lt;?&gt; k = e.get();
+        if (k == key) {
+            e.value = value;
+            return;
+        }
+        if (k == null) {
+            replaceStaleEntry(key, value, i);
+            return;
+        }
+    }
+    tab[i] = new Entry(key, value);
+    int sz = ++size;
+    if (!cleanSomeSlots(i, sz) &amp;&amp; sz &gt;= threshold)
+        rehash();
+}</code></pre></div>
+<p>从整个代码可以看出，首先 ThreadLocal 并不存储数据，而是依靠 ThreadLocalMap 来存储数据，ThreadLocalMap 中有一个 Entry 数组，每个 Entry 对象是以 K/V 的形式对数据进行存储的，其中 K 就是 ThreadLocal 本身，而 V 就是要存储的值，如下图所示：</p>
+<p>可以看出：一个 Thread 中只有一个 ThreadLocalMap，每个 ThreadLocalMap 中存有多个 ThreadLocal，ThreadLocal 引用关系如下：</p>
+<p>其中：实线代表强引用，虚线代表弱引用（弱引用具有更短暂的生命周期，在执行垃圾回收时，一旦发现只具有弱引用的对象，不管当前内存空间足够与否，都会回收它的内存）。</p>
+<p>看到这里我们就理解了 ThreadLocal 造成内存溢出的原因：如果 ThreadLocal 没有被直接引用（外部强引用），在 GC（垃圾回收）时，由于 ThreadLocalMap 中的 key 是弱引用，所以一定就会被回收，这样一来 ThreadLocalMap 中就会出现 key 为 null 的 Entry，并且没有办法访问这些数据，如果当前线程迟迟不结束的话，这些 key 为 null 的 Entry 的 value 就会一直存在一条强引用链：Thread Ref -&gt; Thread -&gt; ThreaLocalMap -&gt; Entry -&gt; value 并且永远无法回收，从而造成内存泄漏。</p>
+<h3 id="sec-6">ThreadLocal 的正确使用方法</h3>
+<p>既然已经知道了 ThreadLocal 内存溢出的原因，那解决办法就很清晰了，只需要在使用完 ThreadLocal 之后，调用remove()方法，清除掉 ThreadLocalMap 中的无用数据就可以了。正确使用的完整示例代码如下：</p>
+<div class="code-wrap"><pre><code class="language-java">class ThreadLocalTest {
+    static ThreadLocal threadLocal = new ThreadLocal();
+    static Integer MOCK_MAX = 10000;
+    static Integer THREAD_MAX = 100;
+    public static void main(String[] args) throws InterruptedException {
+        ExecutorService executorService = Executors.newFixedThreadPool(THREAD_MAX);
+        for (int i = 0; i &lt; THREAD_MAX; i++) {
+            executorService.execute(() -&gt; {
+                threadLocal.set(new ThreadLocalTest().getList());
+                System.out.println(Thread.currentThread().getName());
+                // 移除对象
+                threadLocal.remove();
+            });
+            try {
+                Thread.sleep(1000);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+        executorService.shutdown();
+    }
+    List getList() {
+        List list = new ArrayList();
+        for (int i = 0; i &lt; MOCK_MAX; i++) {
+            list.add("Version：JDK 8");
+            list.add("ThreadLocal");
+            list.add("Author：老王");
+            list.add("DateTime：" + LocalDateTime.now());
+            list.add("Test：ThreadLocal OOM");
+        }
+        return list;
+    }
+}</code></pre></div>
+<p>可以看出核心代码，我们添加了一句 <code>threadLocal.remove()</code>命令就解决了内存溢出的问题，这个时候运行代码观察，发现内存的值一直在一个固定的范围内，如下图所示：</p>
+<p>这样就解决了 ThreadLocal 内存溢出的问题了。</p>
+<h2 id="sec-7">相关面试题</h2>
+<h3 id="sec-8" class="md-q">1. ThreadLocal 为什么是线程安全的？</h3>
+<p>答：ThreadLocal 为每一个线程维护变量的副本，把共享数据的可见范围限制在同一个线程之内，因此 ThreadLocal 是线程安全的，每个线程都有属于自己的变量。</p>
+<h3 id="sec-9" class="md-q">2. ThreadLocal 如何共享数据？</h3>
+<p>答：通过 ThreadLocal 的子类 InheritableThreadLocal 可以天然的支持多线程间的信息共享。</p>
+<h3 id="sec-10" class="md-q">3. 以下程序打印的结果是 true 还是 false？</h3>
+<div class="code-wrap"><pre><code class="language-java">ThreadLocal threadLocal = new InheritableThreadLocal();
+threadLocal.set("老王");
+ThreadLocal threadLocal2 = new ThreadLocal();
+threadLocal2.set("老王");
+new Thread(() -&gt; {
+    System.out.println(threadLocal.get().equals(threadLocal2.get()));
+}).start();</code></pre></div>
+<p>答：false。题目分析：因为 threadLocal 使用的是 InheritableThreadLocal（共享本地线程），所以 threadLocal.get()结果为 <code>老王</code> ，而 threadLocal2 使用的是 ThreadLocal，因此在新线程中 threadLocal2.get() 的结果为<code>null</code> ，因而它们比较的最终结果为 false。</p>
+<h3 id="sec-11" class="md-q">4. ThreadLocal 为什么会发生内存溢出？</h3>
+<p>答：ThreadLocal 造成内存溢出的原因：如果 ThreadLocal 没有被直接引用（外部强引用），在 GC（垃圾回收）时，由于 ThreadLocalMap 中的 key 是弱引用，所以一定就会被回收，这样一来 ThreadLocalMap 中就会出现 key 为 null 的 Entry，并且没有办法访问这些数据，如果当前线程迟迟不结束的话，这些 key 为 null 的 Entry 的 value 就会一直存在一条强引用链：Thread Ref -&gt; Thread -&gt; ThreaLocalMap -&gt; Entry -&gt; value 并且永远无法回收，从而造成内存泄漏。</p>
+<h3 id="sec-12" class="md-q">5. 解决 ThreadLocal 内存溢出的关键代码是什么？</h3>
+<p>答：关键代码为 <code>threadLocal.remove()</code> ，使用完 ThreadLocal 之后，调用remove() 方法，清除掉 ThreadLocalMap 中的无用数据就可以避免内存溢出了。</p>
+<h3 id="sec-13" class="md-q">6. ThreadLocal 和 Synchonized 有什么区别？</h3>
+<p>答：ThreadLocal 和 Synchonized 都用于解决多线程并发访问，防止任务在共享资源上产生冲突，但是 ThreadLocal 与 Synchronized 有本质的区别，Synchronized 用于实现同步机制，是利用锁的机制使变量或代码块在某一时刻只能被一个线程访问，是一种“以时间换空间” 的方式；而 ThreadLocal 为每一个线程提供了独立的变量副本，这样每个线程的（变量）操作都是相互隔离的，这是一种 “以空间换时间”的方式。</p>
+<h2 id="sec-14">总结</h2>
+<p>ThreadLocal 的主要方法是 set(T) 和 get()，用于多线程间的数据隔离，ThreadLocal 也提供了 InheritableThreadLocal 子类，用于实现多线程间的数据共享。但使用 ThreadLocal 一定要注意用完之后使用 remove()清空 ThreadLocal，不然会造成内存溢出的问题。</p>
+<blockquote><p><a href="https://github.com/vipstone/java-interview/tree/master/interview-code/src/main/java/com/interview" target="_blank" rel="noreferrer">点击此处下载本文源码</a></p></blockquote></section><nav class="chapter-pager" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-20.html"><span>← 上一篇</span><strong>20　线程池之 Executors</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-22.html"><span>下一篇 →</span><strong>22　synchronized 和 ReentrantLock</strong></a></nav>
       <footer class="page-footer">
         <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-27</span>
         <a href="index.html">回到总览</a>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="异常体系、try-catch-finally、受检异常与常见异常题">
-  <title>06　异常处理 · DeliveryAI 知识体系</title>
+  <meta name="description" content="Date / Calendar、JDK 8 时间 API 与日期计算">
+  <title>06　时间操作 · DeliveryAI 知识体系</title>
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/aihero-theme.css">
 </head>
@@ -32,162 +32,144 @@
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-inner">
         <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">全书</div><a class="side-link" href="book.html">全书目录</a><a class="side-link" href="book-01-foundations.html">01 基础</a><a class="side-link" href="book-02-context.html">02 上下文</a><a class="side-link" href="book-03-runtime.html">03 运行时</a><a class="side-link" href="book-04-orchestration.html">04 编排</a><a class="side-link" href="book-05-quality.html">05 评测与 E2E</a><a class="side-link" href="book-06-deliveryai.html">06 项目实战</a><a class="side-link" href="book-07-interview.html">07 面试与复盘</a><a class="side-link" href="book-appendix.html">附录</a></div><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a><a class="side-link" href="knowledge-map.html">页面体系</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a><a class="side-link" href="architecture-cloud.html">公有云与私有化</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a><a class="side-link" href="agent-dev-evaluation-a-side.html">A 面四维</a><a class="side-link" href="java-backend-interview.html">Java 后端面试讲义</a><a class="side-link" href="java-interview-column.html">Java 面试全解析</a></div></nav>
-        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">异常处理基础介绍</a></li><li class="toc-l2"><a href="#sec-2">异常处理的发展</a></li><li class="toc-l2"><a href="#sec-3">异常处理的基本原则</a></li><li class="toc-l2"><a href="#sec-4">异常处理对程序性能的影响</a></li><li class="toc-l2"><a href="#sec-5">相关面试题</a></li><li class="toc-l3"><a href="#sec-6">1. try 可以单独使用吗？</a></li><li class="toc-l3"><a href="#sec-7">2. 以下 try-catch 可以正常运行吗？</a></li><li class="toc-l3"><a href="#sec-8">3. 以下 try-finally 可以正常运行吗？</a></li><li class="toc-l3"><a href="#sec-9">4. 以下代码 catch 里也发生了异常，程序会怎么执行？</a></li><li class="toc-l3"><a href="#sec-10">5. 以下代码 finally 里也发生了异常，程序会怎么运行？</a></li><li class="toc-l3"><a href="#sec-11">6. 常见的运行时异常都有哪些？</a></li><li class="toc-l3"><a href="#sec-12">7. Exception 和 Error 有什么区别？</a></li><li class="toc-l3"><a href="#sec-13">8. throw 和 throws 的区别是什么？</a></li><li class="toc-l3"><a href="#sec-14">9. Integer.parseInt(null) 和 Double.parseDouble(null) 抛出的异常一样吗？为什么？</a></li><li class="toc-l3"><a href="#sec-15">10. NoClassDefFoundError 和 ClassNoFoundException 有什么区别？</a></li><li class="toc-l3"><a href="#sec-16">11. 使用 try-catch 为什么比较耗费性能？</a></li><li class="toc-l3"><a href="#sec-17">12. 常见的 OOM 原因有哪些？</a></li><li class="toc-l3"><a href="#sec-18">13. 以下程序的返回结果是？</a></li><li class="toc-l3"><a href="#sec-19">14. finally、finalize 的区别是什么？</a></li><li class="toc-l3"><a href="#sec-20">15. 为什么 finally 总能被执行？</a></li></ul></nav></div>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">时间基础知识科普</a></li><li class="toc-l3"><a href="#sec-2">格林威治时间</a></li><li class="toc-l3"><a href="#sec-3">格林威治时间和北京时间的关系</a></li><li class="toc-l3"><a href="#sec-4">时间戳</a></li><li class="toc-l2"><a href="#sec-5">JDK 8 之前的时间操作</a></li><li class="toc-l3"><a href="#sec-6">1 获取时间</a></li><li class="toc-l3"><a href="#sec-7">2 获取时间戳</a></li><li class="toc-l3"><a href="#sec-8">3 格式化时间</a></li><li class="toc-l3"><a href="#sec-9">4 时间转换</a></li><li class="toc-l3"><a href="#sec-10">5 获得昨天此刻时间</a></li><li class="toc-l2"><a href="#sec-11">JDK 8 时间操作</a></li><li class="toc-l3"><a href="#sec-12">1 获取时间</a></li><li class="toc-l3"><a href="#sec-13">2 获取时间戳</a></li><li class="toc-l3"><a href="#sec-14">3 时间格式化</a></li><li class="toc-l3"><a href="#sec-15">4 时间转换</a></li><li class="toc-l3"><a href="#sec-16">5 获得昨天此刻时间</a></li><li class="toc-l2"><a href="#sec-17">相关面试题</a></li><li class="toc-l3"><a href="#sec-18">1. 获取当前时间有几种方式？</a></li><li class="toc-l3"><a href="#sec-19">2. 如何获取昨天此刻的时间？</a></li><li class="toc-l3"><a href="#sec-20">3. 如何获取本月的最后一天？</a></li><li class="toc-l3"><a href="#sec-21">4. 获取当前时间的时间戳有几种方式？</a></li><li class="toc-l3"><a href="#sec-22">5. 如何优雅地计算两个时间的相隔时间？</a></li><li class="toc-l3"><a href="#sec-23">6. 如何优雅地计算两个日期的相隔日期？</a></li><li class="toc-l3"><a href="#sec-24">7. SimpleDateFormat 是线程安全的吗？为什么？</a></li><li class="toc-l3"><a href="#sec-25">8. 怎么保证 SimpleDateFormat 的线程安全？</a></li><li class="toc-l3"><a href="#sec-26">9. JDK 8 中新增的时间类都有哪些优点？</a></li><li class="toc-l3"><a href="#sec-27">10. 如何比较两个时间（Date）的大小？</a></li><li class="toc-l2"><a href="#sec-28">总结</a></li></ul></nav></div>
       </div>
     </aside>
     <main class="content" id="mainContent">
-      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA INTERVIEW · 基础篇</span><h1>06　异常处理</h1><p class="page-lead">异常体系、try-catch-finally、受检异常与常见异常题</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>6 / 40</strong><span>篇</span></div><div><strong>7 分钟</strong><span>预计阅读</span></div><div><strong>15</strong><span>道面试题</span></div></div></aside></header><nav class="chapter-pager compact" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-05.html"><span>← 上一篇</span><strong>05　运算符和流程控制</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-07.html"><span>下一篇 →</span><strong>07　时间操作</strong></a></nav><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图解</span><h2>异常体系速记</h2></div><span class="diagram-badge">层级</span></div><div class="diagram-body"><div class="stack"><div class="stack-layer accent-rose"><span class="layer-index">01</span><div><strong>Throwable</strong><p>所有异常和错误的根类，只有它及其子类能被 throw。</p></div></div><div class="stack-layer accent-amber"><span class="layer-index">02</span><div><strong>Error</strong><p>严重错误，程序一般无法处理，如 OutOfMemoryError、StackOverflowError。</p></div></div><div class="stack-layer accent-blue"><span class="layer-index">03</span><div><strong>Exception</strong><p>程序可以处理的异常，分为受检异常和运行时异常。</p></div></div><div class="stack-layer accent-teal"><span class="layer-index">04</span><div><strong>受检异常</strong><p>IOException、SQLException 等，编译期强制捕获或声明抛出。</p></div></div><div class="stack-layer accent-green"><span class="layer-index">05</span><div><strong>运行时异常</strong><p>RuntimeException 及其子类，如空指针、越界，编译器不强制处理。</p></div></div></div></div><p class="diagram-caption">先分清 Error 与 Exception，再区分受检异常和 RuntimeException。</p></section><section class="doc-part"><blockquote><p>说明：原专栏配图所在图床已下线，无法迁移；本节保留完整文字内容，涉及图的结论以正文说明为准。</p></blockquote>
-<p>在程序开发中，异常处理也是我们经常使用到的模块，只是平常很少去深究异常模块的一些知识点。比如，try-catch 处理要遵循的原则是什么，finally 为什么总是能执行，try-catch 为什么比较消耗程序的执行性能等问题，我们本讲内容都会给出相应的答案，当然还有面试中经常被问到的异常模块的一些面试题，也是我们本篇要讲解的重点内容。</p>
-<h2 id="sec-1">异常处理基础介绍</h2>
-<p>先来看看 <strong>异常处理的语法格式</strong> ：</p>
-<blockquote><p>try{ ... } catch(Exception e){ ... } finally{ ... }</p></blockquote>
-<p>其中，</p>
-<ul class="md-list"><li><strong>try</strong> ：是用来监测可能会出现异常的代码段。</li><li><strong>catch</strong> ：是用来捕获 try 代码块中某些代码引发的异常，如果 try 里面没有异常发生，那么 catch 也一定不会执行。在 Java 语言中，try 后面可以有多个 catch 代码块，用来捕获不同类型的异常，需要注意的是前面的 catch 捕获异常类型一定不能包含后面的异常类型，这样的话，编译器会报错。</li><li><strong>finally</strong> ：不论 try-catch 如何执行，finally 一定是最后执行的代码块，所有通常用来处理一些资源的释放，比如关闭数据库连接、关闭打开的系统资源等。</li></ul>
-<p><strong>异常处理的基本使用</strong> ，具体可以参考下面的代码段：</p>
-<div class="code-wrap"><pre><code class="language-java">try {
-    int i = 10 / 0;
-} catch (ArithmeticException e) {
-    System.out.println(e);
-} finally {
-    System.out.println("finally");
-}</code></pre></div>
-<p><strong>多 catch 的使用</strong> ，具体可以参考下面的代码段：</p>
-<div class="code-wrap"><pre><code class="language-java">try {
-    int i = Integer.parseInt(null);
-} catch (ArithmeticException ae) {
-    System.out.println("ArithmeticException");
-} catch (NullPointerException ne) {
-    System.out.println("NullPointerException");
-} catch (Exception e) {
-    System.out.println("Exception");
-}</code></pre></div>
-<p>需要注意的是 Java 虚拟机会从上往下匹配错误类型，因此前面的 catch 异常类型不能包含后面的异常类型。比如上面的代码如果把 Exception 放在最前面编译器就会报错，具体可以参考下面的图片。</p>
-<h2 id="sec-2">异常处理的发展</h2>
-<p>随着 Java 语言的发展，JDK 7 的时候引入了一些更加便利的特性，用来更方便的处理异常信息，如 try-with-resources 和 multiple catch，具体可以参考下面的代码段：</p>
-<div class="code-wrap"><pre><code class="language-java">try (FileReader fileReader = new FileReader("");
-     FileWriter fileWriter = new FileWriter("")) { // try-with-resources
-    System.out.println("try");
-} catch (IOException | NullPointerException e) { // multiple catch
-    System.out.println(e);
-}</code></pre></div>
-<h2 id="sec-3">异常处理的基本原则</h2>
-<p>先来看下面这段代码，有没有发现一些问题？</p>
-<div class="code-wrap"><pre><code class="language-java">try {
-  // ...
-  int i = Integer.parseInt(null);
-} catch (Exception e) {
-}</code></pre></div>
-<p>以上的这段代码，看似“正常”，却违背了异常处理的两个基本原则：</p>
-<ul class="md-list"><li>第一，尽量不要捕获通用异常，也就是像 Exception 这样的异常，而是应该捕获特定异常，这样更有助于你发现问题；</li><li>第二，不要忽略异常，像上面的这段代码只是加了 catch，但没有进行如何的错误处理，信息就已经输出了，这样在程序出现问题的时候，根本找不到问题出现的原因，因此要切记不要直接忽略异常。</li></ul>
-<h2 id="sec-4">异常处理对程序性能的影响</h2>
-<p>异常处理固然好用，但一定不要滥用，比如下面的代码片段：</p>
-<div class="code-wrap"><pre><code class="language-java">// 使用 com.alibaba.fastjson
-JSONArray array = new JSONArray();
-String jsonStr = "{'name':'laowang'}";
-try {
-    array = JSONArray.parseArray(jsonStr);
-} catch (Exception e) {
-    array.add(JSONObject.parse(jsonStr));
-}
-System.out.println(array.size());</code></pre></div>
-<p>这段代码是借助了 try-catch 去处理程序的业务逻辑，通常是不可取的，原因包括下列两个方面。</p>
-<ul class="md-list"><li>try-catch 代码段会产生额外的性能开销，或者换个角度说，它往往会影响 JVM 对代码进行优化，因此建议仅捕获有必要的代码段，尽量不要一个大的 try 包住整段的代码；与此同时，利用异常控制代码流程，也不是一个好主意，远比我们通常意义上的条件语句（if/else、switch）要低效。</li><li>Java 每实例化一个 Exception，都会对当时的栈进行快照，这是一个相对比较重的操作。如果发生的非常频繁，这个开销可就不能被忽略了。</li></ul>
-<p>以上使用 try-catch 处理业务的代码，可以修改为下列代码：</p>
-<div class="code-wrap"><pre><code class="language-java">// 使用 com.alibaba.fastjson
-JSONArray array = new JSONArray();
-String jsonStr = "{'name':'laowang'}";
-if (null != jsonStr &amp;&amp; !jsonStr.equals("")) {
-    String firstChar = jsonStr.substring(0, 1);
-    if (firstChar.equals("{")) {
-        array.add(JSONObject.parse(jsonStr));
-    } else if (firstChar.equals("[")) {
-        array = JSONArray.parseArray(jsonStr);
-    }
-}
-System.out.println(array.size());</code></pre></div>
-<h2 id="sec-5">相关面试题</h2>
-<h3 id="sec-6" class="md-q">1. try 可以单独使用吗？</h3>
-<p>答：try 不能单独使用，否则就失去了 try 的意义和价值。</p>
-<h3 id="sec-7" class="md-q">2. 以下 try-catch 可以正常运行吗？</h3>
-<div class="code-wrap"><pre><code class="language-java">try {
-    int i = 10 / 0;
-} catch {
-    System.out.println("last");
-}</code></pre></div>
-<p>答：不能正常运行，catch 后必须包含异常信息，如 catch (Exception e)。</p>
-<h3 id="sec-8" class="md-q">3. 以下 try-finally 可以正常运行吗？</h3>
-<div class="code-wrap"><pre><code class="language-java">try {
-    int i = 10 / 0;
-} finally {
-    System.out.println("last");
-}</code></pre></div>
-<p>答：可以正常运行。</p>
-<h3 id="sec-9" class="md-q">4. 以下代码 catch 里也发生了异常，程序会怎么执行？</h3>
-<div class="code-wrap"><pre><code class="language-java">try {
-    int i = 10 / 0;
-    System.out.println("try");
-} catch (Exception e) {
-    int j = 2 / 0;
-    System.out.println("catch");
-} finally {
-    System.out.println("finally");
-}
-System.out.println("main");</code></pre></div>
-<p>答：程序会打印出 finally 之后抛出异常并终止运行。</p>
-<h3 id="sec-10" class="md-q">5. 以下代码 finally 里也发生了异常，程序会怎么运行？</h3>
-<div class="code-wrap"><pre><code class="language-java">try {
-    System.out.println("try");
-} catch (Exception e) {
-    System.out.println("catch");
-} finally {
-    int k = 3 / 0;
-    System.out.println("finally");
-}
-System.out.println("main");</code></pre></div>
-<p>答：程序在输出 try 之后抛出异常并终止运行，不会再执行 finally 异常之后的代码。</p>
-<h3 id="sec-11" class="md-q">6. 常见的运行时异常都有哪些？</h3>
-<p>答：常见的运行时异常如下：</p>
-<ul class="md-list"><li>java.lang.NullPointerException 空指针异常；出现原因：调用了未经初始化的对象或者是不存在的对象；</li><li>java.lang.ClassNotFoundException 指定的类找不到；出现原因：类的名称和路径加载错误，通常是程序</li></ul>
-<p>试图通过字符串来加载某个类时引发的异常；</p>
-<ul class="md-list"><li>java.lang.NumberFormatException 字符串转换为数字异常；出现原因：字符型数据中包含非数字型字符；</li><li>java.lang.IndexOutOfBoundsException 数组角标越界异常，常见于操作数组对象时发生；</li><li>java.lang.ClassCastException 数据类型转换异常；</li><li>java.lang.NoClassDefFoundException 未找到类定义错误；</li><li>java.lang.NoSuchMethodException 方法不存在异常；</li><li>java.lang.IllegalArgumentException 方法传递参数错误。</li></ul>
-<h3 id="sec-12" class="md-q">7. Exception 和 Error 有什么区别？</h3>
-<p>答：Exception 和 Error 都属于 Throwable 的子类，在 Java 中只有 Throwable 及其之类才能被捕获或抛出，它们的区别如下：</p>
-<ul class="md-list"><li>Exception（异常）是程序正常运行中，可以预期的意外情况，并且可以使用 try/catch 进行捕获处理的。Exception 又分为运行时异常（Runtime Exception）和受检查的异常（Checked Exception），运行时异常编译能通过，但如果运行过程中出现这类未处理的异常，程序会终止运行；而受检查的异常，要么用 try/catch 捕获，要么用 throws 字句声明抛出，否则编译不会通过。</li><li>Error（错误）是指突发的非正常情况，通常是不可以恢复的，比如 Java 虚拟机内存溢出，诸如此类的问题叫做 Error。</li></ul>
-<h3 id="sec-13" class="md-q">8. throw 和 throws 的区别是什么？</h3>
-<p>答：它们的区别如下：</p>
-<ul class="md-list"><li>throw 语句用在方法体内，表示抛出异常由方法体内的语句处理，执行 throw 一定是抛出了某种异常；</li><li>throws 语句用在方法声明的后面，该方法的调用者要对异常进行处理，throws 代表可能会出现某种异常，并不一定会发生这种异常。</li></ul>
-<h3 id="sec-14" class="md-q">9. Integer.parseInt(null) 和 Double.parseDouble(null) 抛出的异常一样吗？为什么？</h3>
-<p>答：Integer.parseInt(null) 和 Double.parseDouble(null) 抛出的异常类型不一样，如下所示：</p>
-<ul class="md-list"><li>Integer.parseInt(null) 抛出的异常是 NumberFormatException；</li><li>Double.parseDouble(null) 抛出的异常是 NullPointerException。</li></ul>
-<p>至于为什么会产生不同的异常，其实没有特殊的原因，主要是由于这两个功能是不同人开发的，因而就产生了两种不同的异常信息。</p>
-<h3 id="sec-15" class="md-q">10. NoClassDefFoundError 和 ClassNoFoundException 有什么区别？</h3>
-<ul class="md-list"><li>NoClassDefFoundError 是 Error（错误）类型，而 ClassNoFoundExcept 是 Exception（异常）类型；</li><li>ClassNoFoundExcept 是 Java 使用 Class.forName 方法动态加载类，没有加载到，就会抛出 ClassNoFoundExcept 异常；</li><li>NoClassDefFoundError 是 Java 虚拟机或者 ClassLoader 尝试加载类的时候却找不到类订阅导致的，也就是说要查找的类在编译的时候是存在的，运行的时候却找不到，这个时候就会出现 NoClassDefFoundError 的错误。</li></ul>
-<h3 id="sec-16" class="md-q">11. 使用 try-catch 为什么比较耗费性能？</h3>
-<p>答：这个问题要从 JVM（Java 虚拟机）层面找答案了。首先 Java 虚拟机在构造异常实例的时候需要生成该异常的栈轨迹，这个操作会逐一访问当前线程的栈帧，并且记录下各种调试信息，包括栈帧所指向方法的名字，方法所在的类名、文件名，以及在代码中的第几行触发该异常等信息，这就是使用异常捕获耗时的主要原因了。</p>
-<h3 id="sec-17" class="md-q">12. 常见的 OOM 原因有哪些？</h3>
-<p>答：常见的 OOM 原因有以下几个：</p>
-<ul class="md-list"><li>数据库资源没有关闭；</li><li>加载特别大的图片；</li><li>递归次数过多，并一直操作未释放的变量。</li></ul>
-<h3 id="sec-18" class="md-q">13. 以下程序的返回结果是？</h3>
-<div class="code-wrap"><pre><code class="language-java">public static int getNumber() {
-    try {
-        int number = 0 / 1;
-        return 2;
-    } finally {
-        return 3;
-    }
-}</code></pre></div>
-<p>A：0</p>
-<p>B：2</p>
-<p>C：3</p>
-<p>D：1</p>
-<p>答：3</p>
-<p>题目解析：程序最后一定会执行 finally 里的代码，会把之前的结果覆盖为 3。</p>
-<h3 id="sec-19" class="md-q">14. finally、finalize 的区别是什么？</h3>
-<p>答：finally、finalize 的区别如下：</p>
-<ul class="md-list"><li>finally 是异常处理语句的一部分，表示总是执行；</li><li>finalize 是 Object 类的一个方法，子类可以覆盖该方法以实现资源清理工作，垃圾回收之前会调用此方法。</li></ul>
-<h3 id="sec-20" class="md-q">15. 为什么 finally 总能被执行？</h3>
-<p>答：finally 总会被执行，都是编译器的作用，因为编译器在编译 Java 代码时，会复制 finally 代码块的内容，然后分别放在 try-catch 代码块所有的正常执行路径及异常执行路径的出口中，这样 finally 才会不管发生什么情况都会执行。</p>
-<ul class="md-list"><li><em> </em></li></ul></section><nav class="chapter-pager" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-05.html"><span>← 上一篇</span><strong>05　运算符和流程控制</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-07.html"><span>下一篇 →</span><strong>07　时间操作</strong></a></nav>
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA INTERVIEW · 基础篇</span><h1>06　时间操作</h1><p class="page-lead">Date / Calendar、JDK 8 时间 API 与日期计算</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>6 / 37</strong><span>篇</span></div><div><strong>5 分钟</strong><span>预计阅读</span></div><div><strong>10</strong><span>道面试题</span></div></div></aside></header><nav class="chapter-pager compact" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-05.html"><span>← 上一篇</span><strong>05　异常处理</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-07.html"><span>下一篇 →</span><strong>07　数组和排序算法</strong></a></nav><section class="doc-part"><p>在 JDK 8 之前，Java 语言为我们提供了两个类用于操作时间，它们分别是：java.util.Date 和 java.util.Calendar，但在 JDK 8 的时候为了解决旧时间操作类的一些缺陷，提供了几个新的类，用于操作时间和日期，它们分别是：LocalTime、LocalDateTime、Instant，都位于 java.time 包下。</p>
+<p>时间的操作在我们日常的开发中经常见到，比如，业务数据都要记录创建时间和修改时间，并要把这些时间格式化之后显示到前端页面，再比如我们需要计算业务数据的时间间隔等，都离不开对时间的操作，那如何正确而优雅地使用时间？这就是我们接下来要讨论的话题。</p>
+<h2 id="sec-1">时间基础知识科普</h2>
+<h3 id="sec-2">格林威治时间</h3>
+<p>格林威治（又译格林尼治）是英国伦敦南郊原格林威治天文台的所在地，它是世界计算时间和地球经度的起点，国际经度会议 1884 年在美国华盛顿召开，会上通过协议，以经过格林威治天文台的经线为零度经线（即本初子午线），作为地球经度的起点，并以格林威治为“世界时区”的起点。</p>
+<h3 id="sec-3">格林威治时间和北京时间的关系</h3>
+<p>格林威治时间被定义为世界时间，就是 0 时区，北京是东八区。也就是说格林威治时间的 1 日 0 点，对应到北京的时间就是 1 日 8 点。</p>
+<h3 id="sec-4">时间戳</h3>
+<p>时间戳是指格林威治时间 1970-01-01 00:00:00（北京时间 1970-01-01 08:00:00）起至现在的总秒数。</p>
+<h2 id="sec-5">JDK 8 之前的时间操作</h2>
+<h3 id="sec-6">1 获取时间</h3>
+<div class="code-wrap"><pre><code class="language-java">Date date = new Date();
+System.out.println(date);
+Calendar calendar = Calendar.getInstance();
+Date time = calendar.getTime();
+System.out.println(time);</code></pre></div>
+<h3 id="sec-7">2 获取时间戳</h3>
+<div class="code-wrap"><pre><code class="language-java">long ts = new Date().getTime();
+System.out.println(ts);
+long ts2 = System.currentTimeMillis();
+System.out.println(ts2);
+long ts3 = Calendar.getInstance().getTimeInMillis();
+System.out.println(ts3);</code></pre></div>
+<h3 id="sec-8">3 格式化时间</h3>
+<div class="code-wrap"><pre><code class="language-java">SimpleDateFormat sf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+System.out.println(sf.format(new Date()));  // output:2019-08-16 21:46:22</code></pre></div>
+<p>SimpleDateFormat 构造参数的含义，请参考以下表格信息：</p>
+<div class="table-wrap"><table><thead><tr><th><strong>字符</strong></th><th><strong>含义</strong></th><th><strong>示例</strong></th></tr></thead><tbody><tr><th>y</th><td>年</td><td>yyyy-1996</td></tr><tr><th>M</th><td>月</td><td>MM-07</td></tr><tr><th>d</th><td>月中的天数</td><td>dd-02</td></tr><tr><th>D</th><td>年中的天数</td><td>121</td></tr><tr><th>E</th><td>星期几</td><td>星期四</td></tr><tr><th>H</th><td>小时数（0-23）</td><td>HH-23</td></tr><tr><th>h</th><td>小时数（1-12）</td><td>hh-11</td></tr><tr><th>m</th><td>分钟数</td><td>mm-02</td></tr><tr><th>s</th><td>秒数</td><td>ss-03</td></tr><tr><th>Z</th><td>时区</td><td>+0800</td></tr></tbody></table></div>
+<p>使用示例：</p>
+<ul class="md-list"><li>获取星期几：new SimpleDateFormat("E").format(new Date())</li><li>获取当前时区：new SimpleDateFormat("Z").format(new Date*())</li></ul>
+<p><strong>注意事项</strong> ：在多线程下 SimpleDateFormat 是非线程安全的，因此在使用 SimpleDateFormat 时要注意这个问题。在多线程下，如果使用不当，可能会造成结果不对或内存泄漏等问题。</p>
+<h3 id="sec-9">4 时间转换</h3>
+<div class="code-wrap"><pre><code class="language-java">SimpleDateFormat sf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+// String 转 Date
+String str = "2019-10-10 10:10:10";
+System.out.println(sf.parse(str));
+//时间戳的字符串 转 Date
+String tsString = "1556788591462";
+// import java.sql
+Timestamp ts = new Timestamp(Long.parseLong(tsString)); // 时间戳的字符串转 Date
+System.out.println(sf.format(ts));</code></pre></div>
+<p><strong>注意事项</strong> ：当使用 SimpleDateFormat.parse() 方法进行时间转换的时候，SimpleDateFormat 的构造函数必须和待转换字符串格式一致。</p>
+<h3 id="sec-10">5 获得昨天此刻时间</h3>
+<div class="code-wrap"><pre><code class="language-java">Calendar calendar = Calendar.getInstance();
+calendar.add(Calendar.DATE, -1);
+System.out.println(calendar.getTime());</code></pre></div>
+<h2 id="sec-11">JDK 8 时间操作</h2>
+<p>JDK 8 对时间操作新增了三个类：LocalDateTime、LocalDate、LocalTime。</p>
+<ul class="md-list"><li>LocalDate 只包含日期，不包含时间，不可变类，且线程安全。</li><li>LocalTime 只包含时间，不包含日期，不可变类，且线程安全。</li><li>LocalDateTime 既包含了时间又包含了日期，不可变类，且线程安全。</li></ul>
+<p><strong>线程安全性</strong></p>
+<p>值得一提的是 JDK 8 中新增的这三个时间相关的类，都是线程安全的，这极大地降低了多线程下代码开发的风险。</p>
+<h3 id="sec-12">1 获取时间</h3>
+<div class="code-wrap"><pre><code class="language-java">// 获取日期
+LocalDate localDate = LocalDate.now();
+System.out.println(localDate);    // output:2019-08-16
+// 获取时间
+LocalTime localTime = LocalTime.now();
+System.out.println(localTime);    // output:21:09:13.708
+// 获取日期和时间
+LocalDateTime localDateTime = LocalDateTime.now();
+System.out.println(localDateTime);    // output:2019-08-16T21:09:13.708</code></pre></div>
+<h3 id="sec-13">2 获取时间戳</h3>
+<div class="code-wrap"><pre><code class="language-text">long milli = Instant.now().toEpochMilli(); // 获取当前时间戳（精确到毫秒）
+long second = Instant.now().getEpochSecond(); // 获取当前时间戳（精确到秒）
+System.out.println(milli);  // output:1565932435792
+System.out.println(second); // output:1565932435</code></pre></div>
+<h3 id="sec-14">3 时间格式化</h3>
+<div class="code-wrap"><pre><code class="language-java">// 时间格式化①
+DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+String timeFormat = dateTimeFormatter.format(LocalDateTime.now());
+System.out.println(timeFormat);  // output:2019-08-16 21:15:43
+// 时间格式化②
+String timeFormat2 = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
+System.out.println(timeFormat2);    // output:2019-08-16 21:17:48</code></pre></div>
+<h3 id="sec-15">4 时间转换</h3>
+<div class="code-wrap"><pre><code class="language-java">String timeStr = "2019-10-10 06:06:06";
+LocalDateTime dateTime = LocalDateTime.parse(timeStr,DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
+System.out.println(dateTime);</code></pre></div>
+<h3 id="sec-16">5 获得昨天此刻时间</h3>
+<div class="code-wrap"><pre><code class="language-java">LocalDateTime today = LocalDateTime.now();
+LocalDateTime yesterday = today.plusDays(-1);
+System.out.println(yesterday);</code></pre></div>
+<h2 id="sec-17">相关面试题</h2>
+<h3 id="sec-18" class="md-q">1. 获取当前时间有几种方式？</h3>
+<p>答：获取当前时间常见的方式有以下三种：</p>
+<ul class="md-list"><li>new Date()</li><li>Calendar.getInstance().getTime()</li><li>LocalDateTime.now()</li></ul>
+<h3 id="sec-19" class="md-q">2. 如何获取昨天此刻的时间？</h3>
+<p>答：以下为获取昨天此刻时间的两种方式：</p>
+<div class="code-wrap"><pre><code class="language-java">// 获取昨天此刻的时间（JDK 8 以前）
+Calendar c = Calendar.getInstance();
+c.add(Calendar.DATE,-1);
+System.out.println(c.getTime());
+// 获取昨天此刻的时间（JDK 8）
+LocalDateTime todayTime = LocalDateTime.now();
+System.out.println(todayTime.plusDays(-1));</code></pre></div>
+<h3 id="sec-20" class="md-q">3. 如何获取本月的最后一天？</h3>
+<p>答：以下为获取本月最后一天的两种方式：</p>
+<div class="code-wrap"><pre><code class="language-java">// 获取本月的最后一天（JDK 8 以前）
+Calendar ca = Calendar.getInstance();
+ca.set(Calendar.DAY_OF_MONTH, ca.getActualMaximum(Calendar.DAY_OF_MONTH));
+System.out.println(ca.getTime());
+// 获取本月的最后一天（JDK 8）
+LocalDate today = LocalDate.now();
+System.out.println(today.with(TemporalAdjusters.lastDayOfMonth()));</code></pre></div>
+<h3 id="sec-21" class="md-q">4. 获取当前时间的时间戳有几种方式？</h3>
+<p>答：以下为获取当前时间戳的几种方式：</p>
+<ul class="md-list"><li>System.currentTimeMillis()</li><li>new Date().getTime()</li><li>Calendar.getInstance().getTime().getTime()</li><li>Instant.now().toEpochMilli()</li><li>LocalDateTime.now().toInstant(ZoneOffset.of("+8")).toEpochMilli()</li></ul>
+<p>其中，第四种和第五种方式是 JDK 8 才新加的。</p>
+<h3 id="sec-22" class="md-q">5. 如何优雅地计算两个时间的相隔时间？</h3>
+<p>答：JDK 8 中可以使用 Duration 类来优雅地计算两个时间的相隔时间，代码如下：</p>
+<div class="code-wrap"><pre><code class="language-java">LocalDateTime dt1 = LocalDateTime.now();
+LocalDateTime dt2 = dt1.plusSeconds(60);
+Duration duration = Duration.between(dt1, dt2);
+System.out.println(duration.getSeconds());  // output:60</code></pre></div>
+<h3 id="sec-23" class="md-q">6. 如何优雅地计算两个日期的相隔日期？</h3>
+<p>答：JDK 8 中可以使用 Period 类来优雅地计算两个日期的相隔日期，代码如下：</p>
+<div class="code-wrap"><pre><code class="language-java">LocalDate d1 = LocalDate.now();
+LocalDate d2 = d1.plusDays(2);
+Period period = Period.between(d1, d2);
+System.out.println(period.getDays());   //output:2</code></pre></div>
+<h3 id="sec-24" class="md-q">7. SimpleDateFormat 是线程安全的吗？为什么？</h3>
+<p>答：SimpleDateFormat 是非线程安全的。因为查看 SimpleDateFormat 的源码可以得知，所有的格式化和解析，都需要通过一个中间对象进行转换，这个中间对象就是 Calendar，这样的话就造成非线程安全。试想一下当我们有多个线程操作同一个 Calendar 的时候后来的线程会覆盖先来线程的数据，那最后其实返回的是后来线程的数据，因此 SimpleDateFormat 就成为了非线程的了。</p>
+<h3 id="sec-25" class="md-q">8. 怎么保证 SimpleDateFormat 的线程安全？</h3>
+<p>答：保证 SimpleDateFormat 线程安全的方式如下：</p>
+<ul class="md-list"><li>使用 Synchronized，在需要时间格式化的操作使用 Synchronized 关键字进行包装，保证线程堵塞格式化；</li><li>手动加锁，把需要格式化时间的代码，写到加锁部分，相对 Synchronized 来说，编码效率更低，性能略好，代码风险较大（风险在于不要忘记在操作的最后，手动释放锁）；</li><li>使用 JDK 8 的 DateTimeFormatter 替代 SimpleDateFormat。</li></ul>
+<h3 id="sec-26" class="md-q">9. JDK 8 中新增的时间类都有哪些优点？</h3>
+<p>答：JDK 8 中的优点具体有以下几个优点，如下：</p>
+<ul class="md-list"><li>线程安全性</li><li>使用的便利性（如获取当前时间戳的便利性、增减日期的便利性等）</li><li>编写代码更简单优雅，如当前时间的格式化：LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));</li></ul>
+<h3 id="sec-27" class="md-q">10. 如何比较两个时间（Date）的大小？</h3>
+<p>答：时间比较有以下三种方式：</p>
+<ul class="md-list"><li>获取两个时间的时间戳，得到两个 long 类型的变量，两个变量相减，通过结果的正负值来判断大小；</li><li>通过 Date 自带的 before()、after()、equals() 等方法比较，代码示例 date1.before(date2)；</li><li>通过 compareTo() 方法比较，代码示例：date1.compareTo(date2)，返回值 -1 表示前一个时间比后一个时间小，0 表示两个时间相等，1 表示前一个时间大于后一个时间。</li></ul>
+<h2 id="sec-28">总结</h2>
+<p>JDK 8 之前使用 java.util.Date 和 java.util.Calendar 来操作时间，它们有两个很明显的缺点，第一，非线程安全；第二，API 调用不方便。JDK 8 新增了几个时间操作类 java.time 包下的 LocalDateTime、LocalDate、LocalTime、Duration（计算相隔时间）、Period（计算相隔日期）和 DateTimeFormatter，提供了多线程下的线程安全和易用性，让我们可以更好的操作时间。</p>
+<blockquote><p><a href="https://github.com/vipstone/java-interview/tree/master/interview-code/src/main/java/com/interview" target="_blank" rel="noreferrer">点击此处下载本讲源码</a></p></blockquote></section><nav class="chapter-pager" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-05.html"><span>← 上一篇</span><strong>05　异常处理</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-07.html"><span>下一篇 →</span><strong>07　数组和排序算法</strong></a></nav>
       <footer class="page-footer">
         <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-27</span>
         <a href="index.html">回到总览</a>

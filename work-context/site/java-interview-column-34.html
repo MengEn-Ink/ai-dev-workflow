@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="数据结构、缓存穿透 / 击穿 / 雪崩、持久化、主从与集群">
-  <title>34　Redis 面试题汇总 · DeliveryAI 知识体系</title>
+  <meta name="description" content="创建型、结构型、行为型模式及 Spring 中的经典应用">
+  <title>34　设计模式常见面试题汇总 · DeliveryAI 知识体系</title>
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/aihero-theme.css">
 </head>
@@ -32,142 +32,570 @@
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-inner">
         <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">全书</div><a class="side-link" href="book.html">全书目录</a><a class="side-link" href="book-01-foundations.html">01 基础</a><a class="side-link" href="book-02-context.html">02 上下文</a><a class="side-link" href="book-03-runtime.html">03 运行时</a><a class="side-link" href="book-04-orchestration.html">04 编排</a><a class="side-link" href="book-05-quality.html">05 评测与 E2E</a><a class="side-link" href="book-06-deliveryai.html">06 项目实战</a><a class="side-link" href="book-07-interview.html">07 面试与复盘</a><a class="side-link" href="book-appendix.html">附录</a></div><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a><a class="side-link" href="knowledge-map.html">页面体系</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a><a class="side-link" href="architecture-cloud.html">公有云与私有化</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a><a class="side-link" href="agent-dev-evaluation-a-side.html">A 面四维</a><a class="side-link" href="java-backend-interview.html">Java 后端面试讲义</a><a class="side-link" href="java-interview-column.html">Java 面试全解析</a></div></nav>
-        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">1. Redis 使用场景有哪些？</a></li><li class="toc-l2"><a href="#sec-2">2. Redis 有哪些功能？</a></li><li class="toc-l2"><a href="#sec-3">3. Redis 支持哪些数据类型？</a></li><li class="toc-l2"><a href="#sec-4">4. Redis 相比 Memcached 有哪些优势？</a></li><li class="toc-l2"><a href="#sec-5">5. Redis 支持哪些淘汰策略？</a></li><li class="toc-l2"><a href="#sec-6">6. 官方为什么不支持 Windows 版本？</a></li><li class="toc-l2"><a href="#sec-7">7. 为什么 Redis 是单线程的？</a></li><li class="toc-l2"><a href="#sec-8">8. 为什么 Redis 需要把所有数据放到内存中？</a></li><li class="toc-l2"><a href="#sec-9">9. 在 Redis 中 key 的最大容量是多少？</a></li><li class="toc-l2"><a href="#sec-10">10. Jedis 和 Redisson 有什么区别？</a></li><li class="toc-l2"><a href="#sec-11">11. Redis 如何设置过期时间？如何设置永久有效？</a></li><li class="toc-l2"><a href="#sec-12">12. 如何保证 Redis 的数据一致性？</a></li><li class="toc-l2"><a href="#sec-13">13. Redis 的数据结构是什么？它有什么优缺点？</a></li><li class="toc-l2"><a href="#sec-14">14. Redis 为什么用跳跃表来存储？</a></li><li class="toc-l2"><a href="#sec-15">15. 什么是缓存穿透？如何解决？</a></li><li class="toc-l2"><a href="#sec-16">16. 什么是缓存雪崩，该如何解决？</a></li><li class="toc-l2"><a href="#sec-17">17. 什么是缓存预热？有几种实现方式？</a></li><li class="toc-l2"><a href="#sec-18">18. 在 Java 程序中如何使用 Redis？</a></li><li class="toc-l2"><a href="#sec-19">19. 什么是 Redis 持久化？如何进行 Redis 持久化？</a></li><li class="toc-l2"><a href="#sec-20">20. RDB 和 AOF 有什么区别？</a></li><li class="toc-l2"><a href="#sec-21">21. Redis 的监控工具都有哪些？</a></li><li class="toc-l2"><a href="#sec-22">22. 如何定位 Redis 的慢查询？</a></li><li class="toc-l2"><a href="#sec-23">23. SAVE 和 BGSAVE 有什么区别？</a></li><li class="toc-l2"><a href="#sec-24">24. Redis 是如何实现同步的？</a></li><li class="toc-l2"><a href="#sec-25">25. Redis 可以切换数据库吗？如何切换？</a></li><li class="toc-l2"><a href="#sec-26">26. Redis 有哪些集群策略？</a></li><li class="toc-l2"><a href="#sec-27">27. Redis 集群方案都有哪些？</a></li><li class="toc-l2"><a href="#sec-28">28. Redis 如何做内存优化？</a></li><li class="toc-l2"><a href="#sec-29">29. 分布式锁设计时需要注意哪些事项？</a></li><li class="toc-l2"><a href="#sec-30">30. Redis 集群实现的原理是什么？</a></li><li class="toc-l2"><a href="#sec-31">31. Redis 常见的性能问题有哪些？</a></li></ul></nav></div>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">1. 说一下设计模式？你都知道哪些？</a></li><li class="toc-l2"><a href="#sec-2">2. 什么是单例模式？</a></li><li class="toc-l2"><a href="#sec-3">3. 什么是简单工厂模式？</a></li><li class="toc-l2"><a href="#sec-4">4. 什么是抽象工厂模式？</a></li><li class="toc-l2"><a href="#sec-5">5. 什么是观察者模式？</a></li><li class="toc-l3"><a href="#sec-6">1）定义观察者（消息接收方）</a></li><li class="toc-l3"><a href="#sec-7">2）定义被观察者（消息发送方）</a></li><li class="toc-l3"><a href="#sec-8">3）代码调用</a></li><li class="toc-l2"><a href="#sec-9">6. 什么是装饰器模式？</a></li><li class="toc-l3"><a href="#sec-10">1）定义顶层对象，定义行为</a></li><li class="toc-l3"><a href="#sec-11">2）定义装饰器超类</a></li><li class="toc-l3"><a href="#sec-12">3）定义具体装饰器</a></li><li class="toc-l3"><a href="#sec-13">4）定义具体对象</a></li><li class="toc-l3"><a href="#sec-14">5）装饰器模式调用</a></li><li class="toc-l2"><a href="#sec-15">7. 什么是模板方法模式？</a></li><li class="toc-l2"><a href="#sec-16">8. 什么是代理模式？</a></li><li class="toc-l2"><a href="#sec-17">9. 什么是策略模式？</a></li><li class="toc-l2"><a href="#sec-18">10. 什么是适配器模式？</a></li><li class="toc-l2"><a href="#sec-19">11. JDK 类库常用的设计模式有哪些？</a></li><li class="toc-l3"><a href="#sec-20">1）工厂模式</a></li><li class="toc-l3"><a href="#sec-21">2）适配器模式</a></li><li class="toc-l3"><a href="#sec-22">3）代理模式</a></li><li class="toc-l3"><a href="#sec-23">4）单例模式</a></li><li class="toc-l3"><a href="#sec-24">5）装饰器</a></li><li class="toc-l3"><a href="#sec-25">6）模板方法模式</a></li><li class="toc-l2"><a href="#sec-26">12. IO 使用了什么设计模式？</a></li><li class="toc-l2"><a href="#sec-27">13. Spring 中都使用了哪些设计模式？</a></li></ul></nav></div>
       </div>
     </aside>
     <main class="content" id="mainContent">
-      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA INTERVIEW · 分布式与数据库</span><h1>34　Redis 面试题汇总</h1><p class="page-lead">数据结构、缓存穿透 / 击穿 / 雪崩、持久化、主从与集群</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>34 / 40</strong><span>篇</span></div><div><strong>10 分钟</strong><span>预计阅读</span></div><div><strong>31</strong><span>道面试题</span></div></div></aside></header><nav class="chapter-pager compact" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-33.html"><span>← 上一篇</span><strong>33　MySQL 面试题汇总</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-35.html"><span>下一篇 →</span><strong>35　设计模式常见面试题汇总</strong></a></nav><figure class="book-figure comic-figure"><a href="assets/java-interview/ch34-redis-cache.webp" target="_blank" rel="noreferrer"><img src="assets/java-interview/ch34-redis-cache.webp" alt="缓存三兄弟：穿透、击穿、雪崩" loading="lazy"></a><figcaption>穿透做空值缓存或布隆过滤器，击穿用互斥锁或逻辑过期，雪崩给过期时间加随机值。</figcaption></figure><section class="doc-part"><blockquote><p>说明：原专栏配图所在图床已下线，无法恢复；本节补充了一张原创四格漫画梳理主线，具体细节以正文文字为准。</p></blockquote>
-<h2 id="sec-1" class="md-q">1. Redis 使用场景有哪些？</h2>
-<p>答：Redis 使用场景如下：</p>
-<ul class="md-list"><li>记录帖子点赞数、点击数、评论数</li><li>缓存近期热帖</li><li>缓存文章详情信息</li><li>记录用户会话信息</li></ul>
-<h2 id="sec-2" class="md-q">2. Redis 有哪些功能？</h2>
-<p>答：Redis 功能如下：</p>
-<ul class="md-list"><li>数据缓存功能</li><li>分布式锁的功能</li><li>支持数据持久化</li><li>支持事务</li><li>支持消息队列</li></ul>
-<h2 id="sec-3" class="md-q">3. Redis 支持哪些数据类型？</h2>
-<p>答：Redis 支持的数据类型如下：</p>
-<ul class="md-list"><li>String 字符串</li><li>List 列表</li><li>Set 无序集合</li><li>ZSet 有序集合</li><li>Hash 哈希类型</li></ul>
-<h2 id="sec-4" class="md-q">4. Redis 相比 Memcached 有哪些优势？</h2>
-<p>答：Redis 相比 Memcached 优势如下：</p>
-<ul class="md-list"><li>Memcached 所有的值均是简单的字符串，Redis 支持更为丰富的数据类型</li><li>Redis 的速度比 Memcached 要快</li><li>Redis 可以持久化</li><li>Redis 可以设置过期时间</li><li>Redis 支持主从同步</li></ul>
-<h2 id="sec-5" class="md-q">5. Redis 支持哪些淘汰策略？</h2>
-<p>答：Redis 淘汰策略如下：</p>
-<ul class="md-list"><li>noeviction：禁止淘汰数据；</li><li>allkeys-lru：尝试回收最少使用的键，使得新添加的数据有空间存放；</li><li>volatile-lru：尝试回收最少使用的键，但仅限于在过期集合的键，使得新添加的数据有空间存放；</li><li>allkeys-random：回收随机的键使得新添加的数据有空间存放；</li><li>volatile-random：回收随机的键使得新添加的数据有空间存放，但仅限于在过期集合的键；</li><li>volatile-ttl：回收在过期集合的键，并且优先回收存活时间较短的键，使得新添加的数据有空间存放。</li></ul>
-<h2 id="sec-6" class="md-q">6. 官方为什么不支持 Windows 版本？</h2>
-<p>答：Redis 官方是不支持 Windows 版的，因为目前 Linux 版本已经相当稳定，如果开发 Windows 版本，反而会带来兼容性等问题。</p>
-<h2 id="sec-7" class="md-q">7. 为什么 Redis 是单线程的？</h2>
-<p>答：因为 Redis 的瓶颈最有可能是机器内存或者网络带宽，而非单线程，既然单线程不是 Redis 的性能瓶颈，并且单线程又比较容易实现，所以 Redis 就选择使用单线程来实现。</p>
-<p>单线程并不代表运行速度就慢，比如，Nginx 和 NodeJs 都是单线程高性能的代表。</p>
-<h2 id="sec-8" class="md-q">8. 为什么 Redis 需要把所有数据放到内存中？</h2>
-<p>答：Redis 为了达到最快的读写速度将数据都读到内存中，并通过异步的方式将数据写入磁盘，这样 Redis 就拥有了快速查询和数据持久化等特征。</p>
-<h2 id="sec-9" class="md-q">9. 在 Redis 中 key 的最大容量是多少？</h2>
-<p>答：最大容量 512 MB，官方说明如下图所示：</p>
-<h2 id="sec-10" class="md-q">10. Jedis 和 Redisson 有什么区别？</h2>
-<p>答：Jedis 和 Redisson 的区别如下：</p>
-<ul class="md-list"><li>Jedis 是 Redis 的 Java 实现客户端，其 API 提供了比较全面的 Redis 命令的支持；</li><li>Redisson 实现了分布式和可扩展的 Java 数据结构，和 Jedis 相比，功能较为简单，不支持字符串操作，不支持排序、事务、管道、分区等 Redis 特性。Redisson 的宗旨是促进使用者对 Redis 的关注分离，从而让使用者能够将精力更集中地放在处理业务逻辑上。</li></ul>
-<h2 id="sec-11" class="md-q">11. Redis 如何设置过期时间？如何设置永久有效？</h2>
-<p>答：Redis 通过 expire() 方法设置过期时间，语法：redis.expire(key, expiration)。当 expire 的过期时间设置为 -1 时，表示永不过期。</p>
-<h2 id="sec-12" class="md-q">12. 如何保证 Redis 的数据一致性？</h2>
-<p>答：可使用以下方法来保证 Redis 的数据一致性：</p>
-<ul class="md-list"><li>合理设置缓存的过期时间；</li><li>新增、更改、删除数据库操作时同步更新 Redis，可以使用事物机制来保证数据的一致性。</li></ul>
-<h2 id="sec-13" class="md-q">13. Redis 的数据结构是什么？它有什么优缺点？</h2>
-<p>答：Redis 的数据结构是跳跃表，跳跃表是一种基于链表的扩展，跳跃表还是一个链表，是一个有序的链表，在遍历的时候基于比较，但普通链表只能遍历，跳跃表加入了一个层的概念，层级越高元素越少，每次先从高层查找，直到找到合适的位置，从图中可以看到高层的节点远远少于底层的节点数，从而实现了跳跃式查找。</p>
-<p>跳跃表优点：</p>
-<ul class="md-list"><li>实现比红黑树简单</li><li>比红黑树更容易扩展</li><li>红黑树插入删除时为了平衡高度需要旋转附近节点，高并发需要锁，跳跃表不需要考虑</li></ul>
-<p>跳跃表缺点：</p>
-<ul class="md-list"><li>比红黑树占用更多的内存，每个节点的大小取决于该节点层数</li><li>空间局部性差导致缓存命中率低，比红黑树略慢</li></ul>
-<h2 id="sec-14" class="md-q">14. Redis 为什么用跳跃表来存储？</h2>
-<p>答：第一是因为红黑树存储比较复杂，调整涉及到多个节点的并发修改；第二是越接近根节点的地方越容易产生竞争，即使是不同叶子节点的操作由于平衡操作也可能逐级向上涉及到接近根的节点，而跳跃表可以用 CAS（Compare And Swap）来并发操作节点，比较容易实现，且更加局部化。</p>
-<h2 id="sec-15" class="md-q">15. 什么是缓存穿透？如何解决？</h2>
-<p>答：缓存穿透是指查询一个一定不存在的数据，由于缓存中没有，因而每次需要从数据库中查询，但数据库也没有相应的数据，所以不会写入缓存，这就将导致每次请求都会去数据库查询，这种行为就叫缓存穿透。</p>
-<p>解决方案是不管查询数据库是否有数据，都缓存起来，只不过把没有数据的缓存结果的过期时间设置为比较短的一个值，比如 3 分钟。</p>
-<h2 id="sec-16" class="md-q">16. 什么是缓存雪崩，该如何解决？</h2>
-<p>答：指缓存由于某些原因，比如，宕机或者缓存大量过期等，从而导致大量请求到达后端数据库，进而导致数据库崩溃的情况。</p>
-<p>解决缓存雪崩的方案如下：</p>
-<ul class="md-list"><li>分析业务功能，尽量让缓存的失效时间点均匀分布；</li><li>使用 Redis 主备，保证缓存系统的高可用。</li></ul>
-<h2 id="sec-17" class="md-q">17. 什么是缓存预热？有几种实现方式？</h2>
-<p>答：缓存预热是指系统上线后，将相关的缓存数据直接加载到缓存系统，这样就可以避免在用户请求的时候，先查询数据库，然后再将数据缓存的问题。</p>
-<p>缓存预热的实现方式，可分为以下两种：</p>
-<ul class="md-list"><li>数据量不大的时候，工程启动的时候进行加载缓存动作；</li><li>数据量大的时候，设置一个定时任务脚本，进行缓存的刷新。</li></ul>
-<h2 id="sec-18" class="md-q">18. 在 Java 程序中如何使用 Redis？</h2>
-<p>答：在 Java 程序中可使用 Jedis 来操作 Redis，使用步骤如下：</p>
-<p>1）添加 Jedis 引用</p>
-<div class="code-wrap"><pre><code class="language-xml">&lt;dependency&gt;
-    &lt;groupId&gt;redis.clients&lt;/groupId&gt;
-    &lt;artifactId&gt;jedis&lt;/artifactId&gt;
-    &lt;version&gt;x.x.x&lt;/version&gt;
-&lt;/dependency&gt;</code></pre></div>
-<p>2）连接并操作 Redis</p>
-<div class="code-wrap"><pre><code class="language-java">Jedis jedis = new Jedis("127.0.0.1",6379);
-// 存值
-jedis.set("hello","world");
-// 取值
-jedis.get("hello");
-// 关闭连接
-jedis.close();</code></pre></div>
-<h2 id="sec-19" class="md-q">19. 什么是 Redis 持久化？如何进行 Redis 持久化？</h2>
-<p>答：Redis 持久化是指将内存中的数据保存在磁盘中，重启的时候可以再次加载进行使用。 Redis 有以下两种持久化方案：</p>
-<ul class="md-list"><li>RDB（Redis DataBase）：是指在指定的时间间隔内将内存中的数据集快照写入磁盘；</li><li>AOF（Append Only File）：该机制将以日志的形式记录服务器所处理的每一个写操作，在 Redis 服务器启动之初会读取该文件来重新构建数据库，以保证启动后数据库中的数据是完整的。</li></ul>
-<p>Redis 默认支持的持久化方式是 RDB 方式。</p>
-<h2 id="sec-20" class="md-q">20. RDB 和 AOF 有什么区别？</h2>
-<p>答：RDB 和 AOF 的区别如下：</p>
-<ul class="md-list"><li>RDB 可能会引起一定程度的数据丢失，AOF 不会造成数据丢失</li><li>RDB 的启动效率更高</li><li>AOF 占用的空间比 RDB 大，AOF 的同步速度比 RDB 慢</li></ul>
-<p>总体来说如果对数据的完整性要求不高，RDB 是最好的解决方案，反之则选择 AOF。</p>
-<h2 id="sec-21" class="md-q">21. Redis 的监控工具都有哪些？</h2>
-<p>答：常用的 Redis 监控工具如下：</p>
-<ul class="md-list"><li>Redis-stat：采用 Ruby 开发，基于 Redis 的 info 命令来统计，不影响 Redis 的性能；</li><li>RedisLive：采用 Python 开发的可视化及查询分析工具，它是通过监控脚本来 Redis 提供的 MONITOR 命令从被监控 Redis 实例中获取数据，并存储到 Redis 的监控实例中。</li></ul>
-<h2 id="sec-22" class="md-q">22. 如何定位 Redis 的慢查询？</h2>
-<p>答：使用 slowlog get 来定位慢查询操作，如下所示：</p>
-<blockquote><p>127.0.0.1:6379&gt; slowlog get</p></blockquote>
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA INTERVIEW · 进阶专题</span><h1>34　设计模式常见面试题汇总</h1><p class="page-lead">创建型、结构型、行为型模式及 Spring 中的经典应用</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>34 / 37</strong><span>篇</span></div><div><strong>11 分钟</strong><span>预计阅读</span></div><div><strong>13</strong><span>道面试题</span></div></div></aside></header><nav class="chapter-pager compact" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-33.html"><span>← 上一篇</span><strong>33　Redis 面试题汇总</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-35.html"><span>下一篇 →</span><strong>35　算法常用面试题汇总</strong></a></nav><figure class="book-figure comic-figure"><a href="assets/java-interview/design-patterns.webp" target="_blank" rel="noreferrer"><img src="assets/java-interview/design-patterns.webp" alt="设计模式四件套：单例、工厂、代理与观察者" loading="lazy"></a><figcaption>单例控制实例数量，工厂封装对象创建，代理增强访问，观察者处理事件通知；Spring 里到处是它们的身影。</figcaption></figure><section class="doc-part"><blockquote><p>说明：原专栏配图所在图床已下线，无法恢复；本节补充了一张原创四格漫画梳理主线，具体细节以正文文字为准。</p></blockquote>
+<h2 id="sec-1" class="md-q">1. 说一下设计模式？你都知道哪些？</h2>
+<p>答：设计模式总共有 23 种，总体来说可以分为三大类：创建型模式（ Creational Patterns ）、结构型模式（ Structural Patterns ）和行为型模式（ Behavioral Patterns ）。</p>
+<div class="table-wrap"><table><thead><tr><th><strong>分类</strong></th><th><strong>包含</strong></th><th><strong>关注点</strong></th></tr></thead><tbody><tr><th>创建型模式</th><td>工厂模式、抽象工厂模式、单例模式、建造者模式、原型模式</td><td>关注于对象的创建，同时隐藏创建逻辑</td></tr><tr><th>结构型模式</th><td>适配器模式、过滤器模式、装饰模式、享元模式、代理模式、外观模式、组合模式、桥接模式</td><td>关注类和对象之间的组合</td></tr><tr><th>行为型模式</th><td>责任链模式、命令模式、中介者模式、观察者模式、状态模式、策略模式、模板模式、空对象模式、备忘录模式、迭代器模式、解释器模式、访问者模式</td><td>关注对象之间的通信</td></tr></tbody></table></div>
+<p>下面会对常用的设计模式分别做详细的说明。</p>
+<h2 id="sec-2" class="md-q">2. 什么是单例模式？</h2>
+<p>答：单例模式是一种常用的软件设计模式，在应用这个模式时，单例对象的类必须保证只有一个实例存在，整个系统只能使用一个对象实例。</p>
+<p>优点：不会频繁地创建和销毁对象，浪费系统资源。</p>
+<p>使用场景：IO 、数据库连接、Redis 连接等。</p>
+<p>单例模式代码实现：</p>
+<div class="code-wrap"><pre><code class="language-java">class Singleton {
+    private static Singleton instance = new Singleton();
+    public static Singleton getInstance() {
+        return instance;
+    }
+}</code></pre></div>
+<p>单例模式调用代码：</p>
+<div class="code-wrap"><pre><code class="language-java">public class Lesson7_3 {
+    public static void main(String[] args) {
+        Singleton singleton1 = Singleton.getInstance();
+        Singleton singleton2 = Singleton.getInstance();
+        System.out.println(singleton1 == singleton2);
+    }
+}</code></pre></div>
+<p>程序的输出结果：true</p>
+<p>可以看出以上单例模式是在类加载的时候就创建了，这样会影响程序的启动速度，那如何实现单例模式的延迟加载？在使用时再创建？</p>
+<p>单例延迟加载代码：</p>
+<div class="code-wrap"><pre><code class="language-java">// 单例模式-延迟加载版
+class SingletonLazy {
+    private static SingletonLazy instance;
+    public static SingletonLazy getInstance() {
+        if (instance == null) {
+            instance = new SingletonLazy();
+        }
+        return instance;
+    }
+}</code></pre></div>
+<p>以上为非线程安全的，单例模式如何支持多线程？</p>
+<p>使用 synchronized 来保证，单例模式的线程安全代码：</p>
+<div class="code-wrap"><pre><code class="language-java">class SingletonLazy {
+    private static SingletonLazy instance;
+    public static synchronized SingletonLazy getInstance() {
+        if (instance == null) {
+            instance = new SingletonLazy();
+        }
+        return instance;
+    }
+}</code></pre></div>
+<h2 id="sec-3" class="md-q">3. 什么是简单工厂模式？</h2>
+<p>答：简单工厂模式又叫静态工厂方法模式，就是建立一个工厂类，对实现了同一接口的一些类进行实例的创建。比如，一台咖啡机就可以理解为一个工厂模式，你只需要按下想喝的咖啡品类的按钮（摩卡或拿铁），它就会给你生产一杯相应的咖啡，你不需要管它内部的具体实现，只要告诉它你的需求即可。</p>
+<p><strong>优点</strong> ：</p>
+<ul class="md-list"><li>工厂类含有必要的判断逻辑，可以决定在什么时候创建哪一个产品类的实例，客户端可以免除直接创建产品对象的责任，而仅仅“消费”产品；简单工厂模式通过这种做法实现了对责任的分割，它提供了专门的工厂类用于创建对象；</li><li>客户端无须知道所创建的具体产品类的类名，只需要知道具体产品类所对应的参数即可，对于一些复杂的类名，通过简单工厂模式可以减少使用者的记忆量；</li><li>通过引入配置文件，可以在不修改任何客户端代码的情况下更换和增加新的具体产品类，在一定程度上提高了系统的灵活性。</li></ul>
+<p><strong>缺点</strong> ：</p>
+<ul class="md-list"><li>不易拓展，一旦添加新的产品类型，就不得不修改工厂的创建逻辑；</li><li>产品类型较多时，工厂的创建逻辑可能过于复杂，一旦出错可能造成所有产品的创建失败，不利于系统的维护。</li></ul>
+<p>简单工厂示意图如下：</p>
+<p>简单工厂 <strong>代码实现</strong> ：</p>
+<div class="code-wrap"><pre><code class="language-java">class Factory {
+    public static String createProduct(String product) {
+        String result = null;
+        switch (product) {
+            case "Mocca":
+                result = "摩卡";
+                break;
+            case "Latte":
+                result = "拿铁";
+                break;
+            default:
+                result = "其他";
+                break;
+        }
+        return result;
+    }
+}</code></pre></div>
+<h2 id="sec-4" class="md-q">4. 什么是抽象工厂模式？</h2>
+<p>答：抽象工厂模式是在简单工厂的基础上将未来可能需要修改的代码抽象出来，通过继承的方式让子类去做决定。</p>
+<p>比如，以上面的咖啡工厂为例，某天我的口味突然变了，不想喝咖啡了想喝啤酒，这个时候如果直接修改简单工厂里面的代码，这种做法不但不够优雅，也不符合软件设计的“开闭原则”，因为每次新增品类都要修改原来的代码。这个时候就可以使用抽象工厂类了，抽象工厂里只声明方法，具体的实现交给子类（子工厂）去实现，这个时候再有新增品类的需求，只需要新创建代码即可。</p>
+<p>抽象工厂实现代码如下：</p>
+<div class="code-wrap"><pre><code class="language-java">public class AbstractFactoryTest {
+   public static void main(String[] args) {
+       // 抽象工厂
+       String result = (new CoffeeFactory()).createProduct("Latte");
+       System.out.println(result); // output:拿铁
+   }
+}
+// 抽象工厂
+abstract class AbstractFactory{
+   public abstract String createProduct(String product);
+}
+// 啤酒工厂
+class BeerFactory extends AbstractFactory{
+   @Override
+   public String createProduct(String product) {
+       String result = null;
+       switch (product) {
+           case "Hans":
+               result = "汉斯";
+               break;
+           case "Yanjing":
+               result = "燕京";
+               break;
+           default:
+               result = "其他啤酒";
+               break;
+       }
+       return result;
+   }
+}
+/*
+ * 咖啡工厂
+ */
+class CoffeeFactory extends AbstractFactory{
+   @Override
+   public String createProduct(String product) {
+       String result = null;
+       switch (product) {
+           case "Mocca":
+               result = "摩卡";
+               break;
+           case "Latte":
+               result = "拿铁";
+               break;
+           default:
+               result = "其他咖啡";
+               break;
+       }
+       return result;
+   }
+}</code></pre></div>
+<h2 id="sec-5" class="md-q">5. 什么是观察者模式？</h2>
+<p>观察者模式是定义对象间的一种一对多依赖关系，使得每当一个对象状态发生改变时，其相关依赖对象皆得到通知并被自动更新。观察者模式又叫做发布-订阅（Publish/Subscribe）模式、模型-视图（Model/View）模式、源-监听器（Source/Listener）模式或从属者（Dependents）模式。 <strong>优点</strong> ：</p>
+<ul class="md-list"><li>观察者模式可以实现表示层和数据逻辑层的分离，并定义了稳定的消息更新传递机制，抽象了更新接口，使得可以有各种各样不同的表示层作为具体观察者角色；</li><li>观察者模式在观察目标和观察者之间建立一个抽象的耦合；</li><li>观察者模式支持广播通信；</li><li>观察者模式符合开闭原则（对拓展开放，对修改关闭）的要求。</li></ul>
+<p><strong>缺点</strong> ：</p>
+<ul class="md-list"><li>如果一个观察目标对象有很多直接和间接的观察者的话，将所有的观察者都通知到会花费很多时间；</li><li>如果在观察者和观察目标之间有循环依赖的话，观察目标会触发它们之间进行循环调用，可能导致系统崩溃；</li><li>观察者模式没有相应的机制让观察者知道所观察的目标对象是怎么发生变化的，而仅仅只是知道观察目标发生了变化。</li></ul>
+<p>在观察者模式中有如下角色：</p>
+<ul class="md-list"><li>Subject：抽象主题（抽象被观察者），抽象主题角色把所有观察者对象保存在一个集合里，每个主题都可以有任意数量的观察者，抽象主题提供一个接口，可以增加和删除观察者对象；</li><li>ConcreteSubject：具体主题（具体被观察者），该角色将有关状态存入具体观察者对象，在具体主题的内部状态发生改变时，给所有注册过的观察者发送通知；</li><li>Observer：抽象观察者，是观察者的抽象类，它定义了一个更新接口，使得在得到主题更改通知时更新自己；</li><li>ConcrereObserver：具体观察者，实现抽象观察者定义的更新接口，以便在得到主题更改通知时更新自身的状态。</li></ul>
+<p>观察者模式实现代码如下。</p>
+<h3 id="sec-6">1）定义观察者（消息接收方）</h3>
+<div class="code-wrap"><pre><code class="language-java">/*
+ * 观察者（消息接收方）
+ */
+interface Observer {
+    public void update(String message);
+}
+/*
+ * 具体的观察者（消息接收方）
+ */
+class ConcrereObserver implements Observer {
+    private String name;
+
+    public ConcrereObserver(String name) {
+        this.name = name;
+    }
+
+    @Override
+    public void update(String message) {
+        System.out.println(name + "：" + message);
+    }
+}</code></pre></div>
+<h3 id="sec-7">2）定义被观察者（消息发送方）</h3>
+<div class="code-wrap"><pre><code class="language-java">/*
+ * 被观察者（消息发布方）
+ */
+interface Subject {
+    // 增加订阅者
+    public void attach(Observer observer);
+    // 删除订阅者
+    public void detach(Observer observer);
+    // 通知订阅者更新消息
+    public void notify(String message);
+}
+/*
+ * 具体被观察者（消息发布方）
+ */
+class ConcreteSubject implements Subject {
+    // 订阅者列表（存储信息）
+    private List&lt;Observer&gt; list = new ArrayList&lt;Observer&gt;();
+    @Override
+    public void attach(Observer observer) {
+        list.add(observer);
+    }
+    @Override
+    public void detach(Observer observer) {
+        list.remove(observer);
+    }
+    @Override
+    public void notify(String message) {
+        for (Observer observer : list) {
+            observer.update(message);
+        }
+    }
+}</code></pre></div>
+<h3 id="sec-8">3）代码调用</h3>
+<div class="code-wrap"><pre><code class="language-java">public class ObserverTest {
+    public static void main(String[] args) {
+        // 定义发布者
+        ConcreteSubject concreteSubject = new ConcreteSubject();
+        // 定义订阅者
+        ConcrereObserver concrereObserver = new ConcrereObserver("老王");
+        ConcrereObserver concrereObserver2 = new ConcrereObserver("Java");
+        // 添加订阅
+        concreteSubject.attach(concrereObserver);
+        concreteSubject.attach(concrereObserver2);
+        // 发布信息
+        concreteSubject.notify("更新了");
+    }
+}</code></pre></div>
+<p>程序执行结果如下：</p>
+<blockquote><p>老王：更新了</p></blockquote>
 <blockquote></blockquote>
-<blockquote><p>1) 1) (integer) 0</p></blockquote>
+<blockquote><p>Java：更新了</p></blockquote>
+<h2 id="sec-9" class="md-q">6. 什么是装饰器模式？</h2>
+<p>答：装饰器模式是指动态地给一个对象增加一些额外的功能，同时又不改变其结构。</p>
+<p>优点：装饰类和被装饰类可以独立发展，不会相互耦合，装饰模式是继承的一个替代模式，装饰模式可以动态扩展一个实现类的功能。</p>
+<p>装饰器模式的关键：装饰器中使用了被装饰的对象。</p>
+<p>比如，创建一个对象“laowang”，给对象添加不同的装饰，穿上夹克、戴上帽子......，这个执行过程就是装饰者模式，实现代码如下。</p>
+<h3 id="sec-10">1）定义顶层对象，定义行为</h3>
+<div class="code-wrap"><pre><code class="language-java">interface IPerson {
+    void show();
+}</code></pre></div>
+<h3 id="sec-11">2）定义装饰器超类</h3>
+<div class="code-wrap"><pre><code class="language-java">class DecoratorBase implements IPerson{
+    IPerson iPerson;
+    public DecoratorBase(IPerson iPerson){
+        this.iPerson = iPerson;
+    }
+    @Override
+    public void show() {
+        iPerson.show();
+    }
+}</code></pre></div>
+<h3 id="sec-12">3）定义具体装饰器</h3>
+<div class="code-wrap"><pre><code class="language-java">class Jacket extends DecoratorBase {
+    public Jacket(IPerson iPerson) {
+        super(iPerson);
+    }
+    @Override
+    public void show() {
+        // 执行已有功能
+        iPerson.show();
+        // 定义新行为
+        System.out.println("穿上夹克");
+    }
+}
+class Hat extends DecoratorBase {
+    public Hat(IPerson iPerson) {
+        super(iPerson);
+    }
+    @Override
+    public void show() {
+        // 执行已有功能
+        iPerson.show();
+        // 定义新行为
+        System.out.println("戴上帽子");
+    }
+}</code></pre></div>
+<h3 id="sec-13">4）定义具体对象</h3>
+<div class="code-wrap"><pre><code class="language-java">class LaoWang implements IPerson{
+    @Override
+    public void show() {
+        System.out.println("什么都没穿");
+    }
+}</code></pre></div>
+<h3 id="sec-14">5）装饰器模式调用</h3>
+<div class="code-wrap"><pre><code class="language-java">public class DecoratorTest {
+    public static void main(String[] args) {
+        LaoWang laoWang = new LaoWang();
+        Jacket jacket = new Jacket(laoWang);
+        Hat hat = new Hat(jacket);
+        hat.show();
+    }
+}</code></pre></div>
+<h2 id="sec-15" class="md-q">7. 什么是模板方法模式？</h2>
+<p>答：模板方法模式是指定义一个模板结构，将具体内容延迟到子类去实现。</p>
+<p><strong>优点</strong> ：</p>
+<ul class="md-list"><li>提高代码复用性：将相同部分的代码放在抽象的父类中，而将不同的代码放入不同的子类中；</li><li>实现了反向控制：通过一个父类调用其子类的操作，通过对子类的具体实现扩展不同的行为，实现了反向控制并且符合开闭原则。</li></ul>
+<p>以给冰箱中放水果为例，比如，我要放一个香蕉：开冰箱门 → 放香蕉 → 关冰箱门；如果我再要放一个苹果：开冰箱门 → 放苹果 →关冰箱门。可以看出它们之间的行为模式都是一样的，只是存放的水果品类不同而已，这个时候就非常适用模板方法模式来解决这个问题，实现代码如下：</p>
+<div class="code-wrap"><pre><code class="language-java">/*
+ * 添加模板方法
+ */
+abstract class Refrigerator {
+    public void open() {
+        System.out.println("开冰箱门");
+    }
+    public abstract void put();
+
+    public void close() {
+        System.out.println("关冰箱门");
+    }
+}
+class Banana extends Refrigerator {
+    @Override
+    public void put() {
+        System.out.println("放香蕉");
+    }
+}
+class Apple extends Refrigerator {
+    @Override
+    public void put() {
+        System.out.println("放苹果");
+    }
+}
+/*
+ * 调用模板方法
+ */
+public class TemplateTest {
+    public static void main(String[] args) {
+        Refrigerator refrigerator = new Banana();
+        refrigerator.open();
+        refrigerator.put();
+        refrigerator.close();
+    }
+}</code></pre></div>
+<p>程序执行结果：</p>
+<blockquote><p>开冰箱门</p></blockquote>
 <blockquote></blockquote>
-<blockquote><p>2) (integer) 1565937939</p></blockquote>
+<blockquote><p>放香蕉</p></blockquote>
 <blockquote></blockquote>
-<blockquote><p>3) (integer) 28003</p></blockquote>
-<blockquote></blockquote>
-<blockquote><p>4) 1) "lpush"</p></blockquote>
-<blockquote><p>2) "list"</p></blockquote>
-<blockquote><p>3) "1"</p></blockquote>
-<blockquote><p>4) "2"</p></blockquote>
-<blockquote><p>5) "6"</p></blockquote>
-<blockquote><p>6) "3"</p></blockquote>
-<blockquote><p>7) "4"</p></blockquote>
-<blockquote><p>8) "9"</p></blockquote>
-<blockquote><p>9) "8"</p></blockquote>
-<blockquote></blockquote>
-<p>其中：</p>
-<p>1) 表示慢查询记录 id</p>
-<p>2) 表示发起命令的时间戳</p>
-<p>3) 表示命令耗时，单位为微秒</p>
-<p>4) 表示该条记录的命令及参数</p>
-<h2 id="sec-23" class="md-q">23. SAVE 和 BGSAVE 有什么区别？</h2>
-<p>答：SAVE 和 BGSAVE 都是用于 Redis 持久化的，它们的区别如下：</p>
-<ul class="md-list"><li>SAVE 直接调用 rdbSave 函数（用于 Redis 持久化的函数），阻塞 Redis 主进程，直到保存完成为止，在主进程阻塞期间，服务器不能处理客户端的任何请求；</li><li>BGSAVE 则会创建一个子进程，子进程负责调用 rdbSave 函数，并在保存完成之后向主进程发送完成信号，Redis 服务器在 BGSAVE 执行期间仍然可以继续处理客户端的请求。</li></ul>
-<h2 id="sec-24" class="md-q">24. Redis 是如何实现同步的？</h2>
-<p>答：Redis 可以实现主从同步和从从同步。当第一次同步时，主节点做一次 BGSAVE，并同时将后续修改操作记录到内存中，待完成后将 RDB 文件全量同步到复制节点，复制节点接受完成后将 RDB 镜像加载到内存，加载完成后再通知主节点将期间修改的操作记录，同步到复制节点进行重放，这样就完成了同步过程。</p>
-<h2 id="sec-25" class="md-q">25. Redis 可以切换数据库吗？如何切换？</h2>
-<p>答：Redis 不像 MySQL 等关系型数据库那样有数据库的概念，不同的数据存在不同的数据库中，Redis 数据库是由一个整数索引标识，而不是一个数据库名称，默认情况下客户端连接到数据库 0，可以在配置文件中控制数据库总数，默认是 16 个。</p>
-<p>可以使用 select index 来切换数据库，如下所示：</p>
-<blockquote><p>127.0.0.1:6379&gt; select 0</p></blockquote>
-<blockquote></blockquote>
-<blockquote><p>OK</p></blockquote>
-<h2 id="sec-26" class="md-q">26. Redis 有哪些集群策略？</h2>
-<p>答：Redis 集群策略有以下 3 种：</p>
-<ul class="md-list"><li>主从策略：1 台机器作为写操作，另外 2 台作为读操作，类似于 MySQL 的主从方式；</li><li>哨兵策略：增加 1 台机器作为哨兵，监控 3 台主从机器，当主节点挂机的时候，机器内部进行选举，从集群中从节点里指定一台机器升级为主节点，从而实现高可用。当主节点恢复的时候，加入到从节点中继续提供服务；</li><li>集群策略：Redis 3.0 之后增加了集群的概念，可实现多主多从的结构，实现真正的高可用。</li></ul>
-<h2 id="sec-27" class="md-q">27. Redis 集群方案都有哪些？</h2>
-<p>答：Redis 集群实现方案如下：</p>
-<ul class="md-list"><li>Twemproxy 是 Twitter 开源的 Redis 代理，它的使用和普通 Redis 完全一致，它会以一个代理的身份接收请求，并使用 hash 算法将请求转接到具体 Redis，将结果再返回 Twemproxy；</li><li>Codis 是开源解决方案，也是目前用的最多的集群方案，基本和 Twemproxy 效果一致，但它支持在节点数量改变情况下，旧节点数据可恢复到新 hash 节点；</li><li>Redis Cluster 是 Redis 3.0 自带的集群方案，特点在于他的分布式算法不是一致性 hash，而是 hash 槽的概念，以及自身支持节点设置从节点；</li><li>业务代码层实现，创建几个独立的 Redis 实例，在代码层对 key 进行 hash 计算，然后去对应的 Redis 实例操作数据。这种方式对 hash 层代码要求比较高，考虑部分包括，节点失效后的替代算法方案，数据震荡后的自动脚本恢复、实例的监控等。</li></ul>
-<h2 id="sec-28" class="md-q">28. Redis 如何做内存优化？</h2>
-<p>答：把相关的信息整体存储，而不是把每个信息独立存储，这样就可以有效的减少内存使用。</p>
-<h2 id="sec-29" class="md-q">29. 分布式锁设计时需要注意哪些事项？</h2>
-<p>答：通常分布式锁在设计时，需同时满足以下四个约束条件。</p>
-<ul class="md-list"><li>互斥性：在任意时刻，只有一个客户端能持有锁。</li><li>安全性：即不会形成死锁，当一个客户端在持有锁的期间崩溃而没有主动解锁的情况下，其持有的锁也能够被正确释放，并保证后续其他客户端能加锁。</li><li>可用性：就 Redis 而言，当提供锁服务的 Redis master 节点发生宕机等不可恢复性故障时，slave 节点能够升主并继续提供服务，支持客户端加锁和解锁；对基于分布式一致性算法实现的锁服务，如 ETCD 而言，当 leader 节点宕机时，follow 节点能够选举出新的 leader 继续提供锁服务。</li><li>对称性：对于任意一个锁，其加锁和解锁必须是同一个客户端，即，客户端 A 不能把客户端 B 加的锁给解了。</li></ul>
-<h2 id="sec-30" class="md-q">30. Redis 集群实现的原理是什么？</h2>
-<p>答：集群的实现原理和集群的实现方式有关，如下所述：</p>
-<ul class="md-list"><li>Redis Sentinal 着眼于高可用，在 Master 宕机时会自动将 Slave 提升为 Master，继续提供服务；</li><li>Redis Cluster 着眼于扩展性，在单个 Redis 内存不足时，使用 Cluster 进行分片存储。</li></ul>
-<h2 id="sec-31" class="md-q">31. Redis 常见的性能问题有哪些？</h2>
-<p>答：Redis 常见性能问题如下：</p>
-<ul class="md-list"><li>主服务器写内存快照，会阻塞主线程的工作，当快照比较大时对性能影响是非常大的，会间断性暂停服务，因此主服务器最好不要写内存快照；</li><li>Redis 主从复制的性能问题，为了主从复制的速度和连接的稳定性，主从库最好在同一个局域网内。</li></ul></section><nav class="chapter-pager" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-33.html"><span>← 上一篇</span><strong>33　MySQL 面试题汇总</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-35.html"><span>下一篇 →</span><strong>35　设计模式常见面试题汇总</strong></a></nav>
+<blockquote><p>关冰箱门</p></blockquote>
+<h2 id="sec-16" class="md-q">8. 什么是代理模式？</h2>
+<p>代理模式是给某一个对象提供一个代理，并由代理对象控制对原对象的引用。</p>
+<p><strong>优点</strong> ：</p>
+<ul class="md-list"><li>代理模式能够协调调用者和被调用者，在一定程度上降低了系统的耦合度；</li><li>可以灵活地隐藏被代理对象的部分功能和服务，也增加额外的功能和服务。</li></ul>
+<p><strong>缺点</strong> ：</p>
+<ul class="md-list"><li>由于使用了代理模式，因此程序的性能没有直接调用性能高；</li><li>使用代理模式提高了代码的复杂度。</li></ul>
+<p>举一个生活中的例子：比如买飞机票，由于离飞机场太远，直接去飞机场买票不太现实，这个时候我们就可以上携程 App 上购买飞机票，这个时候携程 App 就相当于是飞机票的代理商。</p>
+<p>代理模式实现代码如下：</p>
+<div class="code-wrap"><pre><code class="language-java">/*
+ * 定义售票接口
+ */
+interface IAirTicket {
+    void buy();
+}
+/*
+ * 定义飞机场售票
+ */
+class AirTicket implements IAirTicket {
+    @Override
+    public void buy() {
+        System.out.println("买票");
+    }
+}
+/*
+ * 代理售票平台
+ */
+class ProxyAirTicket implements IAirTicket {
+    private AirTicket airTicket;
+    public ProxyAirTicket() {
+        airTicket = new AirTicket();
+    }
+    @Override
+    public void buy() {
+        airTicket.buy();
+    }
+}
+/*
+ * 代理模式调用
+ */
+public class ProxyTest {
+    public static void main(String[] args) {
+        IAirTicket airTicket = new ProxyAirTicket();
+        airTicket.buy();
+    }
+}</code></pre></div>
+<h2 id="sec-17" class="md-q">9. 什么是策略模式？</h2>
+<p>答：策略模式是指定义一系列算法，将每个算法都封装起来，并且使他们之间可以相互替换。</p>
+<p><strong>优点</strong> ：遵循了开闭原则，扩展性良好。</p>
+<p><strong>缺点</strong> ：随着策略的增加，对外暴露越来越多。</p>
+<p>以生活中的例子来说，比如我们要出去旅游，选择性很多，可以选择骑车、开车、坐飞机、坐火车等，就可以使用策略模式，把每种出行作为一种策略封装起来，后面增加了新的交通方式了，如超级高铁、火箭等，就可以不需要改动原有的类，新增交通方式即可，这样也符合软件开发的开闭原则。策略模式实现代码如下：</p>
+<div class="code-wrap"><pre><code class="language-java">/*
+ * 声明旅行
+ */
+interface ITrip {
+    void going();
+}
+class Bike implements ITrip {
+    @Override
+    public void going() {
+        System.out.println("骑自行车");
+    }
+}
+class Drive implements ITrip {
+    @Override
+    public void going() {
+        System.out.println("开车");
+    }
+}
+/*
+ * 定义出行类
+ */
+class Trip {
+    private ITrip trip;
+
+    public Trip(ITrip trip) {
+        this.trip = trip;
+    }
+
+    public void doTrip() {
+        this.trip.going();
+    }
+}
+/*
+ * 执行方法
+ */
+public class StrategyTest {
+    public static void main(String[] args) {
+        Trip trip = new Trip(new Bike());
+        trip.doTrip();
+    }
+}</code></pre></div>
+<p>程序执行的结果：</p>
+<blockquote><p>骑自行车</p></blockquote>
+<h2 id="sec-18" class="md-q">10. 什么是适配器模式？</h2>
+<p>答：适配器模式是将一个类的接口变成客户端所期望的另一种接口，从而使原本因接口不匹配而无法一起工作的两个类能够在一起工作。</p>
+<p><strong>优点</strong> ：</p>
+<ul class="md-list"><li>可以让两个没有关联的类一起运行，起着中间转换的作用；</li><li>灵活性好，不会破坏原有的系统。</li></ul>
+<p><strong>缺点</strong> ：过多地使用适配器，容易使代码结构混乱，如明明看到调用的是 A 接口，内部调用的却是 B 接口的实现。</p>
+<p>以生活中的例子来说，比如有一个充电器是 MicroUSB 接口，而手机充电口却是 TypeC 的，这个时候就需要一个把 MicroUSB 转换成 TypeC 的适配器，如下图所示：</p>
+<p>适配器实现代码如下：</p>
+<div class="code-wrap"><pre><code class="language-java">/*
+ * 传统的充电线 MicroUSB
+ */
+interface MicroUSB {
+    void charger();
+}
+/*
+ * TypeC 充电口
+ */
+interface ITypeC {
+    void charger();
+}
+class TypeC implements ITypeC {
+    @Override
+    public void charger() {
+        System.out.println("TypeC 充电");
+    }
+}
+/*
+ * 适配器
+ */
+class AdapterMicroUSB implements MicroUSB {
+    private TypeC typeC;
+
+    public AdapterMicroUSB(TypeC typeC) {
+        this.typeC = typeC;
+    }
+
+    @Override
+    public void charger() {
+        typeC.charger();
+    }
+}
+/*
+ * 测试调用
+ */
+public class AdapterTest {
+    public static void main(String[] args) {
+        TypeC typeC = new TypeC();
+        MicroUSB microUSB = new AdapterMicroUSB(typeC);
+        microUSB.charger();
+
+    }
+}</code></pre></div>
+<p>程序执行结果：</p>
+<blockquote><p>TypeC 充电</p></blockquote>
+<h2 id="sec-19" class="md-q">11. JDK 类库常用的设计模式有哪些？</h2>
+<p>答：JDK 常用的设计模式如下：</p>
+<h3 id="sec-20">1）工厂模式</h3>
+<p>java.text.DateFormat 工具类，它用于格式化一个本地日期或者时间。</p>
+<div class="code-wrap"><pre><code class="language-java">public final static DateFormat getDateInstance();
+public final static DateFormat getDateInstance(int style);
+public final static DateFormat getDateInstance(int style,Locale locale);</code></pre></div>
+<p>加密类</p>
+<div class="code-wrap"><pre><code class="language-java">KeyGenerator keyGenerator = KeyGenerator.getInstance("DESede");
+Cipher cipher = Cipher.getInstance("DESede");</code></pre></div>
+<h3 id="sec-21">2）适配器模式</h3>
+<p>把其他类适配为集合类</p>
+<div class="code-wrap"><pre><code class="language-java">List&lt;Integer&gt; arrayList = java.util.Arrays.asList(new Integer[]{1,2,3});
+List&lt;Integer&gt; arrayList = java.util.Arrays.asList(1,2,3);</code></pre></div>
+<h3 id="sec-22">3）代理模式</h3>
+<p>如 JDK 本身的动态代理。</p>
+<div class="code-wrap"><pre><code class="language-java">interface Animal {
+    void eat();
+}
+class Dog implements Animal {
+    @Override
+    public void eat() {
+        System.out.println("The dog is eating");
+    }
+}
+class Cat implements Animal {
+    @Override
+    public void eat() {
+        System.out.println("The cat is eating");
+    }
+}
+
+// JDK 代理类
+class AnimalProxy implements InvocationHandler {
+    private Object target; // 代理对象
+    public Object getInstance(Object target) {
+        this.target = target;
+        // 取得代理对象
+        return Proxy.newProxyInstance(target.getClass().getClassLoader(), target.getClass().getInterfaces(), this);
+    }
+    @Override
+    public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
+        System.out.println("调用前");
+        Object result = method.invoke(target, args); // 方法调用
+        System.out.println("调用后");
+        return result;
+    }
+}
+
+public static void main(String[] args) {
+    // JDK 动态代理调用
+    AnimalProxy proxy = new AnimalProxy();
+    Animal dogProxy = (Animal) proxy.getInstance(new Dog());
+    dogProxy.eat();
+}</code></pre></div>
+<h3 id="sec-23">4）单例模式</h3>
+<p>全局只允许有一个实例，比如：</p>
+<div class="code-wrap"><pre><code class="language-java">Runtime.getRuntime();</code></pre></div>
+<h3 id="sec-24">5）装饰器</h3>
+<p>为一个对象动态的加上一系列的动作，而不需要因为这些动作的不同而产生大量的继承类。</p>
+<div class="code-wrap"><pre><code class="language-java">java.io.BufferedInputStream(InputStream);
+java.io.DataInputStream(InputStream);
+java.io.BufferedOutputStream(OutputStream);
+java.util.zip.ZipOutputStream(OutputStream);
+java.util.Collections.checkedList(List list, Class type) ;</code></pre></div>
+<h3 id="sec-25">6）模板方法模式</h3>
+<p>定义一个操作中算法的骨架，将一些步骤的执行延迟到其子类中。</p>
+<p>比如，Arrays.sort() 方法，它要求对象实现 Comparable 接口。</p>
+<div class="code-wrap"><pre><code class="language-java">class Person implements Comparable{
+    private Integer age;
+    public Person(Integer age){
+        this.age = age;
+    }
+    @Override
+    public int compareTo(Object o) {
+        Person person = (Person)o;
+        return this.age.compareTo(person.age);
+    }
+}
+public class SortTest(){
+    public static void main(String[] args){
+        Person p1 = new Person(10);
+        Person p2 = new Person(5);
+        Person p3 = new Person(15);
+        Person[] persons = {p1,p2,p3};
+        //排序
+        Arrays.sort(persons);
+    }
+}</code></pre></div>
+<h2 id="sec-26" class="md-q">12. IO 使用了什么设计模式？</h2>
+<p>答：IO 使用了适配器模式和装饰器模式。</p>
+<ul class="md-list"><li>适配器模式：由于 InputStream 是字节流不能享受到字符流读取字符那么便捷的功能，借助 InputStreamReader 将其转为 Reader 子类，因而可以拥有便捷操作文本文件方法；</li><li>装饰器模式：将 InputStream 字节流包装为其他流的过程就是装饰器模式，比如，包装为 FileInputStream、ByteArrayInputStream、PipedInputStream 等。</li></ul>
+<h2 id="sec-27" class="md-q">13. Spring 中都使用了哪些设计模式？</h2>
+<p>答：Spring 框架使用的设计模式如下。</p>
+<ul class="md-list"><li>代理模式：在 AOP 中有使用</li><li>单例模式：bean 默认是单例模式</li><li>模板方法模式：jdbcTemplate</li><li>工厂模式：BeanFactory</li><li>观察者模式：Spring 事件驱动模型就是观察者模式很经典的一个应用，比如，ContextStartedEvent 就是 ApplicationContext 启动后触发的事件</li><li>适配器模式：Spring MVC 中也是用到了适配器模式适配 Controller</li></ul>
+<blockquote><p><a href="https://github.com/vipstone/java-interview/tree/master/interview-code/src/main/java/com/interview" target="_blank" rel="noreferrer">点击此处下载本文源码</a></p></blockquote></section><nav class="chapter-pager" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-33.html"><span>← 上一篇</span><strong>33　Redis 面试题汇总</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-35.html"><span>下一篇 →</span><strong>35　算法常用面试题汇总</strong></a></nav>
       <footer class="page-footer">
         <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-27</span>
         <a href="index.html">回到总览</a>

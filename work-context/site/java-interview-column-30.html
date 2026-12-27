@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="MyBatis 注解版、JDBC 操作步骤与事务基础">
-  <title>30　对数据库的基本操作步骤 · DeliveryAI 知识体系</title>
+  <meta name="description" content="RabbitMQ、Kafka 对比、消息可靠性与常见问题">
+  <title>30　消息队列面试题汇总 · DeliveryAI 知识体系</title>
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/aihero-theme.css">
 </head>
@@ -32,260 +32,162 @@
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-inner">
         <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">全书</div><a class="side-link" href="book.html">全书目录</a><a class="side-link" href="book-01-foundations.html">01 基础</a><a class="side-link" href="book-02-context.html">02 上下文</a><a class="side-link" href="book-03-runtime.html">03 运行时</a><a class="side-link" href="book-04-orchestration.html">04 编排</a><a class="side-link" href="book-05-quality.html">05 评测与 E2E</a><a class="side-link" href="book-06-deliveryai.html">06 项目实战</a><a class="side-link" href="book-07-interview.html">07 面试与复盘</a><a class="side-link" href="book-appendix.html">附录</a></div><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a><a class="side-link" href="knowledge-map.html">页面体系</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a><a class="side-link" href="architecture-cloud.html">公有云与私有化</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a><a class="side-link" href="agent-dev-evaluation-a-side.html">A 面四维</a><a class="side-link" href="java-backend-interview.html">Java 后端面试讲义</a><a class="side-link" href="java-interview-column.html">Java 面试全解析</a></div></nav>
-        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">MyBatis 注解版</a></li><li class="toc-l3"><a href="#sec-2">1）创建数据表</a></li><li class="toc-l3"><a href="#sec-3">2）添加依赖</a></li><li class="toc-l3"><a href="#sec-4">3）增加配置文件</a></li><li class="toc-l3"><a href="#sec-5">4）创建实体类</a></li><li class="toc-l3"><a href="#sec-6">5）增加 Mapper 文件</a></li><li class="toc-l3"><a href="#sec-7">6）添加 Mapper 包扫描</a></li><li class="toc-l3"><a href="#sec-8">7）编写测试代码</a></li><li class="toc-l2"><a href="#sec-9">相关面试题</a></li><li class="toc-l3"><a href="#sec-10">1. MyBatis 有哪些优缺点？</a></li><li class="toc-l3"><a href="#sec-11">2. 以下不属于 MyBatis 优点的是？</a></li><li class="toc-l3"><a href="#sec-12">3. MyBatis 和 Hibernate 有哪些不同？</a></li><li class="toc-l3"><a href="#sec-13">4. “#”和“$”有什么区别？</a></li><li class="toc-l3"><a href="#sec-14">5. 在 MyBatis 中怎么解决实体类属性名和表字段名不一致的问题？</a></li><li class="toc-l3"><a href="#sec-15">6. 在 MyBatis 中如何实现 like 查询？</a></li><li class="toc-l3"><a href="#sec-16">7. MyBatis 有几种分页方式？</a></li><li class="toc-l3"><a href="#sec-17">8. RowBounds 是一次性查询全部结果吗？为什么？</a></li><li class="toc-l3"><a href="#sec-18">9. 为什么阿里巴巴不允许使用 HashMap 或 Hashtable 作为查询结果集直接输出？</a></li><li class="toc-l3"><a href="#sec-19">10. 什么是动态 SQL？</a></li><li class="toc-l3"><a href="#sec-20">11. 为什么不建议在程序中滥用事务？</a></li><li class="toc-l3"><a href="#sec-21">12. 如何开启 MyBatis 的延迟加载？</a></li><li class="toc-l3"><a href="#sec-22">13. 什么是 MyBatis 的一级缓存和二级缓存？</a></li><li class="toc-l3"><a href="#sec-23">14. 如何设置 Ehcache 为 MyBatis 的二级缓存？</a></li><li class="toc-l3"><a href="#sec-24">15. MyBatis 有哪些拦截器？如何实现拦截功能？</a></li><li class="toc-l2"><a href="#sec-25">总结</a></li></ul></nav></div>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">1. 消息队列的应用场景有哪些？</a></li><li class="toc-l2"><a href="#sec-2">2. RabbitMQ 有哪些优点？</a></li><li class="toc-l2"><a href="#sec-3">3. RabbitMQ 有哪些重要的角色？</a></li><li class="toc-l2"><a href="#sec-4">4. RabbitMQ 有哪些重要的组件？它们有什么作用？</a></li><li class="toc-l2"><a href="#sec-5">5. 什么是消息持久化？</a></li><li class="toc-l2"><a href="#sec-6">6. RabbitMQ 要实现消息持久化，需要满足哪些条件？</a></li><li class="toc-l2"><a href="#sec-7">7. 消息持久化有哪些缺点？如何缓解？</a></li><li class="toc-l2"><a href="#sec-8">8. 如何使用 Java 代码连接 RabbitMQ？</a></li><li class="toc-l2"><a href="#sec-9">9. 使用 Java 代码编写一个 RabbitMQ 消费和生产的示例？</a></li><li class="toc-l2"><a href="#sec-10">10. RabbitMQ 交换器类型有哪些？</a></li><li class="toc-l2"><a href="#sec-11">11. RabbitMQ 如何确保每个消息能被消费？</a></li><li class="toc-l2"><a href="#sec-12">12. RabbitMQ 接收到消息之后必须消费吗？</a></li><li class="toc-l2"><a href="#sec-13">13. topic 模式下发布了一个路由键为“com.mq.rabbit.error”的消息，请问以下不能接收到消息的是？</a></li><li class="toc-l2"><a href="#sec-14">14. 以下可以获取历史消息的是？</a></li><li class="toc-l2"><a href="#sec-15">15. RabbitMQ 包含事务功能吗？如何使用？</a></li><li class="toc-l2"><a href="#sec-16">16. RabbitMQ 的事务在什么情况下是无效的？</a></li><li class="toc-l2"><a href="#sec-17">17. Kafka 可以脱离 ZooKeeper 单独使用吗？</a></li><li class="toc-l2"><a href="#sec-18">18. Kafka 有几种数据保留的策略？</a></li><li class="toc-l2"><a href="#sec-19">19. Kafka 同时设置了 7 天和 10G 清除数据，到第五天的时候消息达到了 10G，这个时候 Kafka 将如何处理？</a></li><li class="toc-l2"><a href="#sec-20">20. 什么情况会导致 Kafka 运行变慢？</a></li><li class="toc-l2"><a href="#sec-21">21. 使用 Kafka 集群需要注意什么？</a></li></ul></nav></div>
       </div>
     </aside>
     <main class="content" id="mainContent">
-      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA INTERVIEW · 框架与数据访问</span><h1>30　对数据库的基本操作步骤</h1><p class="page-lead">MyBatis 注解版、JDBC 操作步骤与事务基础</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>30 / 40</strong><span>篇</span></div><div><strong>5 分钟</strong><span>预计阅读</span></div><div><strong>15</strong><span>道面试题</span></div></div></aside></header><nav class="chapter-pager compact" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-29.html"><span>← 上一篇</span><strong>29　MyBatis 核心组件</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-31.html"><span>下一篇 →</span><strong>31　消息队列面试题汇总</strong></a></nav><section class="doc-part"><p>MyBatis 最初的设计是基于 XML 配置文件的，但随着 Java 的发展（Java 1.5 开始引入注解）和 MyBatis 自身的迭代升级，终于在 MyBatis 3 之后就开始支持基于注解的开发了。</p>
-<p>下面我们使用 Spring Boot + MyBatis 注解的方式，来实现对数据库的基本操作，具体实现步骤如下。</p>
-<h2 id="sec-1">MyBatis 注解版</h2>
-<h3 id="sec-2">1）创建数据表</h3>
-<div class="code-wrap"><pre><code class="language-sql">drop table if exists `t_user`;
-create table `t_user` (
-  `id` bigint(20) not null auto_increment comment '主键id',
-  `username` varchar(32) default null comment '用户名',
-  `password` varchar(32) default null comment '密码',
-  `nick_name` varchar(32) default null,
-  primary key (`id`)
-) engine=innodb auto_increment=1 default charset=utf8;</code></pre></div>
-<h3 id="sec-3">2）添加依赖</h3>
-<div class="code-wrap"><pre><code class="language-xml">&lt;!-- https://mvnrepository.com/artifact/org.mybatis.spring.boot/mybatis-spring-boot-starter --&gt;
-&lt;dependency&gt;
-    &lt;groupId&gt;org.mybatis.spring.boot&lt;/groupId&gt;
-    &lt;artifactId&gt;mybatis-spring-boot-starter&lt;/artifactId&gt;
-    &lt;version&gt;2.1.0&lt;/version&gt;
-&lt;/dependency&gt;
-&lt;!-- https://mvnrepository.com/artifact/mysql/mysql-connector-java --&gt;
-&lt;dependency&gt;
-    &lt;groupId&gt;mysql&lt;/groupId&gt;
-    &lt;artifactId&gt;mysql-connector-java&lt;/artifactId&gt;
-    &lt;version&gt;8.0.16&lt;/version&gt;
-&lt;/dependency&gt;</code></pre></div>
-<h3 id="sec-4">3）增加配置文件</h3>
-<p>在 application.yml 文件中添加以下内容：</p>
-<div class="code-wrap"><pre><code class="language-yaml">spring:
-  datasource:
-    url: jdbc:mysql://localhost:3306/learndb?serverTimezone=UTC&amp;useUnicode=true&amp;characterEncoding=utf-8&amp;useSSL=true
-    username: root
-    password: root
-    driver-class-name: com.mysql.cj.jdbc.Driver
-mybatis:
-  type-aliases-package: com.interview.model</code></pre></div>
-<h3 id="sec-5">4）创建实体类</h3>
-<div class="code-wrap"><pre><code class="language-java">public class UserEntity implements Serializable {
-    private static final long serialVersionUID = -5980266333958177105L;
-    private Integer id;
-    private String userName;
-    private String passWord;
-    private String nickName;
-    public UserEntity(String userName, String passWord, String nickName) {
-        this.userName = userName;
-        this.passWord = passWord;
-        this.nickName = nickName;
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA INTERVIEW · 分布式与数据库</span><h1>30　消息队列面试题汇总</h1><p class="page-lead">RabbitMQ、Kafka 对比、消息可靠性与常见问题</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>30 / 37</strong><span>篇</span></div><div><strong>7 分钟</strong><span>预计阅读</span></div><div><strong>21</strong><span>道面试题</span></div></div></aside></header><nav class="chapter-pager compact" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-29.html"><span>← 上一篇</span><strong>29　对数据库的基本操作步骤</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-31.html"><span>下一篇 →</span><strong>31　Java 分布式框架面试题合集</strong></a></nav><figure class="book-figure comic-figure"><a href="assets/java-interview/message-queue-flow.webp" target="_blank" rel="noreferrer"><img src="assets/java-interview/message-queue-flow.webp" alt="消息队列三段式：生产者、Broker 与消费者" loading="lazy"></a><figcaption>消息队列解决异步、解耦、削峰；可靠性要看发送确认、Broker 持久化、消费 ACK 与幂等。</figcaption></figure><section class="doc-part"><blockquote><p>说明：原专栏配图所在图床已下线，无法恢复；本节补充了一张原创四格漫画梳理主线，具体细节以正文文字为准。</p></blockquote>
+<h2 id="sec-1" class="md-q">1. 消息队列的应用场景有哪些？</h2>
+<p>答：消息队列的应用场景如下。</p>
+<ul class="md-list"><li>应用解耦，比如，用户下单后，订单系统需要通知库存系统，假如库存系统无法访问，则订单减库存将失败，从而导致订单失败。订单系统与库存系统耦合，这个时候如果使用消息队列，可以返回给用户成功，先把消息持久化，等库存系统恢复后，就可以正常消费减去库存了。</li><li>削峰填谷，比如，秒杀活动，一般会因为流量过大，从而导致流量暴增，应用挂掉，这个时候加上消息队列，服务器接收到用户的请求后，首先写入消息队列，假如消息队列长度超过最大数量，则直接抛弃用户请求或跳转到错误页面。</li><li>日志系统，比如，客户端负责将日志采集，然后定时写入消息队列，消息队列再统一将日志数据存储和转发。</li></ul>
+<h2 id="sec-2" class="md-q">2. RabbitMQ 有哪些优点？</h2>
+<p>答：RabbitMQ 的优点如下：</p>
+<ul class="md-list"><li>可靠性，RabbitMQ 的持久化支持，保证了消息的稳定性；</li><li>高并发，RabbitMQ 使用了 Erlang 开发语言，Erlang 是为电话交换机开发的语言，天生自带高并发光环和高可用特性；</li><li>集群部署简单，正是因为 Erlang 使得 RabbitMQ 集群部署变得非常简单；</li><li>社区活跃度高，因为 RabbitMQ 应用比较广泛，所以社区的活跃度也很高；</li><li>解决问题成本低，因为资料比较多，所以解决问题的成本也很低；</li><li>支持多种语言，主流的编程语言都支持，如 Java、.NET、PHP、Python、JavaScript、Ruby、Go 等；</li><li>插件多方便使用，如网页控制台消息管理插件、消息延迟插件等。</li></ul>
+<h2 id="sec-3" class="md-q">3. RabbitMQ 有哪些重要的角色？</h2>
+<p>答：RabbitMQ 包含以下三个重要的角色：</p>
+<ul class="md-list"><li>生产者：消息的创建者，负责创建和推送数据到消息服务器；</li><li>消费者：消息的接收方，用于处理数据和确认消息；</li><li>代理：就是 RabbitMQ 本身，用于扮演“快递”的角色，本身不生产消息，只是扮演“快递”的角色。</li></ul>
+<h2 id="sec-4" class="md-q">4. RabbitMQ 有哪些重要的组件？它们有什么作用？</h2>
+<p>答：RabbitMQ 包含的重要组件有：ConnectionFactory（连接管理器）、Channel（信道）、Exchange（交换器）、Queue（队列）、RoutingKey（路由键）、BindingKey（绑定键）等重要的组件，它们的作用如下：</p>
+<ul class="md-list"><li>ConnectionFactory（连接管理器）：应用程序与 RabbitMQ 之间建立连接的管理器，程序代码中使用；</li><li>Channel（信道）：消息推送使用的通道；</li><li>Exchange（交换器）：用于接受、分配消息；</li><li>Queue（队列）：用于存储生产者的消息；</li><li>RoutingKey（路由键）：用于把生成者的数据分配到交换器上；</li><li>BindingKey（绑定键）：用于把交换器的消息绑定到队列上。</li></ul>
+<p>运行流程，如下图所示：</p>
+<h2 id="sec-5" class="md-q">5. 什么是消息持久化？</h2>
+<p>答：消息持久化是把消息保存到物理介质上，以防止消息的丢失。</p>
+<h2 id="sec-6" class="md-q">6. RabbitMQ 要实现消息持久化，需要满足哪些条件？</h2>
+<p>答：RabbitMQ 要实现消息持久化，必须满足以下 4 个条件：</p>
+<ul class="md-list"><li>投递消息的时候 durable 设置为 true，消息持久化，代码：channel.queueDeclare(x, true, false, false, null)，参数 2 设置为 true 持久化；</li><li>设置投递模式 deliveryMode 设置为 2（持久），代码：channel.basicPublish(x, x, MessageProperties.PERSISTENT _TEXT_ PLAIN,x)，参数 3 设置为存储纯文本到磁盘；</li><li>消息已经到达持久化交换器上；</li><li>消息已经到达持久化的队列。</li></ul>
+<h2 id="sec-7" class="md-q">7. 消息持久化有哪些缺点？如何缓解？</h2>
+<p>答：消息持久化的缺点是很消耗性能，因为要写入硬盘要比写入内存性能较低很多，从而降低了服务器的吞吐量。可使用固态硬盘来提高读写速度，以达到缓解消息持久化的缺点。</p>
+<h2 id="sec-8" class="md-q">8. 如何使用 Java 代码连接 RabbitMQ？</h2>
+<p>答：使用 Java 代码连接 RabbitMQ 有以下两种方式：</p>
+<p>方式一：</p>
+<div class="code-wrap"><pre><code class="language-java">public static Connection GetRabbitConnection() {
+    ConnectionFactory factory = new ConnectionFactory();
+    factory.setUsername(Config.UserName);
+    factory.setPassword(Config.Password);
+    factory.setVirtualHost(Config.VHost);
+    factory.setHost(Config.Host);
+    factory.setPort(Config.Port);
+    Connection conn = null;
+    try {
+        conn = factory.newConnection();
+    } catch (Exception e) {
+        e.printStackTrace();
     }
-    public Integer getId() {
-        return id;
+    return conn;
+}</code></pre></div>
+<p>方式二：</p>
+<div class="code-wrap"><pre><code class="language-java">public static Connection GetRabbitConnection2() {
+    ConnectionFactory factory = new ConnectionFactory();
+    // 连接格式：amqp://userName:password@hostName:portNumber/virtualHost
+    String uri = String.format("amqp://%s:%s@%s:%d%s", Config.UserName, Config.Password, Config.Host, Config.Port,
+            Config.VHost);
+    Connection conn = null;
+    try {
+        factory.setUri(uri);
+        factory.setVirtualHost(Config.VHost);
+        conn = factory.newConnection();
+    } catch (Exception e) {
+        e.printStackTrace();
     }
-    public void setId(Integer id) {
-        this.id = id;
+    return conn;
+}</code></pre></div>
+<h2 id="sec-9" class="md-q">9. 使用 Java 代码编写一个 RabbitMQ 消费和生产的示例？</h2>
+<p>答：代码如下：</p>
+<div class="code-wrap"><pre><code class="language-java">public static void main(String[] args) {
+    publisher();     // 生产消息
+    consumer();     // 消费消息
+}
+
+/**
+ * 推送消息
+ */
+public static void publisher() {
+    // 创建一个连接
+    Connection conn = ConnectionFactoryUtil.GetRabbitConnection();
+    if (conn != null) {
+        try {
+            // 创建通道
+            Channel channel = conn.createChannel();
+            // 声明队列【参数说明：参数一：队列名称，参数二：是否持久化；参数三：是否独占模式；参数四：消费者断开连接时是否删除队列；参数五：消息其他参数】
+            channel.queueDeclare(Config.QueueName, false, false, false, null);
+            String content = String.format("当前时间：%s", new Date().getTime());
+            // 发送内容【参数说明：参数一：交换机名称；参数二：队列名称，参数三：消息的其他属性-routing headers，此属性为MessageProperties.PERSISTENT_TEXT_PLAIN用于设置纯文本消息存储到硬盘；参数四：消息主体】
+            channel.basicPublish("", Config.QueueName, null, content.getBytes("UTF-8"));
+            System.out.println("已发送消息：" + content);
+            // 关闭连接
+            channel.close();
+            conn.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
-    public String getUserName() {
-        return userName;
-    }
-    public void setUserName(String userName) {
-        this.userName = userName;
-    }
-    public String getPassWord() {
-        return passWord;
-    }
-    public void setPassWord(String passWord) {
-        this.passWord = passWord;
-    }
-    public String getNickName() {
-        return nickName;
-    }
-    public void setNickName(String nickName) {
-        this.nickName = nickName;
+}
+
+/**
+ * 消费消息
+ */
+public static void consumer() {
+    // 创建一个连接
+    Connection conn = ConnectionFactoryUtil.GetRabbitConnection();
+    if (conn != null) {
+        try {
+            // 创建通道
+            Channel channel = conn.createChannel();
+            // 声明队列【参数说明：参数一：队列名称，参数二：是否持久化；参数三：是否独占模式；参数四：消费者断开连接时是否删除队列；参数五：消息其他参数】
+            channel.queueDeclare(Config.QueueName, false, false, false, null);
+
+            // 创建订阅器，并接受消息
+            channel.basicConsume(Config.QueueName, false, "", new DefaultConsumer(channel) {
+                @Override
+                public void handleDelivery(String consumerTag, Envelope envelope, AMQP.BasicProperties properties,
+                        byte[] body) throws IOException {
+                    String routingKey = envelope.getRoutingKey(); // 队列名称
+                    String contentType = properties.getContentType(); // 内容类型
+                    String content = new String(body, "utf-8"); // 消息正文
+                    System.out.println("消息正文：" + content);
+                    channel.basicAck(envelope.getDeliveryTag(), false); // 手动确认消息【参数说明：参数一：该消息的index；参数二：是否批量应答，true批量确认小于index的消息】
+                }
+            });
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }</code></pre></div>
-<h3 id="sec-6">5）增加 Mapper 文件</h3>
-<div class="code-wrap"><pre><code class="language-java">public interface UserMapper {
-    @Select("select * from t_user")
-    @Results({
-            @Result(property = "nickName", column = "nick_name")
-    })
-    List&lt;UserEntity&gt; getAll();
-
-    @Select("select * from t_user where id = #{id}")
-    @Results({
-            @Result(property = "nickName", column = "nick_name")
-    })
-    UserEntity getOne(Long id);
-
-    @Insert("insert into t_user(username,password,nick_name) values(#{userName}, #{passWord}, #{nickName})")
-    void insert(UserEntity user);
-
-    @Update("update t_user set username=#{userName},nick_name=#{nickName} where id =#{id}")
-    void update(UserEntity user);
-
-    @Update({"&lt;script&gt; ",
-            "update t_user ",
-            "&lt;set&gt;",
-            " &lt;if test='userName != null'&gt;userName=#{userName},&lt;/if&gt;",
-            " &lt;if test='nickName != null'&gt;nick_name=#{nickName},&lt;/if&gt;",
-            " &lt;/set&gt; ",
-            "where id=#{id} ",
-            "&lt;/script&gt;"})
-    void updateUserEntity(UserEntity user);
-
-    @Delete("delete from t_user where id =#{id}")
-    void delete(Long id);
-}</code></pre></div>
-<p>使用 @Select、@Insert、@Update、@Delete、@Results、@Result 等注解来替代 XML 配置文件。</p>
-<h3 id="sec-7">6）添加 Mapper 包扫描</h3>
-<p>在启动类中添加 @MapperScan，设置 Spring Boot 启动的时候会自动加载包路径下的 Mapper。</p>
-<div class="code-wrap"><pre><code class="language-java">@SpringBootApplication
-@MapperScan("com.interview.mapper")
-public class MybatisApplication {
-    public static void main(String[] args) {
-        SpringApplication.run(MybatisApplication.class, args);
-    }
-}</code></pre></div>
-<h3 id="sec-8">7）编写测试代码</h3>
-<div class="code-wrap"><pre><code class="language-java">@RunWith(SpringRunner.class)
-@SpringBootTest
-public class MybatisApplicationTests {
-    @Autowired
-    private UserMapper userMapper;
-    @Test
-    public void testInsert() {
-        userMapper.insert(new UserEntity("laowang", "123456", "老王"));
-        Assert.assertEquals(1, userMapper.getAll().size());
-    }
-}</code></pre></div>
-<h2 id="sec-9">相关面试题</h2>
-<h3 id="sec-10" class="md-q">1. MyBatis 有哪些优缺点？</h3>
-<p>答：MyBatis 优缺点如下：</p>
-<p>优点：</p>
-<ul class="md-list"><li>相比于 JDBC 需要编写的代码更少</li><li>使用灵活，支持动态 SQL</li><li>提供映射标签，支持对象与数据库的字段关系映射</li></ul>
-<p>缺点：</p>
-<ul class="md-list"><li>SQL 语句依赖于数据库，数据库移植性差</li><li>SQL 语句编写工作量大，尤其在表、字段比较多的情况下</li></ul>
-<p>总体来说，MyBatis 是一个非常不错的持久层解决方案，它专注于 SQL 本身，非常灵活，适用于需求变化较多的互联网项目，也是当前国内主流的 ORM 框架。</p>
-<h3 id="sec-11" class="md-q">2. 以下不属于 MyBatis 优点的是？</h3>
-<p>A：可以灵活的编辑 SQL 语句 B：很好的支持不同数据库之间的迁移 C：能够很好的和 Spring 框架集成 D：提供映射标签支持对象和数据库的字段映射</p>
-<p>答：B</p>
-<p>题目解析：因为 MyBatis 需要自己编写 SQL 语句，但每个数据库的 SQL 语句有略有差异，所以 MyBatis 不能很好的支持不同数据库之间的迁移。</p>
-<h3 id="sec-12" class="md-q">3. MyBatis 和 Hibernate 有哪些不同？</h3>
-<p>答：MyBatis 和 Hibernate 都是非常优秀的 ORM 框架，它们的区别如下：</p>
-<ul class="md-list"><li>灵活性：MyBatis 更加灵活，自己可以写 SQL 语句，使用起来比较方便；</li><li>可移植性：MyBatis 有很多自己写的 SQL，因为每个数据库的 SQL 可以不相同，所以可移植性比较差；</li><li>开发效率：Hibernate 对 SQL 语句做了封装，让开发者可以直接使用，因此开发效率更高；</li><li>学习和使用门槛：MyBatis 入门比较简单，使用门槛也更低。</li></ul>
-<h3 id="sec-13" class="md-q">4. “#”和“$”有什么区别？</h3>
-<p>答：“#”是预编译处理，“$”是字符替换。 在使用“#”时，MyBatis 会将 SQL 中的参数替换成“?”，配合 PreparedStatement 的 set 方法赋值，这样可以有效的防止 SQL 注入，保证程序的运行安全。</p>
-<h3 id="sec-14" class="md-q">5. 在 MyBatis 中怎么解决实体类属性名和表字段名不一致的问题？</h3>
-<p>答：通常的解决方案有以下两种方式。</p>
-<p>① 在 SQL 语句中重命名为实体类的属性名，可参考以下配置：</p>
-<div class="code-wrap"><pre><code class="language-xml">&lt;select id="selectorder" parametertype="int" resultetype="com.interview.order"&gt;
-       select order_id id, order_no orderno form order where order_id=#{id};
-&lt;/select&gt;</code></pre></div>
-<p>② 通过 <code>&lt;resultMap&gt;</code> 映射对应关系，可参考以下配置：</p>
-<div class="code-wrap"><pre><code class="language-xml">&lt;resultMap id="BaseResultMap" type="com.interview.mybatislearning.model.UserEntity" &gt;
-    &lt;id column="id" property="id" jdbcType="BIGINT" /&gt;
-    &lt;result column="username" property="userName" jdbcType="VARCHAR" /&gt;
-    &lt;result column="password" property="passWord" jdbcType="VARCHAR" /&gt;
-    &lt;result column="nick_name" property="nickName" jdbcType="VARCHAR" /&gt;
-&lt;/resultMap&gt;
- &lt;select id="getAll" resultMap="BaseResultMap"&gt;
-    select * from t_user
-&lt;/select&gt;</code></pre></div>
-<h3 id="sec-15" class="md-q">6. 在 MyBatis 中如何实现 like 查询？</h3>
-<p>答：可以在 Java 代码中添加 SQL 通配符来实现 like 查询，这样也可以有效的防治 SQL 注入，具体实现如下：</p>
-<p>Java 代码：</p>
-<div class="code-wrap"><pre><code class="language-java">String name = "%wang%":
-List&lt;User&gt; list = mapper.likeName(name);</code></pre></div>
-<p>Mapper 配置：</p>
-<div class="code-wrap"><pre><code class="language-xml">&lt;select id="likeName"&gt;
-    select * form t_user where name like #{name};
-&lt;/select&gt;</code></pre></div>
-<h3 id="sec-16" class="md-q">7. MyBatis 有几种分页方式？</h3>
-<p>答：MyBatis 的分页方式有以下两种：</p>
-<ul class="md-list"><li>逻辑分页，使用 MyBatis 自带的 RowBounds 进行分页，它是一次性查询很多数据，然后在数据中再进行检索；</li><li>物理分页，自己手写 SQL 分页或使用分页插件 PageHelper，去数据库查询指定条数的分页数据形式。</li></ul>
-<h3 id="sec-17" class="md-q">8. RowBounds 是一次性查询全部结果吗？为什么？</h3>
-<p>答：RowBounds 表面是在“所有”数据中检索数据，其实并非是一次性查询出所有数据。因为 MyBatis 是对 JDBC 的封装，在 JDBC 驱动中有一个 Fetch Size 的配置，它规定了每次最多从数据库查询多少条数据，假如你要查询更多数据，它会在执行 next()的时候，去查询更多的数据。 就好比你去自动取款机取 10000 元，但取款机每次最多能取 2500 元，要取 4 次才能把钱取完。对于 JDBC 来说也是一样，这样做的好处是可以有效的防止内存溢出。</p>
-<h3 id="sec-18" class="md-q">9. 为什么阿里巴巴不允许使用 HashMap 或 Hashtable 作为查询结果集直接输出？</h3>
-<p>答：因为使用 HashMap 或 Hashtable 作为查询结果集直接输出，会导致值类型不可控，给调用人员造成困扰，给系统带来更多不稳定的因素。</p>
-<h3 id="sec-19" class="md-q">10. 什么是动态 SQL？</h3>
-<p>答：动态 SQL 是指可以根据不同的参数信息来动态拼接的不确定的 SQL 叫做动态 SQL，MyBatis 动态 SQL 的主要元素有：if、choose/when/otherwise、trim、where、set、foreach 等。 以 if 标签的使用为例：</p>
-<div class="code-wrap"><pre><code class="language-xml">&lt;select id="findUser" parameterType="com.interview.entity.User" resultType="com.interview.entity.User"&gt;
-      select * from t_user where
-      &lt;if test="id!=null"&gt;
-        id = #{id}
-      &lt;/if&gt;
-      &lt;if test="username!=null"&gt;
-        and username = #{username}
-      &lt;/if&gt;
-      &lt;if test="password!=null"&gt;
-        and password = #{password}
-      &lt;/if&gt;
-&lt;/select&gt;</code></pre></div>
-<h3 id="sec-20" class="md-q">11. 为什么不建议在程序中滥用事务？</h3>
-<p>答：因为事务的滥用会影响数据的 QPS（每秒查询率），另外使用事务的地方还要考虑各方面回滚的方案，如缓存回滚、搜索引擎回滚、消息补偿、统计修正等。</p>
-<h3 id="sec-21" class="md-q">12. 如何开启 MyBatis 的延迟加载？</h3>
-<p>答：只需要在 mybatis-config.xml 设置 <code>&lt;setting name="lazyLoadingEnabled"value="true"/&gt;</code> 即可打开延迟缓存功能，完整配置文件如下：</p>
-<div class="code-wrap"><pre><code class="language-xml">&lt;configuration&gt;
-    &lt;settings&gt;
-        &lt;!-- 开启延迟加载 --&gt;
-        &lt;setting name="lazyLoadingEnabled" value="true"/&gt;
-    &lt;/settings&gt;
-&lt;/configuration&gt;</code></pre></div>
-<h3 id="sec-22" class="md-q">13. 什么是 MyBatis 的一级缓存和二级缓存？</h3>
-<p>答：MyBatis 缓存如下：</p>
-<ul class="md-list"><li>一级缓存是 SqlSession 级别的，是 MyBatis 自带的缓存功能，并且无法关闭，因此当有两个 SqlSession 访问相同的 SQL 时，一级缓存也不会生效，需要查询两次数据库；</li><li>二级缓存是 Mapper 级别的，只要是同一个 Mapper，无论使用多少个 SqlSession 来操作，数据都是共享的，多个不同的 SqlSession 可以共用二级缓存，MyBatis 二级缓存默认是关闭的，需要使用时可手动开启，二级缓存也可以使用第三方的缓存，比如，使用 Ehcache 作为二级缓存。</li></ul>
-<p>手动开启二级缓存，配置如下：</p>
-<div class="code-wrap"><pre><code class="language-xml">&lt;configuration&gt;
-    &lt;settings&gt;
-        &lt;!-- 开启二级缓存 --&gt;
-        &lt;setting name="cacheEnabled" value="true"/&gt;
-    &lt;/settings&gt;
-&lt;/configuration&gt;</code></pre></div>
-<h3 id="sec-23" class="md-q">14. 如何设置 Ehcache 为 MyBatis 的二级缓存？</h3>
-<p>答：可直接在 XML 中配置开启 EhcacheCache，代码如下：</p>
-<div class="code-wrap"><pre><code class="language-xml">&lt;mapper namespace="com.interview.repository.ClassesReposirory"&gt;
-    &lt;!-- 开启二级缓存 --&gt;
-    &lt;cache type="org.mybatis.caches.ehcache.EhcacheCache" &gt;
-        &lt;!-- 缓存创建以后，最后一次访问缓存的时间至失效的时间间隔 --&gt;
-        &lt;property name="timeToIdleSeconds" value="3600"/&gt;
-        &lt;!-- 缓存自创建时间起至失效的时间间隔--&gt;
-        &lt;property name="timeToLiveSeconds" value="3600"/&gt;
-        &lt;!-- 缓存回收策略，LRU 移除近期最少使用的对象 --&gt;
-        &lt;property name="memoryStoreEvictionPolicy" value="LRU"/&gt;
-    &lt;/cache&gt;
-
-    &lt;select id="findById" parameterType="java.lang.Long" resultType="com.interview.entity.Classes"&gt;
-        select * from classes where id = #{id}
-    &lt;/select&gt;
-&lt;/mapper&gt;</code></pre></div>
-<h3 id="sec-24" class="md-q">15. MyBatis 有哪些拦截器？如何实现拦截功能？</h3>
-<p>答：MyBatis 提供的连接器有以下 4 种。</p>
-<ul class="md-list"><li>Executor：拦截内部执行器，它负责调用 StatementHandler 操作数据库，并把结果集通过 ResultSetHandler 进行自动映射，另外它还处理了二级缓存的操作。</li><li>StatementHandler：拦截 SQL 语法构建的处理，它是 MyBatis 直接和数据库执行 SQL 脚本的对象，另外它也实现了 MyBatis 的一级缓存。</li><li>ParameterHandler：拦截参数的处理。</li><li>ResultSetHandler：拦截结果集的处理。</li></ul>
-<p>拦截功能具体实现如下：</p>
-<div class="code-wrap"><pre><code class="language-java">@Intercepts({@Signature(type = Executor.class, method = "query",
-        args = {MappedStatement.class, Object.class, RowBounds.class, ResultHandler.class})})
-public class TestInterceptor implements Interceptor {
-   public Object intercept(Invocation invocation) throws Throwable {
-     Object target = invocation.getTarget(); //被代理对象
-     Method method = invocation.getMethod(); //代理方法
-     Object[] args = invocation.getArgs(); //方法参数
-     // 方法拦截前执行代码块
-     Object result = invocation.proceed();
-     // 方法拦截后执行代码块
-     return result;
-   }
-   public Object plugin(Object target) {
-     return Plugin.wrap(target, this);
-   }
-}</code></pre></div>
-<h2 id="sec-25">总结</h2>
-<p>通过本文可以看出 MyBatis 注解版和 XML 版的主要区别是 Mapper 中的代码，注解版把之前在 XML 的 SQL 实现，全部都提到 Mapper 中了，这样就省去了配置 XML 的麻烦。</p>
-<blockquote><p><a href="https://github.com/vipstone/java-interview/tree/master/mybatislearning" target="_blank" rel="noreferrer">点击此处下载本文源码</a></p></blockquote></section><nav class="chapter-pager" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-29.html"><span>← 上一篇</span><strong>29　MyBatis 核心组件</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-31.html"><span>下一篇 →</span><strong>31　消息队列面试题汇总</strong></a></nav>
+<h2 id="sec-10" class="md-q">10. RabbitMQ 交换器类型有哪些？</h2>
+<p>答：RabbitMQ 消费类型也就是交换器（Exchange）类型有以下四种：</p>
+<ul class="md-list"><li>direct：轮询方式</li><li>headers：轮询方式，允许使用 header 而非路由键匹配消息，性能差，几乎不用</li><li>fanout：广播方式，发送给所有订阅者</li><li>topic：匹配模式，允许使用正则表达式匹配消息</li></ul>
+<p>RabbitMQ 默认的是 direct 方式。</p>
+<h2 id="sec-11" class="md-q">11. RabbitMQ 如何确保每个消息能被消费？</h2>
+<p>答：RabbitMQ 使用 ack 消息确认的方式保证每个消息都能被消费，开发者可根据自己的实际业务，选择 channel.basicAck()方法手动确认消息被消费。</p>
+<h2 id="sec-12" class="md-q">12. RabbitMQ 接收到消息之后必须消费吗？</h2>
+<p>答：RabbitMQ 接收到消息之后可以不消费，在消息确认消费之前，可以做以下两件事：</p>
+<ul class="md-list"><li>拒绝消息消费，使用 channel.basicReject(消息编号, true) 方法，消息会被分配给其他订阅者；</li><li>设置为死信队列，死信队列是用于专门存放被拒绝的消息队列。</li></ul>
+<h2 id="sec-13" class="md-q">13. topic 模式下发布了一个路由键为“com.mq.rabbit.error”的消息，请问以下不能接收到消息的是？</h2>
+<p>A：cn.mq.rabbit.<em>B：#.error C：cn.mq.</em>D：cn.mq.#</p>
+<p>答：C</p>
+<p>题目解析：“*”用于匹配一个分段（用“.”分割）的内容，“#”用于匹配 0 和多个字符。</p>
+<h2 id="sec-14" class="md-q">14. 以下可以获取历史消息的是？</h2>
+<p>A：topic 交换器 B：fanout 交换器 C：direct 交换器 D：以上都不是</p>
+<p>答：C</p>
+<p>题目解析：fanout 和 topic 都是广播形式的，因此无法获取历史消息，而 direct 可以。</p>
+<h2 id="sec-15" class="md-q">15. RabbitMQ 包含事务功能吗？如何使用？</h2>
+<p>答：RabbitMQ 包含事务功能，主要是对信道（Channel）的设置，主要方法有以下三个：</p>
+<ul class="md-list"><li>channel.txSelect() 声明启动事务模式；</li><li>channel.txComment() 提交事务；</li><li>channel.txRollback() 回滚事务。</li></ul>
+<h2 id="sec-16" class="md-q">16. RabbitMQ 的事务在什么情况下是无效的？</h2>
+<p>答：RabbitMQ 的事务在 autoAck=true 也就是自动消费确认的时候，事务是无效的。因为如果是自动消费确认，RabbitMQ 会直接把消息从队列中移除，即使后面事务回滚也不能起到任何作用。</p>
+<h2 id="sec-17" class="md-q">17. Kafka 可以脱离 ZooKeeper 单独使用吗？</h2>
+<p>答：Kafka 不能脱离 ZooKeeper 单独使用，因为 Kafka 使用 ZooKeeper 管理和协调 Kafka 的节点服务器。</p>
+<h2 id="sec-18" class="md-q">18. Kafka 有几种数据保留的策略？</h2>
+<p>答：Kafka 有两种数据保存策略：按照过期时间保留和按照存储的消息大小保留。</p>
+<h2 id="sec-19" class="md-q">19. Kafka 同时设置了 7 天和 10G 清除数据，到第五天的时候消息达到了 10G，这个时候 Kafka 将如何处理？</h2>
+<p>答：这个时候 Kafka 会执行数据清除工作，时间和大小不论哪个满足条件，都会清空数据。</p>
+<h2 id="sec-20" class="md-q">20. 什么情况会导致 Kafka 运行变慢？</h2>
+<p>答：以下情况可导致 Kafka 运行变慢：</p>
+<ul class="md-list"><li>CPU 性能瓶颈</li><li>磁盘读写瓶颈</li><li>网络瓶颈</li></ul>
+<h2 id="sec-21" class="md-q">21. 使用 Kafka 集群需要注意什么？</h2>
+<p>答：Kafka 集群使用需要注意以下事项：</p>
+<ul class="md-list"><li>集群的数量不是越多越好，最好不要超过 7 个，因为节点越多，消息复制需要的时间就越长，整个群组的吞吐量就越低；</li><li>集群数量最好是单数，因为超过一半故障集群就不能用了，设置为单数容错率更高。</li></ul></section><nav class="chapter-pager" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-29.html"><span>← 上一篇</span><strong>29　对数据库的基本操作步骤</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-31.html"><span>下一篇 →</span><strong>31　Java 分布式框架面试题合集</strong></a></nav>
       <footer class="page-footer">
         <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-27</span>
         <a href="index.html">回到总览</a>

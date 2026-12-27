@@ -5,7 +5,7 @@
 | 文档 | 用途 |
 |---|---|
 | [Java 后端开发面试讲义](java-backend/README.md) | 34 章，涵盖 LeetCode Hot 100、牛客字节面经、Java 基础、Spring、MySQL、Redis、业务设计和大数据 |
-| [Java 面试全解析](java-interview-column/README.md) | 40 篇，按「核心知识点 + 相关面试题」整理的基础、集合、并发、Spring、MySQL、Redis、设计模式和 JVM 面试题 |
+| [Java 面试全解析](java-interview-column/README.md) | 37 篇，收敛为 Java 技术面试内容：基础、集合、并发、Spring、MySQL、Redis、设计模式和 JVM |
 | [evaluation-flow.md](evaluation-flow.md) | 评测功能全流程逻辑：三套系统边界、端到端链路、状态机、卡点与面试讲法、数据模型、接口清单 |
 | [evaluation-qa.md](evaluation-qa.md) | 评测实现细节问答：分模块一问一答 + 开放题 + 追问速答 + 数字速查 |
 | [agent-evaluation-practices.md](agent-evaluation-practices.md) | 其他项目评测经验与实现对照：客服平台、离线评测中心、节点评分器池、评测优化、E2E 门禁和公开实践 |

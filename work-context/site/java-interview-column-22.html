@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ThreadLocal 隔离机制、InheritableThreadLocal 与内存泄漏">
-  <title>22　ThreadLocal 有什么用 · DeliveryAI 知识体系</title>
+  <meta name="description" content="线程安全、synchronized 锁升级、ReentrantLock 与条件队列">
+  <title>22　synchronized 和 ReentrantLock · DeliveryAI 知识体系</title>
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/aihero-theme.css">
 </head>
@@ -32,177 +32,296 @@
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-inner">
         <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">全书</div><a class="side-link" href="book.html">全书目录</a><a class="side-link" href="book-01-foundations.html">01 基础</a><a class="side-link" href="book-02-context.html">02 上下文</a><a class="side-link" href="book-03-runtime.html">03 运行时</a><a class="side-link" href="book-04-orchestration.html">04 编排</a><a class="side-link" href="book-05-quality.html">05 评测与 E2E</a><a class="side-link" href="book-06-deliveryai.html">06 项目实战</a><a class="side-link" href="book-07-interview.html">07 面试与复盘</a><a class="side-link" href="book-appendix.html">附录</a></div><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a><a class="side-link" href="knowledge-map.html">页面体系</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a><a class="side-link" href="architecture-cloud.html">公有云与私有化</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a><a class="side-link" href="agent-dev-evaluation-a-side.html">A 面四维</a><a class="side-link" href="java-backend-interview.html">Java 后端面试讲义</a><a class="side-link" href="java-interview-column.html">Java 面试全解析</a></div></nav>
-        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">ThreadLocal 基础使用</a></li><li class="toc-l2"><a href="#sec-2">ThreadLocal 数据共享</a></li><li class="toc-l2"><a href="#sec-3">ThreadLocal 高级用法</a></li><li class="toc-l3"><a href="#sec-4">内存溢出代码演示</a></li><li class="toc-l3"><a href="#sec-5">内存溢出原理分析</a></li><li class="toc-l3"><a href="#sec-6">ThreadLocal 的正确使用方法</a></li><li class="toc-l2"><a href="#sec-7">相关面试题</a></li><li class="toc-l3"><a href="#sec-8">1. ThreadLocal 为什么是线程安全的？</a></li><li class="toc-l3"><a href="#sec-9">2. ThreadLocal 如何共享数据？</a></li><li class="toc-l3"><a href="#sec-10">3. 以下程序打印的结果是 true 还是 false？</a></li><li class="toc-l3"><a href="#sec-11">4. ThreadLocal 为什么会发生内存溢出？</a></li><li class="toc-l3"><a href="#sec-12">5. 解决 ThreadLocal 内存溢出的关键代码是什么？</a></li><li class="toc-l3"><a href="#sec-13">6. ThreadLocal 和 Synchonized 有什么区别？</a></li><li class="toc-l2"><a href="#sec-14">总结</a></li></ul></nav></div>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">线程安全</a></li><li class="toc-l3"><a href="#sec-2">1）非线程安全事例</a></li><li class="toc-l3"><a href="#sec-3">2）非线程安全代码示例</a></li><li class="toc-l3"><a href="#sec-4">3）线程安全的解决方案</a></li><li class="toc-l2"><a href="#sec-5">线程同步和锁</a></li><li class="toc-l3"><a href="#sec-6">1）synchronized</a></li><li class="toc-l3"><a href="#sec-10">2）ReentrantLock</a></li><li class="toc-l2"><a href="#sec-14">相关面试题</a></li><li class="toc-l3"><a href="#sec-15">1. ReentrantLock 常用的方法有哪些？</a></li><li class="toc-l3"><a href="#sec-16">2. ReentrantLock 有哪些优势？</a></li><li class="toc-l3"><a href="#sec-17">3. ReentrantLock 怎么创建公平锁？</a></li><li class="toc-l3"><a href="#sec-18">4. 公平锁和非公平锁有哪些区别？</a></li><li class="toc-l3"><a href="#sec-19">5. ReentrantLock 中 lock() 和 lockInterruptibly() 有什么区别？</a></li><li class="toc-l3"><a href="#sec-20">6. synchronized 和 ReentrantLock 有什么区别？</a></li><li class="toc-l3"><a href="#sec-21">7. ReentrantLock 的 tryLock(3, TimeUnit.SECONDS) 表示等待 3 秒后再去获取锁，这种说法对吗？为什么？</a></li><li class="toc-l3"><a href="#sec-22">8. synchronized 是如何实现锁升级的？</a></li><li class="toc-l2"><a href="#sec-23">总结</a></li></ul></nav></div>
       </div>
     </aside>
     <main class="content" id="mainContent">
-      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA INTERVIEW · 并发篇</span><h1>22　ThreadLocal 有什么用</h1><p class="page-lead">ThreadLocal 隔离机制、InheritableThreadLocal 与内存泄漏</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>22 / 40</strong><span>篇</span></div><div><strong>5 分钟</strong><span>预计阅读</span></div><div><strong>6</strong><span>道面试题</span></div></div></aside></header><nav class="chapter-pager compact" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-21.html"><span>← 上一篇</span><strong>21　线程池之 Executors</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-23.html"><span>下一篇 →</span><strong>23　synchronized 和 ReentrantLock</strong></a></nav><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图解</span><h2>ThreadLocal 隔离模型</h2></div><span class="diagram-badge">模型</span></div><div class="diagram-body"><div class="compare-grid three"><div class="compare-col accent-teal"><span class="col-kicker">线程 A</span><h3>ThreadLocalMap</h3><p>每个线程持有自己的 Map，key 是 ThreadLocal 的弱引用，value 是线程副本。</p></div><div class="compare-col accent-amber"><span class="col-kicker">线程 B</span><h3>互不干扰</h3><p>访问同一个 ThreadLocal 也读到自己 Map 中的值，实现线程隔离。</p></div><div class="compare-col accent-rose"><span class="col-kicker">用后清理</span><h3>remove()</h3><p>key 被回收后会留下 value 无法访问，线程池场景尤其要在 finally 中 remove。</p></div></div></div><p class="diagram-caption">数据存在每个线程自己的 ThreadLocalMap 里，不是存在 ThreadLocal 对象里。</p></section><section class="doc-part"><blockquote><p>说明：原专栏配图所在图床已下线，无法迁移；本节保留完整文字内容，涉及图的结论以正文说明为准。</p></blockquote>
-<p><strong>什么是 ThreadLocal？</strong>ThreadLocal 诞生于 JDK 1.2，用于解决多线程间的数据隔离问题。也就是说 ThreadLocal 会为每一个线程创建一个单独的变量副本。</p>
-<p><strong>ThreadLocal 有什么用？</strong></p>
-<p>ThreadLocal 最典型的使用场景有两个：</p>
-<ul class="md-list"><li>ThreadLocal 可以用来管理 Session，因为每个人的信息都是不一样的，所以就很适合用 ThreadLocal 来管理；</li><li>数据库连接，为每一个线程分配一个独立的资源，也适合用 ThreadLocal 来实现。</li></ul>
-<p>其中，ThreadLocal 也被用在很多大型开源框架中，比如 Spring 的事务管理器，还有 Hibernate 的 Session 管理等，既然 ThreadLocal 用途如此广泛，那接下来就让我们共同看看 ThreadLocal 要怎么用？ThreadLocal 使用中要注意什么？以及 ThreadLocal 的存储原理等，一起来看吧。</p>
-<h2 id="sec-1">ThreadLocal 基础使用</h2>
-<p>ThreadLocal 常用方法有 set(T)、get()、remove() 等，具体使用请参考以下代码。</p>
-<div class="code-wrap"><pre><code class="language-java">ThreadLocal threadLocal = new ThreadLocal();
-// 存值
-threadLocal.set(Arrays.asList("老王", "Java 面试题"));
-// 取值
-List list = (List) threadLocal.get();
-System.out.println(list.size());
-System.out.println(threadLocal.get());
-//删除值
-threadLocal.remove();
-System.out.println(threadLocal.get());</code></pre></div>
-<p>以上程序执行结果如下：</p>
-<blockquote><p>2</p></blockquote>
-<blockquote></blockquote>
-<blockquote><p>[老王, Java 面试题]</p></blockquote>
-<blockquote></blockquote>
-<blockquote><p>null</p></blockquote>
-<p>ThreadLocal 所有方法，如下图所示：</p>
-<h2 id="sec-2">ThreadLocal 数据共享</h2>
-<p>既然 ThreadLocal 设计的初衷是解决线程间信息隔离的，那 ThreadLocal 能不能实现线程间信息共享呢？答案是肯定的，只需要使用 ThreadLocal 的子类 InheritableThreadLocal 就可以轻松实现，来看具体实现代码：</p>
-<div class="code-wrap"><pre><code class="language-java">ThreadLocal inheritableThreadLocal = new InheritableThreadLocal();
-inheritableThreadLocal.set("老王");
-new Thread(() -&gt; System.out.println(inheritableThreadLocal.get())).start();</code></pre></div>
-<p>以上程序执行结果如下：</p>
-<blockquote><p>老王</p></blockquote>
-<p>从以上代码可以看出，主线程和新创建的线程之间实现了信息共享。</p>
-<h2 id="sec-3">ThreadLocal 高级用法</h2>
-<h3 id="sec-4">内存溢出代码演示</h3>
-<p>下面我们用代码实现 ThreadLocal 内存溢出的情况，请参考以下代码。</p>
-<div class="code-wrap"><pre><code class="language-java">class ThreadLocalTest {
-    static ThreadLocal threadLocal = new ThreadLocal();
-    static Integer MOCK_MAX = 10000;
-    static Integer THREAD_MAX = 100;
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA INTERVIEW · 并发篇</span><h1>22　synchronized 和 ReentrantLock</h1><p class="page-lead">线程安全、synchronized 锁升级、ReentrantLock 与条件队列</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>22 / 37</strong><span>篇</span></div><div><strong>5 分钟</strong><span>预计阅读</span></div><div><strong>8</strong><span>道面试题</span></div></div></aside></header><nav class="chapter-pager compact" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-21.html"><span>← 上一篇</span><strong>21　ThreadLocal 有什么用</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-23.html"><span>下一篇 →</span><strong>23　Java 并发包中的高级同步工具</strong></a></nav><figure class="book-figure comic-figure"><a href="assets/java-interview/sync-vs-reentrantlock.webp" target="_blank" rel="noreferrer"><img src="assets/java-interview/sync-vs-reentrantlock.webp" alt="synchronized 与 ReentrantLock：两把锁怎么选" loading="lazy"></a><figcaption>synchronized 由 JVM 管理加锁释放；ReentrantLock 是 API 锁，支持公平锁、可中断、超时获取和多个条件队列，但必须手动 unlock。</figcaption></figure><section class="doc-part"><blockquote><p>说明：原专栏配图所在图床已下线，无法恢复；本节补充了一张原创四格漫画梳理主线，具体细节以正文文字为准。</p></blockquote>
+<p>前面我们介绍了很多关于多线程的内容，在多线程中有一个很重要的课题需要我们攻克，那就是线程安全问题。线程安全问题指的是在多线程中，各线程之间因为同时操作所产生的数据污染或其他非预期的程序运行结果。</p>
+<h2 id="sec-1">线程安全</h2>
+<h3 id="sec-2">1）非线程安全事例</h3>
+<p>比如 A 和 B 同时给 C 转账的问题，假设 C 原本余额有 100 元，A 给 C 转账 100 元，正在转的途中，此时 B 也给 C 转了 100 元，这个时候 A 先给 C 转账成功，余额变成了 200 元，但 B 事先查询 C 的余额是 100 元，转账成功之后也是 200 元。当 A 和 B 都给 C 转账完成之后，余额还是 200 元，而非预期的 300 元，这就是典型的线程安全的问题。</p>
+<h3 id="sec-3">2）非线程安全代码示例</h3>
+<p>上面的内容没看明白没关系，下面来看非线程安全的具体代码：</p>
+<div class="code-wrap"><pre><code class="language-java">class ThreadSafeTest {
+    static int number = 0;
     public static void main(String[] args) throws InterruptedException {
-        ExecutorService executorService = Executors.newFixedThreadPool(THREAD_MAX);
-        for (int i = 0; i &lt; THREAD_MAX; i++) {
-            executorService.execute(() -&gt; {
-                threadLocal.set(new ThreadLocalTest().getList());
-                System.out.println(Thread.currentThread().getName());
-            });
-            try {
-                Thread.sleep(1000);
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
-        }
-        executorService.shutdown();
+        Thread thread1 = new Thread(() -&gt; addNumber());
+        Thread thread2 = new Thread(() -&gt; addNumber());
+        thread1.start();
+        thread2.start();
+        thread1.join();
+        thread2.join();
+        System.out.println("number：" + number);
     }
-    List getList() {
-        List list = new ArrayList();
-        for (int i = 0; i &lt; MOCK_MAX; i++) {
-            list.add("Version：JDK 8");
-            list.add("ThreadLocal");
-            list.add("Author：老王");
-            list.add("DateTime：" + LocalDateTime.now());
-            list.add("Test：ThreadLocal OOM");
+    public static void addNumber() {
+        for (int i = 0; i &lt; 10000; i++) {
+            ++number;
         }
-        return list;
     }
 }</code></pre></div>
-<p>设置 JVM（Java 虚拟机）启动参数 <code>-Xmx=100m</code> （最大运行内存 100 M），运行程序不久后就会出现如下异常：</p>
-<p>此时我们用 VisualVM 观察到程序运行的内存使用情况，发现内存一直在缓慢地上升直到内存超出最大值，从而发生内存溢出的情况。</p>
-<p>内存使用情况，如下图所示：</p>
-<h3 id="sec-5">内存溢出原理分析</h3>
-<p>在开始之前，先来看下 ThreadLocal 是如何存储数据的。首先，找到 ThreadLocal.set() 的源码，代码如下（此源码基于 JDK 8）：</p>
-<div class="code-wrap"><pre><code class="language-java">public void set(T value) {
-    Thread t = Thread.currentThread();
-    ThreadLocalMap map = getMap(t);
-    if (map != null)
-        map.set(this, value);
-    else
-        createMap(t, value);
+<p>以上程序执行结果如下：</p>
+<blockquote><p>number：12085</p></blockquote>
+<p>每次执行的结果可能略有差异，不过几乎不会等于（正确的）累计之和 20000。</p>
+<h3 id="sec-4">3）线程安全的解决方案</h3>
+<p>线程安全的解决方案有以下几个维度：</p>
+<ul class="md-list"><li>数据不共享，单线程可见，比如 ThreadLocal 就是单线程可见的；</li><li>使用线程安全类，比如 StringBuffer 和 JUC（java.util.concurrent）下的安全类（后面文章会专门介绍）；</li><li>使用同步代码或者锁。</li></ul>
+<h2 id="sec-5">线程同步和锁</h2>
+<h3 id="sec-6">1）synchronized</h3>
+<h4 id="sec-7">① synchronized 介绍</h4>
+<p>synchronized 是 Java 提供的同步机制，当一个线程正在操作同步代码块（synchronized 修饰的代码）时，其他线程只能阻塞等待原有线程执行完再执行。</p>
+<h4 id="sec-8">② synchronized 使用</h4>
+<p>synchronized 可以修饰代码块或者方法，示例代码如下：</p>
+<div class="code-wrap"><pre><code class="language-text">// 修饰代码块
+synchronized (this) {
+    // do something
+}
+// 修饰方法
+synchronized void method() {
+    // do something
 }</code></pre></div>
-<p>可以看出 ThreadLocal 首先获取到 ThreadLocalMap 对象，然后再执行 ThreadLocalMap.set()方法，进而打开此方法的源码，代码如下：</p>
-<div class="code-wrap"><pre><code class="language-java">private void set(ThreadLocal&lt;?&gt; key, Object value) {
-    Entry[] tab = table;
-    int len = tab.length;
-    int i = key.threadLocalHashCode &amp; (len-1);
-    for (Entry e = tab[i];
-         e != null;
-         e = tab[i = nextIndex(i, len)]) {
-        ThreadLocal&lt;?&gt; k = e.get();
-        if (k == key) {
-            e.value = value;
-            return;
-        }
-        if (k == null) {
-            replaceStaleEntry(key, value, i);
-            return;
-        }
-    }
-    tab[i] = new Entry(key, value);
-    int sz = ++size;
-    if (!cleanSomeSlots(i, sz) &amp;&amp; sz &gt;= threshold)
-        rehash();
-}</code></pre></div>
-<p>从整个代码可以看出，首先 ThreadLocal 并不存储数据，而是依靠 ThreadLocalMap 来存储数据，ThreadLocalMap 中有一个 Entry 数组，每个 Entry 对象是以 K/V 的形式对数据进行存储的，其中 K 就是 ThreadLocal 本身，而 V 就是要存储的值，如下图所示：</p>
-<p>可以看出：一个 Thread 中只有一个 ThreadLocalMap，每个 ThreadLocalMap 中存有多个 ThreadLocal，ThreadLocal 引用关系如下：</p>
-<p>其中：实线代表强引用，虚线代表弱引用（弱引用具有更短暂的生命周期，在执行垃圾回收时，一旦发现只具有弱引用的对象，不管当前内存空间足够与否，都会回收它的内存）。</p>
-<p>看到这里我们就理解了 ThreadLocal 造成内存溢出的原因：如果 ThreadLocal 没有被直接引用（外部强引用），在 GC（垃圾回收）时，由于 ThreadLocalMap 中的 key 是弱引用，所以一定就会被回收，这样一来 ThreadLocalMap 中就会出现 key 为 null 的 Entry，并且没有办法访问这些数据，如果当前线程迟迟不结束的话，这些 key 为 null 的 Entry 的 value 就会一直存在一条强引用链：Thread Ref -&gt; Thread -&gt; ThreaLocalMap -&gt; Entry -&gt; value 并且永远无法回收，从而造成内存泄漏。</p>
-<h3 id="sec-6">ThreadLocal 的正确使用方法</h3>
-<p>既然已经知道了 ThreadLocal 内存溢出的原因，那解决办法就很清晰了，只需要在使用完 ThreadLocal 之后，调用remove()方法，清除掉 ThreadLocalMap 中的无用数据就可以了。正确使用的完整示例代码如下：</p>
-<div class="code-wrap"><pre><code class="language-java">class ThreadLocalTest {
-    static ThreadLocal threadLocal = new ThreadLocal();
-    static Integer MOCK_MAX = 10000;
-    static Integer THREAD_MAX = 100;
+<p>使用 synchronized 完善本文开头的非线程安全的代码。</p>
+<p><strong>方法一：使用 synchronized 修饰代码块</strong> ，代码如下：</p>
+<div class="code-wrap"><pre><code class="language-java">class ThreadSafeTest {
+    static int number = 0;
     public static void main(String[] args) throws InterruptedException {
-        ExecutorService executorService = Executors.newFixedThreadPool(THREAD_MAX);
-        for (int i = 0; i &lt; THREAD_MAX; i++) {
-            executorService.execute(() -&gt; {
-                threadLocal.set(new ThreadLocalTest().getList());
-                System.out.println(Thread.currentThread().getName());
-                // 移除对象
-                threadLocal.remove();
-            });
-            try {
-                Thread.sleep(1000);
-            } catch (InterruptedException e) {
-                e.printStackTrace();
+        Thread sThread = new Thread(() -&gt; {
+            // 同步代码
+            synchronized (ThreadSafeTest.class) {
+                addNumber();
             }
-        }
-        executorService.shutdown();
+        });
+        Thread sThread2 = new Thread(() -&gt; {
+            // 同步代码
+            synchronized (ThreadSafeTest.class) {
+                addNumber();
+            }
+        });
+        sThread.start();
+        sThread2.start();
+        sThread.join();
+        sThread2.join();
+        System.out.println("number：" + number);
     }
-    List getList() {
-        List list = new ArrayList();
-        for (int i = 0; i &lt; MOCK_MAX; i++) {
-            list.add("Version：JDK 8");
-            list.add("ThreadLocal");
-            list.add("Author：老王");
-            list.add("DateTime：" + LocalDateTime.now());
-            list.add("Test：ThreadLocal OOM");
+    public static void addNumber() {
+        for (int i = 0; i &lt; 10000; i++) {
+            ++number;
         }
-        return list;
     }
 }</code></pre></div>
-<p>可以看出核心代码，我们添加了一句 <code>threadLocal.remove()</code>命令就解决了内存溢出的问题，这个时候运行代码观察，发现内存的值一直在一个固定的范围内，如下图所示：</p>
-<p>这样就解决了 ThreadLocal 内存溢出的问题了。</p>
-<h2 id="sec-7">相关面试题</h2>
-<h3 id="sec-8" class="md-q">1. ThreadLocal 为什么是线程安全的？</h3>
-<p>答：ThreadLocal 为每一个线程维护变量的副本，把共享数据的可见范围限制在同一个线程之内，因此 ThreadLocal 是线程安全的，每个线程都有属于自己的变量。</p>
-<h3 id="sec-9" class="md-q">2. ThreadLocal 如何共享数据？</h3>
-<p>答：通过 ThreadLocal 的子类 InheritableThreadLocal 可以天然的支持多线程间的信息共享。</p>
-<h3 id="sec-10" class="md-q">3. 以下程序打印的结果是 true 还是 false？</h3>
-<div class="code-wrap"><pre><code class="language-java">ThreadLocal threadLocal = new InheritableThreadLocal();
-threadLocal.set("老王");
-ThreadLocal threadLocal2 = new ThreadLocal();
-threadLocal2.set("老王");
+<p>以上程序执行结果如下：</p>
+<blockquote><p>number：20000</p></blockquote>
+<p><strong>方法二：使用 synchronized 修饰方法</strong> ，代码如下：</p>
+<div class="code-wrap"><pre><code class="language-java">class ThreadSafeTest {
+    static int number = 0;
+    public static void main(String[] args) throws InterruptedException {
+        Thread sThread = new Thread(() -&gt; addNumber());
+        Thread sThread2 = new Thread(() -&gt; addNumber());
+        sThread.start();
+        sThread2.start();
+        sThread.join();
+        sThread2.join();
+        System.out.println("number：" + number);
+    }
+    public synchronized static void addNumber() {
+        for (int i = 0; i &lt; 10000; i++) {
+            ++number;
+        }
+    }
+}</code></pre></div>
+<p>以上程序执行结果如下：</p>
+<blockquote><p>number：20000</p></blockquote>
+<h4 id="sec-9">③ synchronized 实现原理</h4>
+<p>synchronized 本质是通过进入和退出的 Monitor 对象来实现线程安全的。以下面代码为例：</p>
+<div class="code-wrap"><pre><code class="language-java">public class SynchronizedTest {
+    public static void main(String[] args) {
+        synchronized (SynchronizedTest.class) {
+            System.out.println("Java");
+        }
+    }
+}</code></pre></div>
+<p>当我们使用 javap 编译之后，生成的字节码如下：</p>
+<div class="code-wrap"><pre><code class="language-java">Compiled from "SynchronizedTest.java"
+public class com.interview.other.SynchronizedTest {
+  public com.interview.other.SynchronizedTest();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."&lt;init&gt;":()V
+       4: return
+  public static void main(java.lang.String[]);
+    Code:
+       0: ldc           #2                  // class com/interview/other/SynchronizedTest
+       2: dup
+       3: astore_1
+       4: monitorenter
+       5: getstatic     #3                  // Field java/lang/System.out:Ljava/io/PrintStream;
+       8: ldc           #4                  // String Java
+      10: invokevirtual #5                  // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+      13: aload_1
+      14: monitorexit
+      15: goto          23
+      18: astore_2
+      19: aload_1
+      20: monitorexit
+      21: aload_2
+      22: athrow
+      23: return
+    Exception table:
+       from    to  target type
+           5    15    18   any
+          18    21    18   any
+}</code></pre></div>
+<p>可以看出 JVM（Java 虚拟机）是采用 monitorenter 和 monitorexit 两个指令来实现同步的，monitorenter 指令相当于加锁，monitorexit 相当于释放锁。而 monitorenter 和 monitorexit 就是基于 Monitor 实现的。</p>
+<h3 id="sec-10">2）ReentrantLock</h3>
+<h4 id="sec-11">① ReentrantLock 介绍</h4>
+<p>ReentrantLock（再入锁）是 Java 5 提供的锁实现，它的功能和 synchronized 基本相同。再入锁通过调用 lock()方法来获取锁，通过调用 unlock() 来释放锁。</p>
+<h4 id="sec-12">② ReentrantLock 使用</h4>
+<p><strong>ReentrantLock 基础使用</strong> ，代码如下：</p>
+<div class="code-wrap"><pre><code class="language-java">Lock lock = new ReentrantLock();
+lock.lock();    // 加锁
+// 业务代码...
+lock.unlock();    // 解锁</code></pre></div>
+<p>使用 ReentrantLock 完善本文开头的非线程安全代码，请参考以下代码：</p>
+<div class="code-wrap"><pre><code class="language-java">public class LockTest {
+    static int number = 0;
+    public static void main(String[] args) throws InterruptedException {
+        // ReentrantLock 使用
+        Lock lock = new ReentrantLock();
+        Thread thread1 = new Thread(() -&gt; {
+            try {
+                lock.lock();
+                addNumber();
+            } finally {
+                lock.unlock();
+            }
+        });
+        Thread thread2 = new Thread(() -&gt; {
+            try {
+                lock.lock();
+                addNumber();
+            } finally {
+                lock.unlock();
+            }
+        });
+        thread1.start();
+        thread2.start();
+        thread1.join();
+        thread2.join();
+        System.out.println("number：" + number);
+    }
+    public static void addNumber() {
+        for (int i = 0; i &lt; 10000; i++) {
+            ++number;
+        }
+    }
+}</code></pre></div>
+<p><strong>尝试获取锁</strong></p>
+<p>ReentrantLock 可以无阻塞尝试访问锁，使用 tryLock() 方法，具体使用如下：</p>
+<div class="code-wrap"><pre><code class="language-java">Lock reentrantLock = new ReentrantLock();
+// 线程一
 new Thread(() -&gt; {
-    System.out.println(threadLocal.get().equals(threadLocal2.get()));
+    try {
+        reentrantLock.lock();
+        Thread.sleep(2 * 1000);
+
+    } catch (InterruptedException e) {
+        e.printStackTrace();
+    } finally {
+        reentrantLock.unlock();
+    }
+}).start();
+// 线程二
+new Thread(() -&gt; {
+    try {
+        Thread.sleep(1 * 1000);
+        System.out.println(reentrantLock.tryLock());
+        Thread.sleep(2 * 1000);
+        System.out.println(reentrantLock.tryLock());
+    } catch (InterruptedException e) {
+        e.printStackTrace();
+    }
 }).start();</code></pre></div>
-<p>答：false。题目分析：因为 threadLocal 使用的是 InheritableThreadLocal（共享本地线程），所以 threadLocal.get()结果为 <code>老王</code> ，而 threadLocal2 使用的是 ThreadLocal，因此在新线程中 threadLocal2.get() 的结果为<code>null</code> ，因而它们比较的最终结果为 false。</p>
-<h3 id="sec-11" class="md-q">4. ThreadLocal 为什么会发生内存溢出？</h3>
-<p>答：ThreadLocal 造成内存溢出的原因：如果 ThreadLocal 没有被直接引用（外部强引用），在 GC（垃圾回收）时，由于 ThreadLocalMap 中的 key 是弱引用，所以一定就会被回收，这样一来 ThreadLocalMap 中就会出现 key 为 null 的 Entry，并且没有办法访问这些数据，如果当前线程迟迟不结束的话，这些 key 为 null 的 Entry 的 value 就会一直存在一条强引用链：Thread Ref -&gt; Thread -&gt; ThreaLocalMap -&gt; Entry -&gt; value 并且永远无法回收，从而造成内存泄漏。</p>
-<h3 id="sec-12" class="md-q">5. 解决 ThreadLocal 内存溢出的关键代码是什么？</h3>
-<p>答：关键代码为 <code>threadLocal.remove()</code> ，使用完 ThreadLocal 之后，调用remove() 方法，清除掉 ThreadLocalMap 中的无用数据就可以避免内存溢出了。</p>
-<h3 id="sec-13" class="md-q">6. ThreadLocal 和 Synchonized 有什么区别？</h3>
-<p>答：ThreadLocal 和 Synchonized 都用于解决多线程并发访问，防止任务在共享资源上产生冲突，但是 ThreadLocal 与 Synchronized 有本质的区别，Synchronized 用于实现同步机制，是利用锁的机制使变量或代码块在某一时刻只能被一个线程访问，是一种“以时间换空间” 的方式；而 ThreadLocal 为每一个线程提供了独立的变量副本，这样每个线程的（变量）操作都是相互隔离的，这是一种 “以空间换时间”的方式。</p>
-<h2 id="sec-14">总结</h2>
-<p>ThreadLocal 的主要方法是 set(T) 和 get()，用于多线程间的数据隔离，ThreadLocal 也提供了 InheritableThreadLocal 子类，用于实现多线程间的数据共享。但使用 ThreadLocal 一定要注意用完之后使用 remove()清空 ThreadLocal，不然会造成内存溢出的问题。</p>
-<blockquote><p><a href="https://github.com/vipstone/java-interview/tree/master/interview-code/src/main/java/com/interview" target="_blank" rel="noreferrer">点击此处下载本文源码</a></p></blockquote></section><nav class="chapter-pager" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-21.html"><span>← 上一篇</span><strong>21　线程池之 Executors</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-23.html"><span>下一篇 →</span><strong>23　synchronized 和 ReentrantLock</strong></a></nav>
+<p>以上代码执行结果如下：</p>
+<blockquote><p>false</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>true</p></blockquote>
+<p><strong>尝试一段时间内获取锁</strong></p>
+<p>tryLock() 有一个扩展方法 tryLock(long timeout, TimeUnit unit) 用于尝试一段时间内获取锁，具体实现代码如下：</p>
+<div class="code-wrap"><pre><code class="language-java">Lock reentrantLock = new ReentrantLock();
+// 线程一
+new Thread(() -&gt; {
+    try {
+        reentrantLock.lock();
+        System.out.println(LocalDateTime.now());
+        Thread.sleep(2 * 1000);
+    } catch (InterruptedException e) {
+        e.printStackTrace();
+    } finally {
+        reentrantLock.unlock();
+    }
+}).start();
+// 线程二
+new Thread(() -&gt; {
+    try {
+        Thread.sleep(1 * 1000);
+        System.out.println(reentrantLock.tryLock(3, TimeUnit.SECONDS));
+        System.out.println(LocalDateTime.now());
+    } catch (InterruptedException e) {
+        e.printStackTrace();
+    }
+}).start();</code></pre></div>
+<p>以上代码执行结果如下：</p>
+<blockquote><p>2019-07-05 19:53:51</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>true</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>2019-07-05 19:53:53</p></blockquote>
+<p>可以看出锁在休眠了 2 秒之后，就被线程二直接获取到了，所以说 tryLock(long timeout, TimeUnit unit) 方法内的 timeout 参数指的是获取锁的最大等待时间。</p>
+<h4 id="sec-13">③ ReentrantLock 注意事项</h4>
+<p>使用 ReentrantLock 一定要记得释放锁，否则该锁会被永久占用。</p>
+<h2 id="sec-14">相关面试题</h2>
+<h3 id="sec-15" class="md-q">1. ReentrantLock 常用的方法有哪些？</h3>
+<p>答：ReentrantLock 常见方法如下：</p>
+<ul class="md-list"><li>lock()：用于获取锁</li><li>unlock()：用于释放锁</li><li>tryLock()：尝试获取锁</li><li>getHoldCount()：查询当前线程执行 lock() 方法的次数</li><li>getQueueLength()：返回正在排队等待获取此锁的线程数</li><li>isFair()：该锁是否为公平锁</li></ul>
+<h3 id="sec-16" class="md-q">2. ReentrantLock 有哪些优势？</h3>
+<p>答：ReentrantLock 具备非阻塞方式获取锁的特性，使用 tryLock() 方法。ReentrantLock 可以中断获得的锁，使用 lockInterruptibly() 方法当获取锁之后，如果所在的线程被中断，则会抛出异常并释放当前获得的锁。ReentrantLock 可以在指定时间范围内获取锁，使用 tryLock(long timeout,TimeUnit unit) 方法。</p>
+<h3 id="sec-17" class="md-q">3. ReentrantLock 怎么创建公平锁？</h3>
+<p>答：new ReentrantLock() 默认创建的为非公平锁，如果要创建公平锁可以使用 new ReentrantLock(true)。</p>
+<h3 id="sec-18" class="md-q">4. 公平锁和非公平锁有哪些区别？</h3>
+<p>答：公平锁指的是线程获取锁的顺序是按照加锁顺序来的，而非公平锁指的是抢锁机制，先 lock() 的线程不一定先获得锁。</p>
+<h3 id="sec-19" class="md-q">5. ReentrantLock 中 lock() 和 lockInterruptibly() 有什么区别？</h3>
+<p>答：lock() 和 lockInterruptibly() 的区别在于获取线程的途中如果所在的线程中断，lock() 会忽略异常继续等待获取线程，而 lockInterruptibly() 则会抛出 InterruptedException 异常。题目解析：执行以下代码，在线程中分别使用 lock() 和 lockInterruptibly() 查看运行结果，代码如下：</p>
+<div class="code-wrap"><pre><code class="language-java"> Lock interruptLock = new ReentrantLock();
+interruptLock.lock();
+Thread thread = new Thread(new Runnable() {
+    @Override
+    public void run() {
+        try {
+            interruptLock.lock();
+            //interruptLock.lockInterruptibly();  // java.lang.InterruptedException
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+});
+thread.start();
+TimeUnit.SECONDS.sleep(1);
+thread.interrupt();
+TimeUnit.SECONDS.sleep(3);
+System.out.println("Over");
+System.exit(0);</code></pre></div>
+<p>执行以下代码会发现使用 lock() 时程序不会报错，运行完成直接退出；而使用 lockInterruptibly() 则会抛出异常 java.lang.InterruptedException，这就说明：在获取线程的途中如果所在的线程中断，lock() 会忽略异常继续等待获取线程，而 lockInterruptibly() 则会抛出 InterruptedException 异常。</p>
+<h3 id="sec-20" class="md-q">6. synchronized 和 ReentrantLock 有什么区别？</h3>
+<p>答：synchronized 和 ReentrantLock 都是保证线程安全的，它们的区别如下：</p>
+<ul class="md-list"><li>ReentrantLock 使用起来比较灵活，但是必须有释放锁的配合动作；</li><li>ReentrantLock 必须手动获取与释放锁，而 synchronized 不需要手动释放和开启锁；</li><li>ReentrantLock 只适用于代码块锁，而 synchronized 可用于修饰方法、代码块等；</li><li>ReentrantLock 性能略高于 synchronized。</li></ul>
+<h3 id="sec-21" class="md-q">7. ReentrantLock 的 tryLock(3, TimeUnit.SECONDS) 表示等待 3 秒后再去获取锁，这种说法对吗？为什么？</h3>
+<p>答：不对，tryLock(3, TimeUnit.SECONDS) 表示获取锁的最大等待时间为 3 秒，期间会一直尝试获取，而不是等待 3 秒之后再去获取锁。</p>
+<h3 id="sec-22" class="md-q">8. synchronized 是如何实现锁升级的？</h3>
+<p>答：在锁对象的对象头里面有一个 threadid 字段，在第一次访问的时候 threadid 为空，JVM（Java 虚拟机）让其持有偏向锁，并将 threadid 设置为其线程 id，再次进入的时候会先判断 threadid 是否与其线程 id 一致，如果一致则可以直接使用，如果不一致，则升级偏向锁为轻量级锁，通过自旋循环一定次数来获取锁，不会阻塞，执行一定次数之后就会升级为重量级锁，进入阻塞，整个过程就是锁升级的过程。</p>
+<blockquote><p>版本提示：偏向锁在 JDK 15 中默认关闭，JDK 18 已移除相关实现。新版本面试回答锁升级时，先说明「轻量级锁 → 重量级锁」，并补充偏向锁只存在于早期 HotSpot 实现。</p></blockquote>
+<h2 id="sec-23">总结</h2>
+<p>本文介绍了线程同步的两种方式 synchronized 和 ReentrantLock。ReentrantLock 使用更灵活，支持公平锁、可中断获取、超时获取和多个条件队列，但必须手动调用 lock() 获取、unlock() 释放；synchronized 由 JVM 负责加锁与释放，可以修饰实例方法、静态方法和代码块。</p>
+<blockquote><p><a href="https://github.com/vipstone/java-interview/tree/master/interview-code/src/main/java/com/interview" target="_blank" rel="noreferrer">点击此处下载本文源码</a></p></blockquote></section><nav class="chapter-pager" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-21.html"><span>← 上一篇</span><strong>21　ThreadLocal 有什么用</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-23.html"><span>下一篇 →</span><strong>23　Java 并发包中的高级同步工具</strong></a></nav>
       <footer class="page-footer">
         <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-27</span>
         <a href="index.html">回到总览</a>

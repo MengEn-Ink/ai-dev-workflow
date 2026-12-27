@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="创建型、结构型、行为型模式及 Spring 中的经典应用">
-  <title>35　设计模式常见面试题汇总 · DeliveryAI 知识体系</title>
+  <meta name="description" content="排序、查找、链表、树与高频手写算法题">
+  <title>35　算法常用面试题汇总 · DeliveryAI 知识体系</title>
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/aihero-theme.css">
 </head>
@@ -32,570 +32,391 @@
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-inner">
         <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">全书</div><a class="side-link" href="book.html">全书目录</a><a class="side-link" href="book-01-foundations.html">01 基础</a><a class="side-link" href="book-02-context.html">02 上下文</a><a class="side-link" href="book-03-runtime.html">03 运行时</a><a class="side-link" href="book-04-orchestration.html">04 编排</a><a class="side-link" href="book-05-quality.html">05 评测与 E2E</a><a class="side-link" href="book-06-deliveryai.html">06 项目实战</a><a class="side-link" href="book-07-interview.html">07 面试与复盘</a><a class="side-link" href="book-appendix.html">附录</a></div><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a><a class="side-link" href="knowledge-map.html">页面体系</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a><a class="side-link" href="architecture-cloud.html">公有云与私有化</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a><a class="side-link" href="agent-dev-evaluation-a-side.html">A 面四维</a><a class="side-link" href="java-backend-interview.html">Java 后端面试讲义</a><a class="side-link" href="java-interview-column.html">Java 面试全解析</a></div></nav>
-        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">1. 说一下设计模式？你都知道哪些？</a></li><li class="toc-l2"><a href="#sec-2">2. 什么是单例模式？</a></li><li class="toc-l2"><a href="#sec-3">3. 什么是简单工厂模式？</a></li><li class="toc-l2"><a href="#sec-4">4. 什么是抽象工厂模式？</a></li><li class="toc-l2"><a href="#sec-5">5. 什么是观察者模式？</a></li><li class="toc-l3"><a href="#sec-6">1）定义观察者（消息接收方）</a></li><li class="toc-l3"><a href="#sec-7">2）定义被观察者（消息发送方）</a></li><li class="toc-l3"><a href="#sec-8">3）代码调用</a></li><li class="toc-l2"><a href="#sec-9">6. 什么是装饰器模式？</a></li><li class="toc-l3"><a href="#sec-10">1）定义顶层对象，定义行为</a></li><li class="toc-l3"><a href="#sec-11">2）定义装饰器超类</a></li><li class="toc-l3"><a href="#sec-12">3）定义具体装饰器</a></li><li class="toc-l3"><a href="#sec-13">4）定义具体对象</a></li><li class="toc-l3"><a href="#sec-14">5）装饰器模式调用</a></li><li class="toc-l2"><a href="#sec-15">7. 什么是模板方法模式？</a></li><li class="toc-l2"><a href="#sec-16">8. 什么是代理模式？</a></li><li class="toc-l2"><a href="#sec-17">9. 什么是策略模式？</a></li><li class="toc-l2"><a href="#sec-18">10. 什么是适配器模式？</a></li><li class="toc-l2"><a href="#sec-19">11. JDK 类库常用的设计模式有哪些？</a></li><li class="toc-l3"><a href="#sec-20">1）工厂模式</a></li><li class="toc-l3"><a href="#sec-21">2）适配器模式</a></li><li class="toc-l3"><a href="#sec-22">3）代理模式</a></li><li class="toc-l3"><a href="#sec-23">4）单例模式</a></li><li class="toc-l3"><a href="#sec-24">5）装饰器</a></li><li class="toc-l3"><a href="#sec-25">6）模板方法模式</a></li><li class="toc-l2"><a href="#sec-26">12. IO 使用了什么设计模式？</a></li><li class="toc-l2"><a href="#sec-27">13. Spring 中都使用了哪些设计模式？</a></li></ul></nav></div>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">1. 说一下什么是二分法？使用二分法时需要注意什么？如何用代码实现？</a></li><li class="toc-l2"><a href="#sec-2">2. 什么是斐波那契数列？用代码如何实现？</a></li><li class="toc-l2"><a href="#sec-3">4. 什么是冒泡排序？用代码如何实现？</a></li><li class="toc-l2"><a href="#sec-4">5. 什么是选择排序？用代码如何实现？</a></li><li class="toc-l2"><a href="#sec-5">6. 什么是插入排序？用代码如何实现？</a></li><li class="toc-l2"><a href="#sec-6">7. 什么是快速排序？用代码如何实现？</a></li><li class="toc-l2"><a href="#sec-7">8. 什么是堆排序？用代码如何实现？</a></li><li class="toc-l2"><a href="#sec-8">总结</a></li></ul></nav></div>
       </div>
     </aside>
     <main class="content" id="mainContent">
-      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA INTERVIEW · 进阶专题</span><h1>35　设计模式常见面试题汇总</h1><p class="page-lead">创建型、结构型、行为型模式及 Spring 中的经典应用</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>35 / 40</strong><span>篇</span></div><div><strong>11 分钟</strong><span>预计阅读</span></div><div><strong>13</strong><span>道面试题</span></div></div></aside></header><nav class="chapter-pager compact" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-34.html"><span>← 上一篇</span><strong>34　Redis 面试题汇总</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-36.html"><span>下一篇 →</span><strong>36　算法常用面试题汇总</strong></a></nav><section class="doc-part"><blockquote><p>说明：原专栏配图所在图床已下线，无法迁移；本节保留完整文字内容，涉及图的结论以正文说明为准。</p></blockquote>
-<h2 id="sec-1" class="md-q">1. 说一下设计模式？你都知道哪些？</h2>
-<p>答：设计模式总共有 23 种，总体来说可以分为三大类：创建型模式（ Creational Patterns ）、结构型模式（ Structural Patterns ）和行为型模式（ Behavioral Patterns ）。</p>
-<div class="table-wrap"><table><thead><tr><th><strong>分类</strong></th><th><strong>包含</strong></th><th><strong>关注点</strong></th></tr></thead><tbody><tr><th>创建型模式</th><td>工厂模式、抽象工厂模式、单例模式、建造者模式、原型模式</td><td>关注于对象的创建，同时隐藏创建逻辑</td></tr><tr><th>结构型模式</th><td>适配器模式、过滤器模式、装饰模式、享元模式、代理模式、外观模式、组合模式、桥接模式</td><td>关注类和对象之间的组合</td></tr><tr><th>行为型模式</th><td>责任链模式、命令模式、中介者模式、观察者模式、状态模式、策略模式、模板模式、空对象模式、备忘录模式、迭代器模式、解释器模式、访问者模式</td><td>关注对象之间的通信</td></tr></tbody></table></div>
-<p>下面会对常用的设计模式分别做详细的说明。</p>
-<h2 id="sec-2" class="md-q">2. 什么是单例模式？</h2>
-<p>答：单例模式是一种常用的软件设计模式，在应用这个模式时，单例对象的类必须保证只有一个实例存在，整个系统只能使用一个对象实例。</p>
-<p>优点：不会频繁地创建和销毁对象，浪费系统资源。</p>
-<p>使用场景：IO 、数据库连接、Redis 连接等。</p>
-<p>单例模式代码实现：</p>
-<div class="code-wrap"><pre><code class="language-java">class Singleton {
-    private static Singleton instance = new Singleton();
-    public static Singleton getInstance() {
-        return instance;
-    }
-}</code></pre></div>
-<p>单例模式调用代码：</p>
-<div class="code-wrap"><pre><code class="language-java">public class Lesson7_3 {
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA INTERVIEW · 进阶专题</span><h1>35　算法常用面试题汇总</h1><p class="page-lead">排序、查找、链表、树与高频手写算法题</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>35 / 37</strong><span>篇</span></div><div><strong>8 分钟</strong><span>预计阅读</span></div><div><strong>7</strong><span>道面试题</span></div></div></aside></header><nav class="chapter-pager compact" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-34.html"><span>← 上一篇</span><strong>34　设计模式常见面试题汇总</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-36.html"><span>下一篇 →</span><strong>36　JVM 面试题汇总</strong></a></nav><figure class="book-figure comic-figure"><a href="assets/java-interview/binary-search.webp" target="_blank" rel="noreferrer"><img src="assets/java-interview/binary-search.webp" alt="二分查找：每次把范围砍一半" loading="lazy"></a><figcaption>前提是有序；用 left + (right - left) / 2 防溢出，循环条件 left &lt;= right，更新边界别写死。</figcaption></figure><section class="doc-part"><blockquote><p>说明：原专栏配图所在图床已下线，无法恢复；本节补充了一张原创四格漫画梳理主线，具体细节以正文文字为准。</p></blockquote>
+<h2 id="sec-1" class="md-q">1. 说一下什么是二分法？使用二分法时需要注意什么？如何用代码实现？</h2>
+<p>二分法查找（Binary Search）也称折半查找，是指当每次查询时，将数据分为前后两部分，再用中值和待搜索的值进行比较，如果搜索的值大于中值，则使用同样的方式（二分法）向后搜索，反之则向前搜索，直到搜索结束为止。</p>
+<p>二分法使用的时候需要注意：二分法只适用于有序的数据，也就是说，数据必须是从小到大，或是从大到小排序的。</p>
+<div class="code-wrap"><pre><code class="language-java">public class Lesson7_4 {
     public static void main(String[] args) {
-        Singleton singleton1 = Singleton.getInstance();
-        Singleton singleton2 = Singleton.getInstance();
-        System.out.println(singleton1 == singleton2);
+        // 二分法查找
+        int[] binaryNums = {1, 6, 15, 18, 27, 50};
+        int findValue = 27;
+        int binaryResult = binarySearch(binaryNums, 0, binaryNums.length - 1, findValue);
+        System.out.println("元素第一次出现的位置（从0开始）：" + binaryResult);
     }
-}</code></pre></div>
-<p>程序的输出结果：true</p>
-<p>可以看出以上单例模式是在类加载的时候就创建了，这样会影响程序的启动速度，那如何实现单例模式的延迟加载？在使用时再创建？</p>
-<p>单例延迟加载代码：</p>
-<div class="code-wrap"><pre><code class="language-java">// 单例模式-延迟加载版
-class SingletonLazy {
-    private static SingletonLazy instance;
-    public static SingletonLazy getInstance() {
-        if (instance == null) {
-            instance = new SingletonLazy();
+    /**
+     * 二分查找，返回该值第一次出现的位置（下标从 0 开始）
+     * @param nums      查询数组
+     * @param start     开始下标
+     * @param end       结束下标
+     * @param findValue 要查找的值
+     * @return int
+     */
+    private static int binarySearch(int[] nums, int start, int end, int findValue) {
+        if (start &lt;= end) {
+            // 中间位置
+            int middle = (start + end) / 2;
+            // 中间的值
+            int middleValue = nums[middle];
+            if (findValue == middleValue) {
+                // 等于中值直接返回
+                return middle;
+            } else if (findValue &lt; middleValue) {
+                // 小于中值，在中值之前的数据中查找
+                return binarySearch(nums, start, middle - 1, findValue);
+            } else {
+                // 大于中值，在中值之后的数据中查找
+                return binarySearch(nums, middle + 1, end, findValue);
+            }
         }
-        return instance;
+        return -1;
     }
 }</code></pre></div>
-<p>以上为非线程安全的，单例模式如何支持多线程？</p>
-<p>使用 synchronized 来保证，单例模式的线程安全代码：</p>
-<div class="code-wrap"><pre><code class="language-java">class SingletonLazy {
-    private static SingletonLazy instance;
-    public static synchronized SingletonLazy getInstance() {
-        if (instance == null) {
-            instance = new SingletonLazy();
-        }
-        return instance;
-    }
-}</code></pre></div>
-<h2 id="sec-3" class="md-q">3. 什么是简单工厂模式？</h2>
-<p>答：简单工厂模式又叫静态工厂方法模式，就是建立一个工厂类，对实现了同一接口的一些类进行实例的创建。比如，一台咖啡机就可以理解为一个工厂模式，你只需要按下想喝的咖啡品类的按钮（摩卡或拿铁），它就会给你生产一杯相应的咖啡，你不需要管它内部的具体实现，只要告诉它你的需求即可。</p>
-<p><strong>优点</strong> ：</p>
-<ul class="md-list"><li>工厂类含有必要的判断逻辑，可以决定在什么时候创建哪一个产品类的实例，客户端可以免除直接创建产品对象的责任，而仅仅“消费”产品；简单工厂模式通过这种做法实现了对责任的分割，它提供了专门的工厂类用于创建对象；</li><li>客户端无须知道所创建的具体产品类的类名，只需要知道具体产品类所对应的参数即可，对于一些复杂的类名，通过简单工厂模式可以减少使用者的记忆量；</li><li>通过引入配置文件，可以在不修改任何客户端代码的情况下更换和增加新的具体产品类，在一定程度上提高了系统的灵活性。</li></ul>
-<p><strong>缺点</strong> ：</p>
-<ul class="md-list"><li>不易拓展，一旦添加新的产品类型，就不得不修改工厂的创建逻辑；</li><li>产品类型较多时，工厂的创建逻辑可能过于复杂，一旦出错可能造成所有产品的创建失败，不利于系统的维护。</li></ul>
-<p>简单工厂示意图如下：</p>
-<p>简单工厂 <strong>代码实现</strong> ：</p>
-<div class="code-wrap"><pre><code class="language-java">class Factory {
-    public static String createProduct(String product) {
-        String result = null;
-        switch (product) {
-            case "Mocca":
-                result = "摩卡";
-                break;
-            case "Latte":
-                result = "拿铁";
-                break;
-            default:
-                result = "其他";
-                break;
-        }
-        return result;
-    }
-}</code></pre></div>
-<h2 id="sec-4" class="md-q">4. 什么是抽象工厂模式？</h2>
-<p>答：抽象工厂模式是在简单工厂的基础上将未来可能需要修改的代码抽象出来，通过继承的方式让子类去做决定。</p>
-<p>比如，以上面的咖啡工厂为例，某天我的口味突然变了，不想喝咖啡了想喝啤酒，这个时候如果直接修改简单工厂里面的代码，这种做法不但不够优雅，也不符合软件设计的“开闭原则”，因为每次新增品类都要修改原来的代码。这个时候就可以使用抽象工厂类了，抽象工厂里只声明方法，具体的实现交给子类（子工厂）去实现，这个时候再有新增品类的需求，只需要新创建代码即可。</p>
-<p>抽象工厂实现代码如下：</p>
-<div class="code-wrap"><pre><code class="language-java">public class AbstractFactoryTest {
-   public static void main(String[] args) {
-       // 抽象工厂
-       String result = (new CoffeeFactory()).createProduct("Latte");
-       System.out.println(result); // output:拿铁
-   }
-}
-// 抽象工厂
-abstract class AbstractFactory{
-   public abstract String createProduct(String product);
-}
-// 啤酒工厂
-class BeerFactory extends AbstractFactory{
-   @Override
-   public String createProduct(String product) {
-       String result = null;
-       switch (product) {
-           case "Hans":
-               result = "汉斯";
-               break;
-           case "Yanjing":
-               result = "燕京";
-               break;
-           default:
-               result = "其他啤酒";
-               break;
-       }
-       return result;
-   }
-}
-/*
- * 咖啡工厂
- */
-class CoffeeFactory extends AbstractFactory{
-   @Override
-   public String createProduct(String product) {
-       String result = null;
-       switch (product) {
-           case "Mocca":
-               result = "摩卡";
-               break;
-           case "Latte":
-               result = "拿铁";
-               break;
-           default:
-               result = "其他咖啡";
-               break;
-       }
-       return result;
-   }
-}</code></pre></div>
-<h2 id="sec-5" class="md-q">5. 什么是观察者模式？</h2>
-<p>观察者模式是定义对象间的一种一对多依赖关系，使得每当一个对象状态发生改变时，其相关依赖对象皆得到通知并被自动更新。观察者模式又叫做发布-订阅（Publish/Subscribe）模式、模型-视图（Model/View）模式、源-监听器（Source/Listener）模式或从属者（Dependents）模式。 <strong>优点</strong> ：</p>
-<ul class="md-list"><li>观察者模式可以实现表示层和数据逻辑层的分离，并定义了稳定的消息更新传递机制，抽象了更新接口，使得可以有各种各样不同的表示层作为具体观察者角色；</li><li>观察者模式在观察目标和观察者之间建立一个抽象的耦合；</li><li>观察者模式支持广播通信；</li><li>观察者模式符合开闭原则（对拓展开放，对修改关闭）的要求。</li></ul>
-<p><strong>缺点</strong> ：</p>
-<ul class="md-list"><li>如果一个观察目标对象有很多直接和间接的观察者的话，将所有的观察者都通知到会花费很多时间；</li><li>如果在观察者和观察目标之间有循环依赖的话，观察目标会触发它们之间进行循环调用，可能导致系统崩溃；</li><li>观察者模式没有相应的机制让观察者知道所观察的目标对象是怎么发生变化的，而仅仅只是知道观察目标发生了变化。</li></ul>
-<p>在观察者模式中有如下角色：</p>
-<ul class="md-list"><li>Subject：抽象主题（抽象被观察者），抽象主题角色把所有观察者对象保存在一个集合里，每个主题都可以有任意数量的观察者，抽象主题提供一个接口，可以增加和删除观察者对象；</li><li>ConcreteSubject：具体主题（具体被观察者），该角色将有关状态存入具体观察者对象，在具体主题的内部状态发生改变时，给所有注册过的观察者发送通知；</li><li>Observer：抽象观察者，是观察者的抽象类，它定义了一个更新接口，使得在得到主题更改通知时更新自己；</li><li>ConcrereObserver：具体观察者，实现抽象观察者定义的更新接口，以便在得到主题更改通知时更新自身的状态。</li></ul>
-<p>观察者模式实现代码如下。</p>
-<h3 id="sec-6">1）定义观察者（消息接收方）</h3>
-<div class="code-wrap"><pre><code class="language-java">/*
- * 观察者（消息接收方）
- */
-interface Observer {
-    public void update(String message);
-}
-/*
- * 具体的观察者（消息接收方）
- */
-class ConcrereObserver implements Observer {
-    private String name;
-
-    public ConcrereObserver(String name) {
-        this.name = name;
-    }
-
-    @Override
-    public void update(String message) {
-        System.out.println(name + "：" + message);
-    }
-}</code></pre></div>
-<h3 id="sec-7">2）定义被观察者（消息发送方）</h3>
-<div class="code-wrap"><pre><code class="language-java">/*
- * 被观察者（消息发布方）
- */
-interface Subject {
-    // 增加订阅者
-    public void attach(Observer observer);
-    // 删除订阅者
-    public void detach(Observer observer);
-    // 通知订阅者更新消息
-    public void notify(String message);
-}
-/*
- * 具体被观察者（消息发布方）
- */
-class ConcreteSubject implements Subject {
-    // 订阅者列表（存储信息）
-    private List&lt;Observer&gt; list = new ArrayList&lt;Observer&gt;();
-    @Override
-    public void attach(Observer observer) {
-        list.add(observer);
-    }
-    @Override
-    public void detach(Observer observer) {
-        list.remove(observer);
-    }
-    @Override
-    public void notify(String message) {
-        for (Observer observer : list) {
-            observer.update(message);
-        }
-    }
-}</code></pre></div>
-<h3 id="sec-8">3）代码调用</h3>
-<div class="code-wrap"><pre><code class="language-java">public class ObserverTest {
+<p>执行结果如下：</p>
+<blockquote><p>元素第一次出现的位置（从0开始）：4</p></blockquote>
+<h2 id="sec-2" class="md-q">2. 什么是斐波那契数列？用代码如何实现？</h2>
+<p>斐波那契数列（Fibonacci Sequence），又称黄金分割数列、因数学家列昂纳多·斐波那契（Leonardoda Fibonacci）以兔子繁殖为例子而引入，故又称为“兔子数列”，指的是这样一个数列：1, 1, 2, 3, 5, 8, 13, 21, 34, 55,89, 144, 233，377，610，987，1597，2584，4181，6765，10946，17711......在数学上，斐波那契数列以如下被以递推的方法定义：F(1)=1，F(2)=1,F(n)=F(n-1)+F(n-2)（n&gt;=3，n∈N*）在现代物理、准晶体结构、化学等领域，斐波纳契数列都有直接的应用。</p>
+<p>斐波那契数列之所以又称黄金分割数列，是因为随着数列项数的增加，前一项与后一项之比越来越逼近黄金分割的数值 0.6180339887......</p>
+<p>斐波那契数列指的是这样一个数列：1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144,233，377，610，987，1597，2584，4181，6765，10946，17711......</p>
+<p><strong>斐波那契数列的特征</strong> ：第三项开始（含第三项）它的值等于前两项之和。</p>
+<p>斐波那契数列代码实现示例，如下所示：</p>
+<div class="code-wrap"><pre><code class="language-java">public class Lesson7_4 {
     public static void main(String[] args) {
-        // 定义发布者
-        ConcreteSubject concreteSubject = new ConcreteSubject();
-        // 定义订阅者
-        ConcrereObserver concrereObserver = new ConcrereObserver("老王");
-        ConcrereObserver concrereObserver2 = new ConcrereObserver("Java");
-        // 添加订阅
-        concreteSubject.attach(concrereObserver);
-        concreteSubject.attach(concrereObserver2);
-        // 发布信息
-        concreteSubject.notify("更新了");
+        // 斐波那契数列
+        int fibonacciIndex = 7;
+        int fibonacciResult = fibonacci(fibonacciIndex);
+        System.out.println("下标(从0开始)" + fibonacciIndex + "的值为：" + fibonacciResult);
+    }
+    /**
+     * 斐波那契数列
+     * @param index 斐波那契数列的下标（从0开始）
+     * @return int
+     */
+    private static int fibonacci(int index) {
+        if (index == 0 || index == 1) {
+            return index;
+        } else {
+            return fibonacci(index - 1) + fibonacci(index - 2);
+        }
     }
 }</code></pre></div>
-<p>程序执行结果如下：</p>
-<blockquote><p>老王：更新了</p></blockquote>
+<p>执行结果如下：</p>
+<blockquote><p>下标(从0开始)7的值为：13</p></blockquote>
+<p>####3.一般而言，兔子在出生两个月后，就有繁殖能力，一对兔子每个月能生出一对小兔子来。如果所有兔子都不死，那么一年以后可以繁殖多少对兔子？请使用代码实现。</p>
+<p>先来分析一下，本题目</p>
+<ul class="md-list"><li>第一个月：有 1 对小兔子；</li><li>第二个月：小兔子变成大兔子；</li><li>第三个月：大兔子下了一对小兔子；</li><li>第四个月：大兔子又下了一对小兔子，上个月的一对小兔子变成了大兔子；</li><li>......</li></ul>
+<p>最后总结的规律如下列表所示：</p>
+<div class="table-wrap"><table class="wide" style="--cols:13"><thead><tr><th>月数</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr></thead><tbody><tr><th>幼仔对数</th><td>1</td><td>0</td><td>1</td><td>1</td><td>2</td><td>3</td><td>5</td><td>8</td><td>13</td><td>21</td><td>34</td><td>55</td></tr><tr><th>成兔对数</th><td>0</td><td>1</td><td>1</td><td>2</td><td>3</td><td>5</td><td>8</td><td>13</td><td>21</td><td>34</td><td>55</td><td>89</td></tr><tr><th>总对数</th><td>1</td><td>1</td><td>2</td><td>3</td><td>5</td><td>8</td><td>13</td><td>21</td><td>34</td><td>55</td><td>89</td><td>144</td></tr></tbody></table></div>
+<p>可以看出，兔子每个月的总对数刚好符合斐波那契数列，第 12 个月的时候，总共有 144 对兔子。 实现代码如下：</p>
+<div class="code-wrap"><pre><code class="language-java">public class Lesson7_4 {
+    public static void main(String[] args) {
+        // 兔子的总对数
+        int rabbitNumber = fibonacci(12);
+        System.out.println("第 12 个月兔子的总对数是：" + rabbitNumber);
+    }
+    /**
+     * 斐波那契数列
+     * @param index 斐波那契数列的下标（从0开始）
+     * @return int
+     */
+    private static int fibonacci(int index) {
+        if (index == 0 || index == 1) {
+            return index;
+        } else {
+            return fibonacci(index - 1) + fibonacci(index - 2);
+        }
+    }
+}</code></pre></div>
+<p>执行结果如下：</p>
+<blockquote><p>第 12 个月兔子的总对数是：144</p></blockquote>
+<h2 id="sec-3" class="md-q">4. 什么是冒泡排序？用代码如何实现？</h2>
+<p>冒泡排序（Bubble Sort）算法是所有排序算法中最简单、最基础的一个，它的实现思路是通过相邻数据的交换达到排序的目的。</p>
+<p>冒泡排序的执行流程是：</p>
+<ul class="md-list"><li>对数组中相邻的数据，依次进行比较；</li><li>如果前面的数据大于后面的数据，则把前面的数据交换到后面。经过一轮比较之后，就能把数组中最大的数据排到数组的最后面了；</li><li>再用同样的方法，把剩下的数据逐个进行比较排序，最后得到就是从小到大排序好的数据。</li></ul>
+<p>冒泡排序算法代码实现，如下所示：</p>
+<div class="code-wrap"><pre><code class="language-java">public class Lesson7_4 {
+    public static void main(String[] args) {
+        // 冒泡排序调用
+        int[] bubbleNums = {132, 110, 122, 90, 50};
+        System.out.println("排序前：" + Arrays.toString(bubbleNums));
+        bubbleSort(bubbleNums);
+        System.out.println("排序后：" + Arrays.toString(bubbleNums));
+    }
+    /**
+     * 冒泡排序
+     */
+    private static void bubbleSort(int[] nums) {
+        int temp;
+        for (int i = 1; i &lt; nums.length; i++) {
+            for (int j = 0; j &lt; nums.length - i; j++) {
+                if (nums[j] &gt; nums[j + 1]) {
+                    temp = nums[j];
+                    nums[j] = nums[j + 1];
+                    nums[j + 1] = temp;
+                }
+            }
+            System.out.print("第" + i + "次排序：");
+            System.out.println(Arrays.toString(nums));
+        }
+    }
+}</code></pre></div>
+<p>执行结果如下：</p>
+<blockquote><p>排序前：[132, 110, 122, 90, 50]</p></blockquote>
 <blockquote></blockquote>
-<blockquote><p>Java：更新了</p></blockquote>
-<h2 id="sec-9" class="md-q">6. 什么是装饰器模式？</h2>
-<p>答：装饰器模式是指动态地给一个对象增加一些额外的功能，同时又不改变其结构。</p>
-<p>优点：装饰类和被装饰类可以独立发展，不会相互耦合，装饰模式是继承的一个替代模式，装饰模式可以动态扩展一个实现类的功能。</p>
-<p>装饰器模式的关键：装饰器中使用了被装饰的对象。</p>
-<p>比如，创建一个对象“laowang”，给对象添加不同的装饰，穿上夹克、戴上帽子......，这个执行过程就是装饰者模式，实现代码如下。</p>
-<h3 id="sec-10">1）定义顶层对象，定义行为</h3>
-<div class="code-wrap"><pre><code class="language-java">interface IPerson {
-    void show();
-}</code></pre></div>
-<h3 id="sec-11">2）定义装饰器超类</h3>
-<div class="code-wrap"><pre><code class="language-java">class DecoratorBase implements IPerson{
-    IPerson iPerson;
-    public DecoratorBase(IPerson iPerson){
-        this.iPerson = iPerson;
-    }
-    @Override
-    public void show() {
-        iPerson.show();
-    }
-}</code></pre></div>
-<h3 id="sec-12">3）定义具体装饰器</h3>
-<div class="code-wrap"><pre><code class="language-java">class Jacket extends DecoratorBase {
-    public Jacket(IPerson iPerson) {
-        super(iPerson);
-    }
-    @Override
-    public void show() {
-        // 执行已有功能
-        iPerson.show();
-        // 定义新行为
-        System.out.println("穿上夹克");
-    }
-}
-class Hat extends DecoratorBase {
-    public Hat(IPerson iPerson) {
-        super(iPerson);
-    }
-    @Override
-    public void show() {
-        // 执行已有功能
-        iPerson.show();
-        // 定义新行为
-        System.out.println("戴上帽子");
-    }
-}</code></pre></div>
-<h3 id="sec-13">4）定义具体对象</h3>
-<div class="code-wrap"><pre><code class="language-java">class LaoWang implements IPerson{
-    @Override
-    public void show() {
-        System.out.println("什么都没穿");
-    }
-}</code></pre></div>
-<h3 id="sec-14">5）装饰器模式调用</h3>
-<div class="code-wrap"><pre><code class="language-java">public class DecoratorTest {
-    public static void main(String[] args) {
-        LaoWang laoWang = new LaoWang();
-        Jacket jacket = new Jacket(laoWang);
-        Hat hat = new Hat(jacket);
-        hat.show();
-    }
-}</code></pre></div>
-<h2 id="sec-15" class="md-q">7. 什么是模板方法模式？</h2>
-<p>答：模板方法模式是指定义一个模板结构，将具体内容延迟到子类去实现。</p>
-<p><strong>优点</strong> ：</p>
-<ul class="md-list"><li>提高代码复用性：将相同部分的代码放在抽象的父类中，而将不同的代码放入不同的子类中；</li><li>实现了反向控制：通过一个父类调用其子类的操作，通过对子类的具体实现扩展不同的行为，实现了反向控制并且符合开闭原则。</li></ul>
-<p>以给冰箱中放水果为例，比如，我要放一个香蕉：开冰箱门 → 放香蕉 → 关冰箱门；如果我再要放一个苹果：开冰箱门 → 放苹果 →关冰箱门。可以看出它们之间的行为模式都是一样的，只是存放的水果品类不同而已，这个时候就非常适用模板方法模式来解决这个问题，实现代码如下：</p>
-<div class="code-wrap"><pre><code class="language-java">/*
- * 添加模板方法
- */
-abstract class Refrigerator {
-    public void open() {
-        System.out.println("开冰箱门");
-    }
-    public abstract void put();
-
-    public void close() {
-        System.out.println("关冰箱门");
-    }
-}
-class Banana extends Refrigerator {
-    @Override
-    public void put() {
-        System.out.println("放香蕉");
-    }
-}
-class Apple extends Refrigerator {
-    @Override
-    public void put() {
-        System.out.println("放苹果");
-    }
-}
-/*
- * 调用模板方法
- */
-public class TemplateTest {
-    public static void main(String[] args) {
-        Refrigerator refrigerator = new Banana();
-        refrigerator.open();
-        refrigerator.put();
-        refrigerator.close();
-    }
-}</code></pre></div>
-<p>程序执行结果：</p>
-<blockquote><p>开冰箱门</p></blockquote>
+<blockquote><p>第1次排序：[110, 122, 90, 50, 132]</p></blockquote>
 <blockquote></blockquote>
-<blockquote><p>放香蕉</p></blockquote>
+<blockquote><p>第2次排序：[110, 90, 50, 122, 132]</p></blockquote>
 <blockquote></blockquote>
-<blockquote><p>关冰箱门</p></blockquote>
-<h2 id="sec-16" class="md-q">8. 什么是代理模式？</h2>
-<p>代理模式是给某一个对象提供一个代理，并由代理对象控制对原对象的引用。</p>
-<p><strong>优点</strong> ：</p>
-<ul class="md-list"><li>代理模式能够协调调用者和被调用者，在一定程度上降低了系统的耦合度；</li><li>可以灵活地隐藏被代理对象的部分功能和服务，也增加额外的功能和服务。</li></ul>
-<p><strong>缺点</strong> ：</p>
-<ul class="md-list"><li>由于使用了代理模式，因此程序的性能没有直接调用性能高；</li><li>使用代理模式提高了代码的复杂度。</li></ul>
-<p>举一个生活中的例子：比如买飞机票，由于离飞机场太远，直接去飞机场买票不太现实，这个时候我们就可以上携程 App 上购买飞机票，这个时候携程 App 就相当于是飞机票的代理商。</p>
-<p>代理模式实现代码如下：</p>
-<div class="code-wrap"><pre><code class="language-java">/*
- * 定义售票接口
- */
-interface IAirTicket {
-    void buy();
-}
-/*
- * 定义飞机场售票
- */
-class AirTicket implements IAirTicket {
-    @Override
-    public void buy() {
-        System.out.println("买票");
-    }
-}
-/*
- * 代理售票平台
- */
-class ProxyAirTicket implements IAirTicket {
-    private AirTicket airTicket;
-    public ProxyAirTicket() {
-        airTicket = new AirTicket();
-    }
-    @Override
-    public void buy() {
-        airTicket.buy();
-    }
-}
-/*
- * 代理模式调用
- */
-public class ProxyTest {
+<blockquote><p>第3次排序：[90, 50, 110, 122, 132]</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>第4次排序：[50, 90, 110, 122, 132]</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>排序后：[50, 90, 110, 122, 132]</p></blockquote>
+<h2 id="sec-4" class="md-q">5. 什么是选择排序？用代码如何实现？</h2>
+<p>选择排序（Selection Sort）算法也是比较简单的排序算法，其实现思路是每一轮循环找到最小的值，依次排到数组的最前面，这样就实现了数组的有序排列。</p>
+<p>比如，下面是一组数据使用选择排序的执行流程：</p>
+<ul class="md-list"><li>初始化数据：18, 1, 6, 27, 15</li><li>第一次排序：1, 18, 6, 27, 15</li><li>第二次排序：1, 6, 18, 27, 15</li><li>第三次排序：1, 6, 15, 27, 18</li><li>第四次排序：1, 6, 15, 18, 27</li></ul>
+<p>选择排序算法代码实现，如下所示：</p>
+<div class="code-wrap"><pre><code class="language-java">public class Lesson7_4 {
     public static void main(String[] args) {
-        IAirTicket airTicket = new ProxyAirTicket();
-        airTicket.buy();
+        // 选择排序调用
+        int[] selectNums = {18, 1, 6, 27, 15};
+        System.out.println("排序前：" + Arrays.toString(selectNums));
+        selectSort(selectNums);
+        System.out.println("排序后：" + Arrays.toString(selectNums));
+    }
+    /**
+     * 选择排序
+     */
+    private static void selectSort(int[] nums) {
+        int index;
+        int temp;
+        for (int i = 0; i &lt; nums.length - 1; i++) {
+            index = i;
+            for (int j = i + 1; j &lt; nums.length; j++) {
+                if (nums[j] &lt; nums[index]) {
+                    index = j;
+                }
+            }
+            if (index != i) {
+                temp = nums[i];
+                nums[i] = nums[index];
+                nums[index] = temp;
+            }
+            System.out.print("第" + i + "次排序：");
+            System.out.println(Arrays.toString(nums));
+        }
     }
 }</code></pre></div>
-<h2 id="sec-17" class="md-q">9. 什么是策略模式？</h2>
-<p>答：策略模式是指定义一系列算法，将每个算法都封装起来，并且使他们之间可以相互替换。</p>
-<p><strong>优点</strong> ：遵循了开闭原则，扩展性良好。</p>
-<p><strong>缺点</strong> ：随着策略的增加，对外暴露越来越多。</p>
-<p>以生活中的例子来说，比如我们要出去旅游，选择性很多，可以选择骑车、开车、坐飞机、坐火车等，就可以使用策略模式，把每种出行作为一种策略封装起来，后面增加了新的交通方式了，如超级高铁、火箭等，就可以不需要改动原有的类，新增交通方式即可，这样也符合软件开发的开闭原则。策略模式实现代码如下：</p>
-<div class="code-wrap"><pre><code class="language-java">/*
- * 声明旅行
- */
-interface ITrip {
-    void going();
-}
-class Bike implements ITrip {
-    @Override
-    public void going() {
-        System.out.println("骑自行车");
-    }
-}
-class Drive implements ITrip {
-    @Override
-    public void going() {
-        System.out.println("开车");
-    }
-}
-/*
- * 定义出行类
- */
-class Trip {
-    private ITrip trip;
-
-    public Trip(ITrip trip) {
-        this.trip = trip;
-    }
-
-    public void doTrip() {
-        this.trip.going();
-    }
-}
-/*
- * 执行方法
- */
-public class StrategyTest {
+<p>执行结果如下：</p>
+<blockquote><p>排序前：[18, 1, 6, 27, 15]</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>第0次排序：[1, 18, 6, 27, 15]</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>第1次排序：[1, 6, 18, 27, 15]</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>第2次排序：[1, 6, 15, 27, 18]</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>第3次排序：[1, 6, 15, 18, 27]</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>排序后：[1, 6, 15, 18, 27]</p></blockquote>
+<h2 id="sec-5" class="md-q">6. 什么是插入排序？用代码如何实现？</h2>
+<p>插入排序（Insertion Sort）算法是指依次把当前循环的元素，通过对比插入到合适位置的排序算法。 比如，下面是一组数据使用插入排序的执行流程：</p>
+<ul class="md-list"><li>初始化数据：18, 1, 6, 27, 15</li><li>第一次排序：1, 18, 6, 27, 15</li><li>第二次排序：1, 6, 18, 27, 15</li><li>第三次排序：1, 6, 18, 27, 15</li><li>第四次排序：1, 6, 15, 18, 27</li></ul>
+<p>插入排序算法代码实现，如下所示：</p>
+<div class="code-wrap"><pre><code class="language-java">public class Lesson7_4 {
     public static void main(String[] args) {
-        Trip trip = new Trip(new Bike());
-        trip.doTrip();
+        // 插入排序调用
+        int[] insertNums = {18, 1, 6, 27, 15};
+        System.out.println("排序前：" + Arrays.toString(insertNums));
+        insertSort(insertNums);
+        System.out.println("排序后：" + Arrays.toString(insertNums));
+    }
+    /**
+     * 插入排序
+     */
+    private static void insertSort(int[] nums) {
+        int i, j, k;
+        for (i = 1; i &lt; nums.length; i++) {
+            k = nums[i];
+            j = i - 1;
+            // 对 i 之前的数据，给当前元素找到合适的位置
+            while (j &gt;= 0 &amp;&amp; k &lt; nums[j]) {
+                nums[j + 1] = nums[j];
+                // j-- 继续往前寻找
+                j--;
+            }
+            nums[j + 1] = k;
+            System.out.print("第" + i + "次排序：");
+            System.out.println(Arrays.toString(nums));
+        }
     }
 }</code></pre></div>
-<p>程序执行的结果：</p>
-<blockquote><p>骑自行车</p></blockquote>
-<h2 id="sec-18" class="md-q">10. 什么是适配器模式？</h2>
-<p>答：适配器模式是将一个类的接口变成客户端所期望的另一种接口，从而使原本因接口不匹配而无法一起工作的两个类能够在一起工作。</p>
-<p><strong>优点</strong> ：</p>
-<ul class="md-list"><li>可以让两个没有关联的类一起运行，起着中间转换的作用；</li><li>灵活性好，不会破坏原有的系统。</li></ul>
-<p><strong>缺点</strong> ：过多地使用适配器，容易使代码结构混乱，如明明看到调用的是 A 接口，内部调用的却是 B 接口的实现。</p>
-<p>以生活中的例子来说，比如有一个充电器是 MicroUSB 接口，而手机充电口却是 TypeC 的，这个时候就需要一个把 MicroUSB 转换成 TypeC 的适配器，如下图所示：</p>
-<p>适配器实现代码如下：</p>
-<div class="code-wrap"><pre><code class="language-java">/*
- * 传统的充电线 MicroUSB
- */
-interface MicroUSB {
-    void charger();
-}
-/*
- * TypeC 充电口
- */
-interface ITypeC {
-    void charger();
-}
-class TypeC implements ITypeC {
-    @Override
-    public void charger() {
-        System.out.println("TypeC 充电");
-    }
-}
-/*
- * 适配器
- */
-class AdapterMicroUSB implements MicroUSB {
-    private TypeC typeC;
-
-    public AdapterMicroUSB(TypeC typeC) {
-        this.typeC = typeC;
-    }
-
-    @Override
-    public void charger() {
-        typeC.charger();
-    }
-}
-/*
- * 测试调用
- */
-public class AdapterTest {
+<p>执行结果如下：</p>
+<blockquote><p>排序前：[18, 1, 6, 27, 15]</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>第1次排序：[1, 18, 6, 27, 15]</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>第2次排序：[1, 6, 18, 27, 15]</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>第3次排序：[1, 6, 18, 27, 15]</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>第4次排序：[1, 6, 15, 18, 27]</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>排序后：[1, 6, 15, 18, 27]</p></blockquote>
+<h2 id="sec-6" class="md-q">7. 什么是快速排序？用代码如何实现？</h2>
+<p>快速排序（Quick Sort）算法和冒泡排序算法类似，都是基于交换排序思想实现的，快速排序算法是对冒泡排序算法的改进，从而具有更高的执行效率。</p>
+<p>快速排序是通过多次比较和交换来实现排序的执行流程如下：</p>
+<ul class="md-list"><li>首先设定一个分界值，通过该分界值把数组分为左右两个部分；</li><li>将大于等于分界值的元素放到分界值的右边，将小于分界值的元素放到分界值的左边；</li><li>然后对左右两边的数据进行独立的排序，在左边数据中取一个分界值，把小于分界值的元素放到分界值的左边，大于等于分界值的元素，放到数组的右边；右边的数据也执行同样的操作；</li><li>重复上述操作，当左右各数据排序完成后，整个数组也就完成了排序。</li></ul>
+<p>快速排序算法代码实现，如下所示：</p>
+<div class="code-wrap"><pre><code class="language-java">public class Lesson7_4 {
     public static void main(String[] args) {
-        TypeC typeC = new TypeC();
-        MicroUSB microUSB = new AdapterMicroUSB(typeC);
-        microUSB.charger();
-
+        // 快速排序调用
+        int[] quickNums = {18, 1, 6, 27, 15};
+        System.out.println("排序前：" + Arrays.toString(quickNums));
+        quickSort(quickNums, 0, quickNums.length - 1);
+        System.out.println("排序后：" + Arrays.toString(quickNums));
+    }
+    /**
+     * 快速排序
+     */
+    private static void quickSort(int[] nums, int left, int right) {
+        int f, t;
+        int ltemp = left;
+        int rtemp = right;
+        // 分界值
+        f = nums[(left + right) / 2];
+        while (ltemp &lt; rtemp) {
+            while (nums[ltemp] &lt; f) {
+                ++ltemp;
+            }
+            while (nums[rtemp] &gt; f) {
+                --rtemp;
+            }
+            if (ltemp &lt;= rtemp) {
+                t = nums[ltemp];
+                nums[ltemp] = nums[rtemp];
+                nums[rtemp] = t;
+                --rtemp;
+                ++ltemp;
+            }
+        }
+        if (ltemp == rtemp) {
+            ltemp++;
+        }
+        if (left &lt; rtemp) {
+            // 递归调用
+            quickSort(nums, left, ltemp - 1);
+        }
+        if (right &gt; ltemp) {
+            // 递归调用
+            quickSort(nums, rtemp + 1, right);
+        }
     }
 }</code></pre></div>
-<p>程序执行结果：</p>
-<blockquote><p>TypeC 充电</p></blockquote>
-<h2 id="sec-19" class="md-q">11. JDK 类库常用的设计模式有哪些？</h2>
-<p>答：JDK 常用的设计模式如下：</p>
-<h3 id="sec-20">1）工厂模式</h3>
-<p>java.text.DateFormat 工具类，它用于格式化一个本地日期或者时间。</p>
-<div class="code-wrap"><pre><code class="language-java">public final static DateFormat getDateInstance();
-public final static DateFormat getDateInstance(int style);
-public final static DateFormat getDateInstance(int style,Locale locale);</code></pre></div>
-<p>加密类</p>
-<div class="code-wrap"><pre><code class="language-java">KeyGenerator keyGenerator = KeyGenerator.getInstance("DESede");
-Cipher cipher = Cipher.getInstance("DESede");</code></pre></div>
-<h3 id="sec-21">2）适配器模式</h3>
-<p>把其他类适配为集合类</p>
-<div class="code-wrap"><pre><code class="language-java">List&lt;Integer&gt; arrayList = java.util.Arrays.asList(new Integer[]{1,2,3});
-List&lt;Integer&gt; arrayList = java.util.Arrays.asList(1,2,3);</code></pre></div>
-<h3 id="sec-22">3）代理模式</h3>
-<p>如 JDK 本身的动态代理。</p>
-<div class="code-wrap"><pre><code class="language-java">interface Animal {
-    void eat();
-}
-class Dog implements Animal {
-    @Override
-    public void eat() {
-        System.out.println("The dog is eating");
+<p>执行结果如下：</p>
+<blockquote><p>排序前：[18, 1, 6, 27, 15]</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>排序后：[1, 6, 15, 18, 27]</p></blockquote>
+<h2 id="sec-7" class="md-q">8. 什么是堆排序？用代码如何实现？</h2>
+<p>堆排序（Heap Sort）算法是利用堆结构和二叉树的一些特性来完成排序的。堆结构是一种树结构，准确来说是一个完全二叉树。完全二叉树每个节点应满足以下条件：</p>
+<ul class="md-list"><li>如果按照从小到大的顺序排序，要求非叶节点的数据要大于等于，其左、右子节点的数据；</li><li>如果按照从大到小的顺序排序，要求非叶节点的数据小于等于，其左、右子节点的数据。</li></ul>
+<p>可以看出，堆结构对左、右子节点的大小没有要求，只规定叶节点要和子节点（左、右）的数据满足大小关系。</p>
+<p>比如，下面是一组数据使用堆排序的执行流程：</p>
+<p>堆排序算法代码实现，如下所示：</p>
+<div class="code-wrap"><pre><code class="language-java">public class Lesson7_4 {
+    public static void main(String[] args) {
+        // 堆排序调用
+        int[] heapNums = {18, 1, 6, 27, 15};
+        System.out.println("堆排序前：" + Arrays.toString(heapNums));
+        heapSort(heapNums, heapNums.length);
+        System.out.println("堆排序后：" + Arrays.toString(heapNums));
     }
-}
-class Cat implements Animal {
-    @Override
-    public void eat() {
-        System.out.println("The cat is eating");
-    }
-}
-
-// JDK 代理类
-class AnimalProxy implements InvocationHandler {
-    private Object target; // 代理对象
-    public Object getInstance(Object target) {
-        this.target = target;
-        // 取得代理对象
-        return Proxy.newProxyInstance(target.getClass().getClassLoader(), target.getClass().getInterfaces(), this);
-    }
-    @Override
-    public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
-        System.out.println("调用前");
-        Object result = method.invoke(target, args); // 方法调用
-        System.out.println("调用后");
-        return result;
-    }
-}
-
-public static void main(String[] args) {
-    // JDK 动态代理调用
-    AnimalProxy proxy = new AnimalProxy();
-    Animal dogProxy = (Animal) proxy.getInstance(new Dog());
-    dogProxy.eat();
-}</code></pre></div>
-<h3 id="sec-23">4）单例模式</h3>
-<p>全局只允许有一个实例，比如：</p>
-<div class="code-wrap"><pre><code class="language-java">Runtime.getRuntime();</code></pre></div>
-<h3 id="sec-24">5）装饰器</h3>
-<p>为一个对象动态的加上一系列的动作，而不需要因为这些动作的不同而产生大量的继承类。</p>
-<div class="code-wrap"><pre><code class="language-java">java.io.BufferedInputStream(InputStream);
-java.io.DataInputStream(InputStream);
-java.io.BufferedOutputStream(OutputStream);
-java.util.zip.ZipOutputStream(OutputStream);
-java.util.Collections.checkedList(List list, Class type) ;</code></pre></div>
-<h3 id="sec-25">6）模板方法模式</h3>
-<p>定义一个操作中算法的骨架，将一些步骤的执行延迟到其子类中。</p>
-<p>比如，Arrays.sort() 方法，它要求对象实现 Comparable 接口。</p>
-<div class="code-wrap"><pre><code class="language-java">class Person implements Comparable{
-    private Integer age;
-    public Person(Integer age){
-        this.age = age;
-    }
-    @Override
-    public int compareTo(Object o) {
-        Person person = (Person)o;
-        return this.age.compareTo(person.age);
-    }
-}
-public class SortTest(){
-    public static void main(String[] args){
-        Person p1 = new Person(10);
-        Person p2 = new Person(5);
-        Person p3 = new Person(15);
-        Person[] persons = {p1,p2,p3};
-        //排序
-        Arrays.sort(persons);
+    /**
+     * 堆排序
+     * @param nums 待排序数组
+     * @param n    堆大小
+     */
+    private static void heapSort(int[] nums, int n) {
+        int i, j, k, temp;
+        // 将 nums[0,n-1] 建成大根堆
+        for (i = n / 2 - 1; i &gt;= 0; i--) {
+            // 第 i 个节点，有右子树
+            while (2 * i + 1 &lt; n) {
+                j = 2 * i + 1;
+                if ((j + 1) &lt; n) {
+                    // 右左子树小于右子树，则需要比较右子树
+                    if (nums[j] &lt; nums[j + 1]) {
+                        // 序号增加 1，指向右子树
+                        j++;
+                    }
+                }
+                if (nums[i] &lt; nums[j]) {
+                    // 交换数据
+                    temp = nums[i];
+                    nums[i] = nums[j];
+                    nums[j] = temp;
+                    // 堆被破坏，重新调整
+                    i = j;
+                } else {
+                    // 左右子节点均大，则堆未被破坏，不需要调整
+                    break;
+                }
+            }
+        }
+        for (i = n - 1; i &gt; 0; i--) {
+            // 与第 i 个记录交换
+            temp = nums[0];
+            nums[0] = nums[i];
+            nums[i] = temp;
+            k = 0;
+            // 第 i 个节点有右子树
+            while (2 * k + 1 &lt; i) {
+                j = 2 * k + 1;
+                if ((j + 1) &lt; i) {
+                    // 右左子树小于右子树，则需要比较右子树
+                    if (nums[j] &lt; nums[j + 1]) {
+                        // 序号增加 1，指向右子树
+                        j++;
+                    }
+                }
+                if (nums[k] &lt; nums[j]) {
+                    // 交换数据
+                    temp = nums[k];
+                    nums[k] = nums[j];
+                    nums[j] = temp;
+                    // 堆被破坏，重新调整
+                    k = j;
+                } else {
+                    // 左右子节点均大，则堆未被破坏，不需要调整
+                    break;
+                }
+            }
+            // 输出每步排序结果
+            System.out.print("第" + (n - i) + "次排序：");
+            System.out.println(Arrays.toString(nums));
+        }
     }
 }</code></pre></div>
-<h2 id="sec-26" class="md-q">12. IO 使用了什么设计模式？</h2>
-<p>答：IO 使用了适配器模式和装饰器模式。</p>
-<ul class="md-list"><li>适配器模式：由于 InputStream 是字节流不能享受到字符流读取字符那么便捷的功能，借助 InputStreamReader 将其转为 Reader 子类，因而可以拥有便捷操作文本文件方法；</li><li>装饰器模式：将 InputStream 字节流包装为其他流的过程就是装饰器模式，比如，包装为 FileInputStream、ByteArrayInputStream、PipedInputStream 等。</li></ul>
-<h2 id="sec-27" class="md-q">13. Spring 中都使用了哪些设计模式？</h2>
-<p>答：Spring 框架使用的设计模式如下。</p>
-<ul class="md-list"><li>代理模式：在 AOP 中有使用</li><li>单例模式：bean 默认是单例模式</li><li>模板方法模式：jdbcTemplate</li><li>工厂模式：BeanFactory</li><li>观察者模式：Spring 事件驱动模型就是观察者模式很经典的一个应用，比如，ContextStartedEvent 就是 ApplicationContext 启动后触发的事件</li><li>适配器模式：Spring MVC 中也是用到了适配器模式适配 Controller</li></ul>
-<blockquote><p><a href="https://github.com/vipstone/java-interview/tree/master/interview-code/src/main/java/com/interview" target="_blank" rel="noreferrer">点击此处下载本文源码</a></p></blockquote></section><nav class="chapter-pager" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-34.html"><span>← 上一篇</span><strong>34　Redis 面试题汇总</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-36.html"><span>下一篇 →</span><strong>36　算法常用面试题汇总</strong></a></nav>
+<p>执行结果如下：</p>
+<blockquote><p>堆排序前：[18, 1, 6, 27, 15]</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>第1次排序：[18, 15, 6, 1, 27]</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>第2次排序：[15, 1, 6, 18, 27]</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>第3次排序：[6, 1, 15, 18, 27]</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>第4次排序：[1, 6, 15, 18, 27]</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>堆排序后：[1, 6, 15, 18, 27]</p></blockquote>
+<h2 id="sec-8">总结</h2>
+<p>对于应届毕业生来说，算法是大厂必考的一大重点科目，因为对于没有太多实际项目经验的应届生来说，考察的重点是逻辑思考能力和学习力，这两项能力的掌握情况都体现在算法上，因此除了本文的这些内容外，对于校招的同学来说还需要配合 LeeCode，来把算法这一关的能力构建起来，对于社招的同学来说，一般算法问到的可能性相对比较少，最常见的算法问题应该就是对冒泡和快排的掌握情况了，对于这两个算法来说，最好能到达手写代码的情况。</p>
+<blockquote><p><a href="https://github.com/vipstone/java-interview/blob/master/interview-code/src/main/java/com/interview/Lesson7_4.java" target="_blank" rel="noreferrer">点击此处下载本文源码</a></p></blockquote></section><nav class="chapter-pager" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-34.html"><span>← 上一篇</span><strong>34　设计模式常见面试题汇总</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-36.html"><span>下一篇 →</span><strong>36　JVM 面试题汇总</strong></a></nav>
       <footer class="page-footer">
         <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-27</span>
         <a href="index.html">回到总览</a>

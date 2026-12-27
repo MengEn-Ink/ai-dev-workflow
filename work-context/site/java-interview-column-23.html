@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="线程安全、synchronized 锁升级、ReentrantLock 与条件队列">
-  <title>23　synchronized 和 ReentrantLock · DeliveryAI 知识体系</title>
+  <meta name="description" content="CountDownLatch、CyclicBarrier、Semaphore 和 Phaser">
+  <title>23　Java 并发包中的高级同步工具 · DeliveryAI 知识体系</title>
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/aihero-theme.css">
 </head>
@@ -32,296 +32,324 @@
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-inner">
         <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">全书</div><a class="side-link" href="book.html">全书目录</a><a class="side-link" href="book-01-foundations.html">01 基础</a><a class="side-link" href="book-02-context.html">02 上下文</a><a class="side-link" href="book-03-runtime.html">03 运行时</a><a class="side-link" href="book-04-orchestration.html">04 编排</a><a class="side-link" href="book-05-quality.html">05 评测与 E2E</a><a class="side-link" href="book-06-deliveryai.html">06 项目实战</a><a class="side-link" href="book-07-interview.html">07 面试与复盘</a><a class="side-link" href="book-appendix.html">附录</a></div><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a><a class="side-link" href="knowledge-map.html">页面体系</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a><a class="side-link" href="architecture-cloud.html">公有云与私有化</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a><a class="side-link" href="agent-dev-evaluation-a-side.html">A 面四维</a><a class="side-link" href="java-backend-interview.html">Java 后端面试讲义</a><a class="side-link" href="java-interview-column.html">Java 面试全解析</a></div></nav>
-        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">线程安全</a></li><li class="toc-l3"><a href="#sec-2">1）非线程安全事例</a></li><li class="toc-l3"><a href="#sec-3">2）非线程安全代码示例</a></li><li class="toc-l3"><a href="#sec-4">3）线程安全的解决方案</a></li><li class="toc-l2"><a href="#sec-5">线程同步和锁</a></li><li class="toc-l3"><a href="#sec-6">1）synchronized</a></li><li class="toc-l3"><a href="#sec-10">2）ReentrantLock</a></li><li class="toc-l2"><a href="#sec-14">相关面试题</a></li><li class="toc-l3"><a href="#sec-15">1. ReentrantLock 常用的方法有哪些？</a></li><li class="toc-l3"><a href="#sec-16">2. ReentrantLock 有哪些优势？</a></li><li class="toc-l3"><a href="#sec-17">3. ReentrantLock 怎么创建公平锁？</a></li><li class="toc-l3"><a href="#sec-18">4. 公平锁和非公平锁有哪些区别？</a></li><li class="toc-l3"><a href="#sec-19">5. ReentrantLock 中 lock() 和 lockInterruptibly() 有什么区别？</a></li><li class="toc-l3"><a href="#sec-20">6. synchronized 和 ReentrantLock 有什么区别？</a></li><li class="toc-l3"><a href="#sec-21">7. ReentrantLock 的 tryLock(3, TimeUnit.SECONDS) 表示等待 3 秒后再去获取锁，这种说法对吗？为什么？</a></li><li class="toc-l3"><a href="#sec-22">8. synchronized 是如何实现锁升级的？</a></li><li class="toc-l2"><a href="#sec-23">总结</a></li></ul></nav></div>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">CountDownLatch 介绍和使用</a></li><li class="toc-l2"><a href="#sec-2">CyclicBarrier 介绍和使用</a></li><li class="toc-l2"><a href="#sec-3">Semaphore 介绍和使用</a></li><li class="toc-l2"><a href="#sec-4">Phaser 介绍和使用</a></li><li class="toc-l2"><a href="#sec-5">相关面试题</a></li><li class="toc-l3"><a href="#sec-6">1. 以下哪个类用于控制某组资源的访问权限？</a></li><li class="toc-l3"><a href="#sec-7">2. 以下哪个类不能被重用？</a></li><li class="toc-l3"><a href="#sec-8">3. 以下哪个方法不属于 CountDownLatch 类？</a></li><li class="toc-l3"><a href="#sec-9">4. CyclicBarrier 与 CountDownLatch 有什么区别？</a></li><li class="toc-l3"><a href="#sec-10">5. 以下哪个类不包含 await() 方法？</a></li><li class="toc-l3"><a href="#sec-11">6. 以下程序执行花费了多长时间？</a></li><li class="toc-l3"><a href="#sec-12">7. Semaphore 有哪些常用的方法？</a></li><li class="toc-l3"><a href="#sec-13">8. Phaser 常用方法有哪些？</a></li><li class="toc-l3"><a href="#sec-14">9. 以下程序是否可以正常执行？“发车了”打印了多少次？</a></li><li class="toc-l2"><a href="#sec-15">总结</a></li></ul></nav></div>
       </div>
     </aside>
     <main class="content" id="mainContent">
-      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA INTERVIEW · 并发篇</span><h1>23　synchronized 和 ReentrantLock</h1><p class="page-lead">线程安全、synchronized 锁升级、ReentrantLock 与条件队列</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>23 / 40</strong><span>篇</span></div><div><strong>5 分钟</strong><span>预计阅读</span></div><div><strong>8</strong><span>道面试题</span></div></div></aside></header><nav class="chapter-pager compact" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-22.html"><span>← 上一篇</span><strong>22　ThreadLocal 有什么用</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-24.html"><span>下一篇 →</span><strong>24　Java 并发包中的高级同步工具</strong></a></nav><section class="doc-part"><blockquote><p>说明：原专栏配图所在图床已下线，无法迁移；本节保留完整文字内容，涉及图的结论以正文说明为准。</p></blockquote>
-<p>前面我们介绍了很多关于多线程的内容，在多线程中有一个很重要的课题需要我们攻克，那就是线程安全问题。线程安全问题指的是在多线程中，各线程之间因为同时操作所产生的数据污染或其他非预期的程序运行结果。</p>
-<h2 id="sec-1">线程安全</h2>
-<h3 id="sec-2">1）非线程安全事例</h3>
-<p>比如 A 和 B 同时给 C 转账的问题，假设 C 原本余额有 100 元，A 给 C 转账 100 元，正在转的途中，此时 B 也给 C 转了 100 元，这个时候 A 先给 C 转账成功，余额变成了 200 元，但 B 事先查询 C 的余额是 100 元，转账成功之后也是 200 元。当 A 和 B 都给 C 转账完成之后，余额还是 200 元，而非预期的 300 元，这就是典型的线程安全的问题。</p>
-<h3 id="sec-3">2）非线程安全代码示例</h3>
-<p>上面的内容没看明白没关系，下面来看非线程安全的具体代码：</p>
-<div class="code-wrap"><pre><code class="language-java">class ThreadSafeTest {
-    static int number = 0;
-    public static void main(String[] args) throws InterruptedException {
-        Thread thread1 = new Thread(() -&gt; addNumber());
-        Thread thread2 = new Thread(() -&gt; addNumber());
-        thread1.start();
-        thread2.start();
-        thread1.join();
-        thread2.join();
-        System.out.println("number：" + number);
-    }
-    public static void addNumber() {
-        for (int i = 0; i &lt; 10000; i++) {
-            ++number;
-        }
-    }
-}</code></pre></div>
-<p>以上程序执行结果如下：</p>
-<blockquote><p>number：12085</p></blockquote>
-<p>每次执行的结果可能略有差异，不过几乎不会等于（正确的）累计之和 20000。</p>
-<h3 id="sec-4">3）线程安全的解决方案</h3>
-<p>线程安全的解决方案有以下几个维度：</p>
-<ul class="md-list"><li>数据不共享，单线程可见，比如 ThreadLocal 就是单线程可见的；</li><li>使用线程安全类，比如 StringBuffer 和 JUC（java.util.concurrent）下的安全类（后面文章会专门介绍）；</li><li>使用同步代码或者锁。</li></ul>
-<h2 id="sec-5">线程同步和锁</h2>
-<h3 id="sec-6">1）synchronized</h3>
-<h4 id="sec-7">① synchronized 介绍</h4>
-<p>synchronized 是 Java 提供的同步机制，当一个线程正在操作同步代码块（synchronized 修饰的代码）时，其他线程只能阻塞等待原有线程执行完再执行。</p>
-<h4 id="sec-8">② synchronized 使用</h4>
-<p>synchronized 可以修饰代码块或者方法，示例代码如下：</p>
-<div class="code-wrap"><pre><code class="language-text">// 修饰代码块
-synchronized (this) {
-    // do something
-}
-// 修饰方法
-synchronized void method() {
-    // do something
-}</code></pre></div>
-<p>使用 synchronized 完善本文开头的非线程安全的代码。</p>
-<p><strong>方法一：使用 synchronized 修饰代码块</strong> ，代码如下：</p>
-<div class="code-wrap"><pre><code class="language-java">class ThreadSafeTest {
-    static int number = 0;
-    public static void main(String[] args) throws InterruptedException {
-        Thread sThread = new Thread(() -&gt; {
-            // 同步代码
-            synchronized (ThreadSafeTest.class) {
-                addNumber();
-            }
-        });
-        Thread sThread2 = new Thread(() -&gt; {
-            // 同步代码
-            synchronized (ThreadSafeTest.class) {
-                addNumber();
-            }
-        });
-        sThread.start();
-        sThread2.start();
-        sThread.join();
-        sThread2.join();
-        System.out.println("number：" + number);
-    }
-    public static void addNumber() {
-        for (int i = 0; i &lt; 10000; i++) {
-            ++number;
-        }
-    }
-}</code></pre></div>
-<p>以上程序执行结果如下：</p>
-<blockquote><p>number：20000</p></blockquote>
-<p><strong>方法二：使用 synchronized 修饰方法</strong> ，代码如下：</p>
-<div class="code-wrap"><pre><code class="language-java">class ThreadSafeTest {
-    static int number = 0;
-    public static void main(String[] args) throws InterruptedException {
-        Thread sThread = new Thread(() -&gt; addNumber());
-        Thread sThread2 = new Thread(() -&gt; addNumber());
-        sThread.start();
-        sThread2.start();
-        sThread.join();
-        sThread2.join();
-        System.out.println("number：" + number);
-    }
-    public synchronized static void addNumber() {
-        for (int i = 0; i &lt; 10000; i++) {
-            ++number;
-        }
-    }
-}</code></pre></div>
-<p>以上程序执行结果如下：</p>
-<blockquote><p>number：20000</p></blockquote>
-<h4 id="sec-9">③ synchronized 实现原理</h4>
-<p>synchronized 本质是通过进入和退出的 Monitor 对象来实现线程安全的。以下面代码为例：</p>
-<div class="code-wrap"><pre><code class="language-java">public class SynchronizedTest {
-    public static void main(String[] args) {
-        synchronized (SynchronizedTest.class) {
-            System.out.println("Java");
-        }
-    }
-}</code></pre></div>
-<p>当我们使用 javap 编译之后，生成的字节码如下：</p>
-<div class="code-wrap"><pre><code class="language-java">Compiled from "SynchronizedTest.java"
-public class com.interview.other.SynchronizedTest {
-  public com.interview.other.SynchronizedTest();
-    Code:
-       0: aload_0
-       1: invokespecial #1                  // Method java/lang/Object."&lt;init&gt;":()V
-       4: return
-  public static void main(java.lang.String[]);
-    Code:
-       0: ldc           #2                  // class com/interview/other/SynchronizedTest
-       2: dup
-       3: astore_1
-       4: monitorenter
-       5: getstatic     #3                  // Field java/lang/System.out:Ljava/io/PrintStream;
-       8: ldc           #4                  // String Java
-      10: invokevirtual #5                  // Method java/io/PrintStream.println:(Ljava/lang/String;)V
-      13: aload_1
-      14: monitorexit
-      15: goto          23
-      18: astore_2
-      19: aload_1
-      20: monitorexit
-      21: aload_2
-      22: athrow
-      23: return
-    Exception table:
-       from    to  target type
-           5    15    18   any
-          18    21    18   any
-}</code></pre></div>
-<p>可以看出 JVM（Java 虚拟机）是采用 monitorenter 和 monitorexit 两个指令来实现同步的，monitorenter 指令相当于加锁，monitorexit 相当于释放锁。而 monitorenter 和 monitorexit 就是基于 Monitor 实现的。</p>
-<h3 id="sec-10">2）ReentrantLock</h3>
-<h4 id="sec-11">① ReentrantLock 介绍</h4>
-<p>ReentrantLock（再入锁）是 Java 5 提供的锁实现，它的功能和 synchronized 基本相同。再入锁通过调用 lock()方法来获取锁，通过调用 unlock() 来释放锁。</p>
-<h4 id="sec-12">② ReentrantLock 使用</h4>
-<p><strong>ReentrantLock 基础使用</strong> ，代码如下：</p>
-<div class="code-wrap"><pre><code class="language-java">Lock lock = new ReentrantLock();
-lock.lock();    // 加锁
-// 业务代码...
-lock.unlock();    // 解锁</code></pre></div>
-<p>使用 ReentrantLock 完善本文开头的非线程安全代码，请参考以下代码：</p>
-<div class="code-wrap"><pre><code class="language-java">public class LockTest {
-    static int number = 0;
-    public static void main(String[] args) throws InterruptedException {
-        // ReentrantLock 使用
-        Lock lock = new ReentrantLock();
-        Thread thread1 = new Thread(() -&gt; {
-            try {
-                lock.lock();
-                addNumber();
-            } finally {
-                lock.unlock();
-            }
-        });
-        Thread thread2 = new Thread(() -&gt; {
-            try {
-                lock.lock();
-                addNumber();
-            } finally {
-                lock.unlock();
-            }
-        });
-        thread1.start();
-        thread2.start();
-        thread1.join();
-        thread2.join();
-        System.out.println("number：" + number);
-    }
-    public static void addNumber() {
-        for (int i = 0; i &lt; 10000; i++) {
-            ++number;
-        }
-    }
-}</code></pre></div>
-<p><strong>尝试获取锁</strong></p>
-<p>ReentrantLock 可以无阻塞尝试访问锁，使用 tryLock() 方法，具体使用如下：</p>
-<div class="code-wrap"><pre><code class="language-java">Lock reentrantLock = new ReentrantLock();
-// 线程一
-new Thread(() -&gt; {
-    try {
-        reentrantLock.lock();
-        Thread.sleep(2 * 1000);
-
-    } catch (InterruptedException e) {
-        e.printStackTrace();
-    } finally {
-        reentrantLock.unlock();
-    }
-}).start();
-// 线程二
-new Thread(() -&gt; {
-    try {
-        Thread.sleep(1 * 1000);
-        System.out.println(reentrantLock.tryLock());
-        Thread.sleep(2 * 1000);
-        System.out.println(reentrantLock.tryLock());
-    } catch (InterruptedException e) {
-        e.printStackTrace();
-    }
-}).start();</code></pre></div>
-<p>以上代码执行结果如下：</p>
-<blockquote><p>false</p></blockquote>
-<blockquote></blockquote>
-<blockquote><p>true</p></blockquote>
-<p><strong>尝试一段时间内获取锁</strong></p>
-<p>tryLock() 有一个扩展方法 tryLock(long timeout, TimeUnit unit) 用于尝试一段时间内获取锁，具体实现代码如下：</p>
-<div class="code-wrap"><pre><code class="language-java">Lock reentrantLock = new ReentrantLock();
-// 线程一
-new Thread(() -&gt; {
-    try {
-        reentrantLock.lock();
-        System.out.println(LocalDateTime.now());
-        Thread.sleep(2 * 1000);
-    } catch (InterruptedException e) {
-        e.printStackTrace();
-    } finally {
-        reentrantLock.unlock();
-    }
-}).start();
-// 线程二
-new Thread(() -&gt; {
-    try {
-        Thread.sleep(1 * 1000);
-        System.out.println(reentrantLock.tryLock(3, TimeUnit.SECONDS));
-        System.out.println(LocalDateTime.now());
-    } catch (InterruptedException e) {
-        e.printStackTrace();
-    }
-}).start();</code></pre></div>
-<p>以上代码执行结果如下：</p>
-<blockquote><p>2019-07-05 19:53:51</p></blockquote>
-<blockquote></blockquote>
-<blockquote><p>true</p></blockquote>
-<blockquote></blockquote>
-<blockquote><p>2019-07-05 19:53:53</p></blockquote>
-<p>可以看出锁在休眠了 2 秒之后，就被线程二直接获取到了，所以说 tryLock(long timeout, TimeUnit unit) 方法内的 timeout 参数指的是获取锁的最大等待时间。</p>
-<h4 id="sec-13">③ ReentrantLock 注意事项</h4>
-<p>使用 ReentrantLock 一定要记得释放锁，否则该锁会被永久占用。</p>
-<h2 id="sec-14">相关面试题</h2>
-<h3 id="sec-15" class="md-q">1. ReentrantLock 常用的方法有哪些？</h3>
-<p>答：ReentrantLock 常见方法如下：</p>
-<ul class="md-list"><li>lock()：用于获取锁</li><li>unlock()：用于释放锁</li><li>tryLock()：尝试获取锁</li><li>getHoldCount()：查询当前线程执行 lock() 方法的次数</li><li>getQueueLength()：返回正在排队等待获取此锁的线程数</li><li>isFair()：该锁是否为公平锁</li></ul>
-<h3 id="sec-16" class="md-q">2. ReentrantLock 有哪些优势？</h3>
-<p>答：ReentrantLock 具备非阻塞方式获取锁的特性，使用 tryLock() 方法。ReentrantLock 可以中断获得的锁，使用 lockInterruptibly() 方法当获取锁之后，如果所在的线程被中断，则会抛出异常并释放当前获得的锁。ReentrantLock 可以在指定时间范围内获取锁，使用 tryLock(long timeout,TimeUnit unit) 方法。</p>
-<h3 id="sec-17" class="md-q">3. ReentrantLock 怎么创建公平锁？</h3>
-<p>答：new ReentrantLock() 默认创建的为非公平锁，如果要创建公平锁可以使用 new ReentrantLock(true)。</p>
-<h3 id="sec-18" class="md-q">4. 公平锁和非公平锁有哪些区别？</h3>
-<p>答：公平锁指的是线程获取锁的顺序是按照加锁顺序来的，而非公平锁指的是抢锁机制，先 lock() 的线程不一定先获得锁。</p>
-<h3 id="sec-19" class="md-q">5. ReentrantLock 中 lock() 和 lockInterruptibly() 有什么区别？</h3>
-<p>答：lock() 和 lockInterruptibly() 的区别在于获取线程的途中如果所在的线程中断，lock() 会忽略异常继续等待获取线程，而 lockInterruptibly() 则会抛出 InterruptedException 异常。题目解析：执行以下代码，在线程中分别使用 lock() 和 lockInterruptibly() 查看运行结果，代码如下：</p>
-<div class="code-wrap"><pre><code class="language-java"> Lock interruptLock = new ReentrantLock();
-interruptLock.lock();
-Thread thread = new Thread(new Runnable() {
-    @Override
-    public void run() {
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA INTERVIEW · 并发篇</span><h1>23　Java 并发包中的高级同步工具</h1><p class="page-lead">CountDownLatch、CyclicBarrier、Semaphore 和 Phaser</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>23 / 37</strong><span>篇</span></div><div><strong>5 分钟</strong><span>预计阅读</span></div><div><strong>9</strong><span>道面试题</span></div></div></aside></header><nav class="chapter-pager compact" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-22.html"><span>← 上一篇</span><strong>22　synchronized 和 ReentrantLock</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-24.html"><span>下一篇 →</span><strong>24　Java 中的各种锁和 CAS</strong></a></nav><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图解</span><h2>四个并发同步工具</h2></div><span class="diagram-badge">对比</span></div><div class="diagram-body"><div class="topic-grid four"><div class="topic-card accent-teal"><span class="topic-index">01</span><h3>CountDownLatch</h3><p>等待若干线程完成，计数到零放行，一次性。</p></div><div class="topic-card accent-amber"><span class="topic-index">02</span><h3>CyclicBarrier</h3><p>一组线程互相等待到屏障点，可重复使用。</p></div><div class="topic-card accent-blue"><span class="topic-index">03</span><h3>Semaphore</h3><p>控制同时访问的许可数量，用于限流。</p></div><div class="topic-card accent-rose"><span class="topic-index">04</span><h3>Phaser</h3><p>多阶段动态同步，可增删参与线程。</p></div></div></div><p class="diagram-caption">都用于线程协作：CountDownLatch 等别人，CyclicBarrier 互相等，Semaphore 管许可，Phaser 分阶段。</p></section><section class="doc-part"><blockquote><p>说明：原专栏配图所在图床已下线，无法恢复；本节补充了原创讲解图梳理主线，具体细节以正文文字为准。</p></blockquote>
+<p>Java 中的并发包指的是 java.util.concurrent（简称 JUC）包和其子包下的类和接口，它为 Java 的并发提供了各种功能支持，比如：</p>
+<ul class="md-list"><li>提供了线程池的创建类 ThreadPoolExecutor、Executors 等；</li><li>提供了各种锁，如 Lock、ReentrantLock 等；</li><li>提供了各种线程安全的数据结构，如 ConcurrentHashMap、LinkedBlockingQueue、DelayQueue 等；</li><li>提供了更加高级的线程同步结构，如 CountDownLatch、CyclicBarrier、Semaphore 等。</li></ul>
+<p>在前面的章节中我们已经详细地介绍了线程池的使用、线程安全的数据结构等，本文我们就重点学习一下 Java 并发包中更高级的线程同步类：CountDownLatch、CyclicBarrier、Semaphore 和 Phaser 等。</p>
+<h2 id="sec-1">CountDownLatch 介绍和使用</h2>
+<p>CountDownLatch（闭锁）可以看作一个只能做减法的计数器，可以让一个或多个线程等待执行。CountDownLatch 有两个重要的方法：</p>
+<ul class="md-list"><li>countDown()：使计数器减 1；</li><li>await()：当计数器不为 0 时，则调用该方法的线程阻塞，当计数器为 0 时，可以唤醒等待的一个或者全部线程。</li></ul>
+<p>CountDownLatch 使用场景：以生活中的情景为例，比如去医院体检，通常人们会提前去医院排队，但只有等到医生开始上班，才能正式开始体检，医生也要给所有人体检完才能下班，这种情况就要使用 CountDownLatch，流程为：患者排队 → 医生上班 → 体检完成 → 医生下班。</p>
+<p>CountDownLatch 示例代码如下：</p>
+<div class="code-wrap"><pre><code class="language-java">// 医院闭锁
+CountDownLatch hospitalLatch = new CountDownLatch(1);
+// 患者闭锁
+CountDownLatch patientLatch = new CountDownLatch(5);
+System.out.println("患者排队");
+ExecutorService executorService = Executors.newCachedThreadPool();
+for (int i = 0; i &lt; 5; i++) {
+    final int j = i;
+    executorService.execute(() -&gt; {
         try {
-            interruptLock.lock();
-            //interruptLock.lockInterruptibly();  // java.lang.InterruptedException
-        } catch (Exception e) {
+            hospitalLatch.await();
+        } catch (InterruptedException e) {
             e.printStackTrace();
         }
+        System.out.println("体检：" + j);
+        patientLatch.countDown();
+    });
+}
+System.out.println("医生上班");
+hospitalLatch.countDown();
+patientLatch.await();
+System.out.println("医生下班");
+executorService.shutdown();</code></pre></div>
+<p>以上程序执行结果如下：</p>
+<blockquote><p>患者排队</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>医生上班</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>体检：4</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>体检：0</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>体检：1</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>体检：3</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>体检：2</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>医生下班</p></blockquote>
+<p>执行流程如下图：</p>
+<h2 id="sec-2">CyclicBarrier 介绍和使用</h2>
+<p>CyclicBarrier（循环屏障）通过它可以实现让一组线程等待满足某个条件后同时执行。</p>
+<p>CyclicBarrier 经典使用场景是公交发车，为了简化理解我们这里定义，每辆公交车只要上满 4 个人就发车，后面来的人都会排队依次遵循相应的标准。</p>
+<p>它的构造方法为 <code>CyclicBarrier(int parties,Runnable barrierAction)</code> 其中，parties 表示有几个线程来参与等待，barrierAction 表示满足条件之后触发的方法。CyclicBarrier 使用 await()方法来标识当前线程已到达屏障点，然后被阻塞。</p>
+<p>CyclicBarrier 示例代码如下：</p>
+<div class="code-wrap"><pre><code class="language-java">import java.util.concurrent.*;
+public class CyclicBarrierTest {
+    public static void main(String[] args) throws InterruptedException {
+        CyclicBarrier cyclicBarrier = new CyclicBarrier(4, new Runnable() {
+            @Override
+            public void run() {
+                System.out.println("发车了");
+            }
+        });
+        for (int i = 0; i &lt; 4; i++) {
+            new Thread(new CyclicWorker(cyclicBarrier)).start();
+        }
     }
-});
-thread.start();
-TimeUnit.SECONDS.sleep(1);
-thread.interrupt();
-TimeUnit.SECONDS.sleep(3);
-System.out.println("Over");
-System.exit(0);</code></pre></div>
-<p>执行以下代码会发现使用 lock() 时程序不会报错，运行完成直接退出；而使用 lockInterruptibly() 则会抛出异常 java.lang.InterruptedException，这就说明：在获取线程的途中如果所在的线程中断，lock() 会忽略异常继续等待获取线程，而 lockInterruptibly() 则会抛出 InterruptedException 异常。</p>
-<h3 id="sec-20" class="md-q">6. synchronized 和 ReentrantLock 有什么区别？</h3>
-<p>答：synchronized 和 ReentrantLock 都是保证线程安全的，它们的区别如下：</p>
-<ul class="md-list"><li>ReentrantLock 使用起来比较灵活，但是必须有释放锁的配合动作；</li><li>ReentrantLock 必须手动获取与释放锁，而 synchronized 不需要手动释放和开启锁；</li><li>ReentrantLock 只适用于代码块锁，而 synchronized 可用于修饰方法、代码块等；</li><li>ReentrantLock 性能略高于 synchronized。</li></ul>
-<h3 id="sec-21" class="md-q">7. ReentrantLock 的 tryLock(3, TimeUnit.SECONDS) 表示等待 3 秒后再去获取锁，这种说法对吗？为什么？</h3>
-<p>答：不对，tryLock(3, TimeUnit.SECONDS) 表示获取锁的最大等待时间为 3 秒，期间会一直尝试获取，而不是等待 3 秒之后再去获取锁。</p>
-<h3 id="sec-22" class="md-q">8. synchronized 是如何实现锁升级的？</h3>
-<p>答：在锁对象的对象头里面有一个 threadid 字段，在第一次访问的时候 threadid 为空，JVM（Java 虚拟机）让其持有偏向锁，并将 threadid 设置为其线程 id，再次进入的时候会先判断 threadid 是否与其线程 id 一致，如果一致则可以直接使用，如果不一致，则升级偏向锁为轻量级锁，通过自旋循环一定次数来获取锁，不会阻塞，执行一定次数之后就会升级为重量级锁，进入阻塞，整个过程就是锁升级的过程。</p>
-<blockquote><p>版本提示：偏向锁在 JDK 15 中默认关闭，JDK 18 已移除相关实现。新版本面试回答锁升级时，先说明「轻量级锁 → 重量级锁」，并补充偏向锁只存在于早期 HotSpot 实现。</p></blockquote>
-<h2 id="sec-23">总结</h2>
-<p>本文介绍了线程同步的两种方式 synchronized 和 ReentrantLock。ReentrantLock 使用更灵活，支持公平锁、可中断获取、超时获取和多个条件队列，但必须手动调用 lock() 获取、unlock() 释放；synchronized 由 JVM 负责加锁与释放，可以修饰实例方法、静态方法和代码块。</p>
-<blockquote><p><a href="https://github.com/vipstone/java-interview/tree/master/interview-code/src/main/java/com/interview" target="_blank" rel="noreferrer">点击此处下载本文源码</a></p></blockquote></section><nav class="chapter-pager" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-22.html"><span>← 上一篇</span><strong>22　ThreadLocal 有什么用</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-24.html"><span>下一篇 →</span><strong>24　Java 并发包中的高级同步工具</strong></a></nav>
+    static class CyclicWorker implements Runnable {
+        private CyclicBarrier cyclicBarrier;
+        CyclicWorker(CyclicBarrier cyclicBarrier) {
+            this.cyclicBarrier = cyclicBarrier;
+        }
+        @Override
+        public void run() {
+            for (int i = 0; i &lt; 2; i++) {
+                System.out.println("乘客：" + i);
+                try {
+                    cyclicBarrier.await();
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                } catch (BrokenBarrierException e) {
+                    e.printStackTrace();
+                }
+            }
+        }
+    }
+}</code></pre></div>
+<p>以上程序执行结果如下：</p>
+<blockquote><p>乘客：0</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>乘客：0</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>乘客：0</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>乘客：0</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>发车了</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>乘客：1</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>乘客：1</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>乘客：1</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>乘客：1</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>发车了</p></blockquote>
+<p>执行流程如下图：</p>
+<h2 id="sec-3">Semaphore 介绍和使用</h2>
+<p>Semaphore（信号量）用于管理多线程中控制资源的访问与使用。Semaphore 就好比停车场的门卫，可以控制车位的使用资源。比如来了 5 辆车，只有 2 个车位，门卫可以先放两辆车进去，等有车出来之后，再让后面的车进入。</p>
+<p>Semaphore 示例代码如下：</p>
+<div class="code-wrap"><pre><code class="language-java">Semaphore semaphore = new Semaphore(2);
+ThreadPoolExecutor semaphoreThread = new ThreadPoolExecutor(10, 50, 60, TimeUnit.SECONDS, new LinkedBlockingQueue&lt;&gt;());
+for (int i = 0; i &lt; 5; i++) {
+    semaphoreThread.execute(() -&gt; {
+        try {
+            // 堵塞获取许可
+            semaphore.acquire();
+            System.out.println("Thread：" + Thread.currentThread().getName() + " 时间：" + LocalDateTime.now());
+            TimeUnit.SECONDS.sleep(2);
+            // 释放许可
+            semaphore.release();
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    });
+}</code></pre></div>
+<p>以上程序执行结果如下：</p>
+<blockquote><p>Thread：pool-1-thread-1 时间：2019-07-10 21:18:42</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>Thread：pool-1-thread-2 时间：2019-07-10 21:18:42</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>Thread：pool-1-thread-3 时间：2019-07-10 21:18:44</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>Thread：pool-1-thread-4 时间：2019-07-10 21:18:44</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>Thread：pool-1-thread-5 时间：2019-07-10 21:18:46</p></blockquote>
+<p>执行流程如下图：</p>
+<h2 id="sec-4">Phaser 介绍和使用</h2>
+<p>Phaser（移相器）是 JDK 7 提供的，它的功能是等待所有线程到达之后，才继续或者开始进行新的一组任务。</p>
+<p>比如有一个旅行团，我们规定所有成员必须都到达指定地点之后，才能发车去往景点一，到达景点之后可以各自游玩，之后必须全部到达指定地点之后，才能继续发车去往下一个景点，类似这种场景就非常适合使用 Phaser。</p>
+<p>Phaser 示例代码如下：</p>
+<div class="code-wrap"><pre><code class="language-java">public class Lesson5_6 {
+    public static void main(String[] args) throws InterruptedException {
+        Phaser phaser = new MyPhaser();
+        PhaserWorker[] phaserWorkers = new PhaserWorker[5];
+        for (int i = 0; i &lt; phaserWorkers.length; i++) {
+            phaserWorkers[i] = new PhaserWorker(phaser);
+            // 注册 Phaser 等待的线程数，执行一次等待线程数 +1
+            phaser.register();
+        }
+        for (int i = 0; i &lt; phaserWorkers.length; i++) {
+            // 执行任务
+            new Thread(new PhaserWorker(phaser)).start();
+        }
+    }
+    static class PhaserWorker implements Runnable {
+        private final Phaser phaser;
+        public PhaserWorker(Phaser phaser) {
+            this.phaser = phaser;
+        }
+        @Override
+        public void run() {
+            System.out.println(Thread.currentThread().getName() + " | 到达" );
+            phaser.arriveAndAwaitAdvance(); // 集合完毕发车
+            try {
+                Thread.sleep(new Random().nextInt(5) * 1000);
+                System.out.println(Thread.currentThread().getName() + " | 到达" );
+                phaser.arriveAndAwaitAdvance(); // 景点 1 集合完毕发车
+                Thread.sleep(new Random().nextInt(5) * 1000);
+                System.out.println(Thread.currentThread().getName() + " | 到达" );
+                phaser.arriveAndAwaitAdvance(); // 景点 2 集合完毕发车
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+    // Phaser 每个阶段完成之后的事件通知
+    static class MyPhaser extends  Phaser{
+        @Override
+        protected boolean onAdvance(int phase, int registeredParties) { // 每个阶段执行完之后的回调
+            switch (phase) {
+                case 0:
+                    System.out.println("==== 集合完毕发车 ====");
+                    return false;
+                case 1:
+                    System.out.println("==== 景点1集合完毕，发车去下一个景点 ====");
+                    return false;
+                case 2:
+                    System.out.println("==== 景点2集合完毕，发车回家 ====");
+                    return false;
+                default:
+                    return true;
+            }
+        }
+    }
+}</code></pre></div>
+<p>以上程序执行结果如下：</p>
+<blockquote><p>Thread-0 | 到达</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>Thread-4 | 到达</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>Thread-3 | 到达</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>Thread-1 | 到达</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>Thread-2 | 到达</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>==== 集合完毕发车 ====</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>Thread-0 | 到达</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>Thread-4 | 到达</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>Thread-1 | 到达</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>Thread-3 | 到达</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>Thread-2 | 到达</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>==== 景点1集合完毕，发车去下一个景点 ====</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>Thread-4 | 到达</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>Thread-3 | 到达</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>Thread-2 | 到达</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>Thread-1 | 到达</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>Thread-0 | 到达</p></blockquote>
+<blockquote></blockquote>
+<blockquote><p>==== 景点2集合完毕，发车回家 ====</p></blockquote>
+<p>执行流程如下图：</p>
+<h2 id="sec-5">相关面试题</h2>
+<h3 id="sec-6" class="md-q">1. 以下哪个类用于控制某组资源的访问权限？</h3>
+<p>A：Phaser B：Semaphore C：CountDownLatch D：CyclicBarrier</p>
+<p>答：B</p>
+<h3 id="sec-7" class="md-q">2. 以下哪个类不能被重用？</h3>
+<p>A：Phaser B：Semaphore C：CountDownLatch D：CyclicBarrier</p>
+<p>答：C</p>
+<h3 id="sec-8" class="md-q">3. 以下哪个方法不属于 CountDownLatch 类？</h3>
+<p>A：await()B：countDown()C：getCount()D：release()</p>
+<p>答：D 题目解析：release() 是 Semaphore 的释放许可的方法，CountDownLatch 类并不包含此方法。</p>
+<h3 id="sec-9" class="md-q">4. CyclicBarrier 与 CountDownLatch 有什么区别？</h3>
+<p>答：CyclicBarrier 与 CountDownLatch 本质上都是依赖 volatile 和 CAS 实现的，它们区别如下：</p>
+<ul class="md-list"><li>CountDownLatch 只能使用一次，而 CyclicBarrier 可以使用多次。</li><li>CountDownLatch 是手动指定等待一个或多个线程执行完成再执行，而 CyclicBarrier 是 n 个线程相互等待，任何一个线程完成之前，所有的线程都必须等待。</li></ul>
+<h3 id="sec-10" class="md-q">5. 以下哪个类不包含 await() 方法？</h3>
+<p>A：Semaphore B：CountDownLatch C：CyclicBarrier</p>
+<p>答：A</p>
+<h3 id="sec-11" class="md-q">6. 以下程序执行花费了多长时间？</h3>
+<div class="code-wrap"><pre><code class="language-java">Semaphore semaphore = new Semaphore(2);
+ThreadPoolExecutor semaphoreThread = new ThreadPoolExecutor(10, 50, 60, TimeUnit.SECONDS, new LinkedBlockingQueue&lt;&gt;());
+for (int i = 0; i &lt; 3; i++) {
+    semaphoreThread.execute(() -&gt; {
+        try {
+            semaphore.release();
+            System.out.println("Hello");
+            TimeUnit.SECONDS.sleep(2);
+            semaphore.acquire();
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    });
+}</code></pre></div>
+<p>A：1s 以内 B：2s 以上</p>
+<p>答：A 题目解析：循环先执行了 release() 也就是释放许可的方法，因此程序可以一次性执行 3 个线程，同时会在 1s 以内执行完。</p>
+<h3 id="sec-12" class="md-q">7. Semaphore 有哪些常用的方法？</h3>
+<p>答：常用方法如下：</p>
+<ul class="md-list"><li>acquire()：获取一个许可。</li><li>release()：释放一个许可。</li><li>availablePermits()：当前可用的许可数。</li><li>acquire(int n)：获取并使用 n 个许可。</li><li>release(int n)：释放 n 个许可。</li></ul>
+<h3 id="sec-13" class="md-q">8. Phaser 常用方法有哪些？</h3>
+<p>答：常用方法如下：</p>
+<ul class="md-list"><li>register()：注册新的参与者到 Phaser</li><li>arriveAndAwaitAdvance()：等待其他线程执行</li><li>arriveAndDeregister()：注销此线程</li><li>forceTermination()：强制 Phaser 进入终止态</li><li>isTerminated()：判断 Phaser 是否终止</li></ul>
+<h3 id="sec-14" class="md-q">9. 以下程序是否可以正常执行？“发车了”打印了多少次？</h3>
+<div class="code-wrap"><pre><code class="language-java">import java.util.concurrent.*;
+public class TestMain {
+    public static void main(String[] args) {
+        CyclicBarrier cyclicBarrier = new CyclicBarrier(4, new Runnable() {
+            @Override
+            public void run() {
+                System.out.println("发车了");
+            }
+        });
+        for (int i = 0; i &lt; 4; i++) {
+            new Thread(new CyclicWorker(cyclicBarrier)).start();
+        }
+    }
+    static class CyclicWorker implements Runnable {
+        private CyclicBarrier cyclicBarrier;
+
+        CyclicWorker(CyclicBarrier cyclicBarrier) {
+            this.cyclicBarrier = cyclicBarrier;
+        }
+        @Override
+        public void run() {
+            for (int i = 0; i &lt; 2; i++) {
+                System.out.println("乘客：" + i);
+                try {
+                    cyclicBarrier.await();
+                    System.out.println("乘客 II：" + i);
+                    cyclicBarrier.await();
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                } catch (BrokenBarrierException e) {
+                    e.printStackTrace();
+                }
+            }
+        }
+    }
+}</code></pre></div>
+<p>答：可以正常执行，因为执行了两次 await()，所以“发车了”打印了 4 次。</p>
+<h2 id="sec-15">总结</h2>
+<p>本文我们介绍了四种比 synchronized 更高级的线程同步类，其中 CountDownLatch、CyclicBarrier、Phaser 功能比较类似都是实现线程间的等待，只是它们的侧重点有所不同，其中 CountDownLatch 一般用于等待一个或多个线程执行完，才执行当前线程，并且 CountDownLatch 不能重复使用；CyclicBarrier 用于等待一组线程资源都进入屏障点再共同执行；Phaser 是 JDK 7 提供的功能更加强大和更加灵活的线程辅助工具，等待所有线程达到之后，继续或开始新的一组任务，Phaser 提供了动态增加和消除线程同步个数功能。而 Semaphore 提供的功能更像锁，用于控制一组资源的访问权限。</p>
+<blockquote><p><a href="https://github.com/vipstone/java-interview/tree/master/interview-code/src/main/java/com/interview" target="_blank" rel="noreferrer">点击此处下载本文源码</a></p></blockquote></section><nav class="chapter-pager" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-22.html"><span>← 上一篇</span><strong>22　synchronized 和 ReentrantLock</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-24.html"><span>下一篇 →</span><strong>24　Java 中的各种锁和 CAS</strong></a></nav>
       <footer class="page-footer">
         <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-27</span>
         <a href="index.html">回到总览</a>

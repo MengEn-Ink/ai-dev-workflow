@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="算术与条件运算符、if / switch / 循环">
-  <title>05　运算符和流程控制 · DeliveryAI 知识体系</title>
+  <meta name="description" content="异常体系、try-catch-finally、受检异常与常见异常题">
+  <title>05　异常处理 · DeliveryAI 知识体系</title>
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/aihero-theme.css">
 </head>
@@ -32,265 +32,162 @@
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-inner">
         <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">全书</div><a class="side-link" href="book.html">全书目录</a><a class="side-link" href="book-01-foundations.html">01 基础</a><a class="side-link" href="book-02-context.html">02 上下文</a><a class="side-link" href="book-03-runtime.html">03 运行时</a><a class="side-link" href="book-04-orchestration.html">04 编排</a><a class="side-link" href="book-05-quality.html">05 评测与 E2E</a><a class="side-link" href="book-06-deliveryai.html">06 项目实战</a><a class="side-link" href="book-07-interview.html">07 面试与复盘</a><a class="side-link" href="book-appendix.html">附录</a></div><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a><a class="side-link" href="knowledge-map.html">页面体系</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a><a class="side-link" href="architecture-cloud.html">公有云与私有化</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a><a class="side-link" href="agent-dev-evaluation-a-side.html">A 面四维</a><a class="side-link" href="java-backend-interview.html">Java 后端面试讲义</a><a class="side-link" href="java-interview-column.html">Java 面试全解析</a></div></nav>
-        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">算术运算符</a></li><li class="toc-l2"><a href="#sec-2">条件运算符（三元运算符）</a></li><li class="toc-l2"><a href="#sec-3">流程控制</a></li><li class="toc-l3"><a href="#sec-4">1 条件语句</a></li><li class="toc-l3"><a href="#sec-5">2 循环</a></li><li class="toc-l3"><a href="#sec-6">3 确定循环</a></li><li class="toc-l3"><a href="#sec-7">4 多重选择</a></li><li class="toc-l2"><a href="#sec-8">相关面试题</a></li><li class="toc-l3"><a href="#sec-9">1. Java 中 i++ 和 ++i 有什么区别？</a></li><li class="toc-l3"><a href="#sec-10">2. 以下代码 i 的值是多少？</a></li><li class="toc-l3"><a href="#sec-11">3. 以下代码 i2 和 i3 的值分别为多少？</a></li><li class="toc-l3"><a href="#sec-12">4. 以下代码能不能正常执行？</a></li><li class="toc-l3"><a href="#sec-13">5. 以下 switch 执行的结果是什么？</a></li><li class="toc-l3"><a href="#sec-14">6. switch 能否用于 byte 类型的判断上？能否用于 long 类型的判断上？</a></li><li class="toc-l3"><a href="#sec-15">7. while 必须配合 break 一起使用的说法正确吗？</a></li><li class="toc-l3"><a href="#sec-16">8. 以下代码可以正常运行吗？为什么？</a></li><li class="toc-l3"><a href="#sec-17">9. 以下的程序执行结果什么？</a></li><li class="toc-l3"><a href="#sec-18">10. 以下程序输出的结果是？</a></li><li class="toc-l3"><a href="#sec-19">11. 以下代码循环执行了几次？</a></li><li class="toc-l3"><a href="#sec-20">12. 以下代码输出的结果是？</a></li><li class="toc-l3"><a href="#sec-21">13. 以下代码输出的结果是？</a></li></ul></nav></div>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">异常处理基础介绍</a></li><li class="toc-l2"><a href="#sec-2">异常处理的发展</a></li><li class="toc-l2"><a href="#sec-3">异常处理的基本原则</a></li><li class="toc-l2"><a href="#sec-4">异常处理对程序性能的影响</a></li><li class="toc-l2"><a href="#sec-5">相关面试题</a></li><li class="toc-l3"><a href="#sec-6">1. try 可以单独使用吗？</a></li><li class="toc-l3"><a href="#sec-7">2. 以下 try-catch 可以正常运行吗？</a></li><li class="toc-l3"><a href="#sec-8">3. 以下 try-finally 可以正常运行吗？</a></li><li class="toc-l3"><a href="#sec-9">4. 以下代码 catch 里也发生了异常，程序会怎么执行？</a></li><li class="toc-l3"><a href="#sec-10">5. 以下代码 finally 里也发生了异常，程序会怎么运行？</a></li><li class="toc-l3"><a href="#sec-11">6. 常见的运行时异常都有哪些？</a></li><li class="toc-l3"><a href="#sec-12">7. Exception 和 Error 有什么区别？</a></li><li class="toc-l3"><a href="#sec-13">8. throw 和 throws 的区别是什么？</a></li><li class="toc-l3"><a href="#sec-14">9. Integer.parseInt(null) 和 Double.parseDouble(null) 抛出的异常一样吗？为什么？</a></li><li class="toc-l3"><a href="#sec-15">10. NoClassDefFoundError 和 ClassNoFoundException 有什么区别？</a></li><li class="toc-l3"><a href="#sec-16">11. 使用 try-catch 为什么比较耗费性能？</a></li><li class="toc-l3"><a href="#sec-17">12. 常见的 OOM 原因有哪些？</a></li><li class="toc-l3"><a href="#sec-18">13. 以下程序的返回结果是？</a></li><li class="toc-l3"><a href="#sec-19">14. finally、finalize 的区别是什么？</a></li><li class="toc-l3"><a href="#sec-20">15. 为什么 finally 总能被执行？</a></li></ul></nav></div>
       </div>
     </aside>
     <main class="content" id="mainContent">
-      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA INTERVIEW · 基础篇</span><h1>05　运算符和流程控制</h1><p class="page-lead">算术与条件运算符、if / switch / 循环</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>5 / 40</strong><span>篇</span></div><div><strong>5 分钟</strong><span>预计阅读</span></div><div><strong>13</strong><span>道面试题</span></div></div></aside></header><nav class="chapter-pager compact" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-04.html"><span>← 上一篇</span><strong>04　深入理解字符串</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-06.html"><span>下一篇 →</span><strong>06　异常处理</strong></a></nav><section class="doc-part"><blockquote><p>说明：原专栏配图所在图床已下线，无法迁移；本节保留完整文字内容，涉及图的结论以正文说明为准。</p></blockquote>
-<h2 id="sec-1">算术运算符</h2>
-<p>Java 中的算法运算符，包括以下几种：</p>
-<div class="table-wrap"><table><thead><tr><th><strong>算术运算符</strong></th><th><strong>名称</strong></th><th><strong>举例</strong></th></tr></thead><tbody><tr><th>+</th><td>加法</td><td>1+2=3</td></tr><tr><th>-</th><td>减法</td><td>2-1=1</td></tr><tr><th>*</th><td>乘法</td><td>2*3=6</td></tr><tr><th>/</th><td>除法</td><td>24/8=3</td></tr><tr><th>%</th><td>求余</td><td>24%7=3</td></tr><tr><th>++</th><td>自增1</td><td>int i=1;i++</td></tr><tr><th>--</th><td>自减1</td><td>int i=1;i--</td></tr></tbody></table></div>
-<p>我们本讲要重点讲的是 “++” 和 “--”，其他的算术运算符相对比较简单直观，本讲就不花精力去讲解了，之所以要把 “++” 和 “--”单独拿出来讲，是因为在使用他们的时候有很多坑需要开发者注意，最重要的是 “++” 和 “--” 也是面试中高频出现的面试题。</p>
-<p>先来看 “++” 的基本使用：</p>
-<div class="code-wrap"><pre><code class="language-java">int i = 1;
-int i2 = ++i; // ++i 相当于 i = 1+i;
-System.out.println(i);  // 2
-System.out.println(i2); // 2</code></pre></div>
-<p><strong><code>++i</code> 和 <code>i++</code> 的区别</strong></p>
-<ul class="md-list"><li><code>++i</code> 先自加再赋值</li><li><code>i++</code> 先赋值再自加</li></ul>
-<p>比如：</p>
-<div class="code-wrap"><pre><code class="language-java">int i = 0;
-int i2 = i++;
-int j = 0;
-int j2 = ++j;
-System.out.println("i2=" + i2);
-System.out.println("j2=" + j2);</code></pre></div>
-<p>输出的结果：</p>
-<div class="code-wrap"><pre><code class="language-text">i2=0
-j2=1</code></pre></div>
-<p>代码解析：<code>i++</code> 是先给 i2 赋值再自身 +1 ，所以 i2 等于0，而 <code>++j</code> 是先自加等于 1 之后，再赋值给 j2，所以 j2 等于 1。</p>
-<p><strong>注意事项</strong></p>
-<p>++/-- 是非线程安全的，也就是说 ++/-- 操作在多线程下可能会引发混乱，例如下面代码：</p>
-<div class="code-wrap"><pre><code class="language-java">new Thread() {
-    @Override
-    public void run() {
-        for (int i = 0; i &lt; 100000; i++) {
-            System.out.println("thread:" + this.getName() + ",count=" + (++count));
-        }
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA INTERVIEW · 基础篇</span><h1>05　异常处理</h1><p class="page-lead">异常体系、try-catch-finally、受检异常与常见异常题</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>5 / 37</strong><span>篇</span></div><div><strong>7 分钟</strong><span>预计阅读</span></div><div><strong>15</strong><span>道面试题</span></div></div></aside></header><nav class="chapter-pager compact" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-04.html"><span>← 上一篇</span><strong>04　运算符和流程控制</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-06.html"><span>下一篇 →</span><strong>06　时间操作</strong></a></nav><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图解</span><h2>异常体系速记</h2></div><span class="diagram-badge">层级</span></div><div class="diagram-body"><div class="stack"><div class="stack-layer accent-rose"><span class="layer-index">01</span><div><strong>Throwable</strong><p>所有异常和错误的根类，只有它及其子类能被 throw。</p></div></div><div class="stack-layer accent-amber"><span class="layer-index">02</span><div><strong>Error</strong><p>严重错误，程序一般无法处理，如 OutOfMemoryError、StackOverflowError。</p></div></div><div class="stack-layer accent-blue"><span class="layer-index">03</span><div><strong>Exception</strong><p>程序可以处理的异常，分为受检异常和运行时异常。</p></div></div><div class="stack-layer accent-teal"><span class="layer-index">04</span><div><strong>受检异常</strong><p>IOException、SQLException 等，编译期强制捕获或声明抛出。</p></div></div><div class="stack-layer accent-green"><span class="layer-index">05</span><div><strong>运行时异常</strong><p>RuntimeException 及其子类，如空指针、越界，编译器不强制处理。</p></div></div></div></div><p class="diagram-caption">先分清 Error 与 Exception，再区分受检异常和 RuntimeException。</p></section><section class="doc-part"><blockquote><p>说明：原专栏配图所在图床已下线，无法恢复；本节补充了原创讲解图梳理主线，具体细节以正文文字为准。</p></blockquote>
+<p>在程序开发中，异常处理也是我们经常使用到的模块，只是平常很少去深究异常模块的一些知识点。比如，try-catch 处理要遵循的原则是什么，finally 为什么总是能执行，try-catch 为什么比较消耗程序的执行性能等问题，我们本讲内容都会给出相应的答案，当然还有面试中经常被问到的异常模块的一些面试题，也是我们本篇要讲解的重点内容。</p>
+<h2 id="sec-1">异常处理基础介绍</h2>
+<p>先来看看 <strong>异常处理的语法格式</strong> ：</p>
+<blockquote><p>try{ ... } catch(Exception e){ ... } finally{ ... }</p></blockquote>
+<p>其中，</p>
+<ul class="md-list"><li><strong>try</strong> ：是用来监测可能会出现异常的代码段。</li><li><strong>catch</strong> ：是用来捕获 try 代码块中某些代码引发的异常，如果 try 里面没有异常发生，那么 catch 也一定不会执行。在 Java 语言中，try 后面可以有多个 catch 代码块，用来捕获不同类型的异常，需要注意的是前面的 catch 捕获异常类型一定不能包含后面的异常类型，这样的话，编译器会报错。</li><li><strong>finally</strong> ：不论 try-catch 如何执行，finally 一定是最后执行的代码块，所有通常用来处理一些资源的释放，比如关闭数据库连接、关闭打开的系统资源等。</li></ul>
+<p><strong>异常处理的基本使用</strong> ，具体可以参考下面的代码段：</p>
+<div class="code-wrap"><pre><code class="language-java">try {
+    int i = 10 / 0;
+} catch (ArithmeticException e) {
+    System.out.println(e);
+} finally {
+    System.out.println("finally");
+}</code></pre></div>
+<p><strong>多 catch 的使用</strong> ，具体可以参考下面的代码段：</p>
+<div class="code-wrap"><pre><code class="language-java">try {
+    int i = Integer.parseInt(null);
+} catch (ArithmeticException ae) {
+    System.out.println("ArithmeticException");
+} catch (NullPointerException ne) {
+    System.out.println("NullPointerException");
+} catch (Exception e) {
+    System.out.println("Exception");
+}</code></pre></div>
+<p>需要注意的是 Java 虚拟机会从上往下匹配错误类型，因此前面的 catch 异常类型不能包含后面的异常类型。比如上面的代码如果把 Exception 放在最前面编译器就会报错，具体可以参考下面的图片。</p>
+<h2 id="sec-2">异常处理的发展</h2>
+<p>随着 Java 语言的发展，JDK 7 的时候引入了一些更加便利的特性，用来更方便的处理异常信息，如 try-with-resources 和 multiple catch，具体可以参考下面的代码段：</p>
+<div class="code-wrap"><pre><code class="language-java">try (FileReader fileReader = new FileReader("");
+     FileWriter fileWriter = new FileWriter("")) { // try-with-resources
+    System.out.println("try");
+} catch (IOException | NullPointerException e) { // multiple catch
+    System.out.println(e);
+}</code></pre></div>
+<h2 id="sec-3">异常处理的基本原则</h2>
+<p>先来看下面这段代码，有没有发现一些问题？</p>
+<div class="code-wrap"><pre><code class="language-java">try {
+  // ...
+  int i = Integer.parseInt(null);
+} catch (Exception e) {
+}</code></pre></div>
+<p>以上的这段代码，看似“正常”，却违背了异常处理的两个基本原则：</p>
+<ul class="md-list"><li>第一，尽量不要捕获通用异常，也就是像 Exception 这样的异常，而是应该捕获特定异常，这样更有助于你发现问题；</li><li>第二，不要忽略异常，像上面的这段代码只是加了 catch，但没有进行如何的错误处理，信息就已经输出了，这样在程序出现问题的时候，根本找不到问题出现的原因，因此要切记不要直接忽略异常。</li></ul>
+<h2 id="sec-4">异常处理对程序性能的影响</h2>
+<p>异常处理固然好用，但一定不要滥用，比如下面的代码片段：</p>
+<div class="code-wrap"><pre><code class="language-java">// 使用 com.alibaba.fastjson
+JSONArray array = new JSONArray();
+String jsonStr = "{'name':'laowang'}";
+try {
+    array = JSONArray.parseArray(jsonStr);
+} catch (Exception e) {
+    array.add(JSONObject.parse(jsonStr));
+}
+System.out.println(array.size());</code></pre></div>
+<p>这段代码是借助了 try-catch 去处理程序的业务逻辑，通常是不可取的，原因包括下列两个方面。</p>
+<ul class="md-list"><li>try-catch 代码段会产生额外的性能开销，或者换个角度说，它往往会影响 JVM 对代码进行优化，因此建议仅捕获有必要的代码段，尽量不要一个大的 try 包住整段的代码；与此同时，利用异常控制代码流程，也不是一个好主意，远比我们通常意义上的条件语句（if/else、switch）要低效。</li><li>Java 每实例化一个 Exception，都会对当时的栈进行快照，这是一个相对比较重的操作。如果发生的非常频繁，这个开销可就不能被忽略了。</li></ul>
+<p>以上使用 try-catch 处理业务的代码，可以修改为下列代码：</p>
+<div class="code-wrap"><pre><code class="language-java">// 使用 com.alibaba.fastjson
+JSONArray array = new JSONArray();
+String jsonStr = "{'name':'laowang'}";
+if (null != jsonStr &amp;&amp; !jsonStr.equals("")) {
+    String firstChar = jsonStr.substring(0, 1);
+    if (firstChar.equals("{")) {
+        array.add(JSONObject.parse(jsonStr));
+    } else if (firstChar.equals("[")) {
+        array = JSONArray.parseArray(jsonStr);
     }
-}.start();
-new Thread() {
-    @Override
-    public void run() {
-        for (int i = 0; i &lt; 100000; i++) {
-            System.out.println("thread:" + this.getName() + ",count=" + (++count));
-        }
-    }
-}.start();</code></pre></div>
-<p>执行的结果，如下图：</p>
-<p>如上图所示，每台机器的执行可能略有差距，但大多数情况下并不能给我们想要的真实值 200000。</p>
-<p><strong>原理分析</strong></p>
-<p>“++” 操作在多线程下引发混乱的原因：因为 ++ 操作对于底层操作系统来说，并不是一条 CPU 操作指令，而是三条 CPU 操作指令——取值、累加、存储，因此无法保证原子性，就会出现上面代码执行后的误差。</p>
-<p><strong>如何避免 ++/-- 操作在多线程下的“误差”？</strong></p>
-<ul class="md-list"><li>方法一：++/-- 操作放在同步块 synchronized 中。</li><li>方法二：自己申明锁，把 ++/-- 操作放入其中。</li><li>方法三：使用 AtomicInteger 类型替代 int 类型。</li></ul>
-<p>最后，因为 -- 的语法和 ++ 完全一致，所以 -- 的操作，请参照上面的 ++ 语法。</p>
-<h2 id="sec-2">条件运算符（三元运算符）</h2>
-<p>条件运算符（?:）也叫“三元运算符”。</p>
-<p>语法：</p>
-<blockquote><p>布尔表达式 ? 表达式1 ：表达式2</p></blockquote>
-<p>运算过程：如果布尔表达式的值为 true，则返回 <strong>表达式 1 的值</strong> ，否则返回 <strong>表达式 2 的值</strong> 。</p>
-<p>例如：</p>
-<div class="code-wrap"><pre><code class="language-java">String s = 3 &gt; 1 ? "三大于一" : "三小于一";
-System.out.println(s);</code></pre></div>
-<p>执行结果：<code>三大于一</code>。</p>
-<h2 id="sec-3">流程控制</h2>
-<p>在 Java 语言中使用条件语句和循环结构来实现流程控制。</p>
-<h3 id="sec-4">1 条件语句</h3>
-<p>条件语句的语法格式：</p>
-<blockquote><p>if(......) ......</p></blockquote>
-<p>其中的条件判断必须使用括号括起来不能省略。</p>
-<p>基础用法使用：</p>
-<div class="code-wrap"><pre><code class="language-java">int i = 1;
-if (i &gt; 1) {
-    System.out.println("i大于一");
-} else if (i == 1) {
-    System.out.println("i等于一");
-} else {
-    System.out.println("其他");
+}
+System.out.println(array.size());</code></pre></div>
+<h2 id="sec-5">相关面试题</h2>
+<h3 id="sec-6" class="md-q">1. try 可以单独使用吗？</h3>
+<p>答：try 不能单独使用，否则就失去了 try 的意义和价值。</p>
+<h3 id="sec-7" class="md-q">2. 以下 try-catch 可以正常运行吗？</h3>
+<div class="code-wrap"><pre><code class="language-java">try {
+    int i = 10 / 0;
+} catch {
+    System.out.println("last");
 }</code></pre></div>
-<h3 id="sec-5">2 循环</h3>
-<p>while 当条件成立的时候执行下一条语句。</p>
-<p>while 语法格式：</p>
-<blockquote><p>while(......) ......</p></blockquote>
-<p>基本语法使用：</p>
-<div class="code-wrap"><pre><code class="language-java">int i = 0;
-  while (i &lt; 3) {
-  System.out.println(++i);
+<p>答：不能正常运行，catch 后必须包含异常信息，如 catch (Exception e)。</p>
+<h3 id="sec-8" class="md-q">3. 以下 try-finally 可以正常运行吗？</h3>
+<div class="code-wrap"><pre><code class="language-java">try {
+    int i = 10 / 0;
+} finally {
+    System.out.println("last");
 }</code></pre></div>
-<p>while 是先判断再决定是否执行，有可能一次也不执行，如果希望至少执行一次，可以使用 do/while。</p>
-<p>do/while 语法格式：</p>
-<blockquote><p>do{......}while(......);</p></blockquote>
-<p>基本语法使用：</p>
-<div class="code-wrap"><pre><code class="language-java">int i = 0;
-do {
-  System.out.println(++i);
-} while (i &lt; 3);</code></pre></div>
-<h3 id="sec-6">3 确定循环</h3>
-<p>for 循环是程序中最长使用的循环之一，它是利用每次迭代之后更新计数器来控制循环的次数。</p>
-<p>for 语法格式：</p>
-<blockquote><p>for(int i=0;i&lt;n;i++){ ...... }</p></blockquote>
-<p>基础语法使用：</p>
-<div class="code-wrap"><pre><code class="language-java">for (int i = 0; i &lt; 10; i++) {
-    System.out.println("i=" + i);
-}</code></pre></div>
-<p>for 循环中可使用关键字 continue，跳过后续操作，继续下一次迭代。</p>
-<p>例如：</p>
-<div class="code-wrap"><pre><code class="language-java">for (int i = 1; i &lt; 4; i++) {
-    if (i == 2) continue;
-    System.out.println("i=" + i);
-}</code></pre></div>
-<p>执行结果：</p>
-<div class="code-wrap"><pre><code class="language-text">i=1
-i=3</code></pre></div>
-<p>如结果所示，第二次循环就会跳过，执行下一次循环。</p>
-<p><strong>for 注意事项</strong></p>
-<p>在循环中检查两个浮点数是否相等要格外小心，例如下面代码：</p>
-<div class="code-wrap"><pre><code class="language-java">public static void main(String[] args) {
-    for (float i = 0; i != 1; i += 0.1) {
-        System.out.println(i);
+<p>答：可以正常运行。</p>
+<h3 id="sec-9" class="md-q">4. 以下代码 catch 里也发生了异常，程序会怎么执行？</h3>
+<div class="code-wrap"><pre><code class="language-java">try {
+    int i = 10 / 0;
+    System.out.println("try");
+} catch (Exception e) {
+    int j = 2 / 0;
+    System.out.println("catch");
+} finally {
+    System.out.println("finally");
+}
+System.out.println("main");</code></pre></div>
+<p>答：程序会打印出 finally 之后抛出异常并终止运行。</p>
+<h3 id="sec-10" class="md-q">5. 以下代码 finally 里也发生了异常，程序会怎么运行？</h3>
+<div class="code-wrap"><pre><code class="language-java">try {
+    System.out.println("try");
+} catch (Exception e) {
+    System.out.println("catch");
+} finally {
+    int k = 3 / 0;
+    System.out.println("finally");
+}
+System.out.println("main");</code></pre></div>
+<p>答：程序在输出 try 之后抛出异常并终止运行，不会再执行 finally 异常之后的代码。</p>
+<h3 id="sec-11" class="md-q">6. 常见的运行时异常都有哪些？</h3>
+<p>答：常见的运行时异常如下：</p>
+<ul class="md-list"><li>java.lang.NullPointerException 空指针异常；出现原因：调用了未经初始化的对象或者是不存在的对象；</li><li>java.lang.ClassNotFoundException 指定的类找不到；出现原因：类的名称和路径加载错误，通常是程序</li></ul>
+<p>试图通过字符串来加载某个类时引发的异常；</p>
+<ul class="md-list"><li>java.lang.NumberFormatException 字符串转换为数字异常；出现原因：字符型数据中包含非数字型字符；</li><li>java.lang.IndexOutOfBoundsException 数组角标越界异常，常见于操作数组对象时发生；</li><li>java.lang.ClassCastException 数据类型转换异常；</li><li>java.lang.NoClassDefFoundException 未找到类定义错误；</li><li>java.lang.NoSuchMethodException 方法不存在异常；</li><li>java.lang.IllegalArgumentException 方法传递参数错误。</li></ul>
+<h3 id="sec-12" class="md-q">7. Exception 和 Error 有什么区别？</h3>
+<p>答：Exception 和 Error 都属于 Throwable 的子类，在 Java 中只有 Throwable 及其之类才能被捕获或抛出，它们的区别如下：</p>
+<ul class="md-list"><li>Exception（异常）是程序正常运行中，可以预期的意外情况，并且可以使用 try/catch 进行捕获处理的。Exception 又分为运行时异常（Runtime Exception）和受检查的异常（Checked Exception），运行时异常编译能通过，但如果运行过程中出现这类未处理的异常，程序会终止运行；而受检查的异常，要么用 try/catch 捕获，要么用 throws 字句声明抛出，否则编译不会通过。</li><li>Error（错误）是指突发的非正常情况，通常是不可以恢复的，比如 Java 虚拟机内存溢出，诸如此类的问题叫做 Error。</li></ul>
+<h3 id="sec-13" class="md-q">8. throw 和 throws 的区别是什么？</h3>
+<p>答：它们的区别如下：</p>
+<ul class="md-list"><li>throw 语句用在方法体内，表示抛出异常由方法体内的语句处理，执行 throw 一定是抛出了某种异常；</li><li>throws 语句用在方法声明的后面，该方法的调用者要对异常进行处理，throws 代表可能会出现某种异常，并不一定会发生这种异常。</li></ul>
+<h3 id="sec-14" class="md-q">9. Integer.parseInt(null) 和 Double.parseDouble(null) 抛出的异常一样吗？为什么？</h3>
+<p>答：Integer.parseInt(null) 和 Double.parseDouble(null) 抛出的异常类型不一样，如下所示：</p>
+<ul class="md-list"><li>Integer.parseInt(null) 抛出的异常是 NumberFormatException；</li><li>Double.parseDouble(null) 抛出的异常是 NullPointerException。</li></ul>
+<p>至于为什么会产生不同的异常，其实没有特殊的原因，主要是由于这两个功能是不同人开发的，因而就产生了两种不同的异常信息。</p>
+<h3 id="sec-15" class="md-q">10. NoClassDefFoundError 和 ClassNoFoundException 有什么区别？</h3>
+<ul class="md-list"><li>NoClassDefFoundError 是 Error（错误）类型，而 ClassNoFoundExcept 是 Exception（异常）类型；</li><li>ClassNoFoundExcept 是 Java 使用 Class.forName 方法动态加载类，没有加载到，就会抛出 ClassNoFoundExcept 异常；</li><li>NoClassDefFoundError 是 Java 虚拟机或者 ClassLoader 尝试加载类的时候却找不到类订阅导致的，也就是说要查找的类在编译的时候是存在的，运行的时候却找不到，这个时候就会出现 NoClassDefFoundError 的错误。</li></ul>
+<h3 id="sec-16" class="md-q">11. 使用 try-catch 为什么比较耗费性能？</h3>
+<p>答：这个问题要从 JVM（Java 虚拟机）层面找答案了。首先 Java 虚拟机在构造异常实例的时候需要生成该异常的栈轨迹，这个操作会逐一访问当前线程的栈帧，并且记录下各种调试信息，包括栈帧所指向方法的名字，方法所在的类名、文件名，以及在代码中的第几行触发该异常等信息，这就是使用异常捕获耗时的主要原因了。</p>
+<h3 id="sec-17" class="md-q">12. 常见的 OOM 原因有哪些？</h3>
+<p>答：常见的 OOM 原因有以下几个：</p>
+<ul class="md-list"><li>数据库资源没有关闭；</li><li>加载特别大的图片；</li><li>递归次数过多，并一直操作未释放的变量。</li></ul>
+<h3 id="sec-18" class="md-q">13. 以下程序的返回结果是？</h3>
+<div class="code-wrap"><pre><code class="language-java">public static int getNumber() {
+    try {
+        int number = 0 / 1;
+        return 2;
+    } finally {
+        return 3;
     }
 }</code></pre></div>
-<p>循环永远不会停下来，由于舍入误差，因为 0.1 无法精确的用二级制表示，所以上面代码到 0.9000001 之后，会直接跳到 1.0000001，不会等于 1，所以循环就永远不会停下来。</p>
-<h3 id="sec-7">4 多重选择</h3>
-<p>switch 的特点是可以判断多个条件，if 的特点是执行少量判断，它们两个刚好形成互补的关系。</p>
-<p>switch 语法格式：</p>
-<blockquote><p>switch(......){ case 1: ...... break; ...... default: ...... break; }</p></blockquote>
-<p>switch 基础使用：</p>
-<div class="code-wrap"><pre><code class="language-java">int i = 3;
-switch (i) {
-    case 1:
-        System.out.println("等于1");
-        break;
-    case 2:
-        System.out.println("等于2");
-        break;
-    case 3:
-        System.out.println("等于3");
-        break;
-    default:
-        System.out.println("等于其他");
-        break;
-}</code></pre></div>
-<p>可用于 case 的类型有：</p>
-<ul class="md-list"><li>byte、char、short、int</li><li>枚举</li><li>字符串（Java SE 7 新加入）</li></ul>
-<p><strong>switch 注意事项</strong></p>
-<p>switch 使用时，每个选项最末尾一定不要忘记加 break 关键字，否则会执行多个条件。</p>
-<p>案例：</p>
-<div class="code-wrap"><pre><code class="language-java">int i = 1;
-switch (i) {
-    case 1:
-        System.out.println("等于1");
-    case 2:
-        System.out.println("等于2");
-    case 3:
-        System.out.println("等于3");
-    default:
-        System.out.println("等于其他");
-}</code></pre></div>
-<p>程序执行的结果：</p>
-<div class="code-wrap"><pre><code class="language-text">等于1
-等于2
-等于3
-等于其他</code></pre></div>
-<p>所以使用 switch 时，每个选项的末尾一定得加 break 关键字。</p>
-<h2 id="sec-8">相关面试题</h2>
-<h3 id="sec-9" class="md-q">1. Java 中 i++ 和 ++i 有什么区别？</h3>
-<p>答：i 先赋值再运算；i 先运算再赋值。</p>
-<p>示例代码：</p>
-<div class="code-wrap"><pre><code class="language-java">int i = 0;
-int i2 = i++;
-int j = 0;
-int j2 = ++j;
-System.out.println("i2=" + i2);
-System.out.println("j2=" + j2);</code></pre></div>
-<p>输出结果：i2=0，j2=1</p>
-<h3 id="sec-10" class="md-q">2. 以下代码 i 的值是多少？</h3>
-<div class="code-wrap"><pre><code class="language-java">int i = 0;
-i = i++;
-System.out.println(i);</code></pre></div>
-<p>答：i=0</p>
-<p>题目解析：因为 Java 虚拟机在执行 i++ 时，把这个值有赋值给了 i，而 i++ 是先赋值再相加，所以这个时候 i 接收到的结果自然是 0 了。</p>
-<h3 id="sec-11" class="md-q">3. 以下代码 i2 和 i3 的值分别为多少？</h3>
-<div class="code-wrap"><pre><code class="language-java">int i = 0;
-int i2 = i++;
-int i3 = ++i;</code></pre></div>
-<p>答：i2=0，i3=2</p>
-<h3 id="sec-12" class="md-q">4. 以下代码能不能正常执行？</h3>
-<div class="code-wrap"><pre><code class="language-java">if (true) System.out.println("laowang");</code></pre></div>
-<p>答：可以正常执行，其中判断条件的括号不能省略，大括号是可以省略的（作者并不建议为了省代码的而牺牲代码的可读性）。</p>
-<h3 id="sec-13" class="md-q">5. 以下 switch 执行的结果是什么？</h3>
-<div class="code-wrap"><pre><code class="language-java">int num = 1;
-switch (num) {
-    case 0:
-        System.out.print("0");
-    case 1:
-        System.out.print("1");
-    case 2:
-        System.out.print("2");
-    case 3:
-        System.out.print("3");
-    default:
-        System.out.print("default");
-}</code></pre></div>
-<p>答：123default</p>
-<h3 id="sec-14" class="md-q">6. switch 能否用于 byte 类型的判断上？能否用于 long 类型的判断上？</h3>
-<p>答：switch 支持 byte 类型的判断，不支持 long 类型的判断。</p>
-<p>题目解析：switch 支持的全部类型（JDK 8）：char、byte、short、int、Charachter、Byte、Short、Integer、String、enum。</p>
-<h3 id="sec-15" class="md-q">7. while 必须配合 break 一起使用的说法正确吗？</h3>
-<p>答：错误，while 可以单独使用。</p>
-<p>例如：</p>
-<div class="code-wrap"><pre><code class="language-java">int i = 0;
-while (i &lt; 3) {
-    System.out.println(++i);
-}</code></pre></div>
-<h3 id="sec-16" class="md-q">8. 以下代码可以正常运行吗？为什么？</h3>
-<div class="code-wrap"><pre><code class="language-java">int i = 0;
-while (i &lt; 3) {
-    if (i == 2) {
-        return;
-    }
-    System.out.println(++i);
-}</code></pre></div>
-<p>答：可以正常运行，这里的 return 和 break 的效果是一致的，while 可以配合 return 或 break 一起使用。</p>
-<h3 id="sec-17" class="md-q">9. 以下的程序执行结果什么？</h3>
-<div class="code-wrap"><pre><code class="language-java">int i = 0;
-do {
-  System.out.println(++i);
-} while (i &lt; 3)</code></pre></div>
-<p>答：编译器报错，do/while 之后必须使用分号 <code>;</code> 结尾。</p>
-<h3 id="sec-18" class="md-q">10. 以下程序输出的结果是？</h3>
-<div class="code-wrap"><pre><code class="language-java">String s = new String("laowang");
-String s2 = new String("laowang");
-System.out.println(s == s2);
-switch (s) {
-    case "laowang":
-        System.out.println("laowang");
-        break;
-    default:
-        System.out.println("default");
-        break;
-}</code></pre></div>
-<p>A：true,default B：false,default C：false,laowang D：true,laowang</p>
-<p>答：C</p>
-<h3 id="sec-19" class="md-q">11. 以下代码循环执行了几次？</h3>
-<div class="code-wrap"><pre><code class="language-java">for (float i = 0; i != 10; i += 0.1) {
-    System.out.println("hi");
-}</code></pre></div>
-<p>答：无数次，循环永远不会停下来。由于舍入误差，因为 0.1 无法精确的用二级制表示，所以上面代码到 0.9000001 之后，会直接跳到 1.0000001，不会等于 1，所以循环就永远不会停下来。</p>
-<h3 id="sec-20" class="md-q">12. 以下代码输出的结果是？</h3>
-<div class="code-wrap"><pre><code class="language-java">int num = -4;
-System.out.println(num % 2 == 1 || num % 2 == -1);</code></pre></div>
-<p>A：1 B：-1 C：true D：false</p>
-<p>答：D</p>
-<p>题目解析：-4 % 2 = 0 既不等于 1 也不等于 -1，所以结果为 false。</p>
-<h3 id="sec-21" class="md-q">13. 以下代码输出的结果是？</h3>
-<div class="code-wrap"><pre><code class="language-java">int num = 4;
-num = ((num &amp; 1) == 1);
-System.out.println(num);</code></pre></div>
-<p>A：4 B：1 C：以上都不是</p>
-<p>答：C</p>
-<p>题目解析：== 运算返回的是 boolean 类型，不能使用 int 接收，所以程序会报错。</p>
-<ul class="md-list"><li><em> </em></li></ul></section><nav class="chapter-pager" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-04.html"><span>← 上一篇</span><strong>04　深入理解字符串</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-06.html"><span>下一篇 →</span><strong>06　异常处理</strong></a></nav>
+<p>A：0</p>
+<p>B：2</p>
+<p>C：3</p>
+<p>D：1</p>
+<p>答：3</p>
+<p>题目解析：程序最后一定会执行 finally 里的代码，会把之前的结果覆盖为 3。</p>
+<h3 id="sec-19" class="md-q">14. finally、finalize 的区别是什么？</h3>
+<p>答：finally、finalize 的区别如下：</p>
+<ul class="md-list"><li>finally 是异常处理语句的一部分，表示总是执行；</li><li>finalize 是 Object 类的一个方法，子类可以覆盖该方法以实现资源清理工作，垃圾回收之前会调用此方法。</li></ul>
+<h3 id="sec-20" class="md-q">15. 为什么 finally 总能被执行？</h3>
+<p>答：finally 总会被执行，都是编译器的作用，因为编译器在编译 Java 代码时，会复制 finally 代码块的内容，然后分别放在 try-catch 代码块所有的正常执行路径及异常执行路径的出口中，这样 finally 才会不管发生什么情况都会执行。</p>
+<ul class="md-list"><li><em> </em></li></ul></section><nav class="chapter-pager" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-04.html"><span>← 上一篇</span><strong>04　运算符和流程控制</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-06.html"><span>下一篇 →</span><strong>06　时间操作</strong></a></nav>
       <footer class="page-footer">
         <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-27</span>
         <a href="index.html">回到总览</a>
