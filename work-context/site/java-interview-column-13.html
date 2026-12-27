@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="《Java 面试全解析》">
+  <meta name="description" content="List / Set / Queue 家族、集合与数组互转、比较器">
   <title>13　集合详解之 Collection · DeliveryAI 知识体系</title>
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/aihero-theme.css">
@@ -36,7 +36,7 @@
       </div>
     </aside>
     <main class="content" id="mainContent">
-      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA INTERVIEW COLUMN</span><h1>13　集合详解之 Collection</h1><p class="page-lead">《Java 面试全解析》</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>13 / 40</strong><span>篇</span></div></div></aside></header><section class="doc-part"><blockquote><p>说明：原专栏配图所在图床已下线，无法迁移；本节保留完整文字内容，涉及图的结论以正文说明为准。</p></blockquote>
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA INTERVIEW · 集合与数据结构</span><h1>13　集合详解之 Collection</h1><p class="page-lead">List / Set / Queue 家族、集合与数组互转、比较器</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>13 / 40</strong><span>篇</span></div><div><strong>7 分钟</strong><span>预计阅读</span></div><div><strong>13</strong><span>道面试题</span></div></div></aside></header><nav class="chapter-pager compact" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-12.html"><span>← 上一篇</span><strong>12　克隆和序列化</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-14.html"><span>下一篇 →</span><strong>14　集合详解之 Map</strong></a></nav><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图解</span><h2>集合体系一张图</h2></div><span class="diagram-badge">全景</span></div><div class="diagram-body"><div class="topic-grid four"><div class="topic-card accent-teal"><span class="topic-index">01</span><h3>List</h3><p>有序可重复：ArrayList、LinkedList、Vector。</p></div><div class="topic-card accent-amber"><span class="topic-index">02</span><h3>Set</h3><p>不重复：HashSet、TreeSet、LinkedHashSet。</p></div><div class="topic-card accent-blue"><span class="topic-index">03</span><h3>Queue / Deque</h3><p>队列与双端队列：ArrayDeque、PriorityQueue。</p></div><div class="topic-card accent-rose"><span class="topic-index">04</span><h3>Map</h3><p>键值映射：HashMap、TreeMap、ConcurrentHashMap。</p></div></div></div><p class="diagram-caption">Collection 是单列集合根接口；Map 是键值映射，单独成体系，不属于 Collection。</p></section><section class="doc-part"><blockquote><p>说明：原专栏配图所在图床已下线，无法迁移；本节保留完整文字内容，涉及图的结论以正文说明为准。</p></blockquote>
 <p>先来看看集合的继承关系图，如下图所示：</p>
 <p>其中：</p>
 <ul class="md-list"><li>外框为虚线的表示接口，边框为实线的表示类；</li><li>箭头为虚线的表示实现了接口，箭头为实线的表示继承了类。</li></ul>
@@ -207,12 +207,12 @@ class Dog {
 二旺财：5
 老旺财：10</code></pre></div>
 <h2 id="sec-12">相关面试题</h2>
-<h3 id="sec-13">1. List 和 Set 有什么区别？</h3>
+<h3 id="sec-13" class="md-q">1. List 和 Set 有什么区别？</h3>
 <p>答：区别分为以下几个方面：</p>
 <ul class="md-list"><li>List 允许有多个 null 值，Set 只允许有一个 null 值；</li><li>List 允许有重复元素，Set 不允许有重复元素；</li><li>List 可以保证每个元素的存储顺序，Set 无法保证元素的存储顺序。</li></ul>
-<h3 id="sec-14">2. 哪种集合可以实现自动排序？</h3>
+<h3 id="sec-14" class="md-q">2. 哪种集合可以实现自动排序？</h3>
 <p>答：TreeSet 集合实现了元素的自动排序，也就是说无需任何操作，即可实现元素的自动排序功能。</p>
-<h3 id="sec-15">3. Vector 和 ArrayList 初始化大小和容量扩充有什么区别？</h3>
+<h3 id="sec-15" class="md-q">3. Vector 和 ArrayList 初始化大小和容量扩充有什么区别？</h3>
 <p>答：Vector 和 ArrayList 的默认容量都为 10，源码如下。</p>
 <p>Vector 默认容量源码：</p>
 <div class="code-wrap"><pre><code class="language-java">public Vector() {
@@ -245,27 +245,27 @@ class Dog {
     // minCapacity is usually close to size, so this is a win:
     elementData = Arrays.copyOf(elementData, newCapacity);
 }</code></pre></div>
-<h3 id="sec-16">4. Vector、ArrayList、LinkedList 有什么区别？</h3>
+<h3 id="sec-16" class="md-q">4. Vector、ArrayList、LinkedList 有什么区别？</h3>
 <p>答：这三者都是 List 的子类，因此功能比较相似，比如增加和删除操作、查找元素等，但在性能、线程安全等方面表现却又不相同，差异如下：</p>
 <ul class="md-list"><li>Vector 是 Java 早期提供的动态数组，它使用 synchronized 来保证线程安全，如果非线程安全需要不建议使用，毕竟线程同步是有性能开销的；</li><li>ArrayList 是最常用的动态数组，本身并不是线程安全的，因此性能要好很多，与 Vector 类似，它也是动态调整容量的，只不过 Vector 扩容时会增加 1 倍，而 ArrayList 会增加 50%；</li><li>LinkedList 是双向链表集合，因此它不需要像上面两种那样调整容量，它也是非线程安全的集合。</li></ul>
-<h3 id="sec-17">5. Vector、ArrayList、LinkedList 使用场景有什么区别？</h3>
+<h3 id="sec-17" class="md-q">5. Vector、ArrayList、LinkedList 使用场景有什么区别？</h3>
 <p>答：Vector 和 ArrayList 的内部结构是以数组形式存储的，因此非常适合随机访问，但非尾部的删除或新增性能较差，比如我们在中间插入一个元素，就需要把后续的所有元素都进行移动。</p>
 <p>LinkedList 插入和删除元素效率比较高，但随机访问性能会比以上两个动态数组慢。</p>
-<h3 id="sec-18">6. Collection 和 Collections 有什么区别？</h3>
+<h3 id="sec-18" class="md-q">6. Collection 和 Collections 有什么区别？</h3>
 <p>答：Collection 和 Collections 的区别如下：</p>
 <ul class="md-list"><li>Collection 是集合类的上级接口，继承它的主要有 List 和 Set；</li><li>Collections 是针对集合类的一个帮助类，它提供了一些列的静态方法实现，如 Collections.sort() 排序、Collections.reverse() 逆序等。</li></ul>
-<h3 id="sec-19">7. 以下选项没有继承 Collection 接口的是？</h3>
+<h3 id="sec-19" class="md-q">7. 以下选项没有继承 Collection 接口的是？</h3>
 <p>A：List B：Set C：Map D：HashSet</p>
 <p>答：C</p>
-<h3 id="sec-20">8. LinkedHashSet 如何保证有序和唯一性？</h3>
+<h3 id="sec-20" class="md-q">8. LinkedHashSet 如何保证有序和唯一性？</h3>
 <p>答：LinkedHashSet 底层数据结构由哈希表和链表组成，链表保证了元素的有序即存储和取出一致，哈希表保证了元素的唯一性。</p>
-<h3 id="sec-21">9. HashSet 是如何保证数据不可重复的？</h3>
+<h3 id="sec-21" class="md-q">9. HashSet 是如何保证数据不可重复的？</h3>
 <p>答：HashSet 的底层其实就是 HashMap，只不过 HashSet 实现了 Set 接口并且把数据作为 K 值，而 V 值一直使用一个相同的虚值来保存，我们可以看到源码：</p>
 <div class="code-wrap"><pre><code class="language-java">public boolean add(E e) {
     return map.put(e, PRESENT)==null;// 调用 HashMap 的 put 方法,PRESENT 是一个至始至终都相同的虚值
 }</code></pre></div>
 <p>由于 HashMap 的 K 值本身就不允许重复，并且在 HashMap 中如果 K/V 相同时，会用新的 V 覆盖掉旧的 V，然后返回旧的 V，那么在 HashSet 中执行这一句话始终会返回一个 false，导致插入失败，这样就保证了数据的不可重复性。</p>
-<h3 id="sec-22">10. 执行以下程序会输出什么结果？为什么？</h3>
+<h3 id="sec-22" class="md-q">10. 执行以下程序会输出什么结果？为什么？</h3>
 <div class="code-wrap"><pre><code class="language-java">Integer num = 10;
 Integer num2 = 5;
 System.out.println(num.compareTo(num2));</code></pre></div>
@@ -276,7 +276,7 @@ System.out.println(num.compareTo(num2));</code></pre></div>
 public static int compare(int x, int y) {
     return (x &lt; y) ? -1 : ((x == y) ? 0 : 1);
 }</code></pre></div>
-<h3 id="sec-23">11. 如何用程序实现后进先出的栈结构？</h3>
+<h3 id="sec-23" class="md-q">11. 如何用程序实现后进先出的栈结构？</h3>
 <p>答：可以使用集合中的 Stack 实现，Stack 是标准的后进先出的栈结构，使用 Stack 中的 pop()方法返回栈顶元素并删除该元素，示例代码如下。</p>
 <div class="code-wrap"><pre><code class="language-java">Stack stack = new Stack();
 stack.push("a");
@@ -287,15 +287,15 @@ for (int i = 0; i &lt; 3; i++) {
     System.out.print(stack.pop() + " ");
 }</code></pre></div>
 <p>程序执行结果：<code>c b a</code></p>
-<h3 id="sec-24">12. LinkedList 中的 peek() 和 poll() 有什么区别？</h3>
+<h3 id="sec-24" class="md-q">12. LinkedList 中的 peek() 和 poll() 有什么区别？</h3>
 <p>答：peek() 方法返回第一个元素，但不删除当前元素，当元素不存在时返回 null；poll() 方法返回第一个元素并删除此元素，当元素不存在时返回 null。</p>
-<h3 id="sec-25">13. Comparable 和 Comparator 有哪些区别？</h3>
+<h3 id="sec-25" class="md-q">13. Comparable 和 Comparator 有哪些区别？</h3>
 <p>答：Comparable 和 Comparator 的主要区别如下：</p>
 <ul class="md-list"><li>Comparable 位于 java.lang 包下，而 Comparator 位于 java.util 包下；</li><li>Comparable 在排序类的内部实现，而 Comparator 在排序类的外部实现；</li><li>Comparable 需要重写 CompareTo() 方法，而 Comparator 需要重写 Compare() 方法；</li><li>Comparator 在类的外部实现，更加灵活和方便。</li></ul>
 <h2 id="sec-26">总结</h2>
 <p>本文介绍的集合都实现自 Collection，因此它们都有同样的操作方法，如 add()、addAll()、remove() 等，Collection 接口的方法列表如下图：</p>
 <p>当然部分集合也在原有方法上扩充了自己特有的方法，如 LinkedList 的 offer()、push()等方法。本文也提供了数组和集合互转方法，List.toArray() 把集合转换为数组，Arrays.asList(array)把数组转换为集合。最后介绍了 Comparable 和 Comparator 的使用和区别，Comparable 和 Comparator 是 Java 语言排序提供的两种排序方式，Comparable 位于 java.lang 包下，如果一个类实现了 Comparable 接口，就意味着该类有了排序功能；而 Comparator 位于 java.util 包下，是一个外部比较器，它无需在比较类中实现 Comparator 接口，而是要新创建一个比较器类来进行比较和排序。</p>
-<blockquote><p><a href="https://github.com/vipstone/java-interview/tree/master/interview-code/src/main/java/com/interview" target="_blank" rel="noreferrer">点击此处下载本文源码</a></p></blockquote></section><nav class="hero-actions" aria-label="章节导航"><a class="text-link" href="java-interview-column-12.html">上一篇</a><a class="text-link" href="java-interview-column.html">专栏目录</a><a class="text-link" href="java-interview-column-14.html">下一篇</a></nav>
+<blockquote><p><a href="https://github.com/vipstone/java-interview/tree/master/interview-code/src/main/java/com/interview" target="_blank" rel="noreferrer">点击此处下载本文源码</a></p></blockquote></section><nav class="chapter-pager" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-12.html"><span>← 上一篇</span><strong>12　克隆和序列化</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-14.html"><span>下一篇 →</span><strong>14　集合详解之 Map</strong></a></nav>
       <footer class="page-footer">
         <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-27</span>
         <a href="index.html">回到总览</a>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="《Java 面试全解析》">
+  <meta name="description" content="浅克隆与深克隆、Serializable、serialVersionUID">
   <title>12　克隆和序列化 · DeliveryAI 知识体系</title>
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/aihero-theme.css">
@@ -36,7 +36,7 @@
       </div>
     </aside>
     <main class="content" id="mainContent">
-      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA INTERVIEW COLUMN</span><h1>12　克隆和序列化</h1><p class="page-lead">《Java 面试全解析》</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>12 / 40</strong><span>篇</span></div></div></aside></header><section class="doc-part"><blockquote><p>说明：原专栏配图所在图床已下线，无法迁移；本节保留完整文字内容，涉及图的结论以正文说明为准。</p></blockquote>
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA INTERVIEW · 基础篇</span><h1>12　克隆和序列化</h1><p class="page-lead">浅克隆与深克隆、Serializable、serialVersionUID</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>12 / 40</strong><span>篇</span></div><div><strong>8 分钟</strong><span>预计阅读</span></div><div><strong>13</strong><span>道面试题</span></div></div></aside></header><nav class="chapter-pager compact" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-11.html"><span>← 上一篇</span><strong>11　抽象类和接口</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-13.html"><span>下一篇 →</span><strong>13　集合详解之 Collection</strong></a></nav><section class="doc-part"><blockquote><p>说明：原专栏配图所在图床已下线，无法迁移；本节保留完整文字内容，涉及图的结论以正文说明为准。</p></blockquote>
 <h2 id="sec-1">克隆</h2>
 <p>在开始学习克隆之前，我们先来看看下面的代码，普通的对象复制，存在什么问题？</p>
 <div class="code-wrap"><pre><code class="language-java">class CloneTest {
@@ -275,11 +275,11 @@ class User implements Serializable {
 <p><strong>开发工具设置</strong> ：IDEA 开启自动生成 serialVersionUID 点击 Settings → Inspections → 搜索 Serialization issues → 勾选 Serializable class without 'SerialVersionUID' 保存设置，如下图所示：</p>
 <p>设置完之后，光标放到类名上，点击提示，生成 serialVersionUID，如下图所示：</p>
 <h2 id="sec-7">相关面试题</h2>
-<h3 id="sec-8">1. serialVersionUID 的作用是什么？</h3>
+<h3 id="sec-8" class="md-q">1. serialVersionUID 的作用是什么？</h3>
 <p>答：如果显示定义了 serialVersionUID 值之后，可以使序列化和反序列化向后兼容。也就是说如果 serialVersionUID 的值相同，修改对象的字段（删除或增加），程序不会报错，之后给没有的字段赋值为 null，而如果没有指定 serialVersionUID 的值，如果修改对象的字段，程序就会报错。如下图所示：</p>
-<h3 id="sec-9">2. 可序列化接口（Serializalbe）的用途是什么？</h3>
+<h3 id="sec-9" class="md-q">2. 可序列化接口（Serializalbe）的用途是什么？</h3>
 <p>答：可序列化 Serializalbe 接口存在于 java.io 包中，构成了 Java 序列化机制的核心，它没有任何方法，它的用途是标记某对象为可序列化对象，指示编译器使用 Java 序列化机制序列化此对象。</p>
-<h3 id="sec-10">3. 常用的序列化方式都有哪些？</h3>
+<h3 id="sec-10" class="md-q">3. 常用的序列化方式都有哪些？</h3>
 <p>答：常用的序列化有以下三种方式：</p>
 <p><strong>1）Java 原生序列化方式</strong></p>
 <p>请参考以下代码：</p>
@@ -401,16 +401,16 @@ class User implements Serializable {
         this.age = age;
     }
 }</code></pre></div>
-<h3 id="sec-11">4. 使用克隆有什么好处？</h3>
+<h3 id="sec-11" class="md-q">4. 使用克隆有什么好处？</h3>
 <p>答：好处包含以下几点。</p>
 <ul class="md-list"><li>使用方便：假如要复制一个对象，但这个对象中的部分属性已经被修改过了，如果不使用克隆的话，需要给属性手动赋值，相比克隆而已麻烦很多；</li><li>性能高：查看 clone 方法可以知道，它是 native 方法，native 方法是原生函数，使用操作系统底层的语言实现的，因此执行效率更高；</li><li>隔离性：克隆可以确保对象操作时相互隔离。</li></ul>
 <p>clone() 源代码，如下图：</p>
-<h3 id="sec-12">5. 浅克隆和深克隆有什么区别？</h3>
+<h3 id="sec-12" class="md-q">5. 浅克隆和深克隆有什么区别？</h3>
 <p>答：区别主要在对引用类型的复制上，具体信息如下。</p>
 <ul class="md-list"><li>浅克隆：只会复制对象的值类型，而不会复制对象的引用类型；</li><li>深克隆：复制整个对象，包含值类型和引用类型。</li></ul>
-<h3 id="sec-13">6. 如何实现浅克隆？</h3>
+<h3 id="sec-13" class="md-q">6. 如何实现浅克隆？</h3>
 <p>答：克隆的对象实现 Cloneable 接口，并重写 clone() 方法就可以实现浅克隆了。</p>
-<h3 id="sec-14">7. 以下代码执行的结果是？</h3>
+<h3 id="sec-14" class="md-q">7. 以下代码执行的结果是？</h3>
 <div class="code-wrap"><pre><code class="language-java">import java.util.Arrays;
 class CloneTest {
     public static void main(String[] args) throws CloneNotSupportedException {
@@ -440,23 +440,23 @@ class CloneObj implements Cloneable {
 <div class="code-wrap"><pre><code class="language-text">老王|磊哥
 30|33
 [20, 19]|[20, 19]</code></pre></div>
-<h3 id="sec-15">8. 深克隆如何实现？有几种实现方式？</h3>
+<h3 id="sec-15" class="md-q">8. 深克隆如何实现？有几种实现方式？</h3>
 <p>答：一般实现方式有两种。</p>
 <ul class="md-list"><li>通过序列化实现深克隆（序列化实现方式：Java 原生序列化、JSON 序列化、Hessian 序列化）；</li><li>所有引用类型都实现克隆，从而实现深克隆。</li></ul>
-<h3 id="sec-16">9. 为什么不能直接使用 Object 的 Clone 方法，还要重写 clone() 方法之后才能实现克隆？</h3>
+<h3 id="sec-16" class="md-q">9. 为什么不能直接使用 Object 的 Clone 方法，还要重写 clone() 方法之后才能实现克隆？</h3>
 <p>答：虽然所有类都是 Object 的子类，但因为 Object 中的 clone() 方法被声明为 protected 访问级别，所以非 java.lang 包下的其他类是不能直接使用的。因此要想实现克隆功能，就必须实现 Cloneable，并重写 clone() 方法才行。</p>
-<h3 id="sec-17">10. 序列化可不可以实现深克隆？实现的原理是什么？</h3>
+<h3 id="sec-17" class="md-q">10. 序列化可不可以实现深克隆？实现的原理是什么？</h3>
 <p>答：先将原对象序列化到内存的字节流中，再从字节流中反序列化出刚刚存储的对象，这个新对象和原对象就不存在任何地址上的共享，这样就实现了深克隆。</p>
-<h3 id="sec-18">11. 序列化时某些成员不需要序列化，如何实现？</h3>
+<h3 id="sec-18" class="md-q">11. 序列化时某些成员不需要序列化，如何实现？</h3>
 <p>答：可以把不需要序列化的成员设置为瞬态（trasient）和静态变量，这样就不会被序列化了，瞬态的使用如下：</p>
 <blockquote><p>public transient int num;</p></blockquote>
-<h3 id="sec-19">12. 是否可以自定义序列化过程，覆盖 Java 中的默认序列化过程？</h3>
+<h3 id="sec-19" class="md-q">12. 是否可以自定义序列化过程，覆盖 Java 中的默认序列化过程？</h3>
 <p>答：可以，在 Java 中默认序列化一个对象需要调用 ObjectOutputStream.writeObject(saveThisObject) 和 ObjectInputStream.readObject()读取对象，你可以自定义这两个方法，从而实现自定义序列化的过程。需要注意的重要一点是，记得声明这些方法为私有方法，以避免被继承、重写或重载。</p>
-<h3 id="sec-20">13. 在 Java 中的序列化和反序列化过程中使用了哪些方法？</h3>
+<h3 id="sec-20" class="md-q">13. 在 Java 中的序列化和反序列化过程中使用了哪些方法？</h3>
 <p>答：在 Java 中序列化由 java.io.ObjectOutputStream 类完成，该类是一个筛选器流，它封装在较低级别的字节流中，以处理序列化机制。要通过序列化机制存储任何对象，我们需要调用 ObjectOutputStream.writeObject(savethisobject) 方法，如果要反序列化该对象，我们需要调用 ObjectInputStream.readObject() 方法，readObject() 方法会读取字节，并把这些字节转换为对象再返回。</p>
 <h2 id="sec-21">总结</h2>
 <p>序列化常见的使用场景是远程服务调用（RPC）和网络对象传输等，可通过 implements Serializable 来实现对象序列化，在序列化对象中通过定义 serialVersionUID 来防止执行不兼容的类更改。调用 Object 类中的 clone()方法默认是浅克隆，浅克隆只能复制值类型，不能复制引用类型，因此更多的时候我们需要深克隆，深克隆通常的实现方式有两种：序列化和所有引用类型都实现克隆。</p>
-<blockquote><p><a href="https://github.com/vipstone/java-interview/tree/master/interview-code/src/main/java/com/interview" target="_blank" rel="noreferrer">点击此处下载本文源码</a></p></blockquote></section><nav class="hero-actions" aria-label="章节导航"><a class="text-link" href="java-interview-column-11.html">上一篇</a><a class="text-link" href="java-interview-column.html">专栏目录</a><a class="text-link" href="java-interview-column-13.html">下一篇</a></nav>
+<blockquote><p><a href="https://github.com/vipstone/java-interview/tree/master/interview-code/src/main/java/com/interview" target="_blank" rel="noreferrer">点击此处下载本文源码</a></p></blockquote></section><nav class="chapter-pager" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-11.html"><span>← 上一篇</span><strong>11　抽象类和接口</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-13.html"><span>下一篇 →</span><strong>13　集合详解之 Collection</strong></a></nav>
       <footer class="page-footer">
         <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-27</span>
         <a href="index.html">回到总览</a>

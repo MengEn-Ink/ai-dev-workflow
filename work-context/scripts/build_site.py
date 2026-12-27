@@ -32,6 +32,296 @@ def java_column_slug(path: Path) -> str:
     return f"{JAVA_COLUMN}-{path.name[:2]}"
 
 
+JAVA_COLUMN_COMICS = {
+    "README.md": (
+        "column-overview.webp",
+        "Java 面试全解析 40 篇学习地图漫画",
+        "先看地图：基础 → 集合 → 并发 → 框架 → 数据库 → 进阶，按顺序推进。",
+    ),
+    "03-primitives-wrappers.md": (
+        "ch03-integer-cache.webp",
+        "Integer 缓存：127 相等，128 不等",
+        "缓存区间是 -128 到 127；区间内复用同一对象，超出后各自创建对象，值比较统一用 equals。",
+    ),
+    "14-map.md": (
+        "ch14-hashmap.webp",
+        "HashMap 怎么存数据：哈希找桶、冲突成链、满则扩容",
+        "JDK 8 及以后是数组 + 链表 + 红黑树；链表长度达到 8 且容量达到 64 才会树化。",
+    ),
+    "20-threadpoolexecutor.md": (
+        "ch20-threadpool.webp",
+        "线程池接单顺序：核心线程 → 队列 → 非核心线程 → 拒绝策略",
+        "任务先交给核心线程，再进队列；队列满了才创建非核心线程，仍放不下才触发拒绝策略。",
+    ),
+    "25-locks-cas.md": (
+        "ch25-cas-aba.webp",
+        "CAS 与 ABA 陷阱：值回退了，中间却变过",
+        "CAS 比较并交换；ABA 问题用版本号解决，Java 提供 AtomicStampedReference。",
+    ),
+    "27-springmvc.md": (
+        "ch27-springmvc.webp",
+        "一次 Spring MVC 请求的旅行",
+        "DispatcherServlet 统一调度，HandlerMapping 找处理器，Controller 处理业务，ViewResolver 解析视图。",
+    ),
+    "34-redis.md": (
+        "ch34-redis-cache.webp",
+        "缓存三兄弟：穿透、击穿、雪崩",
+        "穿透做空值缓存或布隆过滤器，击穿用互斥锁或逻辑过期，雪崩给过期时间加随机值。",
+    ),
+    "37-jvm.md": (
+        "ch37-jvm-memory.webp",
+        "JVM 内存地图：线程私有、线程共享与分代回收",
+        "栈私有、堆共享；对象多在 Eden 出生，GC 按分代回收。",
+    ),
+}
+
+JAVA_COLUMN_GROUPS = [
+    (1, 1, "开篇"),
+    (2, 12, "基础篇"),
+    (13, 16, "集合与数据结构"),
+    (17, 18, "IO 与代理"),
+    (19, 25, "并发篇"),
+    (26, 30, "框架与数据访问"),
+    (31, 34, "分布式与数据库"),
+    (35, 38, "进阶专题"),
+    (39, 40, "结语与加餐"),
+]
+
+
+def java_column_group(num: int) -> str:
+    for start, end, name in JAVA_COLUMN_GROUPS:
+        if start <= num <= end:
+            return name
+    return "专栏"
+
+
+def java_column_focus() -> dict[str, str]:
+    text = (JAVA_COLUMN_DOCS / "README.md").read_text(encoding="utf-8")
+    out: dict[str, str] = {}
+    for line in text.splitlines():
+        m = re.match(r"^\|\s*(\d{2})\s*\|\s*\[[^\]]+\]\([^)]+\)\s*\|\s*(.+?)\s*\|$", line)
+        if m:
+            out[m.group(1)] = m.group(2).strip()
+    return out
+
+
+def java_column_comic(filename: str) -> str:
+    hit = JAVA_COLUMN_COMICS.get(filename)
+    if not hit:
+        return ""
+    name, alt, caption = hit
+    return (
+        '<figure class="book-figure comic-figure">'
+        f'<a href="assets/java-interview/{name}" target="_blank" rel="noreferrer">'
+        f'<img src="assets/java-interview/{name}" alt="{html.escape(alt, quote=True)}" loading="lazy">'
+        "</a>"
+        f"<figcaption>{esc(caption)}</figcaption>"
+        "</figure>"
+    )
+
+
+def _jflow(nodes: list[tuple[str, str, str, str]]) -> str:
+    rows = [nodes[i : i + 3] for i in range(0, len(nodes), 3)] if len(nodes) > 4 else [nodes]
+    parts = ['<div class="flow-wrap">']
+    for row in rows:
+        parts.append('<div class="flow-row">')
+        for i, (kicker, title, desc, accent) in enumerate(row):
+            if i:
+                parts.append('<div class="flow-arrow">→</div>')
+            parts.append(
+                f'<div class="flow-node accent-{accent}"><span class="node-kicker">{esc(kicker)}</span>'
+                f'<strong>{esc(title)}</strong><span class="node-desc">{esc(desc)}</span></div>'
+            )
+        parts.append("</div>")
+    parts.append("</div>")
+    return "".join(parts)
+
+
+def _jstack(layers: list[tuple[str, str, str, str]]) -> str:
+    parts = ['<div class="stack">']
+    for index, title, desc, accent in layers:
+        parts.append(
+            f'<div class="stack-layer accent-{accent}"><span class="layer-index">{esc(index)}</span>'
+            f'<div><strong>{esc(title)}</strong><p>{esc(desc)}</p></div></div>'
+        )
+    parts.append("</div>")
+    return "".join(parts)
+
+
+def _jcards(cards: list[tuple[str, str, str, str]]) -> str:
+    parts = ['<div class="topic-grid four">']
+    for index, title, desc, accent in cards:
+        parts.append(
+            f'<div class="topic-card accent-{accent}"><span class="topic-index">{esc(index)}</span>'
+            f'<h3>{esc(title)}</h3><p>{esc(desc)}</p></div>'
+        )
+    parts.append("</div>")
+    return "".join(parts)
+
+
+def _jcompare(cols: list[tuple[str, str, str, str]]) -> str:
+    cls = "compare-grid three" if len(cols) == 3 else "compare-grid"
+    parts = [f'<div class="{cls}">']
+    for kicker, title, desc, accent in cols:
+        parts.append(
+            f'<div class="compare-col accent-{accent}"><span class="col-kicker">{esc(kicker)}</span>'
+            f'<h3>{esc(title)}</h3><p>{esc(desc)}</p></div>'
+        )
+    parts.append("</div>")
+    return "".join(parts)
+
+
+def java_column_diagrams(filename: str) -> str:
+    if filename == "02-java-execution.md":
+        return diagram(
+            "Java 执行链路",
+            "图解",
+            _jflow([
+                ("01", ".java 源码", "编写 Java 源文件", "teal"),
+                ("02", "javac 编译", "词法 / 语法 / 语义分析", "amber"),
+                ("03", ".class 字节码", "与平台无关的中间码", "blue"),
+                ("04", "类加载器", "装载、验证、准备、解析", "teal"),
+                ("05", "解释执行 / JIT", "热点代码编译优化", "amber"),
+                ("06", "机器码", "交给操作系统执行", "green"),
+            ]),
+            "先编译成字节码，再由 JVM 加载与执行；热点代码由 JIT 编译成机器码，兼顾跨平台与性能。",
+            "流程",
+        )
+    if filename == "04-string.md":
+        return diagram(
+            "字符串的两种创建方式",
+            "图解",
+            _jcompare([
+                ("字面量", 'String a = "abc"', "指向字符串常量池中的同一个对象；内容相同时 a == b 通常为 true。", "teal"),
+                ("new 创建", 'new String("abc")', "在堆里新建对象；c == d 为 false，比较内容要用 equals。", "amber"),
+                ("怎么比较", "== vs equals", "== 比引用地址，equals 比内容；常量池与堆不是一回事。", "blue"),
+            ]),
+            "面试常考：字面量复用常量池对象，new 每次在堆里创建新对象。",
+            "对比",
+        )
+    if filename == "06-exceptions.md":
+        return diagram(
+            "异常体系速记",
+            "图解",
+            _jstack([
+                ("01", "Throwable", "所有异常和错误的根类，只有它及其子类能被 throw。", "rose"),
+                ("02", "Error", "严重错误，程序一般无法处理，如 OutOfMemoryError、StackOverflowError。", "amber"),
+                ("03", "Exception", "程序可以处理的异常，分为受检异常和运行时异常。", "blue"),
+                ("04", "受检异常", "IOException、SQLException 等，编译期强制捕获或声明抛出。", "teal"),
+                ("05", "运行时异常", "RuntimeException 及其子类，如空指针、越界，编译器不强制处理。", "green"),
+            ]),
+            "先分清 Error 与 Exception，再区分受检异常和 RuntimeException。",
+            "层级",
+        )
+    if filename == "13-collection.md":
+        return diagram(
+            "集合体系一张图",
+            "图解",
+            _jcards([
+                ("01", "List", "有序可重复：ArrayList、LinkedList、Vector。", "teal"),
+                ("02", "Set", "不重复：HashSet、TreeSet、LinkedHashSet。", "amber"),
+                ("03", "Queue / Deque", "队列与双端队列：ArrayDeque、PriorityQueue。", "blue"),
+                ("04", "Map", "键值映射：HashMap、TreeMap、ConcurrentHashMap。", "rose"),
+            ]),
+            "Collection 是单列集合根接口；Map 是键值映射，单独成体系，不属于 Collection。",
+            "全景",
+        )
+    if filename == "17-io.md":
+        return diagram(
+            "BIO、NIO 与 AIO",
+            "图解",
+            _jcompare([
+                ("BIO", "同步阻塞", "流模型，一连接一线程；编程简单，连接多了线程开销大。", "teal"),
+                ("NIO", "同步非阻塞", "Channel、Buffer、Selector 多路复用；一个线程管理多个连接。", "amber"),
+                ("AIO", "异步非阻塞", "基于回调或 Future，I/O 完成后由操作系统通知。", "blue"),
+            ]),
+            "记住三个关键词：BIO 阻塞、NIO 多路复用、AIO 异步回调。",
+            "对比",
+        )
+    if filename == "22-threadlocal.md":
+        return diagram(
+            "ThreadLocal 隔离模型",
+            "图解",
+            _jcompare([
+                ("线程 A", "ThreadLocalMap", "每个线程持有自己的 Map，key 是 ThreadLocal 的弱引用，value 是线程副本。", "teal"),
+                ("线程 B", "互不干扰", "访问同一个 ThreadLocal 也读到自己 Map 中的值，实现线程隔离。", "amber"),
+                ("用后清理", "remove()", "key 被回收后会留下 value 无法访问，线程池场景尤其要在 finally 中 remove。", "rose"),
+            ]),
+            "数据存在每个线程自己的 ThreadLocalMap 里，不是存在 ThreadLocal 对象里。",
+            "模型",
+        )
+    if filename == "24-juc-tools.md":
+        return diagram(
+            "四个并发同步工具",
+            "图解",
+            _jcards([
+                ("01", "CountDownLatch", "等待若干线程完成，计数到零放行，一次性。", "teal"),
+                ("02", "CyclicBarrier", "一组线程互相等待到屏障点，可重复使用。", "amber"),
+                ("03", "Semaphore", "控制同时访问的许可数量，用于限流。", "blue"),
+                ("04", "Phaser", "多阶段动态同步，可增删参与线程。", "rose"),
+            ]),
+            "都用于线程协作：CountDownLatch 等别人，CyclicBarrier 互相等，Semaphore 管许可，Phaser 分阶段。",
+            "对比",
+        )
+    if filename == "29-mybatis.md":
+        return diagram(
+            "MyBatis 执行流程",
+            "图解",
+            _jflow([
+                ("01", "配置文件 / 注解", "数据源、Mapper、SQL 映射", "teal"),
+                ("02", "SqlSessionFactoryBuilder", "解析配置并构建", "amber"),
+                ("03", "SqlSessionFactory", "全局单例，创建会话", "blue"),
+                ("04", "SqlSession", "一次会话，非线程安全", "teal"),
+                ("05", "Executor / Mapper", "执行 SQL、处理结果映射", "amber"),
+                ("06", "数据库", "返回结果并关闭会话", "green"),
+            ]),
+            "核心对象：SqlSessionFactory 全局唯一，SqlSession 每次请求创建并及时关闭。",
+            "流程",
+        )
+    if filename == "33-mysql.md":
+        return diagram(
+            "索引四件事",
+            "图解",
+            _jcards([
+                ("01", "B+ 树", "非叶子存键和指针，叶子存数据或主键，叶子间有链表。", "teal"),
+                ("02", "聚簇索引", "InnoDB 主键索引，叶子节点直接存整行数据。", "amber"),
+                ("03", "二级索引", "叶子存主键值，查非索引列需要回表。", "blue"),
+                ("04", "覆盖索引", "查询列都在索引里，无需回表，explain 可见 Using index。", "rose"),
+            ]),
+            "从 B+ 树到聚簇索引、二级索引、回表、覆盖索引，是 MySQL 索引题的主线。",
+            "索引",
+        )
+    return ""
+
+
+def java_column_pager(index: int, compact: bool = False) -> str:
+    chapters = JAVA_COLUMN_CHAPTERS
+    items: list[str] = []
+    if index > 0:
+        prev_path = chapters[index - 1]
+        prev_title, _ = first_h1(prev_path.read_text(encoding="utf-8"))
+        items.append(
+            f'<a class="pager-link prev" href="{java_column_slug(prev_path)}.html">'
+            f'<span>← 上一篇</span><strong>{esc(prev_title or prev_path.stem)}</strong></a>'
+        )
+    else:
+        items.append('<span class="pager-link disabled"><span>← 上一篇</span><strong>已经是第一篇</strong></span>')
+    items.append(
+        f'<a class="pager-link index" href="{JAVA_COLUMN}.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a>'
+    )
+    if index + 1 < len(chapters):
+        next_path = chapters[index + 1]
+        next_title, _ = first_h1(next_path.read_text(encoding="utf-8"))
+        items.append(
+            f'<a class="pager-link next" href="{java_column_slug(next_path)}.html">'
+            f'<span>下一篇 →</span><strong>{esc(next_title or next_path.stem)}</strong></a>'
+        )
+    else:
+        items.append('<span class="pager-link disabled"><span>下一篇 →</span><strong>已经是最后一篇</strong></span>')
+    cls = "chapter-pager compact" if compact else "chapter-pager"
+    return f'<nav class="{cls}" aria-label="章节翻页">' + "".join(items) + "</nav>"
+
+
 def cjk_count(text: str) -> int:
     return len(re.findall(r"[\u4e00-\u9fff]", text))
 
@@ -819,7 +1109,8 @@ def render_markdown(
             hid = f"sec-{heading_no}"
             heading_no += 1
             toc.append((level, title, hid))
-            out.append(f'<h{level} id="{hid}">{inline_md(title, source_path)}</h{level}>')
+            q_attr = ' class="md-q"' if re.match(r"^\d+[.、]\s*\S", title) else ""
+            out.append(f'<h{level} id="{hid}"{q_attr}>{inline_md(title, source_path)}</h{level}>')
             i += 1
             continue
         if re.match(r"^\s*(-{3,}|\*{3,})\s*$", line):
@@ -1838,7 +2129,7 @@ def build_home_v2() -> tuple[str, list[tuple[int, str, str]]]:
     <p>截至 2026-12-27。</p>
   </div>
   <div class="timeline compact">
-    <div class="timeline-item accent-amber"><span class="timeline-dot"></span><div><span class="col-kicker">2026-12-27</span><h3>《Java 面试全解析》40 篇上线</h3><p>搬运并校对 40 篇 Java 面试专栏：清理读者群与公众号引流内容，统一标题、表格和代码块格式，修复失效链接，新增 40 个章节页和专栏目录。</p></div></div>
+    <div class="timeline-item accent-amber"><span class="timeline-dot"></span><div><span class="col-kicker">2026-12-27</span><h3>《Java 面试全解析》40 篇上线</h3><p>搬运并校对 40 篇 Java 面试专栏：清理读者群与公众号引流内容，统一标题、表格和代码块格式，新增 40 个章节页、专栏目录，以及 8 张原创四格漫画图解。</p></div></div>
     <div class="timeline-item accent-teal"><span class="timeline-dot"></span><div><span class="col-kicker">2026-12-25</span><h3>A 面四维与问答题上线</h3><p>新增 Agent 开发 / 评测岗 A 面页面，补齐四维能力拆解、项目事实核对、面试速记，并直接并入 44 道评测问答和 61 道 E2E 问答原文。</p></div></div>
     <div class="timeline-item accent-amber"><span class="timeline-dot"></span><div><span class="col-kicker">2026-12-24</span><h3>《Agent 工程体系》全书上线</h3><p>按 Agent 体系学习地图重排七篇三十章：新增全书目录、七个篇章页和附录；封面与第 1、5 篇用哆啦A梦漫画，技术图用 HTML / CSS 流程图，新增 17 张图示。</p></div></div>
     <div class="timeline-item accent-blue"><span class="timeline-dot"></span><div><span class="col-kicker">2026-12-24</span><h3>页面体系与图示补充</h3><p>新增页面体系与知识地图，补齐评测实践、架构问答、RAG、客服格局和平台退潮等页面的图示与图注。</p></div></div>
@@ -2705,6 +2996,7 @@ def main_v2() -> None:
             after_body=chapter_nav,
         )
 
+    column_focus = java_column_focus()
     add(
         JAVA_COLUMN,
         "interview",
@@ -2712,29 +3004,37 @@ def main_v2() -> None:
         "INTERVIEW / JAVA COLUMN",
         "40 篇按「核心知识点 + 相关面试题」组织的 Java 面试专栏：基础、集合、IO、并发、Spring、MySQL、Redis、设计模式、算法与 JVM。",
         [SourcePart(JAVA_COLUMN_DOCS / "README.md")],
-        "",
-        [(str(len(JAVA_COLUMN_CHAPTERS)), "篇"), ("500+", "道面试题"), ("10 万+", "字")],
+        java_column_comic("README.md"),
+        [(str(len(JAVA_COLUMN_CHAPTERS)), "篇"), ("500+", "道面试题"), ("8", "张漫画图解")],
     )
     for index, path in enumerate(JAVA_COLUMN_CHAPTERS):
-        title, _ = first_h1(path.read_text(encoding="utf-8"))
-        chapter_links = [f'<a class="text-link" href="{JAVA_COLUMN}.html">专栏目录</a>']
-        if index > 0:
-            previous_slug = java_column_slug(JAVA_COLUMN_CHAPTERS[index - 1])
-            chapter_links.insert(0, f'<a class="text-link" href="{previous_slug}.html">上一篇</a>')
-        if index + 1 < len(JAVA_COLUMN_CHAPTERS):
-            next_slug = java_column_slug(JAVA_COLUMN_CHAPTERS[index + 1])
-            chapter_links.append(f'<a class="text-link" href="{next_slug}.html">下一篇</a>')
-        chapter_nav = '<nav class="hero-actions" aria-label="章节导航">' + "".join(chapter_links) + "</nav>"
+        raw = path.read_text(encoding="utf-8")
+        title, _ = first_h1(raw)
+        num = path.name[:2]
+        focus = column_focus.get(num, "《Java 面试全解析》")
+        minutes = max(2, round(cjk_count(raw) / 320))
+        questions = len(re.findall(r"^#{2,3}\s+\d+[.、]\s", raw, re.M))
+        stats = [
+            (f"{index + 1} / {len(JAVA_COLUMN_CHAPTERS)}", "篇"),
+            (f"{minutes} 分钟", "预计阅读"),
+        ]
+        if questions:
+            stats.append((str(questions), "道面试题"))
+        diagrams_html = (
+            java_column_pager(index, compact=True)
+            + java_column_comic(path.name)
+            + java_column_diagrams(path.name)
+        )
         add(
             java_column_slug(path),
             "interview",
             title or path.stem,
-            "JAVA INTERVIEW COLUMN",
-            "《Java 面试全解析》",
+            f"JAVA INTERVIEW · {java_column_group(index + 1)}",
+            focus,
             [SourcePart(path)],
-            "",
-            [(f"{index + 1} / {len(JAVA_COLUMN_CHAPTERS)}", "篇")],
-            after_body=chapter_nav,
+            diagrams_html,
+            stats,
+            after_body=java_column_pager(index),
         )
 
     search_pages: list[tuple[str, str, list[tuple[int, str, str]]]] = []

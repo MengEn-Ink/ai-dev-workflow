@@ -52,15 +52,15 @@
 <p><strong>延伸阅读</strong>：<a href="evaluation.html">评测功能全流程逻辑</a> · <a href="evaluation-qa.html">评测实现细节问答</a></p>
 <h2 id="sec-2">第 18 章 评分器、Judge 与评测统计</h2>
 <p><strong>本章导读</strong>：评测的可信度来自三件事：评分器选得对、Judge 校准过、统计口径站得住。</p>
-<h3 id="sec-3">18.1 三类评分器</h3>
+<h3 id="sec-3" class="md-q">18.1 三类评分器</h3>
 <div class="table-wrap"><table class="wide" style="--cols:4"><thead><tr><th>类型</th><th>适合</th><th>优点</th><th>局限</th></tr></thead><tbody><tr><th>代码评分器</th><td>测试、状态检查、格式、工具参数、静态分析</td><td>快、便宜、客观、可复现</td><td>对合法变体脆弱</td></tr><tr><th>模型评分器</th><td>开放式、主观质量</td><td>灵活、可扩展</td><td>非确定性，需要校准</td></tr><tr><th>人工评分器</th><td>金标准、争议仲裁</td><td>最接近真实判断</td><td>慢、贵</td></tr></tbody></table></div>
 <p>组合原则：代码优先，模型补主观，人工做校准。</p>
-<h3 id="sec-4">18.2 LLM-as-a-judge 的偏差</h3>
+<h3 id="sec-4" class="md-q">18.2 LLM-as-a-judge 的偏差</h3>
 <p>常见偏差：位置、长度、格式、自我偏好、评测意识、宽松或严格。校准手段：固定 rubric、结构化理由、交换 A/B 顺序、多家族投票、长度控制、人工标注对齐、持续监控一致率与分歧样本。</p>
-<h3 id="sec-5">18.3 一致率不等于置信区间</h3>
+<h3 id="sec-5" class="md-q">18.3 一致率不等于置信区间</h3>
 <p>90% 的人机一致率只说明评分器在这批已审样本上判定接近，不是平均分的置信区间，也不能直接支撑 A/B 结论。要看：</p>
 <ul class="md-list"><li>逐项翻转：哪些题 B 更好、哪些题 A 更好。</li><li>分层均值：常规题和复杂题可能排序相反（配比反转）。</li><li>配对差值：同一道题上比较两版，不能把多轮交互拆成独立样本。</li><li>区间估计：用配对 bootstrap 看分差区间，再对照事先约定的业务门槛。</li></ul>
-<h3 id="sec-6">18.4 pass@k 与 pass^k</h3>
+<h3 id="sec-6" class="md-q">18.4 pass@k 与 pass^k</h3>
 <ul class="md-list"><li>pass@k：跑 k 次至少成功一次，看能力上限。</li><li>pass^k：k 次全部成功，看稳定性。</li></ul>
 <p>非确定性系统要跑多次看分布，单次结果不能当结论。</p>
 <p><strong>本章小结</strong></p>
@@ -70,12 +70,12 @@
 <p><strong>延伸阅读</strong>：<a href="evaluation-practices.html">其他项目评测经验与实现对照</a> · <a href="evaluation-practices-2026.html">评测公开资料补编</a> · <a href="evaluation-qa.html">评测实现细节问答</a></p>
 <h2 id="sec-7">第 19 章 评测驱动开发与公开基准</h2>
 <p><strong>本章导读</strong>：评测不是上线前跑一次的仪式，而是开发过程的一部分。</p>
-<h3 id="sec-8">19.1 EDD：先写 eval，再改 Agent</h3>
+<h3 id="sec-8" class="md-q">19.1 EDD：先写 eval，再改 Agent</h3>
 <ol class="md-list"><li><strong>定义「好」</strong>：写行为 spec——什么时机发生、该做什么、不该做什么、哪些已有行为必须保持。</li><li><strong>先写 eval</strong>：数据集 + 评分器 + 基线实验；改之前先记录基线。</li><li><strong>改完对比</strong>：同一数据集跑新版本，与基线逐项比，看翻转而不是只看均分。</li></ol>
 <p>几个常被忽略的规则：先写 eval 再修问题；留一份隐藏集；一次只加对应的 eval；跑多次看分布；只拦重复且明确的回归。</p>
-<h3 id="sec-9">19.2 评测集怎么建</h3>
+<h3 id="sec-9" class="md-q">19.2 评测集怎么建</h3>
 <ul class="md-list"><li>从真实失败、手动检查、用户反馈里收集；20–50 条就能起步。</li><li>题目要无歧义：两个专家能独立判出同样的 pass / fail，有参考解。</li><li>正反例平衡：既测「该做时做了」，也测「不该做时没做」。</li><li>结构：固定回归集 + 动态新题；正常、边界、对抗、历史失败都要有。</li></ul>
-<h3 id="sec-10">19.3 公开基准</h3>
+<h3 id="sec-10" class="md-q">19.3 公开基准</h3>
 <div class="table-wrap"><table><thead><tr><th>基准</th><th>评什么</th><th>判分方式</th></tr></thead><tbody><tr><th>SWE-bench Verified</th><td>真实 GitHub issue 修复</td><td>fail-to-pass / pass-to-pass 测试</td></tr><tr><th>Terminal-Bench</th><td>终端端到端技术任务</td><td>容器内测试</td></tr><tr><th>τ-bench / τ²-bench</th><td>多轮对话 + 工具使用</td><td>模拟用户 + 终态检查 + 领域规则</td></tr><tr><th>GAIA</th><td>真实世界多步问答</td><td>答案比对</td></tr><tr><th>WebArena / OSWorld</th><td>浏览器 / 桌面操作</td><td>环境终态</td></tr><tr><th>AgentBench</th><td>多环境综合</td><td>各环境任务指标</td></tr><tr><th>Harbor</th><td>容器化评测执行框架</td><td>统一任务 / 评分器格式，批量 Trial</td></tr></tbody></table></div>
 <p>评测集会饱和：当所有任务都能通过，它只能防回退，没有提升信号。这时要补更难、更长、更真实的任务，或者换新的能力维度。</p>
 <p><strong>本章小结</strong></p>
@@ -85,19 +85,19 @@
 <p><strong>延伸阅读</strong>：<a href="evaluation-practices-2026.html">评测公开资料补编</a> · <a href="../../docs/research/agent-development-knowledge-map.md">Agent 开发知识地图</a></p>
 <h2 id="sec-11">第 20 章 端到端测试：API、UI 与质量门禁</h2>
 <p><strong>本章导读</strong>：E2E 不是「跑一下」。它是一条从事实源到证据、再到判定的链路。</p>
-<h3 id="sec-12">20.1 测试金字塔</h3>
+<h3 id="sec-12" class="md-q">20.1 测试金字塔</h3>
 <div class="code-wrap"><pre><code class="language-text">组件测试（Schema、检索、工具）
   → 轨迹测试（步数、工具选择、重复调用）
     → 沙箱 E2E（固定环境、终态断言）
       → 线上探针（shadow → warn → block）</code></pre></div>
-<h3 id="sec-13">20.2 E2E 的四层结构</h3>
+<h3 id="sec-13" class="md-q">20.2 E2E 的四层结构</h3>
 <div class="table-wrap"><table><thead><tr><th>层</th><th>负责什么</th></tr></thead><tbody><tr><th>事实源</th><td>环境登记、API 契约、执行范围、UI manifest / profile</td></tr><tr><th>执行</th><td>API 测试、UI 浏览器 Agent、质量门禁 DAG、探针</td></tr><tr><th>证据</th><td>JUnit / JSON、截图、日志、fixture / cleanup 账本</td></tr><tr><th>判定</th><td>FINAL_VERDICT、失败归因、RELEASE_DECISION、固定报告</td></tr></tbody></table></div>
-<h3 id="sec-14">20.3 API E2E 与 UI E2E</h3>
+<h3 id="sec-14" class="md-q">20.3 API E2E 与 UI E2E</h3>
 <ul class="md-list"><li><strong>API E2E</strong>：用公开接口验证资源创建、状态、关联、执行、产物和清理；验证公开契约，不验证页面交互。</li><li><strong>UI E2E</strong>：用真实浏览器验证用户入口、页面反馈、刷新回显、HITL 和可见产物。</li><li><strong>两段式 UI 协议</strong>：调度器不能同步 exec 一个 Agent，所以用 emit-plan / emit-result / collect 文件交接。emit-plan 只做预检和派发，不允许产出 PASSED；缺结果记 BLOCKED。</li></ul>
-<h3 id="sec-15">20.4 固定质量门禁</h3>
+<h3 id="sec-15" class="md-q">20.4 固定质量门禁</h3>
 <div class="code-wrap"><pre><code class="language-text">gate-static-readonly → (gate-write ∥ gate-l3) → gate-journey → gate-aggregate</code></pre></div>
 <p>required 节点只有 PASSED 放行；gate-aggregate 无条件执行并保留上游失败原因。</p>
-<h3 id="sec-16">20.5 固定四件事</h3>
+<h3 id="sec-16" class="md-q">20.5 固定四件事</h3>
 <p>环境快照、数据与物料、版本（模型 / Prompt / 工具 / 代码）、评分口径。任何一项漂移，结论都不可比。每个 Trial 从干净环境开始；共享状态会让失败互相关联。</p>
 <p><strong>本章小结</strong></p>
 <ul class="md-list"><li>E2E 分 API、UI、CLI 等层，各自记录结论，不能互相替代。</li><li>两段式 UI 协议用文件交接，emit-plan 不产出 PASSED。</li><li>固定环境、固定数据、固定版本、固定口径。</li></ul>
@@ -106,14 +106,14 @@
 <p><strong>延伸阅读</strong>：<a href="e2e.html">端到端测试全流程</a> · <a href="e2e-qa.html">E2E 实现细节问答</a> · <a href="e2e-project.html">E2E 项目资料</a></p>
 <h2 id="sec-17">第 21 章 失败归因、证据链与发布判断</h2>
 <p><strong>本章导读</strong>：测试事实和发布判断是两件事。把两者分开，才不会为了「让流水线绿」把环境问题写成通过，或把测试问题当成产品缺陷。</p>
-<h3 id="sec-18">21.1 两个概念</h3>
+<h3 id="sec-18" class="md-q">21.1 两个概念</h3>
 <div class="table-wrap"><table><thead><tr><th>概念</th><th>回答什么</th><th>取值</th></tr></thead><tbody><tr><th>FINAL_VERDICT（测试事实）</th><td>这一轮测试发生了什么</td><td>PASS / FAIL / BLOCKED / FLAKY / SKIPPED</td></tr><tr><th>RELEASE_DECISION（发布判断）</th><td>这次能不能发布</td><td>由归因结果决定</td></tr></tbody></table></div>
-<h3 id="sec-19">21.2 四类归因</h3>
+<h3 id="sec-19" class="md-q">21.2 四类归因</h3>
 <ul class="md-list"><li><code>confirmed_product_bug</code>：带本轮证据的确认产品缺陷 → 阻塞发布。</li><li><code>confirmed_environment</code>：环境问题 → 保留原始异常，不阻塞。</li><li><code>test_issue</code>：测试本身的问题 → 修测试。</li><li><code>unconfirmed</code>：证据不足 → 保留待核查。</li></ul>
 <p>只有带本轮证据的 <code>confirmed_product_bug</code> 才阻塞发布。</p>
-<h3 id="sec-20">21.3 证据链</h3>
+<h3 id="sec-20" class="md-q">21.3 证据链</h3>
 <p>报告、日志、Trace、截图、校验和都要能回查。缺结果记 BLOCKED，不能伪造 PASS；模型自报的「已通过」不算证据。</p>
-<h3 id="sec-21">21.4 探针与 SLO</h3>
+<h3 id="sec-21" class="md-q">21.4 探针与 SLO</h3>
 <p>探针按 <code>shadow → warn → block</code> 三阶段晋级：先在影子模式观察，样本足够再告警，最后才阻断。新规则一上来就 blocking，误报会直接伤发布。</p>
 <p><strong>本章小结</strong></p>
 <ul class="md-list"><li>测试事实（PASS / FAIL / BLOCKED）和发布判断分开。</li><li>只有带本轮证据的确认产品缺陷阻塞发布。</li><li>新规则先 shadow，再 warn，再 block。</li></ul>
@@ -122,13 +122,13 @@
 <p><strong>延伸阅读</strong>：<a href="e2e.html">端到端测试全流程</a> · <a href="e2e-qa.html">E2E 实现细节问答</a></p>
 <h2 id="sec-22">第 22 章 可观测性与 Trace</h2>
 <p><strong>本章导读</strong>：没有 trace，就没有可持续的迭代。出了问题要能回答：哪一步、哪个模型、哪版 Prompt、花了多少 Token。</p>
-<h3 id="sec-23">22.1 评测五层</h3>
+<h3 id="sec-23" class="md-q">22.1 评测五层</h3>
 <div class="table-wrap"><table><thead><tr><th>层级</th><th>示例指标</th><th>方法</th></tr></thead><tbody><tr><th>组件</th><td>Schema 合法率、检索 Recall@K、工具成功率</td><td>确定性断言</td></tr><tr><th>轨迹</th><td>工具选择、参数、顺序、重复调用、步数</td><td>规则 + 轨迹 Judge</td></tr><tr><th>结果</th><td>正确性、完整性、忠实度、任务成功率</td><td>Golden set、人工、LLM Judge</td></tr><tr><th>系统</th><td>P50 / P95 延迟、Token、成本、超时率</td><td>线上观测与 A/B</td></tr><tr><th>安全</th><td>越权率、注入成功率、敏感数据泄露率</td><td>红队用例</td></tr></tbody></table></div>
-<h3 id="sec-24">22.2 一条 Trace 要记什么</h3>
+<h3 id="sec-24" class="md-q">22.2 一条 Trace 要记什么</h3>
 <p>run_id、task_id、step、时间戳、模型、Prompt 版本、输入 / 输出 Token、工具名与参数、工具结果（截断）、延迟、错误类型、state_hash、parent_step。</p>
-<h3 id="sec-25">22.3 脱敏</h3>
+<h3 id="sec-25" class="md-q">22.3 脱敏</h3>
 <p>Trace 可能含用户数据和密钥。导出前按 allowlist 脱敏；脱敏失败宁可丢弃整批。凭据不进日志、报告和截图。</p>
-<h3 id="sec-26">22.4 用 Trace 排查</h3>
+<h3 id="sec-26" class="md-q">22.4 用 Trace 排查</h3>
 <div class="table-wrap"><table><thead><tr><th>现象</th><th>排查顺序</th></tr></thead><tbody><tr><th>答非所问</th><td>输入与 Prompt 版本 → 上下文相关性 → 检索 → 模型输出</td></tr><tr><th>工具选错</th><td>工具名称或描述重叠 → Schema → 上下文噪声 → 路由策略</td></tr><tr><th>参数错误</th><td>字段描述 → 枚举与约束 → 业务校验 → 错误反馈是否可修正</td></tr><tr><th>循环不结束</th><td>完成定义 → 重复检测 → 工具错误 → 最大步数和预算</td></tr><tr><th>偶发失败</th><td>按 trace 聚类 → 模型 / Prompt / 数据版本 → 并发与依赖 → 重放</td></tr></tbody></table></div>
 <p><strong>本章小结</strong></p>
 <ul class="md-list"><li>评测分五层：组件、轨迹、结果、系统、安全。</li><li>一条 trace 要能回答「用了什么、从哪来、做了什么、花了多少、错在哪」。</li><li>脱敏失败宁可丢整批，不泄露。</li></ul>

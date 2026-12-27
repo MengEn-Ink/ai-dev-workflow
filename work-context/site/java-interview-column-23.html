@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="《Java 面试全解析》">
+  <meta name="description" content="线程安全、synchronized 锁升级、ReentrantLock 与条件队列">
   <title>23　synchronized 和 ReentrantLock · DeliveryAI 知识体系</title>
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/aihero-theme.css">
@@ -36,7 +36,7 @@
       </div>
     </aside>
     <main class="content" id="mainContent">
-      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA INTERVIEW COLUMN</span><h1>23　synchronized 和 ReentrantLock</h1><p class="page-lead">《Java 面试全解析》</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>23 / 40</strong><span>篇</span></div></div></aside></header><section class="doc-part"><blockquote><p>说明：原专栏配图所在图床已下线，无法迁移；本节保留完整文字内容，涉及图的结论以正文说明为准。</p></blockquote>
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA INTERVIEW · 并发篇</span><h1>23　synchronized 和 ReentrantLock</h1><p class="page-lead">线程安全、synchronized 锁升级、ReentrantLock 与条件队列</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>23 / 40</strong><span>篇</span></div><div><strong>5 分钟</strong><span>预计阅读</span></div><div><strong>8</strong><span>道面试题</span></div></div></aside></header><nav class="chapter-pager compact" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-22.html"><span>← 上一篇</span><strong>22　ThreadLocal 有什么用</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-24.html"><span>下一篇 →</span><strong>24　Java 并发包中的高级同步工具</strong></a></nav><section class="doc-part"><blockquote><p>说明：原专栏配图所在图床已下线，无法迁移；本节保留完整文字内容，涉及图的结论以正文说明为准。</p></blockquote>
 <p>前面我们介绍了很多关于多线程的内容，在多线程中有一个很重要的课题需要我们攻克，那就是线程安全问题。线程安全问题指的是在多线程中，各线程之间因为同时操作所产生的数据污染或其他非预期的程序运行结果。</p>
 <h2 id="sec-1">线程安全</h2>
 <h3 id="sec-2">1）非线程安全事例</h3>
@@ -280,16 +280,16 @@ new Thread(() -&gt; {
 <h4 id="sec-13">③ ReentrantLock 注意事项</h4>
 <p>使用 ReentrantLock 一定要记得释放锁，否则该锁会被永久占用。</p>
 <h2 id="sec-14">相关面试题</h2>
-<h3 id="sec-15">1. ReentrantLock 常用的方法有哪些？</h3>
+<h3 id="sec-15" class="md-q">1. ReentrantLock 常用的方法有哪些？</h3>
 <p>答：ReentrantLock 常见方法如下：</p>
 <ul class="md-list"><li>lock()：用于获取锁</li><li>unlock()：用于释放锁</li><li>tryLock()：尝试获取锁</li><li>getHoldCount()：查询当前线程执行 lock() 方法的次数</li><li>getQueueLength()：返回正在排队等待获取此锁的线程数</li><li>isFair()：该锁是否为公平锁</li></ul>
-<h3 id="sec-16">2. ReentrantLock 有哪些优势？</h3>
+<h3 id="sec-16" class="md-q">2. ReentrantLock 有哪些优势？</h3>
 <p>答：ReentrantLock 具备非阻塞方式获取锁的特性，使用 tryLock() 方法。ReentrantLock 可以中断获得的锁，使用 lockInterruptibly() 方法当获取锁之后，如果所在的线程被中断，则会抛出异常并释放当前获得的锁。ReentrantLock 可以在指定时间范围内获取锁，使用 tryLock(long timeout,TimeUnit unit) 方法。</p>
-<h3 id="sec-17">3. ReentrantLock 怎么创建公平锁？</h3>
+<h3 id="sec-17" class="md-q">3. ReentrantLock 怎么创建公平锁？</h3>
 <p>答：new ReentrantLock() 默认创建的为非公平锁，如果要创建公平锁可以使用 new ReentrantLock(true)。</p>
-<h3 id="sec-18">4. 公平锁和非公平锁有哪些区别？</h3>
+<h3 id="sec-18" class="md-q">4. 公平锁和非公平锁有哪些区别？</h3>
 <p>答：公平锁指的是线程获取锁的顺序是按照加锁顺序来的，而非公平锁指的是抢锁机制，先 lock() 的线程不一定先获得锁。</p>
-<h3 id="sec-19">5. ReentrantLock 中 lock() 和 lockInterruptibly() 有什么区别？</h3>
+<h3 id="sec-19" class="md-q">5. ReentrantLock 中 lock() 和 lockInterruptibly() 有什么区别？</h3>
 <p>答：lock() 和 lockInterruptibly() 的区别在于获取线程的途中如果所在的线程中断，lock() 会忽略异常继续等待获取线程，而 lockInterruptibly() 则会抛出 InterruptedException 异常。题目解析：执行以下代码，在线程中分别使用 lock() 和 lockInterruptibly() 查看运行结果，代码如下：</p>
 <div class="code-wrap"><pre><code class="language-java"> Lock interruptLock = new ReentrantLock();
 interruptLock.lock();
@@ -311,17 +311,17 @@ TimeUnit.SECONDS.sleep(3);
 System.out.println("Over");
 System.exit(0);</code></pre></div>
 <p>执行以下代码会发现使用 lock() 时程序不会报错，运行完成直接退出；而使用 lockInterruptibly() 则会抛出异常 java.lang.InterruptedException，这就说明：在获取线程的途中如果所在的线程中断，lock() 会忽略异常继续等待获取线程，而 lockInterruptibly() 则会抛出 InterruptedException 异常。</p>
-<h3 id="sec-20">6. synchronized 和 ReentrantLock 有什么区别？</h3>
+<h3 id="sec-20" class="md-q">6. synchronized 和 ReentrantLock 有什么区别？</h3>
 <p>答：synchronized 和 ReentrantLock 都是保证线程安全的，它们的区别如下：</p>
 <ul class="md-list"><li>ReentrantLock 使用起来比较灵活，但是必须有释放锁的配合动作；</li><li>ReentrantLock 必须手动获取与释放锁，而 synchronized 不需要手动释放和开启锁；</li><li>ReentrantLock 只适用于代码块锁，而 synchronized 可用于修饰方法、代码块等；</li><li>ReentrantLock 性能略高于 synchronized。</li></ul>
-<h3 id="sec-21">7. ReentrantLock 的 tryLock(3, TimeUnit.SECONDS) 表示等待 3 秒后再去获取锁，这种说法对吗？为什么？</h3>
+<h3 id="sec-21" class="md-q">7. ReentrantLock 的 tryLock(3, TimeUnit.SECONDS) 表示等待 3 秒后再去获取锁，这种说法对吗？为什么？</h3>
 <p>答：不对，tryLock(3, TimeUnit.SECONDS) 表示获取锁的最大等待时间为 3 秒，期间会一直尝试获取，而不是等待 3 秒之后再去获取锁。</p>
-<h3 id="sec-22">8. synchronized 是如何实现锁升级的？</h3>
+<h3 id="sec-22" class="md-q">8. synchronized 是如何实现锁升级的？</h3>
 <p>答：在锁对象的对象头里面有一个 threadid 字段，在第一次访问的时候 threadid 为空，JVM（Java 虚拟机）让其持有偏向锁，并将 threadid 设置为其线程 id，再次进入的时候会先判断 threadid 是否与其线程 id 一致，如果一致则可以直接使用，如果不一致，则升级偏向锁为轻量级锁，通过自旋循环一定次数来获取锁，不会阻塞，执行一定次数之后就会升级为重量级锁，进入阻塞，整个过程就是锁升级的过程。</p>
 <blockquote><p>版本提示：偏向锁在 JDK 15 中默认关闭，JDK 18 已移除相关实现。新版本面试回答锁升级时，先说明「轻量级锁 → 重量级锁」，并补充偏向锁只存在于早期 HotSpot 实现。</p></blockquote>
 <h2 id="sec-23">总结</h2>
 <p>本文介绍了线程同步的两种方式 synchronized 和 ReentrantLock。ReentrantLock 使用更灵活，支持公平锁、可中断获取、超时获取和多个条件队列，但必须手动调用 lock() 获取、unlock() 释放；synchronized 由 JVM 负责加锁与释放，可以修饰实例方法、静态方法和代码块。</p>
-<blockquote><p><a href="https://github.com/vipstone/java-interview/tree/master/interview-code/src/main/java/com/interview" target="_blank" rel="noreferrer">点击此处下载本文源码</a></p></blockquote></section><nav class="hero-actions" aria-label="章节导航"><a class="text-link" href="java-interview-column-22.html">上一篇</a><a class="text-link" href="java-interview-column.html">专栏目录</a><a class="text-link" href="java-interview-column-24.html">下一篇</a></nav>
+<blockquote><p><a href="https://github.com/vipstone/java-interview/tree/master/interview-code/src/main/java/com/interview" target="_blank" rel="noreferrer">点击此处下载本文源码</a></p></blockquote></section><nav class="chapter-pager" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-22.html"><span>← 上一篇</span><strong>22　ThreadLocal 有什么用</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-24.html"><span>下一篇 →</span><strong>24　Java 并发包中的高级同步工具</strong></a></nav>
       <footer class="page-footer">
         <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-27</span>
         <a href="index.html">回到总览</a>

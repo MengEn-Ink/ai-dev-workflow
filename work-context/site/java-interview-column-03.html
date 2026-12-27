@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="《Java 面试全解析》">
+  <meta name="description" content="8 种基本类型、包装类缓存、自动装箱拆箱与相等性">
   <title>03　基本数据类型和包装类 · DeliveryAI 知识体系</title>
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/aihero-theme.css">
@@ -36,7 +36,7 @@
       </div>
     </aside>
     <main class="content" id="mainContent">
-      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA INTERVIEW COLUMN</span><h1>03　基本数据类型和包装类</h1><p class="page-lead">《Java 面试全解析》</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>3 / 40</strong><span>篇</span></div></div></aside></header><section class="doc-part"><blockquote><p>说明：原专栏配图所在图床已下线，无法迁移；本节保留完整文字内容，涉及图的结论以正文说明为准。</p></blockquote>
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA INTERVIEW · 基础篇</span><h1>03　基本数据类型和包装类</h1><p class="page-lead">8 种基本类型、包装类缓存、自动装箱拆箱与相等性</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>3 / 40</strong><span>篇</span></div><div><strong>7 分钟</strong><span>预计阅读</span></div><div><strong>17</strong><span>道面试题</span></div></div></aside></header><nav class="chapter-pager compact" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-02.html"><span>← 上一篇</span><strong>02　Java 程序是如何执行的</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-04.html"><span>下一篇 →</span><strong>04　深入理解字符串</strong></a></nav><figure class="book-figure comic-figure"><a href="assets/java-interview/ch03-integer-cache.webp" target="_blank" rel="noreferrer"><img src="assets/java-interview/ch03-integer-cache.webp" alt="Integer 缓存：127 相等，128 不等" loading="lazy"></a><figcaption>缓存区间是 -128 到 127；区间内复用同一对象，超出后各自创建对象，值比较统一用 equals。</figcaption></figure><section class="doc-part"><blockquote><p>说明：原专栏配图所在图床已下线，无法恢复；本节补充了一张原创四格漫画梳理主线，具体细节以正文文字为准。</p></blockquote>
 <h2 id="sec-1">基本数据类型</h2>
 <p>Java 基本数据按类型可以分为四大类：布尔型、整数型、浮点型、字符型，这四大类包含 8 种基本数据类型。</p>
 <ul class="md-list"><li>布尔型：boolean</li><li>整数型：byte、short、int、long</li><li>浮点型：float、double</li><li>字符型：char</li></ul>
@@ -130,21 +130,21 @@ System.out.println(ageInt);</code></pre></div>
 值为667 =&gt; false</code></pre></div>
 <p>由此可见将 Integer 最大缓存修改为 666 之后，667 不会被缓存，而 -128~666 之间的数都被缓存了。</p>
 <h2 id="sec-4">相关面试题</h2>
-<h3 id="sec-5">1. 以下 Integer 代码输出的结果是？</h3>
+<h3 id="sec-5" class="md-q">1. 以下 Integer 代码输出的结果是？</h3>
 <div class="code-wrap"><pre><code class="language-java">Integer age = 10;
 Integer age2 = 10;
 Integer age3 = 133;
 Integer age4 = 133;
 System.out.println((age == age2) + "," + (age3 == age4));</code></pre></div>
 <p>答：<code>true,false</code></p>
-<h3 id="sec-6">2. 以下 Double 代码输出的结果是？</h3>
+<h3 id="sec-6" class="md-q">2. 以下 Double 代码输出的结果是？</h3>
 <div class="code-wrap"><pre><code class="language-java">Double num = 10d;
 Double num2 = 10d;
 Double num3 = 133d;
 Double num4 = 133d;
 System.out.println((num == num2) + "," + (num3 == num4));</code></pre></div>
 <p>答：<code>false,false</code></p>
-<h3 id="sec-7">3. 以下程序输出结果是？</h3>
+<h3 id="sec-7" class="md-q">3. 以下程序输出结果是？</h3>
 <div class="code-wrap"><pre><code class="language-java">int i = 100;
 Integer j = new Integer(100);
 System.out.println(i == j);
@@ -152,13 +152,13 @@ System.out.println(j.equals(i));</code></pre></div>
 <p>A：true,true B：true,false C：false,true D：false,false</p>
 <p>答：A</p>
 <p>题目分析：有人认为这和 Integer 高速缓存有关系，但你发现把值改为 10000 结果也是 <code>true,true</code>，这是因为 Integer 和 int 比较时，会自动拆箱为 int 相当于两个 int 比较，值一定是 <code>true,true</code>。</p>
-<h3 id="sec-8">4. 以下程序执行的结果是？</h3>
+<h3 id="sec-8" class="md-q">4. 以下程序执行的结果是？</h3>
 <div class="code-wrap"><pre><code class="language-java">final int iMax = Integer.MAX_VALUE;
 System.out.println(iMax + 1);</code></pre></div>
 <p>A：2147483648 B：-2147483648 C：程序报错 D：以上都不是</p>
 <p>答：B</p>
 <p>题目解析：这是因为整数在内存中使用的是补码的形式表示，最高位是符号位 0 表示正数，1 表示负数，当执行 +1 时，最高位就变成了 1，结果就成了-2147483648。</p>
-<h3 id="sec-9">5. 以下程序执行的结果是？</h3>
+<h3 id="sec-9" class="md-q">5. 以下程序执行的结果是？</h3>
 <div class="code-wrap"><pre><code class="language-java">Set&lt;Short&gt; set = new HashSet&lt;&gt;();
 for (short i = 0; i &lt; 5; i++) {
     set.add(i);
@@ -168,32 +168,32 @@ System.out.println(set.size());</code></pre></div>
 <p>A：1 B：0 C：5 D：以上都不是</p>
 <p>答：5</p>
 <p>题目解析：Short 类型 -1 之后转换成了 Int 类型，remove() 的时候在集合中找不到 Int 类型的数据，所以就没有删除任何元素，执行的结果就是 5。</p>
-<h3 id="sec-10">6. short s=2;s=s+1; 会报错吗？short s=2;s+=1; 会报错吗？</h3>
+<h3 id="sec-10" class="md-q">6. short s=2;s=s+1; 会报错吗？short s=2;s+=1; 会报错吗？</h3>
 <p>答：s=s+1 会报错，s+=1 不会报错，因为 s=s+1 会导致 short 类型升级为 int 类型，所以会报错，而 s+=1 还是原来的 short 类型，所以不会报错。</p>
-<h3 id="sec-11">7. float f=3.4; 会报错吗？为什么？</h3>
+<h3 id="sec-11" class="md-q">7. float f=3.4; 会报错吗？为什么？</h3>
 <p>答：会报错，因为值 3.4 是 double 类型，float 类型级别小于 double 类型，所以会报错。如下图所示：</p>
-<h3 id="sec-12">8. 为什么需要包装类？</h3>
+<h3 id="sec-12" class="md-q">8. 为什么需要包装类？</h3>
 <p>答：需要包装类的原因有两个。</p>
 <p>① Java 的设计思想是万物皆对象，包装类体现了面向对象的设计理念；② 包装类包含了很多属性和方法，比基本数据类型功能多，比如提供的获取哈希值（hashCode）或获取类（getClass）的方法等。</p>
-<h3 id="sec-13">9. 基本类 int 和包装类 Integer，在 -128~127 之间都会复用已有的缓存对象，这种说法正确吗？</h3>
+<h3 id="sec-13" class="md-q">9. 基本类 int 和包装类 Integer，在 -128~127 之间都会复用已有的缓存对象，这种说法正确吗？</h3>
 <p>答：不正确，只有包装类高频区域数据才有缓存。</p>
-<h3 id="sec-14">10. 包装类 Double 和 Integer 一样都有高频区域数据缓存，这种说法正确吗？</h3>
+<h3 id="sec-14" class="md-q">10. 包装类 Double 和 Integer 一样都有高频区域数据缓存，这种说法正确吗？</h3>
 <p>答：不正确，基本数据类型的包装类只有 Double 和 Float 没有高频区域的缓存。</p>
-<h3 id="sec-15">11. 包装类的值比较要使用什么方法？</h3>
+<h3 id="sec-15" class="md-q">11. 包装类的值比较要使用什么方法？</h3>
 <p>答：包装类因为有高频区域数据缓存，所以推荐使用 equals() 方法进行值比较。</p>
-<h3 id="sec-16">12. 包装类有哪些功能？</h3>
+<h3 id="sec-16" class="md-q">12. 包装类有哪些功能？</h3>
 <p>答：包装类提供的功能有以下几个。</p>
 <ul class="md-list"><li>功能丰富：包装类包含了有 hashCode、getClass 、max、min 等方法；</li><li>可定义泛型类型参数：例如 <code>List&lt;Integer&gt; list = new ArrayList&lt;&gt;();</code> ;</li><li>序列化：包装类实现了 Serializable 接口，所以包装类天然支持序列化和反序列化；</li><li>类型转换：包装类提供了方便的类型转换方法，比如 Integer 的 parseInt() 方法；</li><li>高频区域数据缓存：高频区域可使用已有的缓存对象。</li></ul>
 <p>详见正文“包装类型”部分内容。</p>
-<h3 id="sec-17">13. 泛型可以为基本类型吗？为什么？</h3>
+<h3 id="sec-17" class="md-q">13. 泛型可以为基本类型吗？为什么？</h3>
 <p>答：泛型不能使用基本数据类型。泛型在 JVM（Java 虚拟机）编译的时候会类型擦除，比如代码 <code>List&lt;Integer&gt; list</code> 在 JVM 编译的时候会转换为 <code>List list</code> ，因为泛型是在 JDK 5 时提供的，而 JVM 的类型擦除是为了兼容以前代码的一个折中方案，类型擦除之后就变成了 Object，而 Object 不能存储基本数据类型，但可以使用基本数据类型对应的包装类，所以像 <code>List&lt;int&gt; list</code> 这样的代码是不被允许的，编译器阶段会检查报错，而<code>List&lt;Integer&gt; list</code> 是被允许的。</p>
-<h3 id="sec-18">14. 选择包装类还是基本类的原则有哪些？</h3>
+<h3 id="sec-18" class="md-q">14. 选择包装类还是基本类的原则有哪些？</h3>
 <p>答：我们知道正确的使用包装类，可以提供程序的执行效率，可以使用已有的缓存，一般情况下选择基本数据类型还是包装类原则有以下几个。</p>
 <p>① 所有 POJO 类属性必须使用包装类；② RPC 方法返回值和参数必须使用包装类；③ 所有局部变量推荐使用基本数据类型。</p>
-<h3 id="sec-19">15. 基本数据类型在 JVM 中一定存储在栈中吗？为什么？</h3>
+<h3 id="sec-19" class="md-q">15. 基本数据类型在 JVM 中一定存储在栈中吗？为什么？</h3>
 <p>答：基本数据类型不一定存储在栈中，因为基本类型的存储位置取决于声明的作用域，来看具体的解释。</p>
 <ul class="md-list"><li>当基本数据类型为局部变量的时候，比如在方法中声明的变量，则存放在方法栈中的，当方法结束系统会释放方法栈，在该方法中的变量也会随着栈的销毁而结束，这也是局部变量只能在方法中使用的原因；</li><li>当基本数据类型为全局变量的时候，比如类中的声明的变量，则存储在堆上，因为全局变量不会随着某个方法的执行结束而销毁。</li></ul>
-<h3 id="sec-20">16. 以下程序执行的结果是？</h3>
+<h3 id="sec-20" class="md-q">16. 以下程序执行的结果是？</h3>
 <div class="code-wrap"><pre><code class="language-java">Integer i1 = new Integer(10);
 Integer i2 = new Integer(10);
 Integer i3 = Integer.valueOf(10);
@@ -204,12 +204,12 @@ System.out.println(i3 == i4);</code></pre></div>
 <p>A：false,false,false B：false,false,true C：false,true,true D：true,false,false</p>
 <p>答：B</p>
 <p>题目解析：new Integer(10) 每次都会创建一个新对象，Integer.valueOf(10) 则会使用缓存池中的对象。</p>
-<h3 id="sec-21">17. 3*0.1==0.3 返回值是多少？</h3>
+<h3 id="sec-21" class="md-q">17. 3*0.1==0.3 返回值是多少？</h3>
 <p>答：返回值为：false。</p>
 <p>题目解析：因为有些浮点数不能完全精确的表示出来，如下代码：</p>
 <blockquote><p>System.out.println(3 * 0.1);</p></blockquote>
 <p>返回的结果是：0.30000000000000004。</p>
-<ul class="md-list"><li><em> </em></li></ul></section><nav class="hero-actions" aria-label="章节导航"><a class="text-link" href="java-interview-column-02.html">上一篇</a><a class="text-link" href="java-interview-column.html">专栏目录</a><a class="text-link" href="java-interview-column-04.html">下一篇</a></nav>
+<ul class="md-list"><li><em> </em></li></ul></section><nav class="chapter-pager" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-02.html"><span>← 上一篇</span><strong>02　Java 程序是如何执行的</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-04.html"><span>下一篇 →</span><strong>04　深入理解字符串</strong></a></nav>
       <footer class="page-footer">
         <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-27</span>
         <a href="index.html">回到总览</a>

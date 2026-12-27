@@ -8794,7 +8794,7 @@ window.SEARCH_INDEX = [
   {
     "page": "java-interview-column",
     "title": "Java 面试全解析",
-    "heading": "整理说明",
+    "heading": "漫画图解",
     "href": "java-interview-column.html#sec-2",
     "level": "2"
   },
@@ -8803,6 +8803,76 @@ window.SEARCH_INDEX = [
     "title": "Java 面试全解析",
     "heading": "目录",
     "href": "java-interview-column.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column",
+    "title": "Java 面试全解析",
+    "heading": "开篇 · 01",
+    "href": "java-interview-column.html#sec-4",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column",
+    "title": "Java 面试全解析",
+    "heading": "基础篇 · 02–12",
+    "href": "java-interview-column.html#sec-5",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column",
+    "title": "Java 面试全解析",
+    "heading": "集合与数据结构 · 13–16",
+    "href": "java-interview-column.html#sec-6",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column",
+    "title": "Java 面试全解析",
+    "heading": "IO 与代理 · 17–18",
+    "href": "java-interview-column.html#sec-7",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column",
+    "title": "Java 面试全解析",
+    "heading": "并发篇 · 19–25",
+    "href": "java-interview-column.html#sec-8",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column",
+    "title": "Java 面试全解析",
+    "heading": "框架与数据访问 · 26–30",
+    "href": "java-interview-column.html#sec-9",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column",
+    "title": "Java 面试全解析",
+    "heading": "分布式与数据库 · 31–34",
+    "href": "java-interview-column.html#sec-10",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column",
+    "title": "Java 面试全解析",
+    "heading": "进阶专题 · 35–38",
+    "href": "java-interview-column.html#sec-11",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column",
+    "title": "Java 面试全解析",
+    "heading": "结语与加餐 · 39–40",
+    "href": "java-interview-column.html#sec-12",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column",
+    "title": "Java 面试全解析",
+    "heading": "整理说明",
+    "href": "java-interview-column.html#sec-13",
     "level": "2"
   },
   {

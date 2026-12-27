@@ -37,14 +37,14 @@
     </aside>
     <main class="content" id="mainContent">
       <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">EVALUATION / FAQ</span><h1>评测实现细节：44 个问答</h1><p class="page-lead">按模块整理评测优化的实现细节：问题池、优化任务、评测集、报告、门禁通过率、采纳与开放题。</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>44</strong><span>个问答</span></div><div><strong>8</strong><span>个模块</span></div><div><strong>2</strong><span>个开放题</span></div><div><strong>1</strong><span>张速查表</span></div></div></aside></header><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图 01</span><h2>工作流优化四阶段</h2></div><span class="diagram-badge">阶段</span></div><div class="diagram-body"><figure class="book-figure flowchart-figure"><a href="assets/flowcharts/site-eval-optimization-01.png"><img src="assets/flowcharts/site-eval-optimization-01.png" alt="工作流优化四阶段" loading="lazy"></a><figcaption><a href="assets/flowcharts/site-eval-optimization-01.excalidraw" download>可编辑源文件</a></figcaption></figure><details class="flowchart-text"><summary>图中文字</summary><ul><li>阶段 1 · baseline-evaluation · 基线评测 · 冻结评测集</li><li>阶段 2 · analyze-report · 诊断报告 · findings</li><li>阶段 3 · optimize-candidate · 候选工作流 · 编辑提案</li><li>阶段 4 · evaluate-candidate · 候选复评 · 最终报告</li></ul></details></div><p class="diagram-caption">四阶段在一个工作流实例里顺序推进；源工作流只读，优化只作用于独立候选。</p></section><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图 02</span><h2>报告可比性校验</h2></div><span class="diagram-badge">报告</span></div><div class="diagram-body"><div class="compare-grid three"><div class="compare-col accent-teal"><span class="col-kicker">前提 1</span><h3>同 Benchmark</h3><p>benchmark ID + 版本一致，case 数和 case 集合一致。</p></div><div class="compare-col accent-amber"><span class="col-kicker">前提 2</span><h3>报告可用</h3><p>两边都有 task / experiment / run，cases 数量正确且 item_key 唯一。</p></div><div class="compare-col accent-rose"><span class="col-kicker">结果</span><h3>只列 Delta</h3><p>comparison 给 baseline / candidate / delta，不替人判断好坏。</p></div></div></div><p class="diagram-caption">不可比就不生成 comparison，保留原始报告；未取到的值写 null，不估算。</p></section><section class="doc-part"><blockquote><p>用法：先看 <a href="evaluation.html">evaluation-flow.md</a> 建立全貌，再用这里的问答练细节。回答尽量按「结论 → 为什么 → 例子」组织。素材来自 evaluation-optimization 分支代码、接口契约（thrift）、changelog 与工作沉淀，截至 2026-12-23；与代码冲突时以代码为准。</p></blockquote>
-<h2 id="sec-1">0. 先背两段话</h2>
+<h2 id="sec-1" class="md-q">0. 先背两段话</h2>
 <p><strong>30 秒版</strong></p>
 <p>我负责 DeliveryAI 的评测优化系统：把人工录入的问题变成可复跑的评测集，对工作流做基线 / 候选对比，产出优化报告，最后由人决定是否采纳。链路是「问题池 → 优化任务 → 生成评测集 → 导入 AgentKit → 基线评测 → 分析 → 优化候选 → 复评 → 报告 → 采纳」。我主要做后端接口与状态机：问题池、优化任务、评测集导入、报告里的门禁通过率、重新发起、多需求合并、采纳接口。</p>
 <p><strong>2 分钟版</strong></p>
 <p>DeliveryAI 是一个多 Agent 协作的研发交付平台。评测优化系统解决的是「工作流跑完一轮，怎么知道哪里不好、怎么改、改完有没有变好」。</p>
 <p>流程分五段。第一段是问题池：人工录入或从需求中心节点反馈、对话里收集问题，状态只有待处理 / 已处理两态，按更新时间倒序。第二段是优化任务：选中 1~100 个问题、指定一个或多个同模板同版本的需求实例，创建时冻结题目、模板版本、仓库上下文；创建只冻结输入，启动才真正让生成 Agent 产出评测集 bundle。第三段是评测集导入：bundle 里有 manifest、validation 和 zip 包，后端校验哈希、覆盖全部冻结问题后，上传 AgentKit 并轮询导入成 Benchmark。第四段是工作流优化：基线评测 → 诊断报告 → 优化候选工作流 → 候选复评，四个阶段在一个工作流实例里跑，最终报告由后端生成，带 comparison、workflow_changes（RFC 6902 patch）和门禁一次通过率。第五段是采纳：人工确认新流程名字，候选流程改名、来源从 eval 改成 custom，并把新流程 ID 写回任务。</p>
 <p>工程上我处理了几类硬问题：幂等（ClientToken + 请求摘要）、并发（Revision 乐观锁、任务行锁、候选工作流行锁）、外部写入的未知结果（上传 / 导入意图 + 对账，不盲目重试）、状态机收敛（读驱动推进导入）、重新发起的原地重置（attempt_no + 唯一键调整），以及多需求合并、模型兜底、门禁一次通过率这些增量能力。</p>
-<h2 id="sec-2">1. 全局与定位</h2>
+<h2 id="sec-2" class="md-q">1. 全局与定位</h2>
 <h3 id="sec-3">Q1. 一句话讲清楚你负责的评测系统是什么？</h3>
 <p>评测优化系统是 DeliveryAI 里的「评测 → 诊断 → 优化 → 复评 → 采纳」闭环：问题池收集问题，优化任务把问题冻成评测集，工作流优化在独立候选工作流上做基线 / 候选对比，后端生成可比较的报告，最后由人决定是否把候选采纳为新流程。</p>
 <h3 id="sec-4">Q2. 评测相关有哪几套系统？边界是什么？</h3>
@@ -58,7 +58,7 @@
 <p>评测中心回答「这次评测得多少分」，评测优化要回答「哪里不好、怎么改、改完有没有变好、要不要采纳」。它多了三件事：问题池（把反馈变成可冻结的题目）、生成与导入（Agent 生成评测集并自动导入）、工作流优化（基线 / 分析 / 优化 / 复评 / 报告 / 采纳的闭环和状态机）。评测中心是被复用的执行底座，不是同一层。</p>
 <h3 id="sec-7">Q5. 你在这个系统里具体做了什么？</h3>
 <ul class="md-list"><li>问题池：list / upsert / 忽略恢复 / 删除四个接口；两态收敛、按更新时间倒序、节点来源归属校验、幂等与乐观并发、脱敏。</li><li>优化任务：创建（冻结输入、多需求合并、幂等）、启动生成、提交产物、导入推进、任务历史筛选、原地重置。</li><li>评测报告：门禁一次通过率（<code>gate_pass_rate</code>）指标与 <code>GetTaskGateFirstPassRate</code> 接口。</li><li>工作流优化采纳：<code>AdoptWorkflowOptimization</code>（改名、eval → custom、写回 adopted_workflow_id、幂等）。</li><li>模型兜底：<code>ResolveWithFallbackAndDefaultReasoning</code> 统一模型 / 推理档位回退。</li></ul>
-<h2 id="sec-8">2. 问题池</h2>
+<h2 id="sec-8" class="md-q">2. 问题池</h2>
 <h3 id="sec-9">Q6. 问题池的模型和状态怎么设计？</h3>
 <ul class="md-list"><li>字段：QuestionId、ProductId、Category、Title、Prompt、RubricJson、Enabled、Revision、Source、Status、RequirementId、Stage、Workflow、WorkflowInstanceNodeId、SubmitterId、SubmitterName、TriageState。</li><li>状态两态：<code>PENDING</code> 待处理、<code>PROCESSED</code> 已处理；进入优化任务即置为已处理，任务后续失败也不回退。</li><li>已忽略不是第三种 Status，而是 <code>TriageState=IGNORED</code> 派生的有效状态：统计和筛选里归入已处理，列表标签仍显示「已忽略」。</li><li>Counts 返回 Pending、Processed（含已忽略）、Ignored；历史状态字段保留并固定返回 0，避免前端解析失败。</li></ul>
 <h3 id="sec-10">Q7. 为什么问题池只做人工录入，不做自动检测？</h3>
@@ -73,7 +73,7 @@
 <ul class="md-list"><li>忽略 / 恢复是批量接口（<code>Ignored=true/false</code>），只改 TriageState；统计里已忽略算已处理。</li><li>筛选 <code>PROCESSED</code> 包含已忽略，<code>PENDING</code> 排除已忽略，<code>IGNORED</code> 仅已忽略。</li><li>删除是批量软删（TriageState=DELETED）；已删除条目禁止再写入，不再出现在统计。</li></ul>
 <h3 id="sec-15">Q12. 问题池的权限和脱敏怎么处理？</h3>
 <ul class="md-list"><li>读：产品成员；写：产品管理员或问题提交人（普通成员只能编辑本人反馈）。</li><li>脱敏：问题正文、关键词、提交人、共享回执在 SQL / HTTP / 网关观测副本里脱敏，业务内容保留原值。</li></ul>
-<h2 id="sec-16">3. 优化任务与评测集生成</h2>
+<h2 id="sec-16" class="md-q">3. 优化任务与评测集生成</h2>
 <h3 id="sec-17">Q13. 创建优化任务时冻结了什么？为什么创建和启动要分开？</h3>
 <p>创建（<code>CreateOptimizationTask</code>）冻结：目标模板与版本、题目快照（Revision、标题、Prompt、Rubric、来源上下文）、工作区、生成配置（请求摘要、输入摘要、模板、模型、镜像）。同时把题目置为 PROCESSED。</p>
 <p>创建和启动分开，是为了让「选好题、冻结输入」和「真正调用模型生成」解耦：创建幂等且便宜，可以反复重试；启动才绑定生成对话、组装首轮输入并触发 Agent。两者各自保留幂等键，互不影响。</p>
@@ -103,7 +103,7 @@
 <p>失败或取消的任务在原任务 ID 上重置：旧轮次归档隐藏，<code>attempt_no</code> + 1，状态回到 <code>PENDING_GENERATION</code>。好处是任务历史不裂成两条、前端不用跳转、用户看到的是同一个任务的新一轮。配套改动：任务表加 <code>attempt_no</code>；评测集回执唯一键从任务 ID 改成 <code>(optimization_task_id, attempt_no, dataset_key)</code>；新增轮次历史表保存旧轮次指针和隐藏标记；<code>GetOptimizationTask</code> 返回 <code>AttemptNo</code>。</p>
 <h3 id="sec-27">Q23. 任务历史列表怎么设计筛选？</h3>
 <p><code>ListOptimizationTasks</code> 支持：Keyword（任务 ID 或状态）、Statuses（生成状态）、CreatedAfter / CreatedBefore（RFC3339 闭区间）、OverallStatuses（整体状态：未发起优化按生成状态，已发起按绑定工作流实例状态；与 Statuses 取交集；非法值返回 400）。摘要只暴露定位、阶段、题目数量和展示字段（DatasetName、CreatedBy、QuestionTitle、WorkflowName、WorkflowOptimizationStatus / DisplayStage / Result），详情仍走 <code>GetOptimizationTask</code>。</p>
-<h2 id="sec-28">4. 工作流优化与报告</h2>
+<h2 id="sec-28" class="md-q">4. 工作流优化与报告</h2>
 <h3 id="sec-29">Q24. 工作流优化的四个阶段是什么？状态怎么推进？</h3>
 <p><code>baseline-evaluation</code>（基线评测）→ <code>analyze-report</code>（诊断报告）→ <code>optimize-candidate</code>（优化候选）→ <code>evaluate-candidate</code>（候选复评）。按顺序取第一个状态不是 succeeded / skipped 的阶段作为 CurrentStage，全部越过就是 <code>COMPLETED</code>。基线评测和候选复评是 system 节点，由 orchestrator 调评测服务、轮询并校验报告，不创建 Agent 会话；分析报告和优化候选是普通 Agent 节点。</p>
 <h3 id="sec-30">Q25. 诊断师和优化师怎么隔离？</h3>
@@ -120,7 +120,7 @@
 <p>按评测全部 Case 关联需求任务的工作流节点合计：一次通过节点数 / 节点总数，口径与 <code>GetTaskGateFirstPassRate</code> 一致。任一 Case 找不到需求任务或需求任务没有实例节点时不写这个指标；最终报告的 comparison 带出优化前后差值。</p>
 <h3 id="sec-36">Q31. 采纳做了什么？为什么幂等？</h3>
 <p><code>AdoptWorkflowOptimization(ProductId, OptimizationTaskId, Name)</code>：校验产品管理员、产品未归档、任务已发起优化、候选存在、最终报告存在且 evaluation.status=SUCCEEDED 且有 workflow_changes；事务内锁任务行 → 锁候选工作流 → 候选改名、来源从 eval 改成 custom → 写 <code>adopted_workflow_id</code>。重复调用直接返回已采纳的工作流，不改名、不 409；并发采纳用任务行锁 + 条件更新收敛。</p>
-<h2 id="sec-37">5. 门禁一次通过率</h2>
+<h2 id="sec-37" class="md-q">5. 门禁一次通过率</h2>
 <h3 id="sec-38">Q32. 门禁一次通过率的分子分母是什么？</h3>
 <p><code>GateFirstPassRate = FirstPassNodeCount / GateNodeCount</code>。分母是当前工作流实例的全部节点（包括没有门禁记录的节点）；分子是首个门禁判定为 passed 的节点数。<code>FirstPass</code> 当且仅当实例非空且每个节点首次判定都 passed；<code>Nodes</code> 只返回有门禁记录的节点明细。</p>
 <p><strong>图 2：门禁一次通过率的分子分母</strong></p>
@@ -134,7 +134,7 @@
 <ul class="md-list"><li>有实例节点但没有任何门禁记录：<code>GateFirstPassRate=0</code>、<code>FirstPass=false</code>、<code>Nodes=[]</code>。</li><li>实例无节点或不存在：省略比例与布尔值。</li><li>尚无明确判定（queued / running 或协议解析失败且无明确决策）：计入分母、不算通过、Verdict 省略。</li><li>任务尚未绑定工作流实例：返回空结构（只有 TaskID，计数 0，Nodes 空），不是请求失败。</li><li>错误：TaskID 空白 400；任务不存在或不属于当前产品范围 404；未认证 401 / 403；内部错误 500 / 502。</li></ul>
 <h3 id="sec-42">Q36. 这个接口为什么是只读、可重试的？</h3>
 <p>它只查工作流节点评估记录和当前工作流实例节点，不触发门禁评估、不修改任务 / 工作流 / 评估记录；工作流执行中结果会随评估推进变化，页面按需刷新即可。调用方每拿到一个 TaskID 调一次，当前不支持批量。</p>
-<h2 id="sec-43">6. 取舍与开放题</h2>
+<h2 id="sec-43" class="md-q">6. 取舍与开放题</h2>
 <h3 id="sec-44">Q37. 为什么评测集用 Harbor 规范的 zip？</h3>
 <p>评测集要能被 AgentKit 评测中心原生消费，zip 包 + manifest + validation 是可移交、可校验的格式；manifest 里带任务 ID、输入摘要、镜像引用、仓库上下文、数据集与 Case、文件哈希，后端可以逐项对账，不信任存储元数据。生成侧先用 Skill 的验收脚本检查，导入时平台再终检。</p>
 <h3 id="sec-45">Q38. 为什么要冻结评测集版本？</h3>
@@ -152,9 +152,9 @@
 <h3 id="sec-51">Q44. 行业里评测 Agent 还有哪些常见做法？（开放）</h3>
 <ul class="md-list"><li>LLM-as-a-Judge：pointwise 打分 vs pairwise 比较；用参考答案 / rubric；控制位置偏差、长度偏差、自我偏好偏差；裁判模型本身要做元评估。</li><li>执行型评测：跑代码、跑测试、看执行结果（pass@k、execution-based），不只看文本。</li><li>轨迹评测：看工具调用序列、是否走错路、是否引用证据，不只看最终答案。</li><li>回归评测：固定 Case 集 + 版本冻结 + 基线对比 + 门禁（shadow → blocking 分阶段放开）。</li><li>人机结合：人工抽检 + 自动评测；按场景分层（安全、功能、体验、成本）。</li><li>评测数据来源：线上反馈（问题池）、人工标注、合成数据、历史失败 Case。</li></ul>
 <p>更完整的项目对照、公开实践和图示见<a href="evaluation-practices.html">其他项目评测经验与实现对照</a>。</p>
-<h2 id="sec-52">7. 面试追问速答</h2>
+<h2 id="sec-52" class="md-q">7. 面试追问速答</h2>
 <div class="table-wrap"><table><thead><tr><th>追问</th><th>一句话回答</th></tr></thead><tbody><tr><th>幂等键冲突怎么处理？</th><td>同 ClientToken 同请求返回原结果；同 token 换请求返回 409。</td></tr><tr><th>为什么用乐观锁 Revision？</th><td>问题池是人工编辑场景，冲突概率低；Revision 不匹配直接 409，避免覆盖别人的修改。</td></tr><tr><th>为什么用任务行锁？</th><td>采纳、重置、导入回执都要串行化同一任务的状态变更，锁任务行再动子表。</td></tr><tr><th>外部写入超时怎么办？</th><td>不盲目重试；保留意图和阶段，写 deadline，等对账或显式重试。</td></tr><tr><th>为什么读接口会写数据？</th><td><code>GetOptimizationTask</code> 的读驱动推进是幂等的状态收敛，按 30s 节流，避免 Agent 不轮询时任务卡住。</td></tr><tr><th>为什么重新发起不新建任务？</th><td>任务历史不裂、前端不跳转；用 attempt_no 和唯一键区分轮次。</td></tr><tr><th>为什么采纳要二次命名？</th><td>采纳后候选变成用户可见的 custom 流程，默认名「原名（副本）」，避免和原流程重名。</td></tr><tr><th>门禁通过率为什么不是 100%？</th><td>分母是全部实例节点，人工 / 系统 / 条件分支跳过的节点都算未通过。</td></tr><tr><th>报告为什么不由 Agent 写？</th><td>字段稳定、口径可复算、可比性可校验；Agent 只写 analysis 素材。</td></tr><tr><th>怎么判断优化有效？</th><td>同 benchmark、同 case 集合的基线 vs 候选对比，看 delta 和 gate_pass_rate；是否更优由人判断。</td></tr></tbody></table></div>
-<h2 id="sec-53">8. 数字与事实速查</h2>
+<h2 id="sec-53" class="md-q">8. 数字与事实速查</h2>
 <div class="table-wrap"><table><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><th>评测优化任务状态</th><td>7 个：PENDING_GENERATION / GENERATING / UPLOADING / IMPORTING / READY / FAILED / CANCELLED</td></tr><tr><th>工作流优化阶段</th><td>4 个：baseline-evaluation / analyze-report / optimize-candidate / evaluate-candidate</td></tr><tr><th>优化结果</th><td>FINAL_REPORT / NO_CHANGES / COMPLETED_WITHOUT_REPORT</td></tr><tr><th>问题池状态</th><td>2 态：PENDING / PROCESSED；TriageState：ACTIVE / IGNORED / DELETED</td></tr><tr><th>优化任务题目上限</th><td>1 ~ 100 个；多实例上限 100</td></tr><tr><th>门禁通过率</th><td>GateFirstPassRate = FirstPassNodeCount / GateNodeCount；GetTaskGateFirstPassRate@2026-12-16</td></tr><tr><th>报告 schema</th><td>ReportDocument schema_version = 1；诊断报告 schema_version = 2</td></tr><tr><th>评测集格式</th><td>Harbor 规范 zip（manifest.json + validation.json + dataset zip）</td></tr><tr><th>12 月后端变更</th><td>10+ 个（12-12 打通任务链路 → 12-23 报告补门禁通过率）</td></tr><tr><th>问题池后端验收</th><td>12-03 管理员接口 82 请求 / 144 断言通过（仅后端 DEV 管理员接口）</td></tr><tr><th>夜间联调</th><td>12-22 ~ 12-23：沙箱配额 50→500、单账号 QPS 10→100</td></tr></tbody></table></div></section>
       <footer class="page-footer">
         <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-27</span>

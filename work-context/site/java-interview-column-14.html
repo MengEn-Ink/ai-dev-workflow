@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="《Java 面试全解析》">
+  <meta name="description" content="HashMap 数据结构、put / get 流程、扩容与 TreeMap">
   <title>14　集合详解之 Map · DeliveryAI 知识体系</title>
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/aihero-theme.css">
@@ -36,7 +36,7 @@
       </div>
     </aside>
     <main class="content" id="mainContent">
-      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA INTERVIEW COLUMN</span><h1>14　集合详解之 Map</h1><p class="page-lead">《Java 面试全解析》</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>14 / 40</strong><span>篇</span></div></div></aside></header><section class="doc-part"><blockquote><p>说明：原专栏配图所在图床已下线，无法迁移；本节保留完整文字内容，涉及图的结论以正文说明为准。</p></blockquote>
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA INTERVIEW · 集合与数据结构</span><h1>14　集合详解之 Map</h1><p class="page-lead">HashMap 数据结构、put / get 流程、扩容与 TreeMap</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>14 / 40</strong><span>篇</span></div><div><strong>9 分钟</strong><span>预计阅读</span></div><div><strong>17</strong><span>道面试题</span></div></div></aside></header><nav class="chapter-pager compact" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-13.html"><span>← 上一篇</span><strong>13　集合详解之 Collection</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-15.html"><span>下一篇 →</span><strong>15　泛型和迭代器</strong></a></nav><figure class="book-figure comic-figure"><a href="assets/java-interview/ch14-hashmap.webp" target="_blank" rel="noreferrer"><img src="assets/java-interview/ch14-hashmap.webp" alt="HashMap 怎么存数据：哈希找桶、冲突成链、满则扩容" loading="lazy"></a><figcaption>JDK 8 及以后是数组 + 链表 + 红黑树；链表长度达到 8 且容量达到 64 才会树化。</figcaption></figure><section class="doc-part"><blockquote><p>说明：原专栏配图所在图床已下线，无法恢复；本节补充了一张原创四格漫画梳理主线，具体细节以正文文字为准。</p></blockquote>
 <p>集合有两个大接口：Collection 和 Map，本文重点来讲解集合中另一个常用的集合类型 Map。</p>
 <p>以下是 Map 的继承关系图：</p>
 <h2 id="sec-1">Map 简介</h2>
@@ -171,14 +171,14 @@ final Node&lt;K,V&gt; getNode(int hash, Object key) {
     }
     return null; // 在比对完了应该比对的树节点 或者全部的链表节点 都没能匹配到 key，那么就返回 null</code></pre></div>
 <h2 id="sec-7">相关面试题</h2>
-<h3 id="sec-8">1. Map 常见实现类有哪些？</h3>
+<h3 id="sec-8" class="md-q">1. Map 常见实现类有哪些？</h3>
 <p>答：Map 的常见实现类如下列表：</p>
 <ul class="md-list"><li>Hashtable：Java 早期提供的一个哈希表实现，它是线程安全的，不支持 null 键和值，因为它的性能不如 ConcurrentHashMap，所以很少被推荐使用；</li><li>HashMap：最常用的哈希表实现，如果程序中没有多线程的需求，HashMap 是一个很好的选择，支持 null 键和值，如果在多线程中可用 ConcurrentHashMap 替代；</li><li>TreeMap：基于红黑树的一种提供顺序访问的 Map，自身实现了 key 的自然排序，也可以指定的 Comparator 来自定义排序；</li><li>LinkedHashMap：HashMap 的一个子类，保存了记录的插入顺序，可在遍历时保持与插入一样的顺序。</li></ul>
-<h3 id="sec-9">2. 使用 HashMap 可能会遇到什么问题？如何避免？</h3>
+<h3 id="sec-9" class="md-q">2. 使用 HashMap 可能会遇到什么问题？如何避免？</h3>
 <p>答：HashMap 在并发场景中可能出现死循环的问题，这是因为 HashMap 在扩容的时候会对链表进行一次倒序处理，假设两个线程同时执行扩容操作，第一个线程正在执行 B→A 的时候，第二个线程又执行了 A→B ，这个时候就会出现 B→A→B 的问题，造成死循环。解决的方法：升级 JDK 版本，在 JDK 8 之后扩容不会再进行倒序，因此死循环的问题得到了极大的改善，但这不是终极的方案，因为 HashMap 本来就不是用在多线程版本下的，如果是多线程可使用 ConcurrentHashMap 替代 HashMap。</p>
-<h3 id="sec-10">3. 以下说法正确的是？</h3>
+<h3 id="sec-10" class="md-q">3. 以下说法正确的是？</h3>
 <p>A：Hashtable 和 HashMap 都是非线程安全的 B：ConcurrentHashMap 允许 null 作为 key C：HashMap 允许 null 作为 key D：Hashtable 允许 null 作为 key 答：C 题目解析：Hashtable 是线程安全的，ConcurrentHashMap 和 Hashtable 是不允许 null 作为键和值的。</p>
-<h3 id="sec-11">4. TreeMap 怎么实现根据 value 值倒序？</h3>
+<h3 id="sec-11" class="md-q">4. TreeMap 怎么实现根据 value 值倒序？</h3>
 <p>答：使用 <code>Collections.sort(list, new Comparator&lt;Map.Entry&lt;String, String&gt;&gt;()</code>自定义比较器实现，先把 TreeMap 转换为 ArrayList，在使用 Collections.sort() 根据 value 进行倒序，完整的实现代码如下。</p>
 <div class="code-wrap"><pre><code class="language-java">TreeMap&lt;String, String&gt; treeMap = new TreeMap();
 treeMap.put("dog", "dog");
@@ -202,37 +202,37 @@ for (Map.Entry&lt;String, String&gt; item : list) {
 cat:cat
 camel:camel
 ant:ant</code></pre></div>
-<h3 id="sec-12">5. 以下哪个 Set 实现了自动排序？</h3>
+<h3 id="sec-12" class="md-q">5. 以下哪个 Set 实现了自动排序？</h3>
 <p>A：LinedHashSet B：HashSet C：TreeSet D：AbstractSet</p>
 <p>答：C</p>
-<h3 id="sec-13">6. 以下程序运行的结果是什么？</h3>
+<h3 id="sec-13" class="md-q">6. 以下程序运行的结果是什么？</h3>
 <div class="code-wrap"><pre><code class="language-java">Hashtable hashtable = new Hashtable();
 hashtable.put("table", null);
 System.out.println(hashtable.get("table"));</code></pre></div>
 <p>答：程序执行报错：java.lang.NullPointerException。Hashtable 不允许 null 键和值。</p>
-<h3 id="sec-14">7. HashMap 有哪些重要的参数？用途分别是什么？</h3>
+<h3 id="sec-14" class="md-q">7. HashMap 有哪些重要的参数？用途分别是什么？</h3>
 <p>答：HashMap 有两个重要的参数：容量（Capacity）和负载因子（LoadFactor）。</p>
 <ul class="md-list"><li>容量（Capacity）：是指 HashMap 中桶的数量，默认的初始值为 16。</li><li>负载因子（LoadFactor）：也被称为装载因子，LoadFactor 是用来判定 HashMap 是否扩容的依据，默认值为 0.75f，装载因子的计算公式 = HashMap 存放的 KV 总和（size）/ Capacity。</li></ul>
-<h3 id="sec-15">8. HashMap 和 Hashtable 有什么区别？</h3>
+<h3 id="sec-15" class="md-q">8. HashMap 和 Hashtable 有什么区别？</h3>
 <p>答：HashMap 和 Hashtable 区别如下：</p>
 <ul class="md-list"><li>Hashtable 使用了 synchronized 关键字来保障线程安全，而 HashMap 是非线程安全的；</li><li>HashMap 允许 K/V 都为 null，而 Hashtable K/V 都不允许 null；</li><li>HashMap 继承自 AbstractMap 类；而 Hashtable 继承自 Dictionary 类。</li></ul>
-<h3 id="sec-16">9. 什么是哈希冲突？</h3>
+<h3 id="sec-16" class="md-q">9. 什么是哈希冲突？</h3>
 <p>答：当输入两个不同值，根据同一散列函数计算出相同的散列值的现象，我们就把它叫做碰撞（哈希碰撞）。</p>
-<h3 id="sec-17">10. 有哪些方法可以解决哈希冲突？</h3>
+<h3 id="sec-17" class="md-q">10. 有哪些方法可以解决哈希冲突？</h3>
 <p>答：哈希冲突的常用解决方案有以下 4 种。</p>
 <ul class="md-list"><li>开放定址法：当关键字的哈希地址 p=H（key）出现冲突时，以 p 为基础，产生另一个哈希地址 p1，如果 p1 仍然冲突，再以 p 为基础，产生另一个哈希地址 p2，循环此过程直到找出一个不冲突的哈希地址，将相应元素存入其中。</li><li>再哈希法：这种方法是同时构造多个不同的哈希函数，当哈希地址 Hi=RH1（key）发生冲突时，再计算 Hi=RH2（key），循环此过程直到找到一个不冲突的哈希地址，这种方法唯一的缺点就是增加了计算时间。</li><li>链地址法：这种方法的基本思想是将所有哈希地址为 i 的元素构成一个称为同义词链的单链表，并将单链表的头指针存在哈希表的第 i 个单元中，因而查找、插入和删除主要在同义词链中进行。链地址法适用于经常进行插入和删除的情况。</li><li>建立公共溢出区：将哈希表分为基本表和溢出表两部分，凡是和基本表发生冲突的元素，一律填入溢出表。</li></ul>
-<h3 id="sec-18">11. HashMap 使用哪种方法来解决哈希冲突（哈希碰撞）？</h3>
+<h3 id="sec-18" class="md-q">11. HashMap 使用哪种方法来解决哈希冲突（哈希碰撞）？</h3>
 <p>答：HashMap 使用链表和红黑树来解决哈希冲突，详见本文 put() 方法的执行过程。</p>
-<h3 id="sec-19">12. HashMap 的扩容为什么是 2^n ？</h3>
+<h3 id="sec-19" class="md-q">12. HashMap 的扩容为什么是 2^n ？</h3>
 <p>答：这样做的目的是为了让散列更加均匀，从而减少哈希碰撞，以提供代码的执行效率。</p>
-<h3 id="sec-20">13. 有哈希冲突的情况下 HashMap 如何取值？</h3>
+<h3 id="sec-20" class="md-q">13. 有哈希冲突的情况下 HashMap 如何取值？</h3>
 <p>答：如果有哈希冲突，HashMap 会循环链表中的每项 key 进行 equals 对比，返回对应的元素。相关源码如下：</p>
 <div class="code-wrap"><pre><code class="language-text">do {
     if (e.hash == hash &amp;&amp;
         ((k = e.key) == key || (key != null &amp;&amp; key.equals(k)))) // 比对时还是先看 hash 值是否相同、再看地址或 equals
         return e; // 如果当前节点 e 的键对象和 key 相同，那么返回 e
 } while ((e = e.next) != null); // 看看是否还有下一个节点，如果有，继续下一轮比对，否则跳出循环</code></pre></div>
-<h3 id="sec-21">14. 以下程序会输出什么结果？</h3>
+<h3 id="sec-21" class="md-q">14. 以下程序会输出什么结果？</h3>
 <div class="code-wrap"><pre><code class="language-java">class Person {
     private Integer age;
     public boolean equals(Object o) {
@@ -262,7 +262,7 @@ System.out.println(hashtable.get("table"));</code></pre></div>
     }
 }</code></pre></div>
 <p>答：1 题目解析：因为 Person 重写了 equals 和 hashCode 方法，所有 person 对象和 new Person(18)的键值相同，所以结果就是 1。</p>
-<h3 id="sec-22">15. 为什么重写 equals() 时一定要重写 hashCode()？</h3>
+<h3 id="sec-22" class="md-q">15. 为什么重写 equals() 时一定要重写 hashCode()？</h3>
 <p>答：因为 Java 规定，如果两个对象 equals 比较相等（结果为 true），那么调用 hashCode 也必须相等。如果重写了 equals()但没有重写 hashCode()，就会与规定相违背，比如以下代码（故意注释掉 hashCode 方法）：</p>
 <div class="code-wrap"><pre><code class="language-java">class Person {
     private Integer age;
@@ -299,9 +299,9 @@ System.out.println(hashtable.get("table"));</code></pre></div>
 <div class="code-wrap"><pre><code class="language-text">true
 18 : 18</code></pre></div>
 <p>这样就符合了 Java 的规定，因此重写 equals() 时一定要重写 hashCode()。</p>
-<h3 id="sec-23">16. HashMap 在 JDK 7 多线程中使用会导致什么问题？</h3>
+<h3 id="sec-23" class="md-q">16. HashMap 在 JDK 7 多线程中使用会导致什么问题？</h3>
 <p>答：HashMap 在 JDK 7 中会导致死循环的问题。因为在 JDK 7 中，多线程进行 HashMap 扩容时会导致链表的循环引用，这个时候使用 get() 获取元素时就会导致死循环，造成 CPU 100% 的情况。</p>
-<h3 id="sec-24">17. HashMap 在 JDK 7 和 JDK 8 中有哪些不同？</h3>
+<h3 id="sec-24" class="md-q">17. HashMap 在 JDK 7 和 JDK 8 中有哪些不同？</h3>
 <p>答：HashMap 在 JDK 7 和 JDK 8 的主要区别如下。</p>
 <ul class="md-list"><li>存储结构：JDK 7 使用的是数组 + 链表；JDK 8 使用的是数组 + 链表 + 红黑树。</li><li>存放数据的规则：JDK 7 无冲突时，存放数组；冲突时，存放链表；JDK 8 在没有冲突的情况下直接存放数组，有冲突时，当链表长度小于 8 时，存放在单链表结构中，当链表长度大于 8 时，树化并存放至红黑树的数据结构中。</li><li>插入数据方式：JDK 7 使用的是头插法（先将原位置的数据移到后 1 位，再插入数据到该位置）；JDK 8 使用的是尾插法（直接插入到链表尾部/红黑树）。</li></ul>
 <h2 id="sec-25">总结</h2>
@@ -310,7 +310,7 @@ System.out.println(hashtable.get("table"));</code></pre></div>
 <p>HashMap 在 JDK 7 可能在扩容时会导致链表的循环引用而造成 CPU 100%，HashMap 在 JDK 8 时数据结构变更为：数组 + 链表</p>
 <ul class="md-list"><li>红黑树的存储方式，在没有冲突的情况下直接存放数组，有冲突，当链表长度小于 8 时，存放在单链表结构中，当链表长度大于 8</li></ul>
 <p>时，树化并存放至红黑树的数据结构中。</p>
-<blockquote><p><a href="https://github.com/vipstone/java-interview/tree/master/interview-code/src/main/java/com/interview" target="_blank" rel="noreferrer">点击此处下载本文源码</a></p></blockquote></section><nav class="hero-actions" aria-label="章节导航"><a class="text-link" href="java-interview-column-13.html">上一篇</a><a class="text-link" href="java-interview-column.html">专栏目录</a><a class="text-link" href="java-interview-column-15.html">下一篇</a></nav>
+<blockquote><p><a href="https://github.com/vipstone/java-interview/tree/master/interview-code/src/main/java/com/interview" target="_blank" rel="noreferrer">点击此处下载本文源码</a></p></blockquote></section><nav class="chapter-pager" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-13.html"><span>← 上一篇</span><strong>13　集合详解之 Collection</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-15.html"><span>下一篇 →</span><strong>15　泛型和迭代器</strong></a></nav>
       <footer class="page-footer">
         <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-27</span>
         <a href="index.html">回到总览</a>

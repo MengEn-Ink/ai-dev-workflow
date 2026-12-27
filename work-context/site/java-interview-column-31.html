@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="《Java 面试全解析》">
+  <meta name="description" content="RabbitMQ、Kafka 对比、消息可靠性与常见问题">
   <title>31　消息队列面试题汇总 · DeliveryAI 知识体系</title>
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/aihero-theme.css">
@@ -36,28 +36,28 @@
       </div>
     </aside>
     <main class="content" id="mainContent">
-      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA INTERVIEW COLUMN</span><h1>31　消息队列面试题汇总</h1><p class="page-lead">《Java 面试全解析》</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>31 / 40</strong><span>篇</span></div></div></aside></header><section class="doc-part"><blockquote><p>说明：原专栏配图所在图床已下线，无法迁移；本节保留完整文字内容，涉及图的结论以正文说明为准。</p></blockquote>
-<h2 id="sec-1">1. 消息队列的应用场景有哪些？</h2>
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA INTERVIEW · 分布式与数据库</span><h1>31　消息队列面试题汇总</h1><p class="page-lead">RabbitMQ、Kafka 对比、消息可靠性与常见问题</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>31 / 40</strong><span>篇</span></div><div><strong>7 分钟</strong><span>预计阅读</span></div><div><strong>21</strong><span>道面试题</span></div></div></aside></header><nav class="chapter-pager compact" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-30.html"><span>← 上一篇</span><strong>30　对数据库的基本操作步骤</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-32.html"><span>下一篇 →</span><strong>32　Java 分布式框架面试题合集</strong></a></nav><section class="doc-part"><blockquote><p>说明：原专栏配图所在图床已下线，无法迁移；本节保留完整文字内容，涉及图的结论以正文说明为准。</p></blockquote>
+<h2 id="sec-1" class="md-q">1. 消息队列的应用场景有哪些？</h2>
 <p>答：消息队列的应用场景如下。</p>
 <ul class="md-list"><li>应用解耦，比如，用户下单后，订单系统需要通知库存系统，假如库存系统无法访问，则订单减库存将失败，从而导致订单失败。订单系统与库存系统耦合，这个时候如果使用消息队列，可以返回给用户成功，先把消息持久化，等库存系统恢复后，就可以正常消费减去库存了。</li><li>削峰填谷，比如，秒杀活动，一般会因为流量过大，从而导致流量暴增，应用挂掉，这个时候加上消息队列，服务器接收到用户的请求后，首先写入消息队列，假如消息队列长度超过最大数量，则直接抛弃用户请求或跳转到错误页面。</li><li>日志系统，比如，客户端负责将日志采集，然后定时写入消息队列，消息队列再统一将日志数据存储和转发。</li></ul>
-<h2 id="sec-2">2. RabbitMQ 有哪些优点？</h2>
+<h2 id="sec-2" class="md-q">2. RabbitMQ 有哪些优点？</h2>
 <p>答：RabbitMQ 的优点如下：</p>
 <ul class="md-list"><li>可靠性，RabbitMQ 的持久化支持，保证了消息的稳定性；</li><li>高并发，RabbitMQ 使用了 Erlang 开发语言，Erlang 是为电话交换机开发的语言，天生自带高并发光环和高可用特性；</li><li>集群部署简单，正是因为 Erlang 使得 RabbitMQ 集群部署变得非常简单；</li><li>社区活跃度高，因为 RabbitMQ 应用比较广泛，所以社区的活跃度也很高；</li><li>解决问题成本低，因为资料比较多，所以解决问题的成本也很低；</li><li>支持多种语言，主流的编程语言都支持，如 Java、.NET、PHP、Python、JavaScript、Ruby、Go 等；</li><li>插件多方便使用，如网页控制台消息管理插件、消息延迟插件等。</li></ul>
-<h2 id="sec-3">3. RabbitMQ 有哪些重要的角色？</h2>
+<h2 id="sec-3" class="md-q">3. RabbitMQ 有哪些重要的角色？</h2>
 <p>答：RabbitMQ 包含以下三个重要的角色：</p>
 <ul class="md-list"><li>生产者：消息的创建者，负责创建和推送数据到消息服务器；</li><li>消费者：消息的接收方，用于处理数据和确认消息；</li><li>代理：就是 RabbitMQ 本身，用于扮演“快递”的角色，本身不生产消息，只是扮演“快递”的角色。</li></ul>
-<h2 id="sec-4">4. RabbitMQ 有哪些重要的组件？它们有什么作用？</h2>
+<h2 id="sec-4" class="md-q">4. RabbitMQ 有哪些重要的组件？它们有什么作用？</h2>
 <p>答：RabbitMQ 包含的重要组件有：ConnectionFactory（连接管理器）、Channel（信道）、Exchange（交换器）、Queue（队列）、RoutingKey（路由键）、BindingKey（绑定键）等重要的组件，它们的作用如下：</p>
 <ul class="md-list"><li>ConnectionFactory（连接管理器）：应用程序与 RabbitMQ 之间建立连接的管理器，程序代码中使用；</li><li>Channel（信道）：消息推送使用的通道；</li><li>Exchange（交换器）：用于接受、分配消息；</li><li>Queue（队列）：用于存储生产者的消息；</li><li>RoutingKey（路由键）：用于把生成者的数据分配到交换器上；</li><li>BindingKey（绑定键）：用于把交换器的消息绑定到队列上。</li></ul>
 <p>运行流程，如下图所示：</p>
-<h2 id="sec-5">5. 什么是消息持久化？</h2>
+<h2 id="sec-5" class="md-q">5. 什么是消息持久化？</h2>
 <p>答：消息持久化是把消息保存到物理介质上，以防止消息的丢失。</p>
-<h2 id="sec-6">6. RabbitMQ 要实现消息持久化，需要满足哪些条件？</h2>
+<h2 id="sec-6" class="md-q">6. RabbitMQ 要实现消息持久化，需要满足哪些条件？</h2>
 <p>答：RabbitMQ 要实现消息持久化，必须满足以下 4 个条件：</p>
 <ul class="md-list"><li>投递消息的时候 durable 设置为 true，消息持久化，代码：channel.queueDeclare(x, true, false, false, null)，参数 2 设置为 true 持久化；</li><li>设置投递模式 deliveryMode 设置为 2（持久），代码：channel.basicPublish(x, x, MessageProperties.PERSISTENT _TEXT_ PLAIN,x)，参数 3 设置为存储纯文本到磁盘；</li><li>消息已经到达持久化交换器上；</li><li>消息已经到达持久化的队列。</li></ul>
-<h2 id="sec-7">7. 消息持久化有哪些缺点？如何缓解？</h2>
+<h2 id="sec-7" class="md-q">7. 消息持久化有哪些缺点？如何缓解？</h2>
 <p>答：消息持久化的缺点是很消耗性能，因为要写入硬盘要比写入内存性能较低很多，从而降低了服务器的吞吐量。可使用固态硬盘来提高读写速度，以达到缓解消息持久化的缺点。</p>
-<h2 id="sec-8">8. 如何使用 Java 代码连接 RabbitMQ？</h2>
+<h2 id="sec-8" class="md-q">8. 如何使用 Java 代码连接 RabbitMQ？</h2>
 <p>答：使用 Java 代码连接 RabbitMQ 有以下两种方式：</p>
 <p>方式一：</p>
 <div class="code-wrap"><pre><code class="language-java">public static Connection GetRabbitConnection() {
@@ -91,7 +91,7 @@
     }
     return conn;
 }</code></pre></div>
-<h2 id="sec-9">9. 使用 Java 代码编写一个 RabbitMQ 消费和生产的示例？</h2>
+<h2 id="sec-9" class="md-q">9. 使用 Java 代码编写一个 RabbitMQ 消费和生产的示例？</h2>
 <p>答：代码如下：</p>
 <div class="code-wrap"><pre><code class="language-java">public static void main(String[] args) {
     publisher();     // 生产消息
@@ -154,40 +154,40 @@ public static void consumer() {
         }
     }
 }</code></pre></div>
-<h2 id="sec-10">10. RabbitMQ 交换器类型有哪些？</h2>
+<h2 id="sec-10" class="md-q">10. RabbitMQ 交换器类型有哪些？</h2>
 <p>答：RabbitMQ 消费类型也就是交换器（Exchange）类型有以下四种：</p>
 <ul class="md-list"><li>direct：轮询方式</li><li>headers：轮询方式，允许使用 header 而非路由键匹配消息，性能差，几乎不用</li><li>fanout：广播方式，发送给所有订阅者</li><li>topic：匹配模式，允许使用正则表达式匹配消息</li></ul>
 <p>RabbitMQ 默认的是 direct 方式。</p>
-<h2 id="sec-11">11. RabbitMQ 如何确保每个消息能被消费？</h2>
+<h2 id="sec-11" class="md-q">11. RabbitMQ 如何确保每个消息能被消费？</h2>
 <p>答：RabbitMQ 使用 ack 消息确认的方式保证每个消息都能被消费，开发者可根据自己的实际业务，选择 channel.basicAck()方法手动确认消息被消费。</p>
-<h2 id="sec-12">12. RabbitMQ 接收到消息之后必须消费吗？</h2>
+<h2 id="sec-12" class="md-q">12. RabbitMQ 接收到消息之后必须消费吗？</h2>
 <p>答：RabbitMQ 接收到消息之后可以不消费，在消息确认消费之前，可以做以下两件事：</p>
 <ul class="md-list"><li>拒绝消息消费，使用 channel.basicReject(消息编号, true) 方法，消息会被分配给其他订阅者；</li><li>设置为死信队列，死信队列是用于专门存放被拒绝的消息队列。</li></ul>
-<h2 id="sec-13">13. topic 模式下发布了一个路由键为“com.mq.rabbit.error”的消息，请问以下不能接收到消息的是？</h2>
+<h2 id="sec-13" class="md-q">13. topic 模式下发布了一个路由键为“com.mq.rabbit.error”的消息，请问以下不能接收到消息的是？</h2>
 <p>A：cn.mq.rabbit.<em>B：#.error C：cn.mq.</em>D：cn.mq.#</p>
 <p>答：C</p>
 <p>题目解析：“*”用于匹配一个分段（用“.”分割）的内容，“#”用于匹配 0 和多个字符。</p>
-<h2 id="sec-14">14. 以下可以获取历史消息的是？</h2>
+<h2 id="sec-14" class="md-q">14. 以下可以获取历史消息的是？</h2>
 <p>A：topic 交换器 B：fanout 交换器 C：direct 交换器 D：以上都不是</p>
 <p>答：C</p>
 <p>题目解析：fanout 和 topic 都是广播形式的，因此无法获取历史消息，而 direct 可以。</p>
-<h2 id="sec-15">15. RabbitMQ 包含事务功能吗？如何使用？</h2>
+<h2 id="sec-15" class="md-q">15. RabbitMQ 包含事务功能吗？如何使用？</h2>
 <p>答：RabbitMQ 包含事务功能，主要是对信道（Channel）的设置，主要方法有以下三个：</p>
 <ul class="md-list"><li>channel.txSelect() 声明启动事务模式；</li><li>channel.txComment() 提交事务；</li><li>channel.txRollback() 回滚事务。</li></ul>
-<h2 id="sec-16">16. RabbitMQ 的事务在什么情况下是无效的？</h2>
+<h2 id="sec-16" class="md-q">16. RabbitMQ 的事务在什么情况下是无效的？</h2>
 <p>答：RabbitMQ 的事务在 autoAck=true 也就是自动消费确认的时候，事务是无效的。因为如果是自动消费确认，RabbitMQ 会直接把消息从队列中移除，即使后面事务回滚也不能起到任何作用。</p>
-<h2 id="sec-17">17. Kafka 可以脱离 ZooKeeper 单独使用吗？</h2>
+<h2 id="sec-17" class="md-q">17. Kafka 可以脱离 ZooKeeper 单独使用吗？</h2>
 <p>答：Kafka 不能脱离 ZooKeeper 单独使用，因为 Kafka 使用 ZooKeeper 管理和协调 Kafka 的节点服务器。</p>
-<h2 id="sec-18">18. Kafka 有几种数据保留的策略？</h2>
+<h2 id="sec-18" class="md-q">18. Kafka 有几种数据保留的策略？</h2>
 <p>答：Kafka 有两种数据保存策略：按照过期时间保留和按照存储的消息大小保留。</p>
-<h2 id="sec-19">19. Kafka 同时设置了 7 天和 10G 清除数据，到第五天的时候消息达到了 10G，这个时候 Kafka 将如何处理？</h2>
+<h2 id="sec-19" class="md-q">19. Kafka 同时设置了 7 天和 10G 清除数据，到第五天的时候消息达到了 10G，这个时候 Kafka 将如何处理？</h2>
 <p>答：这个时候 Kafka 会执行数据清除工作，时间和大小不论哪个满足条件，都会清空数据。</p>
-<h2 id="sec-20">20. 什么情况会导致 Kafka 运行变慢？</h2>
+<h2 id="sec-20" class="md-q">20. 什么情况会导致 Kafka 运行变慢？</h2>
 <p>答：以下情况可导致 Kafka 运行变慢：</p>
 <ul class="md-list"><li>CPU 性能瓶颈</li><li>磁盘读写瓶颈</li><li>网络瓶颈</li></ul>
-<h2 id="sec-21">21. 使用 Kafka 集群需要注意什么？</h2>
+<h2 id="sec-21" class="md-q">21. 使用 Kafka 集群需要注意什么？</h2>
 <p>答：Kafka 集群使用需要注意以下事项：</p>
-<ul class="md-list"><li>集群的数量不是越多越好，最好不要超过 7 个，因为节点越多，消息复制需要的时间就越长，整个群组的吞吐量就越低；</li><li>集群数量最好是单数，因为超过一半故障集群就不能用了，设置为单数容错率更高。</li></ul></section><nav class="hero-actions" aria-label="章节导航"><a class="text-link" href="java-interview-column-30.html">上一篇</a><a class="text-link" href="java-interview-column.html">专栏目录</a><a class="text-link" href="java-interview-column-32.html">下一篇</a></nav>
+<ul class="md-list"><li>集群的数量不是越多越好，最好不要超过 7 个，因为节点越多，消息复制需要的时间就越长，整个群组的吞吐量就越低；</li><li>集群数量最好是单数，因为超过一半故障集群就不能用了，设置为单数容错率更高。</li></ul></section><nav class="chapter-pager" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-30.html"><span>← 上一篇</span><strong>30　对数据库的基本操作步骤</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-32.html"><span>下一篇 →</span><strong>32　Java 分布式框架面试题合集</strong></a></nav>
       <footer class="page-footer">
         <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-27</span>
         <a href="index.html">回到总览</a>

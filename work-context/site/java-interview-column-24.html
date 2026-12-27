@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="《Java 面试全解析》">
+  <meta name="description" content="CountDownLatch、CyclicBarrier、Semaphore 和 Phaser">
   <title>24　Java 并发包中的高级同步工具 · DeliveryAI 知识体系</title>
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/aihero-theme.css">
@@ -36,7 +36,7 @@
       </div>
     </aside>
     <main class="content" id="mainContent">
-      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA INTERVIEW COLUMN</span><h1>24　Java 并发包中的高级同步工具</h1><p class="page-lead">《Java 面试全解析》</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>24 / 40</strong><span>篇</span></div></div></aside></header><section class="doc-part"><blockquote><p>说明：原专栏配图所在图床已下线，无法迁移；本节保留完整文字内容，涉及图的结论以正文说明为准。</p></blockquote>
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA INTERVIEW · 并发篇</span><h1>24　Java 并发包中的高级同步工具</h1><p class="page-lead">CountDownLatch、CyclicBarrier、Semaphore 和 Phaser</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>24 / 40</strong><span>篇</span></div><div><strong>5 分钟</strong><span>预计阅读</span></div><div><strong>9</strong><span>道面试题</span></div></div></aside></header><nav class="chapter-pager compact" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-23.html"><span>← 上一篇</span><strong>23　synchronized 和 ReentrantLock</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-25.html"><span>下一篇 →</span><strong>25　Java 中的各种锁和 CAS</strong></a></nav><section class="diagram-card"><div class="diagram-head"><div><span class="diagram-kicker">图解</span><h2>四个并发同步工具</h2></div><span class="diagram-badge">对比</span></div><div class="diagram-body"><div class="topic-grid four"><div class="topic-card accent-teal"><span class="topic-index">01</span><h3>CountDownLatch</h3><p>等待若干线程完成，计数到零放行，一次性。</p></div><div class="topic-card accent-amber"><span class="topic-index">02</span><h3>CyclicBarrier</h3><p>一组线程互相等待到屏障点，可重复使用。</p></div><div class="topic-card accent-blue"><span class="topic-index">03</span><h3>Semaphore</h3><p>控制同时访问的许可数量，用于限流。</p></div><div class="topic-card accent-rose"><span class="topic-index">04</span><h3>Phaser</h3><p>多阶段动态同步，可增删参与线程。</p></div></div></div><p class="diagram-caption">都用于线程协作：CountDownLatch 等别人，CyclicBarrier 互相等，Semaphore 管许可，Phaser 分阶段。</p></section><section class="doc-part"><blockquote><p>说明：原专栏配图所在图床已下线，无法迁移；本节保留完整文字内容，涉及图的结论以正文说明为准。</p></blockquote>
 <p>Java 中的并发包指的是 java.util.concurrent（简称 JUC）包和其子包下的类和接口，它为 Java 的并发提供了各种功能支持，比如：</p>
 <ul class="md-list"><li>提供了线程池的创建类 ThreadPoolExecutor、Executors 等；</li><li>提供了各种锁，如 Lock、ReentrantLock 等；</li><li>提供了各种线程安全的数据结构，如 ConcurrentHashMap、LinkedBlockingQueue、DelayQueue 等；</li><li>提供了更加高级的线程同步结构，如 CountDownLatch、CyclicBarrier、Semaphore 等。</li></ul>
 <p>在前面的章节中我们已经详细地介绍了线程池的使用、线程安全的数据结构等，本文我们就重点学习一下 Java 并发包中更高级的线程同步类：CountDownLatch、CyclicBarrier、Semaphore 和 Phaser 等。</p>
@@ -271,22 +271,22 @@ for (int i = 0; i &lt; 5; i++) {
 <blockquote><p>==== 景点2集合完毕，发车回家 ====</p></blockquote>
 <p>执行流程如下图：</p>
 <h2 id="sec-5">相关面试题</h2>
-<h3 id="sec-6">1. 以下哪个类用于控制某组资源的访问权限？</h3>
+<h3 id="sec-6" class="md-q">1. 以下哪个类用于控制某组资源的访问权限？</h3>
 <p>A：Phaser B：Semaphore C：CountDownLatch D：CyclicBarrier</p>
 <p>答：B</p>
-<h3 id="sec-7">2. 以下哪个类不能被重用？</h3>
+<h3 id="sec-7" class="md-q">2. 以下哪个类不能被重用？</h3>
 <p>A：Phaser B：Semaphore C：CountDownLatch D：CyclicBarrier</p>
 <p>答：C</p>
-<h3 id="sec-8">3. 以下哪个方法不属于 CountDownLatch 类？</h3>
+<h3 id="sec-8" class="md-q">3. 以下哪个方法不属于 CountDownLatch 类？</h3>
 <p>A：await()B：countDown()C：getCount()D：release()</p>
 <p>答：D 题目解析：release() 是 Semaphore 的释放许可的方法，CountDownLatch 类并不包含此方法。</p>
-<h3 id="sec-9">4. CyclicBarrier 与 CountDownLatch 有什么区别？</h3>
+<h3 id="sec-9" class="md-q">4. CyclicBarrier 与 CountDownLatch 有什么区别？</h3>
 <p>答：CyclicBarrier 与 CountDownLatch 本质上都是依赖 volatile 和 CAS 实现的，它们区别如下：</p>
 <ul class="md-list"><li>CountDownLatch 只能使用一次，而 CyclicBarrier 可以使用多次。</li><li>CountDownLatch 是手动指定等待一个或多个线程执行完成再执行，而 CyclicBarrier 是 n 个线程相互等待，任何一个线程完成之前，所有的线程都必须等待。</li></ul>
-<h3 id="sec-10">5. 以下哪个类不包含 await() 方法？</h3>
+<h3 id="sec-10" class="md-q">5. 以下哪个类不包含 await() 方法？</h3>
 <p>A：Semaphore B：CountDownLatch C：CyclicBarrier</p>
 <p>答：A</p>
-<h3 id="sec-11">6. 以下程序执行花费了多长时间？</h3>
+<h3 id="sec-11" class="md-q">6. 以下程序执行花费了多长时间？</h3>
 <div class="code-wrap"><pre><code class="language-java">Semaphore semaphore = new Semaphore(2);
 ThreadPoolExecutor semaphoreThread = new ThreadPoolExecutor(10, 50, 60, TimeUnit.SECONDS, new LinkedBlockingQueue&lt;&gt;());
 for (int i = 0; i &lt; 3; i++) {
@@ -303,13 +303,13 @@ for (int i = 0; i &lt; 3; i++) {
 }</code></pre></div>
 <p>A：1s 以内 B：2s 以上</p>
 <p>答：A 题目解析：循环先执行了 release() 也就是释放许可的方法，因此程序可以一次性执行 3 个线程，同时会在 1s 以内执行完。</p>
-<h3 id="sec-12">7. Semaphore 有哪些常用的方法？</h3>
+<h3 id="sec-12" class="md-q">7. Semaphore 有哪些常用的方法？</h3>
 <p>答：常用方法如下：</p>
 <ul class="md-list"><li>acquire()：获取一个许可。</li><li>release()：释放一个许可。</li><li>availablePermits()：当前可用的许可数。</li><li>acquire(int n)：获取并使用 n 个许可。</li><li>release(int n)：释放 n 个许可。</li></ul>
-<h3 id="sec-13">8. Phaser 常用方法有哪些？</h3>
+<h3 id="sec-13" class="md-q">8. Phaser 常用方法有哪些？</h3>
 <p>答：常用方法如下：</p>
 <ul class="md-list"><li>register()：注册新的参与者到 Phaser</li><li>arriveAndAwaitAdvance()：等待其他线程执行</li><li>arriveAndDeregister()：注销此线程</li><li>forceTermination()：强制 Phaser 进入终止态</li><li>isTerminated()：判断 Phaser 是否终止</li></ul>
-<h3 id="sec-14">9. 以下程序是否可以正常执行？“发车了”打印了多少次？</h3>
+<h3 id="sec-14" class="md-q">9. 以下程序是否可以正常执行？“发车了”打印了多少次？</h3>
 <div class="code-wrap"><pre><code class="language-java">import java.util.concurrent.*;
 public class TestMain {
     public static void main(String[] args) {
@@ -349,7 +349,7 @@ public class TestMain {
 <p>答：可以正常执行，因为执行了两次 await()，所以“发车了”打印了 4 次。</p>
 <h2 id="sec-15">总结</h2>
 <p>本文我们介绍了四种比 synchronized 更高级的线程同步类，其中 CountDownLatch、CyclicBarrier、Phaser 功能比较类似都是实现线程间的等待，只是它们的侧重点有所不同，其中 CountDownLatch 一般用于等待一个或多个线程执行完，才执行当前线程，并且 CountDownLatch 不能重复使用；CyclicBarrier 用于等待一组线程资源都进入屏障点再共同执行；Phaser 是 JDK 7 提供的功能更加强大和更加灵活的线程辅助工具，等待所有线程达到之后，继续或开始新的一组任务，Phaser 提供了动态增加和消除线程同步个数功能。而 Semaphore 提供的功能更像锁，用于控制一组资源的访问权限。</p>
-<blockquote><p><a href="https://github.com/vipstone/java-interview/tree/master/interview-code/src/main/java/com/interview" target="_blank" rel="noreferrer">点击此处下载本文源码</a></p></blockquote></section><nav class="hero-actions" aria-label="章节导航"><a class="text-link" href="java-interview-column-23.html">上一篇</a><a class="text-link" href="java-interview-column.html">专栏目录</a><a class="text-link" href="java-interview-column-25.html">下一篇</a></nav>
+<blockquote><p><a href="https://github.com/vipstone/java-interview/tree/master/interview-code/src/main/java/com/interview" target="_blank" rel="noreferrer">点击此处下载本文源码</a></p></blockquote></section><nav class="chapter-pager" aria-label="章节翻页"><a class="pager-link prev" href="java-interview-column-23.html"><span>← 上一篇</span><strong>23　synchronized 和 ReentrantLock</strong></a><a class="pager-link index" href="java-interview-column.html"><span>专栏目录</span><strong>Java 面试全解析</strong></a><a class="pager-link next" href="java-interview-column-25.html"><span>下一篇 →</span><strong>25　Java 中的各种锁和 CAS</strong></a></nav>
       <footer class="page-footer">
         <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-27</span>
         <a href="index.html">回到总览</a>
