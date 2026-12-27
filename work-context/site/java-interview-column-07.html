@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《Java 面试全解析》">
+  <title>07　时间操作 · DeliveryAI 知识体系</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/aihero-theme.css">
+</head>
+<body data-page="java-interview-column-07">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="回到总览">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text"><strong>DeliveryAI</strong><span>/knowledge</span></span>
+      </a>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
+      <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="book.html">全书</a><a class="nav-link" href="index.html">总览</a><a class="nav-link" href="evaluation.html">Agent 评测</a><a class="nav-link" href="e2e.html">端到端测试</a><a class="nav-link" href="architecture.html">技术架构</a><a class="nav-link" href="customer-service.html">智能客服</a><a class="nav-link" href="tech-background.html">知识库</a><a class="nav-link active" href="interview.html">面试</a></nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索页面、章节、关键词…" autocomplete="off" aria-label="搜索资料">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="切换主题">◐</button>
+        <button class="icon-button" id="printButton" type="button" aria-label="打印本页">⎙</button>
+      </div>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">全书</div><a class="side-link" href="book.html">全书目录</a><a class="side-link" href="book-01-foundations.html">01 基础</a><a class="side-link" href="book-02-context.html">02 上下文</a><a class="side-link" href="book-03-runtime.html">03 运行时</a><a class="side-link" href="book-04-orchestration.html">04 编排</a><a class="side-link" href="book-05-quality.html">05 评测与 E2E</a><a class="side-link" href="book-06-deliveryai.html">06 项目实战</a><a class="side-link" href="book-07-interview.html">07 面试与复盘</a><a class="side-link" href="book-appendix.html">附录</a></div><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a><a class="side-link" href="knowledge-map.html">页面体系</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a><a class="side-link" href="architecture-cloud.html">公有云与私有化</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a><a class="side-link" href="agent-dev-evaluation-a-side.html">A 面四维</a><a class="side-link" href="java-backend-interview.html">Java 后端面试讲义</a><a class="side-link" href="java-interview-column.html">Java 面试全解析</a></div></nav>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">时间基础知识科普</a></li><li class="toc-l3"><a href="#sec-2">格林威治时间</a></li><li class="toc-l3"><a href="#sec-3">格林威治时间和北京时间的关系</a></li><li class="toc-l3"><a href="#sec-4">时间戳</a></li><li class="toc-l2"><a href="#sec-5">JDK 8 之前的时间操作</a></li><li class="toc-l3"><a href="#sec-6">1 获取时间</a></li><li class="toc-l3"><a href="#sec-7">2 获取时间戳</a></li><li class="toc-l3"><a href="#sec-8">3 格式化时间</a></li><li class="toc-l3"><a href="#sec-9">4 时间转换</a></li><li class="toc-l3"><a href="#sec-10">5 获得昨天此刻时间</a></li><li class="toc-l2"><a href="#sec-11">JDK 8 时间操作</a></li><li class="toc-l3"><a href="#sec-12">1 获取时间</a></li><li class="toc-l3"><a href="#sec-13">2 获取时间戳</a></li><li class="toc-l3"><a href="#sec-14">3 时间格式化</a></li><li class="toc-l3"><a href="#sec-15">4 时间转换</a></li><li class="toc-l3"><a href="#sec-16">5 获得昨天此刻时间</a></li><li class="toc-l2"><a href="#sec-17">相关面试题</a></li><li class="toc-l3"><a href="#sec-18">1. 获取当前时间有几种方式？</a></li><li class="toc-l3"><a href="#sec-19">2. 如何获取昨天此刻的时间？</a></li><li class="toc-l3"><a href="#sec-20">3. 如何获取本月的最后一天？</a></li><li class="toc-l3"><a href="#sec-21">4. 获取当前时间的时间戳有几种方式？</a></li><li class="toc-l3"><a href="#sec-22">5. 如何优雅地计算两个时间的相隔时间？</a></li><li class="toc-l3"><a href="#sec-23">6. 如何优雅地计算两个日期的相隔日期？</a></li><li class="toc-l3"><a href="#sec-24">7. SimpleDateFormat 是线程安全的吗？为什么？</a></li><li class="toc-l3"><a href="#sec-25">8. 怎么保证 SimpleDateFormat 的线程安全？</a></li><li class="toc-l3"><a href="#sec-26">9. JDK 8 中新增的时间类都有哪些优点？</a></li><li class="toc-l3"><a href="#sec-27">10. 如何比较两个时间（Date）的大小？</a></li><li class="toc-l2"><a href="#sec-28">总结</a></li></ul></nav></div>
+      </div>
+    </aside>
+    <main class="content" id="mainContent">
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA INTERVIEW COLUMN</span><h1>07　时间操作</h1><p class="page-lead">《Java 面试全解析》</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>7 / 40</strong><span>篇</span></div></div></aside></header><section class="doc-part"><p>在 JDK 8 之前，Java 语言为我们提供了两个类用于操作时间，它们分别是：java.util.Date 和 java.util.Calendar，但在 JDK 8 的时候为了解决旧时间操作类的一些缺陷，提供了几个新的类，用于操作时间和日期，它们分别是：LocalTime、LocalDateTime、Instant，都位于 java.time 包下。</p>
+<p>时间的操作在我们日常的开发中经常见到，比如，业务数据都要记录创建时间和修改时间，并要把这些时间格式化之后显示到前端页面，再比如我们需要计算业务数据的时间间隔等，都离不开对时间的操作，那如何正确而优雅地使用时间？这就是我们接下来要讨论的话题。</p>
+<h2 id="sec-1">时间基础知识科普</h2>
+<h3 id="sec-2">格林威治时间</h3>
+<p>格林威治（又译格林尼治）是英国伦敦南郊原格林威治天文台的所在地，它是世界计算时间和地球经度的起点，国际经度会议 1884 年在美国华盛顿召开，会上通过协议，以经过格林威治天文台的经线为零度经线（即本初子午线），作为地球经度的起点，并以格林威治为“世界时区”的起点。</p>
+<h3 id="sec-3">格林威治时间和北京时间的关系</h3>
+<p>格林威治时间被定义为世界时间，就是 0 时区，北京是东八区。也就是说格林威治时间的 1 日 0 点，对应到北京的时间就是 1 日 8 点。</p>
+<h3 id="sec-4">时间戳</h3>
+<p>时间戳是指格林威治时间 1970-01-01 00:00:00（北京时间 1970-01-01 08:00:00）起至现在的总秒数。</p>
+<h2 id="sec-5">JDK 8 之前的时间操作</h2>
+<h3 id="sec-6">1 获取时间</h3>
+<div class="code-wrap"><pre><code class="language-java">Date date = new Date();
+System.out.println(date);
+Calendar calendar = Calendar.getInstance();
+Date time = calendar.getTime();
+System.out.println(time);</code></pre></div>
+<h3 id="sec-7">2 获取时间戳</h3>
+<div class="code-wrap"><pre><code class="language-java">long ts = new Date().getTime();
+System.out.println(ts);
+long ts2 = System.currentTimeMillis();
+System.out.println(ts2);
+long ts3 = Calendar.getInstance().getTimeInMillis();
+System.out.println(ts3);</code></pre></div>
+<h3 id="sec-8">3 格式化时间</h3>
+<div class="code-wrap"><pre><code class="language-java">SimpleDateFormat sf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+System.out.println(sf.format(new Date()));  // output:2019-08-16 21:46:22</code></pre></div>
+<p>SimpleDateFormat 构造参数的含义，请参考以下表格信息：</p>
+<div class="table-wrap"><table><thead><tr><th><strong>字符</strong></th><th><strong>含义</strong></th><th><strong>示例</strong></th></tr></thead><tbody><tr><th>y</th><td>年</td><td>yyyy-1996</td></tr><tr><th>M</th><td>月</td><td>MM-07</td></tr><tr><th>d</th><td>月中的天数</td><td>dd-02</td></tr><tr><th>D</th><td>年中的天数</td><td>121</td></tr><tr><th>E</th><td>星期几</td><td>星期四</td></tr><tr><th>H</th><td>小时数（0-23）</td><td>HH-23</td></tr><tr><th>h</th><td>小时数（1-12）</td><td>hh-11</td></tr><tr><th>m</th><td>分钟数</td><td>mm-02</td></tr><tr><th>s</th><td>秒数</td><td>ss-03</td></tr><tr><th>Z</th><td>时区</td><td>+0800</td></tr></tbody></table></div>
+<p>使用示例：</p>
+<ul class="md-list"><li>获取星期几：new SimpleDateFormat("E").format(new Date())</li><li>获取当前时区：new SimpleDateFormat("Z").format(new Date*())</li></ul>
+<p><strong>注意事项</strong> ：在多线程下 SimpleDateFormat 是非线程安全的，因此在使用 SimpleDateFormat 时要注意这个问题。在多线程下，如果使用不当，可能会造成结果不对或内存泄漏等问题。</p>
+<h3 id="sec-9">4 时间转换</h3>
+<div class="code-wrap"><pre><code class="language-java">SimpleDateFormat sf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+// String 转 Date
+String str = "2019-10-10 10:10:10";
+System.out.println(sf.parse(str));
+//时间戳的字符串 转 Date
+String tsString = "1556788591462";
+// import java.sql
+Timestamp ts = new Timestamp(Long.parseLong(tsString)); // 时间戳的字符串转 Date
+System.out.println(sf.format(ts));</code></pre></div>
+<p><strong>注意事项</strong> ：当使用 SimpleDateFormat.parse() 方法进行时间转换的时候，SimpleDateFormat 的构造函数必须和待转换字符串格式一致。</p>
+<h3 id="sec-10">5 获得昨天此刻时间</h3>
+<div class="code-wrap"><pre><code class="language-java">Calendar calendar = Calendar.getInstance();
+calendar.add(Calendar.DATE, -1);
+System.out.println(calendar.getTime());</code></pre></div>
+<h2 id="sec-11">JDK 8 时间操作</h2>
+<p>JDK 8 对时间操作新增了三个类：LocalDateTime、LocalDate、LocalTime。</p>
+<ul class="md-list"><li>LocalDate 只包含日期，不包含时间，不可变类，且线程安全。</li><li>LocalTime 只包含时间，不包含日期，不可变类，且线程安全。</li><li>LocalDateTime 既包含了时间又包含了日期，不可变类，且线程安全。</li></ul>
+<p><strong>线程安全性</strong></p>
+<p>值得一提的是 JDK 8 中新增的这三个时间相关的类，都是线程安全的，这极大地降低了多线程下代码开发的风险。</p>
+<h3 id="sec-12">1 获取时间</h3>
+<div class="code-wrap"><pre><code class="language-java">// 获取日期
+LocalDate localDate = LocalDate.now();
+System.out.println(localDate);    // output:2019-08-16
+// 获取时间
+LocalTime localTime = LocalTime.now();
+System.out.println(localTime);    // output:21:09:13.708
+// 获取日期和时间
+LocalDateTime localDateTime = LocalDateTime.now();
+System.out.println(localDateTime);    // output:2019-08-16T21:09:13.708</code></pre></div>
+<h3 id="sec-13">2 获取时间戳</h3>
+<div class="code-wrap"><pre><code class="language-text">long milli = Instant.now().toEpochMilli(); // 获取当前时间戳（精确到毫秒）
+long second = Instant.now().getEpochSecond(); // 获取当前时间戳（精确到秒）
+System.out.println(milli);  // output:1565932435792
+System.out.println(second); // output:1565932435</code></pre></div>
+<h3 id="sec-14">3 时间格式化</h3>
+<div class="code-wrap"><pre><code class="language-java">// 时间格式化①
+DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+String timeFormat = dateTimeFormatter.format(LocalDateTime.now());
+System.out.println(timeFormat);  // output:2019-08-16 21:15:43
+// 时间格式化②
+String timeFormat2 = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
+System.out.println(timeFormat2);    // output:2019-08-16 21:17:48</code></pre></div>
+<h3 id="sec-15">4 时间转换</h3>
+<div class="code-wrap"><pre><code class="language-java">String timeStr = "2019-10-10 06:06:06";
+LocalDateTime dateTime = LocalDateTime.parse(timeStr,DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
+System.out.println(dateTime);</code></pre></div>
+<h3 id="sec-16">5 获得昨天此刻时间</h3>
+<div class="code-wrap"><pre><code class="language-java">LocalDateTime today = LocalDateTime.now();
+LocalDateTime yesterday = today.plusDays(-1);
+System.out.println(yesterday);</code></pre></div>
+<h2 id="sec-17">相关面试题</h2>
+<h3 id="sec-18">1. 获取当前时间有几种方式？</h3>
+<p>答：获取当前时间常见的方式有以下三种：</p>
+<ul class="md-list"><li>new Date()</li><li>Calendar.getInstance().getTime()</li><li>LocalDateTime.now()</li></ul>
+<h3 id="sec-19">2. 如何获取昨天此刻的时间？</h3>
+<p>答：以下为获取昨天此刻时间的两种方式：</p>
+<div class="code-wrap"><pre><code class="language-java">// 获取昨天此刻的时间（JDK 8 以前）
+Calendar c = Calendar.getInstance();
+c.add(Calendar.DATE,-1);
+System.out.println(c.getTime());
+// 获取昨天此刻的时间（JDK 8）
+LocalDateTime todayTime = LocalDateTime.now();
+System.out.println(todayTime.plusDays(-1));</code></pre></div>
+<h3 id="sec-20">3. 如何获取本月的最后一天？</h3>
+<p>答：以下为获取本月最后一天的两种方式：</p>
+<div class="code-wrap"><pre><code class="language-java">// 获取本月的最后一天（JDK 8 以前）
+Calendar ca = Calendar.getInstance();
+ca.set(Calendar.DAY_OF_MONTH, ca.getActualMaximum(Calendar.DAY_OF_MONTH));
+System.out.println(ca.getTime());
+// 获取本月的最后一天（JDK 8）
+LocalDate today = LocalDate.now();
+System.out.println(today.with(TemporalAdjusters.lastDayOfMonth()));</code></pre></div>
+<h3 id="sec-21">4. 获取当前时间的时间戳有几种方式？</h3>
+<p>答：以下为获取当前时间戳的几种方式：</p>
+<ul class="md-list"><li>System.currentTimeMillis()</li><li>new Date().getTime()</li><li>Calendar.getInstance().getTime().getTime()</li><li>Instant.now().toEpochMilli()</li><li>LocalDateTime.now().toInstant(ZoneOffset.of("+8")).toEpochMilli()</li></ul>
+<p>其中，第四种和第五种方式是 JDK 8 才新加的。</p>
+<h3 id="sec-22">5. 如何优雅地计算两个时间的相隔时间？</h3>
+<p>答：JDK 8 中可以使用 Duration 类来优雅地计算两个时间的相隔时间，代码如下：</p>
+<div class="code-wrap"><pre><code class="language-java">LocalDateTime dt1 = LocalDateTime.now();
+LocalDateTime dt2 = dt1.plusSeconds(60);
+Duration duration = Duration.between(dt1, dt2);
+System.out.println(duration.getSeconds());  // output:60</code></pre></div>
+<h3 id="sec-23">6. 如何优雅地计算两个日期的相隔日期？</h3>
+<p>答：JDK 8 中可以使用 Period 类来优雅地计算两个日期的相隔日期，代码如下：</p>
+<div class="code-wrap"><pre><code class="language-java">LocalDate d1 = LocalDate.now();
+LocalDate d2 = d1.plusDays(2);
+Period period = Period.between(d1, d2);
+System.out.println(period.getDays());   //output:2</code></pre></div>
+<h3 id="sec-24">7. SimpleDateFormat 是线程安全的吗？为什么？</h3>
+<p>答：SimpleDateFormat 是非线程安全的。因为查看 SimpleDateFormat 的源码可以得知，所有的格式化和解析，都需要通过一个中间对象进行转换，这个中间对象就是 Calendar，这样的话就造成非线程安全。试想一下当我们有多个线程操作同一个 Calendar 的时候后来的线程会覆盖先来线程的数据，那最后其实返回的是后来线程的数据，因此 SimpleDateFormat 就成为了非线程的了。</p>
+<h3 id="sec-25">8. 怎么保证 SimpleDateFormat 的线程安全？</h3>
+<p>答：保证 SimpleDateFormat 线程安全的方式如下：</p>
+<ul class="md-list"><li>使用 Synchronized，在需要时间格式化的操作使用 Synchronized 关键字进行包装，保证线程堵塞格式化；</li><li>手动加锁，把需要格式化时间的代码，写到加锁部分，相对 Synchronized 来说，编码效率更低，性能略好，代码风险较大（风险在于不要忘记在操作的最后，手动释放锁）；</li><li>使用 JDK 8 的 DateTimeFormatter 替代 SimpleDateFormat。</li></ul>
+<h3 id="sec-26">9. JDK 8 中新增的时间类都有哪些优点？</h3>
+<p>答：JDK 8 中的优点具体有以下几个优点，如下：</p>
+<ul class="md-list"><li>线程安全性</li><li>使用的便利性（如获取当前时间戳的便利性、增减日期的便利性等）</li><li>编写代码更简单优雅，如当前时间的格式化：LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));</li></ul>
+<h3 id="sec-27">10. 如何比较两个时间（Date）的大小？</h3>
+<p>答：时间比较有以下三种方式：</p>
+<ul class="md-list"><li>获取两个时间的时间戳，得到两个 long 类型的变量，两个变量相减，通过结果的正负值来判断大小；</li><li>通过 Date 自带的 before()、after()、equals() 等方法比较，代码示例 date1.before(date2)；</li><li>通过 compareTo() 方法比较，代码示例：date1.compareTo(date2)，返回值 -1 表示前一个时间比后一个时间小，0 表示两个时间相等，1 表示前一个时间大于后一个时间。</li></ul>
+<h2 id="sec-28">总结</h2>
+<p>JDK 8 之前使用 java.util.Date 和 java.util.Calendar 来操作时间，它们有两个很明显的缺点，第一，非线程安全；第二，API 调用不方便。JDK 8 新增了几个时间操作类 java.time 包下的 LocalDateTime、LocalDate、LocalTime、Duration（计算相隔时间）、Period（计算相隔日期）和 DateTimeFormatter，提供了多线程下的线程安全和易用性，让我们可以更好的操作时间。</p>
+<blockquote><p><a href="https://github.com/vipstone/java-interview/tree/master/interview-code/src/main/java/com/interview" target="_blank" rel="noreferrer">点击此处下载本讲源码</a></p></blockquote></section><nav class="hero-actions" aria-label="章节导航"><a class="text-link" href="java-interview-column-06.html">上一篇</a><a class="text-link" href="java-interview-column.html">专栏目录</a><a class="text-link" href="java-interview-column-08.html">下一篇</a></nav>
+      <footer class="page-footer">
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-27</span>
+        <a href="index.html">回到总览</a>
+      </footer>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

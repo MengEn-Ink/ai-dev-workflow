@@ -8776,5 +8776,6410 @@ window.SEARCH_INDEX = [
     "heading": "LC 207　课程表与两轮调度",
     "href": "java-backend-interview-34.html#sec-9",
     "level": "2"
+  },
+  {
+    "page": "java-interview-column",
+    "title": "Java 面试全解析",
+    "heading": "Java 面试全解析",
+    "href": "java-interview-column.html",
+    "level": "0"
+  },
+  {
+    "page": "java-interview-column",
+    "title": "Java 面试全解析",
+    "heading": "怎么读",
+    "href": "java-interview-column.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column",
+    "title": "Java 面试全解析",
+    "heading": "整理说明",
+    "href": "java-interview-column.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column",
+    "title": "Java 面试全解析",
+    "heading": "目录",
+    "href": "java-interview-column.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-01",
+    "title": "01　如何轻松获得 Offer",
+    "heading": "01　如何轻松获得 Offer",
+    "href": "java-interview-column-01.html",
+    "level": "0"
+  },
+  {
+    "page": "java-interview-column-01",
+    "title": "01　如何轻松获得 Offer",
+    "heading": "为什么要学这个专栏内容？",
+    "href": "java-interview-column-01.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-01",
+    "title": "01　如何轻松获得 Offer",
+    "heading": "专栏大纲",
+    "href": "java-interview-column-01.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-01",
+    "title": "01　如何轻松获得 Offer",
+    "heading": "第一部分：Java 基础强化",
+    "href": "java-interview-column-01.html#sec-3",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-01",
+    "title": "01　如何轻松获得 Offer",
+    "heading": "第二部分：各种类和克隆",
+    "href": "java-interview-column-01.html#sec-4",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-01",
+    "title": "01　如何轻松获得 Offer",
+    "heading": "第三部分：数据结构和队列",
+    "href": "java-interview-column-01.html#sec-5",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-01",
+    "title": "01　如何轻松获得 Offer",
+    "heading": "第四部分：反射和动态代理",
+    "href": "java-interview-column-01.html#sec-6",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-01",
+    "title": "01　如何轻松获得 Offer",
+    "heading": "第五部分：多线程编程",
+    "href": "java-interview-column-01.html#sec-7",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-01",
+    "title": "01　如何轻松获得 Offer",
+    "heading": "第六部分：Java 热门框架和分布式消息队列",
+    "href": "java-interview-column-01.html#sec-8",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-01",
+    "title": "01　如何轻松获得 Offer",
+    "heading": "第七部分：Java 高手进阶",
+    "href": "java-interview-column-01.html#sec-9",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-01",
+    "title": "01　如何轻松获得 Offer",
+    "heading": "专栏寄语",
+    "href": "java-interview-column-01.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-02",
+    "title": "02　Java 程序是如何执行的",
+    "heading": "02　Java 程序是如何执行的",
+    "href": "java-interview-column-02.html",
+    "level": "0"
+  },
+  {
+    "page": "java-interview-column-02",
+    "title": "02　Java 程序是如何执行的",
+    "heading": "Java 介绍",
+    "href": "java-interview-column-02.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-02",
+    "title": "02　Java 程序是如何执行的",
+    "heading": "Java 和 JDK 的关系",
+    "href": "java-interview-column-02.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-02",
+    "title": "02　Java 程序是如何执行的",
+    "heading": "Java 程序是怎么执行的？",
+    "href": "java-interview-column-02.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-02",
+    "title": "02　Java 程序是如何执行的",
+    "heading": "Java 虚拟机是如何判定热点代码的？",
+    "href": "java-interview-column-02.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-02",
+    "title": "02　Java 程序是如何执行的",
+    "heading": "1. Java 基础中的核心内容",
+    "href": "java-interview-column-02.html#sec-5",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-02",
+    "title": "02　Java 程序是如何执行的",
+    "heading": "2. 集合",
+    "href": "java-interview-column-02.html#sec-6",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-02",
+    "title": "02　Java 程序是如何执行的",
+    "heading": "3. 多线程",
+    "href": "java-interview-column-02.html#sec-7",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-02",
+    "title": "02　Java 程序是如何执行的",
+    "heading": "4. 热门框架",
+    "href": "java-interview-column-02.html#sec-8",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-02",
+    "title": "02　Java 程序是如何执行的",
+    "heading": "5. 分布式编程",
+    "href": "java-interview-column-02.html#sec-9",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-02",
+    "title": "02　Java 程序是如何执行的",
+    "heading": "6. 数据库",
+    "href": "java-interview-column-02.html#sec-10",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-02",
+    "title": "02　Java 程序是如何执行的",
+    "heading": "7. Java 虚拟机",
+    "href": "java-interview-column-02.html#sec-11",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-02",
+    "title": "02　Java 程序是如何执行的",
+    "heading": "8. 其他",
+    "href": "java-interview-column-02.html#sec-12",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-02",
+    "title": "02　Java 程序是如何执行的",
+    "heading": "相关面试题",
+    "href": "java-interview-column-02.html#sec-13",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-02",
+    "title": "02　Java 程序是如何执行的",
+    "heading": "1. Java 语言都有哪些特点？",
+    "href": "java-interview-column-02.html#sec-14",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-02",
+    "title": "02　Java 程序是如何执行的",
+    "heading": "2. Java 跨平台实现的原理是什么？",
+    "href": "java-interview-column-02.html#sec-15",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-02",
+    "title": "02　Java 程序是如何执行的",
+    "heading": "3. JDK、JRE、JVM 有哪些区别？",
+    "href": "java-interview-column-02.html#sec-16",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-02",
+    "title": "02　Java 程序是如何执行的",
+    "heading": "4. Java 中如何获取明天此刻的时间？",
+    "href": "java-interview-column-02.html#sec-17",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-02",
+    "title": "02　Java 程序是如何执行的",
+    "heading": "5. Java 中如何跳出多重嵌套循环？",
+    "href": "java-interview-column-02.html#sec-18",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-02",
+    "title": "02　Java 程序是如何执行的",
+    "heading": "6. char 变量能不能存贮一个中文汉字？为什么？",
+    "href": "java-interview-column-02.html#sec-19",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-02",
+    "title": "02　Java 程序是如何执行的",
+    "heading": "7. Java 中会存在内存泄漏吗？请简单描述一下。",
+    "href": "java-interview-column-02.html#sec-20",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-03",
+    "title": "03　基本数据类型和包装类",
+    "heading": "03　基本数据类型和包装类",
+    "href": "java-interview-column-03.html",
+    "level": "0"
+  },
+  {
+    "page": "java-interview-column-03",
+    "title": "03　基本数据类型和包装类",
+    "heading": "基本数据类型",
+    "href": "java-interview-column-03.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-03",
+    "title": "03　基本数据类型和包装类",
+    "heading": "包装类型",
+    "href": "java-interview-column-03.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-03",
+    "title": "03　基本数据类型和包装类",
+    "heading": "包装类的注意事项",
+    "href": "java-interview-column-03.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-03",
+    "title": "03　基本数据类型和包装类",
+    "heading": "相关面试题",
+    "href": "java-interview-column-03.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-03",
+    "title": "03　基本数据类型和包装类",
+    "heading": "1. 以下 Integer 代码输出的结果是？",
+    "href": "java-interview-column-03.html#sec-5",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-03",
+    "title": "03　基本数据类型和包装类",
+    "heading": "2. 以下 Double 代码输出的结果是？",
+    "href": "java-interview-column-03.html#sec-6",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-03",
+    "title": "03　基本数据类型和包装类",
+    "heading": "3. 以下程序输出结果是？",
+    "href": "java-interview-column-03.html#sec-7",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-03",
+    "title": "03　基本数据类型和包装类",
+    "heading": "4. 以下程序执行的结果是？",
+    "href": "java-interview-column-03.html#sec-8",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-03",
+    "title": "03　基本数据类型和包装类",
+    "heading": "5. 以下程序执行的结果是？",
+    "href": "java-interview-column-03.html#sec-9",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-03",
+    "title": "03　基本数据类型和包装类",
+    "heading": "6. short s=2;s=s+1; 会报错吗？short s=2;s+=1; 会报错吗？",
+    "href": "java-interview-column-03.html#sec-10",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-03",
+    "title": "03　基本数据类型和包装类",
+    "heading": "7. float f=3.4; 会报错吗？为什么？",
+    "href": "java-interview-column-03.html#sec-11",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-03",
+    "title": "03　基本数据类型和包装类",
+    "heading": "8. 为什么需要包装类？",
+    "href": "java-interview-column-03.html#sec-12",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-03",
+    "title": "03　基本数据类型和包装类",
+    "heading": "9. 基本类 int 和包装类 Integer，在 -128~127 之间都会复用已有的缓存对象，这种说法正确吗？",
+    "href": "java-interview-column-03.html#sec-13",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-03",
+    "title": "03　基本数据类型和包装类",
+    "heading": "10. 包装类 Double 和 Integer 一样都有高频区域数据缓存，这种说法正确吗？",
+    "href": "java-interview-column-03.html#sec-14",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-03",
+    "title": "03　基本数据类型和包装类",
+    "heading": "11. 包装类的值比较要使用什么方法？",
+    "href": "java-interview-column-03.html#sec-15",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-03",
+    "title": "03　基本数据类型和包装类",
+    "heading": "12. 包装类有哪些功能？",
+    "href": "java-interview-column-03.html#sec-16",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-03",
+    "title": "03　基本数据类型和包装类",
+    "heading": "13. 泛型可以为基本类型吗？为什么？",
+    "href": "java-interview-column-03.html#sec-17",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-03",
+    "title": "03　基本数据类型和包装类",
+    "heading": "14. 选择包装类还是基本类的原则有哪些？",
+    "href": "java-interview-column-03.html#sec-18",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-03",
+    "title": "03　基本数据类型和包装类",
+    "heading": "15. 基本数据类型在 JVM 中一定存储在栈中吗？为什么？",
+    "href": "java-interview-column-03.html#sec-19",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-03",
+    "title": "03　基本数据类型和包装类",
+    "heading": "16. 以下程序执行的结果是？",
+    "href": "java-interview-column-03.html#sec-20",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-03",
+    "title": "03　基本数据类型和包装类",
+    "heading": "17. 3*0.1==0.3 返回值是多少？",
+    "href": "java-interview-column-03.html#sec-21",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-04",
+    "title": "04　深入理解字符串",
+    "heading": "04　深入理解字符串",
+    "href": "java-interview-column-04.html",
+    "level": "0"
+  },
+  {
+    "page": "java-interview-column-04",
+    "title": "04　深入理解字符串",
+    "heading": "字符串介绍",
+    "href": "java-interview-column-04.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-04",
+    "title": "04　深入理解字符串",
+    "heading": "1 String 特性",
+    "href": "java-interview-column-04.html#sec-2",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-04",
+    "title": "04　深入理解字符串",
+    "heading": "2 字符串创建",
+    "href": "java-interview-column-04.html#sec-3",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-04",
+    "title": "04　深入理解字符串",
+    "heading": "3 注意事项",
+    "href": "java-interview-column-04.html#sec-4",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-04",
+    "title": "04　深入理解字符串",
+    "heading": "字符串的使用",
+    "href": "java-interview-column-04.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-04",
+    "title": "04　深入理解字符串",
+    "heading": "1 字符串拼加",
+    "href": "java-interview-column-04.html#sec-6",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-04",
+    "title": "04　深入理解字符串",
+    "heading": "2 JVM 对字符串的优化",
+    "href": "java-interview-column-04.html#sec-7",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-04",
+    "title": "04　深入理解字符串",
+    "heading": "3 字符串截取",
+    "href": "java-interview-column-04.html#sec-8",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-04",
+    "title": "04　深入理解字符串",
+    "heading": "4 字符串格式化",
+    "href": "java-interview-column-04.html#sec-9",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-04",
+    "title": "04　深入理解字符串",
+    "heading": "5 字符对比",
+    "href": "java-interview-column-04.html#sec-10",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-04",
+    "title": "04　深入理解字符串",
+    "heading": "6 String、StringBuffer、StringBuilder",
+    "href": "java-interview-column-04.html#sec-11",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-04",
+    "title": "04　深入理解字符串",
+    "heading": "相关面试题",
+    "href": "java-interview-column-04.html#sec-12",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-04",
+    "title": "04　深入理解字符串",
+    "heading": "1. String 属于基础数据类型吗？",
+    "href": "java-interview-column-04.html#sec-13",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-04",
+    "title": "04　深入理解字符串",
+    "heading": "2. 以下可以正确获取字符串长度的是？",
+    "href": "java-interview-column-04.html#sec-14",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-04",
+    "title": "04　深入理解字符串",
+    "heading": "3. \"==\" 和 equals 的区别是什么？",
+    "href": "java-interview-column-04.html#sec-15",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-04",
+    "title": "04　深入理解字符串",
+    "heading": "4. 以下代码输出的结果是？",
+    "href": "java-interview-column-04.html#sec-16",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-04",
+    "title": "04　深入理解字符串",
+    "heading": "5. 以下字符串对比的结果是什么？",
+    "href": "java-interview-column-04.html#sec-17",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-04",
+    "title": "04　深入理解字符串",
+    "heading": "6. 以下 String 传值修改后执行的结果是什么？",
+    "href": "java-interview-column-04.html#sec-18",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-04",
+    "title": "04　深入理解字符串",
+    "heading": "7. 以下 StringBuffer 传值修改后的执行结果是什么？",
+    "href": "java-interview-column-04.html#sec-19",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-04",
+    "title": "04　深入理解字符串",
+    "heading": "8. 以下使用 substring 执行的结果什么？",
+    "href": "java-interview-column-04.html#sec-20",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-04",
+    "title": "04　深入理解字符串",
+    "heading": "9. 判定字符串是否为空，有几种方式？",
+    "href": "java-interview-column-04.html#sec-21",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-04",
+    "title": "04　深入理解字符串",
+    "heading": "10. String、StringBuffer、StringBuilder 的区别？",
+    "href": "java-interview-column-04.html#sec-22",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-04",
+    "title": "04　深入理解字符串",
+    "heading": "11. String 对象的 intern() 有什么作用？",
+    "href": "java-interview-column-04.html#sec-23",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-04",
+    "title": "04　深入理解字符串",
+    "heading": "12. String s=new String(\"laowang\") 创建了几个对象？",
+    "href": "java-interview-column-04.html#sec-24",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-04",
+    "title": "04　深入理解字符串",
+    "heading": "13. 什么是字符串常量池？",
+    "href": "java-interview-column-04.html#sec-25",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-04",
+    "title": "04　深入理解字符串",
+    "heading": "14. String 不可变性都有哪些好处？",
+    "href": "java-interview-column-04.html#sec-26",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-04",
+    "title": "04　深入理解字符串",
+    "heading": "15. String 是否可以被继承？为什么？",
+    "href": "java-interview-column-04.html#sec-27",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-05",
+    "title": "05　运算符和流程控制",
+    "heading": "05　运算符和流程控制",
+    "href": "java-interview-column-05.html",
+    "level": "0"
+  },
+  {
+    "page": "java-interview-column-05",
+    "title": "05　运算符和流程控制",
+    "heading": "算术运算符",
+    "href": "java-interview-column-05.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-05",
+    "title": "05　运算符和流程控制",
+    "heading": "条件运算符（三元运算符）",
+    "href": "java-interview-column-05.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-05",
+    "title": "05　运算符和流程控制",
+    "heading": "流程控制",
+    "href": "java-interview-column-05.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-05",
+    "title": "05　运算符和流程控制",
+    "heading": "1 条件语句",
+    "href": "java-interview-column-05.html#sec-4",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-05",
+    "title": "05　运算符和流程控制",
+    "heading": "2 循环",
+    "href": "java-interview-column-05.html#sec-5",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-05",
+    "title": "05　运算符和流程控制",
+    "heading": "3 确定循环",
+    "href": "java-interview-column-05.html#sec-6",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-05",
+    "title": "05　运算符和流程控制",
+    "heading": "4 多重选择",
+    "href": "java-interview-column-05.html#sec-7",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-05",
+    "title": "05　运算符和流程控制",
+    "heading": "相关面试题",
+    "href": "java-interview-column-05.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-05",
+    "title": "05　运算符和流程控制",
+    "heading": "1. Java 中 i++ 和 ++i 有什么区别？",
+    "href": "java-interview-column-05.html#sec-9",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-05",
+    "title": "05　运算符和流程控制",
+    "heading": "2. 以下代码 i 的值是多少？",
+    "href": "java-interview-column-05.html#sec-10",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-05",
+    "title": "05　运算符和流程控制",
+    "heading": "3. 以下代码 i2 和 i3 的值分别为多少？",
+    "href": "java-interview-column-05.html#sec-11",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-05",
+    "title": "05　运算符和流程控制",
+    "heading": "4. 以下代码能不能正常执行？",
+    "href": "java-interview-column-05.html#sec-12",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-05",
+    "title": "05　运算符和流程控制",
+    "heading": "5. 以下 switch 执行的结果是什么？",
+    "href": "java-interview-column-05.html#sec-13",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-05",
+    "title": "05　运算符和流程控制",
+    "heading": "6. switch 能否用于 byte 类型的判断上？能否用于 long 类型的判断上？",
+    "href": "java-interview-column-05.html#sec-14",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-05",
+    "title": "05　运算符和流程控制",
+    "heading": "7. while 必须配合 break 一起使用的说法正确吗？",
+    "href": "java-interview-column-05.html#sec-15",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-05",
+    "title": "05　运算符和流程控制",
+    "heading": "8. 以下代码可以正常运行吗？为什么？",
+    "href": "java-interview-column-05.html#sec-16",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-05",
+    "title": "05　运算符和流程控制",
+    "heading": "9. 以下的程序执行结果什么？",
+    "href": "java-interview-column-05.html#sec-17",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-05",
+    "title": "05　运算符和流程控制",
+    "heading": "10. 以下程序输出的结果是？",
+    "href": "java-interview-column-05.html#sec-18",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-05",
+    "title": "05　运算符和流程控制",
+    "heading": "11. 以下代码循环执行了几次？",
+    "href": "java-interview-column-05.html#sec-19",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-05",
+    "title": "05　运算符和流程控制",
+    "heading": "12. 以下代码输出的结果是？",
+    "href": "java-interview-column-05.html#sec-20",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-05",
+    "title": "05　运算符和流程控制",
+    "heading": "13. 以下代码输出的结果是？",
+    "href": "java-interview-column-05.html#sec-21",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-06",
+    "title": "06　异常处理",
+    "heading": "06　异常处理",
+    "href": "java-interview-column-06.html",
+    "level": "0"
+  },
+  {
+    "page": "java-interview-column-06",
+    "title": "06　异常处理",
+    "heading": "异常处理基础介绍",
+    "href": "java-interview-column-06.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-06",
+    "title": "06　异常处理",
+    "heading": "异常处理的发展",
+    "href": "java-interview-column-06.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-06",
+    "title": "06　异常处理",
+    "heading": "异常处理的基本原则",
+    "href": "java-interview-column-06.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-06",
+    "title": "06　异常处理",
+    "heading": "异常处理对程序性能的影响",
+    "href": "java-interview-column-06.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-06",
+    "title": "06　异常处理",
+    "heading": "相关面试题",
+    "href": "java-interview-column-06.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-06",
+    "title": "06　异常处理",
+    "heading": "1. try 可以单独使用吗？",
+    "href": "java-interview-column-06.html#sec-6",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-06",
+    "title": "06　异常处理",
+    "heading": "2. 以下 try-catch 可以正常运行吗？",
+    "href": "java-interview-column-06.html#sec-7",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-06",
+    "title": "06　异常处理",
+    "heading": "3. 以下 try-finally 可以正常运行吗？",
+    "href": "java-interview-column-06.html#sec-8",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-06",
+    "title": "06　异常处理",
+    "heading": "4. 以下代码 catch 里也发生了异常，程序会怎么执行？",
+    "href": "java-interview-column-06.html#sec-9",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-06",
+    "title": "06　异常处理",
+    "heading": "5. 以下代码 finally 里也发生了异常，程序会怎么运行？",
+    "href": "java-interview-column-06.html#sec-10",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-06",
+    "title": "06　异常处理",
+    "heading": "6. 常见的运行时异常都有哪些？",
+    "href": "java-interview-column-06.html#sec-11",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-06",
+    "title": "06　异常处理",
+    "heading": "7. Exception 和 Error 有什么区别？",
+    "href": "java-interview-column-06.html#sec-12",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-06",
+    "title": "06　异常处理",
+    "heading": "8. throw 和 throws 的区别是什么？",
+    "href": "java-interview-column-06.html#sec-13",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-06",
+    "title": "06　异常处理",
+    "heading": "9. Integer.parseInt(null) 和 Double.parseDouble(null) 抛出的异常一样吗？为什么？",
+    "href": "java-interview-column-06.html#sec-14",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-06",
+    "title": "06　异常处理",
+    "heading": "10. NoClassDefFoundError 和 ClassNoFoundException 有什么区别？",
+    "href": "java-interview-column-06.html#sec-15",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-06",
+    "title": "06　异常处理",
+    "heading": "11. 使用 try-catch 为什么比较耗费性能？",
+    "href": "java-interview-column-06.html#sec-16",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-06",
+    "title": "06　异常处理",
+    "heading": "12. 常见的 OOM 原因有哪些？",
+    "href": "java-interview-column-06.html#sec-17",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-06",
+    "title": "06　异常处理",
+    "heading": "13. 以下程序的返回结果是？",
+    "href": "java-interview-column-06.html#sec-18",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-06",
+    "title": "06　异常处理",
+    "heading": "14. finally、finalize 的区别是什么？",
+    "href": "java-interview-column-06.html#sec-19",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-06",
+    "title": "06　异常处理",
+    "heading": "15. 为什么 finally 总能被执行？",
+    "href": "java-interview-column-06.html#sec-20",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-07",
+    "title": "07　时间操作",
+    "heading": "07　时间操作",
+    "href": "java-interview-column-07.html",
+    "level": "0"
+  },
+  {
+    "page": "java-interview-column-07",
+    "title": "07　时间操作",
+    "heading": "时间基础知识科普",
+    "href": "java-interview-column-07.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-07",
+    "title": "07　时间操作",
+    "heading": "格林威治时间",
+    "href": "java-interview-column-07.html#sec-2",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-07",
+    "title": "07　时间操作",
+    "heading": "格林威治时间和北京时间的关系",
+    "href": "java-interview-column-07.html#sec-3",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-07",
+    "title": "07　时间操作",
+    "heading": "时间戳",
+    "href": "java-interview-column-07.html#sec-4",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-07",
+    "title": "07　时间操作",
+    "heading": "JDK 8 之前的时间操作",
+    "href": "java-interview-column-07.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-07",
+    "title": "07　时间操作",
+    "heading": "1 获取时间",
+    "href": "java-interview-column-07.html#sec-6",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-07",
+    "title": "07　时间操作",
+    "heading": "2 获取时间戳",
+    "href": "java-interview-column-07.html#sec-7",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-07",
+    "title": "07　时间操作",
+    "heading": "3 格式化时间",
+    "href": "java-interview-column-07.html#sec-8",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-07",
+    "title": "07　时间操作",
+    "heading": "4 时间转换",
+    "href": "java-interview-column-07.html#sec-9",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-07",
+    "title": "07　时间操作",
+    "heading": "5 获得昨天此刻时间",
+    "href": "java-interview-column-07.html#sec-10",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-07",
+    "title": "07　时间操作",
+    "heading": "JDK 8 时间操作",
+    "href": "java-interview-column-07.html#sec-11",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-07",
+    "title": "07　时间操作",
+    "heading": "1 获取时间",
+    "href": "java-interview-column-07.html#sec-12",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-07",
+    "title": "07　时间操作",
+    "heading": "2 获取时间戳",
+    "href": "java-interview-column-07.html#sec-13",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-07",
+    "title": "07　时间操作",
+    "heading": "3 时间格式化",
+    "href": "java-interview-column-07.html#sec-14",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-07",
+    "title": "07　时间操作",
+    "heading": "4 时间转换",
+    "href": "java-interview-column-07.html#sec-15",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-07",
+    "title": "07　时间操作",
+    "heading": "5 获得昨天此刻时间",
+    "href": "java-interview-column-07.html#sec-16",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-07",
+    "title": "07　时间操作",
+    "heading": "相关面试题",
+    "href": "java-interview-column-07.html#sec-17",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-07",
+    "title": "07　时间操作",
+    "heading": "1. 获取当前时间有几种方式？",
+    "href": "java-interview-column-07.html#sec-18",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-07",
+    "title": "07　时间操作",
+    "heading": "2. 如何获取昨天此刻的时间？",
+    "href": "java-interview-column-07.html#sec-19",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-07",
+    "title": "07　时间操作",
+    "heading": "3. 如何获取本月的最后一天？",
+    "href": "java-interview-column-07.html#sec-20",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-07",
+    "title": "07　时间操作",
+    "heading": "4. 获取当前时间的时间戳有几种方式？",
+    "href": "java-interview-column-07.html#sec-21",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-07",
+    "title": "07　时间操作",
+    "heading": "5. 如何优雅地计算两个时间的相隔时间？",
+    "href": "java-interview-column-07.html#sec-22",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-07",
+    "title": "07　时间操作",
+    "heading": "6. 如何优雅地计算两个日期的相隔日期？",
+    "href": "java-interview-column-07.html#sec-23",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-07",
+    "title": "07　时间操作",
+    "heading": "7. SimpleDateFormat 是线程安全的吗？为什么？",
+    "href": "java-interview-column-07.html#sec-24",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-07",
+    "title": "07　时间操作",
+    "heading": "8. 怎么保证 SimpleDateFormat 的线程安全？",
+    "href": "java-interview-column-07.html#sec-25",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-07",
+    "title": "07　时间操作",
+    "heading": "9. JDK 8 中新增的时间类都有哪些优点？",
+    "href": "java-interview-column-07.html#sec-26",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-07",
+    "title": "07　时间操作",
+    "heading": "10. 如何比较两个时间（Date）的大小？",
+    "href": "java-interview-column-07.html#sec-27",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-07",
+    "title": "07　时间操作",
+    "heading": "总结",
+    "href": "java-interview-column-07.html#sec-28",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-08",
+    "title": "08　数组和排序算法",
+    "heading": "08　数组和排序算法",
+    "href": "java-interview-column-08.html",
+    "level": "0"
+  },
+  {
+    "page": "java-interview-column-08",
+    "title": "08　数组和排序算法",
+    "heading": "数组的定义与使用",
+    "href": "java-interview-column-08.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-08",
+    "title": "08　数组和排序算法",
+    "heading": "数组遍历",
+    "href": "java-interview-column-08.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-08",
+    "title": "08　数组和排序算法",
+    "heading": "数组拷贝",
+    "href": "java-interview-column-08.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-08",
+    "title": "08　数组和排序算法",
+    "heading": "数组填充与合并",
+    "href": "java-interview-column-08.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-08",
+    "title": "08　数组和排序算法",
+    "heading": "数组填充",
+    "href": "java-interview-column-08.html#sec-5",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-08",
+    "title": "08　数组和排序算法",
+    "heading": "排序与算法",
+    "href": "java-interview-column-08.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-08",
+    "title": "08　数组和排序算法",
+    "heading": "数组排序",
+    "href": "java-interview-column-08.html#sec-8",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-08",
+    "title": "08　数组和排序算法",
+    "heading": "元素查找",
+    "href": "java-interview-column-08.html#sec-12",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-08",
+    "title": "08　数组和排序算法",
+    "heading": "多维数组",
+    "href": "java-interview-column-08.html#sec-13",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-08",
+    "title": "08　数组和排序算法",
+    "heading": "数组类型转换",
+    "href": "java-interview-column-08.html#sec-14",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-08",
+    "title": "08　数组和排序算法",
+    "heading": "字符串转数组",
+    "href": "java-interview-column-08.html#sec-15",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-08",
+    "title": "08　数组和排序算法",
+    "heading": "相关面试题",
+    "href": "java-interview-column-08.html#sec-19",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-08",
+    "title": "08　数组和排序算法",
+    "heading": "1. 数组和集合有什么区别？",
+    "href": "java-interview-column-08.html#sec-20",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-08",
+    "title": "08　数组和排序算法",
+    "heading": "2. 以下代码访问数组元素打印的结果是多少？",
+    "href": "java-interview-column-08.html#sec-21",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-08",
+    "title": "08　数组和排序算法",
+    "heading": "3. 执行以下代码会输出什么结果？",
+    "href": "java-interview-column-08.html#sec-22",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-08",
+    "title": "08　数组和排序算法",
+    "heading": "4. 以下程序打印的结果是多少？",
+    "href": "java-interview-column-08.html#sec-23",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-08",
+    "title": "08　数组和排序算法",
+    "heading": "5. 数组转换字符串有哪些方式？",
+    "href": "java-interview-column-08.html#sec-24",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-08",
+    "title": "08　数组和排序算法",
+    "heading": "6. 数组遍历有哪几种方式？",
+    "href": "java-interview-column-08.html#sec-25",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-08",
+    "title": "08　数组和排序算法",
+    "heading": "7. 以下数组比较的结果分别是什么？",
+    "href": "java-interview-column-08.html#sec-26",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-08",
+    "title": "08　数组和排序算法",
+    "heading": "8. 以下程序使用 Arrays.binarySearch 返回的结果是 true 还是 false？",
+    "href": "java-interview-column-08.html#sec-27",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-08",
+    "title": "08　数组和排序算法",
+    "heading": "9. Arrays 对象有哪些常用的方法？",
+    "href": "java-interview-column-08.html#sec-28",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-08",
+    "title": "08　数组和排序算法",
+    "heading": "10. 查询字符串数组中是否包含某个值有几种方法？",
+    "href": "java-interview-column-08.html#sec-29",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-08",
+    "title": "08　数组和排序算法",
+    "heading": "11. 如何修改数组的第三个到第五个元素的值为 6？",
+    "href": "java-interview-column-08.html#sec-30",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-08",
+    "title": "08　数组和排序算法",
+    "heading": "总结",
+    "href": "java-interview-column-08.html#sec-31",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-09",
+    "title": "09　类与 Object",
+    "heading": "09　类与 Object",
+    "href": "java-interview-column-09.html",
+    "level": "0"
+  },
+  {
+    "page": "java-interview-column-09",
+    "title": "09　类与 Object",
+    "heading": "类介绍",
+    "href": "java-interview-column-09.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-09",
+    "title": "09　类与 Object",
+    "heading": "类引用",
+    "href": "java-interview-column-09.html#sec-2",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-09",
+    "title": "09　类与 Object",
+    "heading": "访问修饰符",
+    "href": "java-interview-column-09.html#sec-3",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-09",
+    "title": "09　类与 Object",
+    "heading": "构造方法",
+    "href": "java-interview-column-09.html#sec-4",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-09",
+    "title": "09　类与 Object",
+    "heading": "继承",
+    "href": "java-interview-column-09.html#sec-5",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-09",
+    "title": "09　类与 Object",
+    "heading": "Object",
+    "href": "java-interview-column-09.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-09",
+    "title": "09　类与 Object",
+    "heading": "相关面试题",
+    "href": "java-interview-column-09.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-09",
+    "title": "09　类与 Object",
+    "heading": "1. 类的组成部分有哪些？",
+    "href": "java-interview-column-09.html#sec-8",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-09",
+    "title": "09　类与 Object",
+    "heading": "2. 类与对象有哪些区别？",
+    "href": "java-interview-column-09.html#sec-9",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-09",
+    "title": "09　类与 Object",
+    "heading": "3. Java 中可以多继承吗？",
+    "href": "java-interview-column-09.html#sec-10",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-09",
+    "title": "09　类与 Object",
+    "heading": "4. Java 中为什么不能实现多继承？",
+    "href": "java-interview-column-09.html#sec-11",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-09",
+    "title": "09　类与 Object",
+    "heading": "5. 覆盖和重载有哪些区别？",
+    "href": "java-interview-column-09.html#sec-12",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-09",
+    "title": "09　类与 Object",
+    "heading": "6. 以下不属于重载特性的是？",
+    "href": "java-interview-column-09.html#sec-13",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-09",
+    "title": "09　类与 Object",
+    "heading": "7. 为什么方法不能根据返回类型来区分重载？",
+    "href": "java-interview-column-09.html#sec-14",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-09",
+    "title": "09　类与 Object",
+    "heading": "8. 构造方法有哪些特征？",
+    "href": "java-interview-column-09.html#sec-15",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-09",
+    "title": "09　类与 Object",
+    "heading": "9. 构造函数能不能被覆盖？能不能被重载？",
+    "href": "java-interview-column-09.html#sec-16",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-09",
+    "title": "09　类与 Object",
+    "heading": "10. 以下说法正确的是？",
+    "href": "java-interview-column-09.html#sec-17",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-09",
+    "title": "09　类与 Object",
+    "heading": "11. 以下程序执行的结果是？",
+    "href": "java-interview-column-09.html#sec-18",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-09",
+    "title": "09　类与 Object",
+    "heading": "12. 以下程序执行的结果是？",
+    "href": "java-interview-column-09.html#sec-19",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-09",
+    "title": "09　类与 Object",
+    "heading": "13. 以下程序执行的结果是？",
+    "href": "java-interview-column-09.html#sec-20",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-09",
+    "title": "09　类与 Object",
+    "heading": "14. Java 中的 this 和 super 有哪些区别？",
+    "href": "java-interview-column-09.html#sec-21",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-09",
+    "title": "09　类与 Object",
+    "heading": "15. 在静态方法中可以使用 this 或 super 吗？为什么？",
+    "href": "java-interview-column-09.html#sec-22",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-09",
+    "title": "09　类与 Object",
+    "heading": "16. 静态方法的使用需要注意哪些问题？",
+    "href": "java-interview-column-09.html#sec-23",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-09",
+    "title": "09　类与 Object",
+    "heading": "17. final 修饰符的作用有哪些？",
+    "href": "java-interview-column-09.html#sec-24",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-09",
+    "title": "09　类与 Object",
+    "heading": "18. 覆盖 equals() 方法的时候需要遵守哪些规则？",
+    "href": "java-interview-column-09.html#sec-25",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-09",
+    "title": "09　类与 Object",
+    "heading": "19. 在 Object 中 notify() 和 notifyAll() 方法有什么区别？",
+    "href": "java-interview-column-09.html#sec-26",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-09",
+    "title": "09　类与 Object",
+    "heading": "20. 如何使用 clone() 方法？",
+    "href": "java-interview-column-09.html#sec-27",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-09",
+    "title": "09　类与 Object",
+    "heading": "总结",
+    "href": "java-interview-column-09.html#sec-28",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-10",
+    "title": "10　内部类和枚举",
+    "heading": "10　内部类和枚举",
+    "href": "java-interview-column-10.html",
+    "level": "0"
+  },
+  {
+    "page": "java-interview-column-10",
+    "title": "10　内部类和枚举",
+    "heading": "内部类",
+    "href": "java-interview-column-10.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-10",
+    "title": "10　内部类和枚举",
+    "heading": "成员内部类",
+    "href": "java-interview-column-10.html#sec-2",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-10",
+    "title": "10　内部类和枚举",
+    "heading": "静态成员内部类",
+    "href": "java-interview-column-10.html#sec-9",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-10",
+    "title": "10　内部类和枚举",
+    "heading": "局部内部类",
+    "href": "java-interview-column-10.html#sec-12",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-10",
+    "title": "10　内部类和枚举",
+    "heading": "匿名内部类",
+    "href": "java-interview-column-10.html#sec-16",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-10",
+    "title": "10　内部类和枚举",
+    "heading": "枚举类",
+    "href": "java-interview-column-10.html#sec-20",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-10",
+    "title": "10　内部类和枚举",
+    "heading": "枚举类的使用",
+    "href": "java-interview-column-10.html#sec-21",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-10",
+    "title": "10　内部类和枚举",
+    "heading": "相关面试题",
+    "href": "java-interview-column-10.html#sec-24",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-10",
+    "title": "10　内部类和枚举",
+    "heading": "1. Java 中的内部类有哪些？",
+    "href": "java-interview-column-10.html#sec-25",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-10",
+    "title": "10　内部类和枚举",
+    "heading": "2. 以下关于匿名内部类说法错误的是？",
+    "href": "java-interview-column-10.html#sec-26",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-10",
+    "title": "10　内部类和枚举",
+    "heading": "3. 以下枚举类比较“==”和“equals”结果一致吗？为什么？",
+    "href": "java-interview-column-10.html#sec-27",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-10",
+    "title": "10　内部类和枚举",
+    "heading": "4. 使用静态内部类的好处有哪些？",
+    "href": "java-interview-column-10.html#sec-28",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-10",
+    "title": "10　内部类和枚举",
+    "heading": "5. 以下代码执行的结果是？",
+    "href": "java-interview-column-10.html#sec-29",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-10",
+    "title": "10　内部类和枚举",
+    "heading": "6. 成员内部类和局部内部类有什么区别？",
+    "href": "java-interview-column-10.html#sec-30",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-10",
+    "title": "10　内部类和枚举",
+    "heading": "7. 为什么要使用内部类？内部类的使用场景有哪些？",
+    "href": "java-interview-column-10.html#sec-31",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-10",
+    "title": "10　内部类和枚举",
+    "heading": "8. 以下代码执行的结果是？",
+    "href": "java-interview-column-10.html#sec-32",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-10",
+    "title": "10　内部类和枚举",
+    "heading": "9. 枚举有哪些应用场景？",
+    "href": "java-interview-column-10.html#sec-33",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-10",
+    "title": "10　内部类和枚举",
+    "heading": "10. 枚举类在 JVM 中是如何实现的？",
+    "href": "java-interview-column-10.html#sec-34",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-10",
+    "title": "10　内部类和枚举",
+    "heading": "11. 枚举类可以被继承吗？",
+    "href": "java-interview-column-10.html#sec-35",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-10",
+    "title": "10　内部类和枚举",
+    "heading": "12. 枚举类是否是线程安全的？",
+    "href": "java-interview-column-10.html#sec-36",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-10",
+    "title": "10　内部类和枚举",
+    "heading": "13. 枚举是否可以被序列化？",
+    "href": "java-interview-column-10.html#sec-37",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-10",
+    "title": "10　内部类和枚举",
+    "heading": "总结",
+    "href": "java-interview-column-10.html#sec-38",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-11",
+    "title": "11　抽象类和接口",
+    "heading": "11　抽象类和接口",
+    "href": "java-interview-column-11.html",
+    "level": "0"
+  },
+  {
+    "page": "java-interview-column-11",
+    "title": "11　抽象类和接口",
+    "heading": "抽象类",
+    "href": "java-interview-column-11.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-11",
+    "title": "11　抽象类和接口",
+    "heading": "定义",
+    "href": "java-interview-column-11.html#sec-2",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-11",
+    "title": "11　抽象类和接口",
+    "heading": "抽象类使用",
+    "href": "java-interview-column-11.html#sec-3",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-11",
+    "title": "11　抽象类和接口",
+    "heading": "抽象方法",
+    "href": "java-interview-column-11.html#sec-4",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-11",
+    "title": "11　抽象类和接口",
+    "heading": "抽象类的特性",
+    "href": "java-interview-column-11.html#sec-5",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-11",
+    "title": "11　抽象类和接口",
+    "heading": "接口",
+    "href": "java-interview-column-11.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-11",
+    "title": "11　抽象类和接口",
+    "heading": "定义",
+    "href": "java-interview-column-11.html#sec-7",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-11",
+    "title": "11　抽象类和接口",
+    "heading": "接口使用",
+    "href": "java-interview-column-11.html#sec-8",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-11",
+    "title": "11　抽象类和接口",
+    "heading": "Java 8 中接口的改动",
+    "href": "java-interview-column-11.html#sec-9",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-11",
+    "title": "11　抽象类和接口",
+    "heading": "相关面试题",
+    "href": "java-interview-column-11.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-11",
+    "title": "11　抽象类和接口",
+    "heading": "1. 抽象类中能不能包含方法体？",
+    "href": "java-interview-column-11.html#sec-11",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-11",
+    "title": "11　抽象类和接口",
+    "heading": "2. 抽象类能不能被实例化？为什么？",
+    "href": "java-interview-column-11.html#sec-12",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-11",
+    "title": "11　抽象类和接口",
+    "heading": "3. 抽象方法可以被 private 修饰吗？为什么？",
+    "href": "java-interview-column-11.html#sec-13",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-11",
+    "title": "11　抽象类和接口",
+    "heading": "4. 添加以下哪个选项不会引起编译器报错？",
+    "href": "java-interview-column-11.html#sec-14",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-11",
+    "title": "11　抽象类和接口",
+    "heading": "5. 以下关于抽象类和抽象方法说法正确的是？",
+    "href": "java-interview-column-11.html#sec-15",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-11",
+    "title": "11　抽象类和接口",
+    "heading": "6. 接口和普通类有什么关系？",
+    "href": "java-interview-column-11.html#sec-16",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-11",
+    "title": "11　抽象类和接口",
+    "heading": "7. 接口能不能有方法体？",
+    "href": "java-interview-column-11.html#sec-17",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-11",
+    "title": "11　抽象类和接口",
+    "heading": "8. 执行以下代码会输出什么结果？",
+    "href": "java-interview-column-11.html#sec-18",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-11",
+    "title": "11　抽象类和接口",
+    "heading": "9. 抽象类和接口有什么区别？",
+    "href": "java-interview-column-11.html#sec-19",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-11",
+    "title": "11　抽象类和接口",
+    "heading": "10. 以下抽象方法描述正确的是？",
+    "href": "java-interview-column-11.html#sec-20",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-11",
+    "title": "11　抽象类和接口",
+    "heading": "总结",
+    "href": "java-interview-column-11.html#sec-21",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-12",
+    "title": "12　克隆和序列化",
+    "heading": "12　克隆和序列化",
+    "href": "java-interview-column-12.html",
+    "level": "0"
+  },
+  {
+    "page": "java-interview-column-12",
+    "title": "12　克隆和序列化",
+    "heading": "克隆",
+    "href": "java-interview-column-12.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-12",
+    "title": "12　克隆和序列化",
+    "heading": "1）浅克隆",
+    "href": "java-interview-column-12.html#sec-2",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-12",
+    "title": "12　克隆和序列化",
+    "heading": "2）深克隆",
+    "href": "java-interview-column-12.html#sec-3",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-12",
+    "title": "12　克隆和序列化",
+    "heading": "序列化和反序列化",
+    "href": "java-interview-column-12.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-12",
+    "title": "12　克隆和序列化",
+    "heading": "1）介绍",
+    "href": "java-interview-column-12.html#sec-5",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-12",
+    "title": "12　克隆和序列化",
+    "heading": "2）序列化和反序列代码实现",
+    "href": "java-interview-column-12.html#sec-6",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-12",
+    "title": "12　克隆和序列化",
+    "heading": "相关面试题",
+    "href": "java-interview-column-12.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-12",
+    "title": "12　克隆和序列化",
+    "heading": "1. serialVersionUID 的作用是什么？",
+    "href": "java-interview-column-12.html#sec-8",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-12",
+    "title": "12　克隆和序列化",
+    "heading": "2. 可序列化接口（Serializalbe）的用途是什么？",
+    "href": "java-interview-column-12.html#sec-9",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-12",
+    "title": "12　克隆和序列化",
+    "heading": "3. 常用的序列化方式都有哪些？",
+    "href": "java-interview-column-12.html#sec-10",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-12",
+    "title": "12　克隆和序列化",
+    "heading": "4. 使用克隆有什么好处？",
+    "href": "java-interview-column-12.html#sec-11",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-12",
+    "title": "12　克隆和序列化",
+    "heading": "5. 浅克隆和深克隆有什么区别？",
+    "href": "java-interview-column-12.html#sec-12",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-12",
+    "title": "12　克隆和序列化",
+    "heading": "6. 如何实现浅克隆？",
+    "href": "java-interview-column-12.html#sec-13",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-12",
+    "title": "12　克隆和序列化",
+    "heading": "7. 以下代码执行的结果是？",
+    "href": "java-interview-column-12.html#sec-14",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-12",
+    "title": "12　克隆和序列化",
+    "heading": "8. 深克隆如何实现？有几种实现方式？",
+    "href": "java-interview-column-12.html#sec-15",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-12",
+    "title": "12　克隆和序列化",
+    "heading": "9. 为什么不能直接使用 Object 的 Clone 方法，还要重写 clone() 方法之后才能实现克隆？",
+    "href": "java-interview-column-12.html#sec-16",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-12",
+    "title": "12　克隆和序列化",
+    "heading": "10. 序列化可不可以实现深克隆？实现的原理是什么？",
+    "href": "java-interview-column-12.html#sec-17",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-12",
+    "title": "12　克隆和序列化",
+    "heading": "11. 序列化时某些成员不需要序列化，如何实现？",
+    "href": "java-interview-column-12.html#sec-18",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-12",
+    "title": "12　克隆和序列化",
+    "heading": "12. 是否可以自定义序列化过程，覆盖 Java 中的默认序列化过程？",
+    "href": "java-interview-column-12.html#sec-19",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-12",
+    "title": "12　克隆和序列化",
+    "heading": "13. 在 Java 中的序列化和反序列化过程中使用了哪些方法？",
+    "href": "java-interview-column-12.html#sec-20",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-12",
+    "title": "12　克隆和序列化",
+    "heading": "总结",
+    "href": "java-interview-column-12.html#sec-21",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-13",
+    "title": "13　集合详解之 Collection",
+    "heading": "13　集合详解之 Collection",
+    "href": "java-interview-column-13.html",
+    "level": "0"
+  },
+  {
+    "page": "java-interview-column-13",
+    "title": "13　集合详解之 Collection",
+    "heading": "集合使用",
+    "href": "java-interview-column-13.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-13",
+    "title": "13　集合详解之 Collection",
+    "heading": "1）Vector",
+    "href": "java-interview-column-13.html#sec-2",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-13",
+    "title": "13　集合详解之 Collection",
+    "heading": "2）ArrayList",
+    "href": "java-interview-column-13.html#sec-3",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-13",
+    "title": "13　集合详解之 Collection",
+    "heading": "3）LinkedList",
+    "href": "java-interview-column-13.html#sec-4",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-13",
+    "title": "13　集合详解之 Collection",
+    "heading": "4）HashSet",
+    "href": "java-interview-column-13.html#sec-5",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-13",
+    "title": "13　集合详解之 Collection",
+    "heading": "5）TreeSet",
+    "href": "java-interview-column-13.html#sec-6",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-13",
+    "title": "13　集合详解之 Collection",
+    "heading": "6）LinkedHashSet",
+    "href": "java-interview-column-13.html#sec-7",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-13",
+    "title": "13　集合详解之 Collection",
+    "heading": "集合与数组",
+    "href": "java-interview-column-13.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-13",
+    "title": "13　集合详解之 Collection",
+    "heading": "集合排序",
+    "href": "java-interview-column-13.html#sec-9",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-13",
+    "title": "13　集合详解之 Collection",
+    "heading": "1）Comparable",
+    "href": "java-interview-column-13.html#sec-10",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-13",
+    "title": "13　集合详解之 Collection",
+    "heading": "2）Comparator",
+    "href": "java-interview-column-13.html#sec-11",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-13",
+    "title": "13　集合详解之 Collection",
+    "heading": "相关面试题",
+    "href": "java-interview-column-13.html#sec-12",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-13",
+    "title": "13　集合详解之 Collection",
+    "heading": "1. List 和 Set 有什么区别？",
+    "href": "java-interview-column-13.html#sec-13",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-13",
+    "title": "13　集合详解之 Collection",
+    "heading": "2. 哪种集合可以实现自动排序？",
+    "href": "java-interview-column-13.html#sec-14",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-13",
+    "title": "13　集合详解之 Collection",
+    "heading": "3. Vector 和 ArrayList 初始化大小和容量扩充有什么区别？",
+    "href": "java-interview-column-13.html#sec-15",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-13",
+    "title": "13　集合详解之 Collection",
+    "heading": "4. Vector、ArrayList、LinkedList 有什么区别？",
+    "href": "java-interview-column-13.html#sec-16",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-13",
+    "title": "13　集合详解之 Collection",
+    "heading": "5. Vector、ArrayList、LinkedList 使用场景有什么区别？",
+    "href": "java-interview-column-13.html#sec-17",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-13",
+    "title": "13　集合详解之 Collection",
+    "heading": "6. Collection 和 Collections 有什么区别？",
+    "href": "java-interview-column-13.html#sec-18",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-13",
+    "title": "13　集合详解之 Collection",
+    "heading": "7. 以下选项没有继承 Collection 接口的是？",
+    "href": "java-interview-column-13.html#sec-19",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-13",
+    "title": "13　集合详解之 Collection",
+    "heading": "8. LinkedHashSet 如何保证有序和唯一性？",
+    "href": "java-interview-column-13.html#sec-20",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-13",
+    "title": "13　集合详解之 Collection",
+    "heading": "9. HashSet 是如何保证数据不可重复的？",
+    "href": "java-interview-column-13.html#sec-21",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-13",
+    "title": "13　集合详解之 Collection",
+    "heading": "10. 执行以下程序会输出什么结果？为什么？",
+    "href": "java-interview-column-13.html#sec-22",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-13",
+    "title": "13　集合详解之 Collection",
+    "heading": "11. 如何用程序实现后进先出的栈结构？",
+    "href": "java-interview-column-13.html#sec-23",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-13",
+    "title": "13　集合详解之 Collection",
+    "heading": "12. LinkedList 中的 peek() 和 poll() 有什么区别？",
+    "href": "java-interview-column-13.html#sec-24",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-13",
+    "title": "13　集合详解之 Collection",
+    "heading": "13. Comparable 和 Comparator 有哪些区别？",
+    "href": "java-interview-column-13.html#sec-25",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-13",
+    "title": "13　集合详解之 Collection",
+    "heading": "总结",
+    "href": "java-interview-column-13.html#sec-26",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-14",
+    "title": "14　集合详解之 Map",
+    "heading": "14　集合详解之 Map",
+    "href": "java-interview-column-14.html",
+    "level": "0"
+  },
+  {
+    "page": "java-interview-column-14",
+    "title": "14　集合详解之 Map",
+    "heading": "Map 简介",
+    "href": "java-interview-column-14.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-14",
+    "title": "14　集合详解之 Map",
+    "heading": "Map 常用方法",
+    "href": "java-interview-column-14.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-14",
+    "title": "14　集合详解之 Map",
+    "heading": "HashMap 数据结构",
+    "href": "java-interview-column-14.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-14",
+    "title": "14　集合详解之 Map",
+    "heading": "HashMap 重要方法",
+    "href": "java-interview-column-14.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-14",
+    "title": "14　集合详解之 Map",
+    "heading": "1）添加方法：put(Object key, Object value)",
+    "href": "java-interview-column-14.html#sec-5",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-14",
+    "title": "14　集合详解之 Map",
+    "heading": "2）获取方法：get(Object key)",
+    "href": "java-interview-column-14.html#sec-6",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-14",
+    "title": "14　集合详解之 Map",
+    "heading": "相关面试题",
+    "href": "java-interview-column-14.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-14",
+    "title": "14　集合详解之 Map",
+    "heading": "1. Map 常见实现类有哪些？",
+    "href": "java-interview-column-14.html#sec-8",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-14",
+    "title": "14　集合详解之 Map",
+    "heading": "2. 使用 HashMap 可能会遇到什么问题？如何避免？",
+    "href": "java-interview-column-14.html#sec-9",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-14",
+    "title": "14　集合详解之 Map",
+    "heading": "3. 以下说法正确的是？",
+    "href": "java-interview-column-14.html#sec-10",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-14",
+    "title": "14　集合详解之 Map",
+    "heading": "4. TreeMap 怎么实现根据 value 值倒序？",
+    "href": "java-interview-column-14.html#sec-11",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-14",
+    "title": "14　集合详解之 Map",
+    "heading": "5. 以下哪个 Set 实现了自动排序？",
+    "href": "java-interview-column-14.html#sec-12",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-14",
+    "title": "14　集合详解之 Map",
+    "heading": "6. 以下程序运行的结果是什么？",
+    "href": "java-interview-column-14.html#sec-13",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-14",
+    "title": "14　集合详解之 Map",
+    "heading": "7. HashMap 有哪些重要的参数？用途分别是什么？",
+    "href": "java-interview-column-14.html#sec-14",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-14",
+    "title": "14　集合详解之 Map",
+    "heading": "8. HashMap 和 Hashtable 有什么区别？",
+    "href": "java-interview-column-14.html#sec-15",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-14",
+    "title": "14　集合详解之 Map",
+    "heading": "9. 什么是哈希冲突？",
+    "href": "java-interview-column-14.html#sec-16",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-14",
+    "title": "14　集合详解之 Map",
+    "heading": "10. 有哪些方法可以解决哈希冲突？",
+    "href": "java-interview-column-14.html#sec-17",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-14",
+    "title": "14　集合详解之 Map",
+    "heading": "11. HashMap 使用哪种方法来解决哈希冲突（哈希碰撞）？",
+    "href": "java-interview-column-14.html#sec-18",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-14",
+    "title": "14　集合详解之 Map",
+    "heading": "12. HashMap 的扩容为什么是 2^n ？",
+    "href": "java-interview-column-14.html#sec-19",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-14",
+    "title": "14　集合详解之 Map",
+    "heading": "13. 有哈希冲突的情况下 HashMap 如何取值？",
+    "href": "java-interview-column-14.html#sec-20",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-14",
+    "title": "14　集合详解之 Map",
+    "heading": "14. 以下程序会输出什么结果？",
+    "href": "java-interview-column-14.html#sec-21",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-14",
+    "title": "14　集合详解之 Map",
+    "heading": "15. 为什么重写 equals() 时一定要重写 hashCode()？",
+    "href": "java-interview-column-14.html#sec-22",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-14",
+    "title": "14　集合详解之 Map",
+    "heading": "16. HashMap 在 JDK 7 多线程中使用会导致什么问题？",
+    "href": "java-interview-column-14.html#sec-23",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-14",
+    "title": "14　集合详解之 Map",
+    "heading": "17. HashMap 在 JDK 7 和 JDK 8 中有哪些不同？",
+    "href": "java-interview-column-14.html#sec-24",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-14",
+    "title": "14　集合详解之 Map",
+    "heading": "总结",
+    "href": "java-interview-column-14.html#sec-25",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-15",
+    "title": "15　泛型和迭代器",
+    "heading": "15　泛型和迭代器",
+    "href": "java-interview-column-15.html",
+    "level": "0"
+  },
+  {
+    "page": "java-interview-column-15",
+    "title": "15　泛型和迭代器",
+    "heading": "泛型",
+    "href": "java-interview-column-15.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-15",
+    "title": "15　泛型和迭代器",
+    "heading": "1）为什么要用泛型？",
+    "href": "java-interview-column-15.html#sec-2",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-15",
+    "title": "15　泛型和迭代器",
+    "heading": "2）泛型介绍",
+    "href": "java-interview-column-15.html#sec-3",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-15",
+    "title": "15　泛型和迭代器",
+    "heading": "3）泛型的优点",
+    "href": "java-interview-column-15.html#sec-4",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-15",
+    "title": "15　泛型和迭代器",
+    "heading": "迭代器（Iterator）",
+    "href": "java-interview-column-15.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-15",
+    "title": "15　泛型和迭代器",
+    "heading": "1）为什么要用迭代器？",
+    "href": "java-interview-column-15.html#sec-6",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-15",
+    "title": "15　泛型和迭代器",
+    "heading": "2）迭代器介绍",
+    "href": "java-interview-column-15.html#sec-7",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-15",
+    "title": "15　泛型和迭代器",
+    "heading": "相关面试题",
+    "href": "java-interview-column-15.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-15",
+    "title": "15　泛型和迭代器",
+    "heading": "1. 为什么迭代器的 next() 返回的是 Object 类型？",
+    "href": "java-interview-column-15.html#sec-9",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-15",
+    "title": "15　泛型和迭代器",
+    "heading": "2. HashMap 的遍历方式都有几种？",
+    "href": "java-interview-column-15.html#sec-10",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-15",
+    "title": "15　泛型和迭代器",
+    "heading": "3. 以下关于泛型说法错误的是？",
+    "href": "java-interview-column-15.html#sec-11",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-15",
+    "title": "15　泛型和迭代器",
+    "heading": "4. 以下程序执行的结果是什么？",
+    "href": "java-interview-column-15.html#sec-12",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-15",
+    "title": "15　泛型和迭代器",
+    "heading": "5. List<Object> 和 List<?> 有什么区别？",
+    "href": "java-interview-column-15.html#sec-13",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-15",
+    "title": "15　泛型和迭代器",
+    "heading": "6. 可以把 List<String> 赋值给 List<Object> 吗？",
+    "href": "java-interview-column-15.html#sec-14",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-15",
+    "title": "15　泛型和迭代器",
+    "heading": "7. List 和 List<Object> 的区别是什么？",
+    "href": "java-interview-column-15.html#sec-15",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-15",
+    "title": "15　泛型和迭代器",
+    "heading": "8. 以下程序执行的结果是？",
+    "href": "java-interview-column-15.html#sec-16",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-15",
+    "title": "15　泛型和迭代器",
+    "heading": "9. 泛型的工作原理是什么？为什么要有类型擦除？",
+    "href": "java-interview-column-15.html#sec-17",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-15",
+    "title": "15　泛型和迭代器",
+    "heading": "总结",
+    "href": "java-interview-column-15.html#sec-18",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-16",
+    "title": "16　数据结构之队列",
+    "heading": "16　数据结构之队列",
+    "href": "java-interview-column-16.html",
+    "level": "0"
+  },
+  {
+    "page": "java-interview-column-16",
+    "title": "16　数据结构之队列",
+    "heading": "队列（Queue）",
+    "href": "java-interview-column-16.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-16",
+    "title": "16　数据结构之队列",
+    "heading": "1）Queue 分类",
+    "href": "java-interview-column-16.html#sec-2",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-16",
+    "title": "16　数据结构之队列",
+    "heading": "2）Queue 方法说明",
+    "href": "java-interview-column-16.html#sec-3",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-16",
+    "title": "16　数据结构之队列",
+    "heading": "3）Queue 使用实例",
+    "href": "java-interview-column-16.html#sec-4",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-16",
+    "title": "16　数据结构之队列",
+    "heading": "阻塞队列",
+    "href": "java-interview-column-16.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-16",
+    "title": "16　数据结构之队列",
+    "heading": "1）BlockingQueue",
+    "href": "java-interview-column-16.html#sec-6",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-16",
+    "title": "16　数据结构之队列",
+    "heading": "2）LinkedBlockingQueue",
+    "href": "java-interview-column-16.html#sec-7",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-16",
+    "title": "16　数据结构之队列",
+    "heading": "3）ArrayBlockingQueue",
+    "href": "java-interview-column-16.html#sec-8",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-16",
+    "title": "16　数据结构之队列",
+    "heading": "4）DelayQueue",
+    "href": "java-interview-column-16.html#sec-9",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-16",
+    "title": "16　数据结构之队列",
+    "heading": "非阻塞队列",
+    "href": "java-interview-column-16.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-16",
+    "title": "16　数据结构之队列",
+    "heading": "优先级队列",
+    "href": "java-interview-column-16.html#sec-11",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-16",
+    "title": "16　数据结构之队列",
+    "heading": "相关面试题",
+    "href": "java-interview-column-16.html#sec-12",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-16",
+    "title": "16　数据结构之队列",
+    "heading": "1. ArrayBlockingQueue 和 LinkedBlockingQueue 的区别是什么？",
+    "href": "java-interview-column-16.html#sec-13",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-16",
+    "title": "16　数据结构之队列",
+    "heading": "2. LinkedList 中 add() 和 offer() 有什么关系？",
+    "href": "java-interview-column-16.html#sec-14",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-16",
+    "title": "16　数据结构之队列",
+    "heading": "3. Queue 和 Deque 有什么区别？",
+    "href": "java-interview-column-16.html#sec-15",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-16",
+    "title": "16　数据结构之队列",
+    "heading": "4. LinkedList 属于一般队列还是双端队列？",
+    "href": "java-interview-column-16.html#sec-16",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-16",
+    "title": "16　数据结构之队列",
+    "heading": "5. 以下说法错误的是？",
+    "href": "java-interview-column-16.html#sec-17",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-16",
+    "title": "16　数据结构之队列",
+    "heading": "6. 关于 ArrayBlockingQueue 说法不正确的是？",
+    "href": "java-interview-column-16.html#sec-18",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-16",
+    "title": "16　数据结构之队列",
+    "heading": "7. 以下程序执行的结果是什么？",
+    "href": "java-interview-column-16.html#sec-19",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-16",
+    "title": "16　数据结构之队列",
+    "heading": "8. Java 中常见的阻塞队列有哪些？",
+    "href": "java-interview-column-16.html#sec-20",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-16",
+    "title": "16　数据结构之队列",
+    "heading": "9. 有界队列和无界队列有哪些区别？",
+    "href": "java-interview-column-16.html#sec-21",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-16",
+    "title": "16　数据结构之队列",
+    "heading": "10. 如何手动实现一个延迟消息队列？",
+    "href": "java-interview-column-16.html#sec-22",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-16",
+    "title": "16　数据结构之队列",
+    "heading": "总结",
+    "href": "java-interview-column-16.html#sec-23",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-17",
+    "title": "17　java.io 包下的类",
+    "heading": "17　java.io 包下的类",
+    "href": "java-interview-column-17.html",
+    "level": "0"
+  },
+  {
+    "page": "java-interview-column-17",
+    "title": "17　java.io 包下的类",
+    "heading": "IO 介绍",
+    "href": "java-interview-column-17.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-17",
+    "title": "17　java.io 包下的类",
+    "heading": "IO 分类",
+    "href": "java-interview-column-17.html#sec-2",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-17",
+    "title": "17　java.io 包下的类",
+    "heading": "IO 使用",
+    "href": "java-interview-column-17.html#sec-3",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-17",
+    "title": "17　java.io 包下的类",
+    "heading": "NIO 介绍",
+    "href": "java-interview-column-17.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-17",
+    "title": "17　java.io 包下的类",
+    "heading": "AIO 介绍",
+    "href": "java-interview-column-17.html#sec-9",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-17",
+    "title": "17　java.io 包下的类",
+    "heading": "相关面试题",
+    "href": "java-interview-column-17.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-17",
+    "title": "17　java.io 包下的类",
+    "heading": "1. 使用以下哪个方法来判断一个文件是否存在？",
+    "href": "java-interview-column-17.html#sec-11",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-17",
+    "title": "17　java.io 包下的类",
+    "heading": "2. 以下说法错误的是？",
+    "href": "java-interview-column-17.html#sec-12",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-17",
+    "title": "17　java.io 包下的类",
+    "heading": "3. BIO、NIO、AIO 的区别是什么？",
+    "href": "java-interview-column-17.html#sec-13",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-17",
+    "title": "17　java.io 包下的类",
+    "heading": "4. 读取和写入文件最简洁的方式是什么？",
+    "href": "java-interview-column-17.html#sec-14",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-17",
+    "title": "17　java.io 包下的类",
+    "heading": "5. Files 常用方法都有哪些？",
+    "href": "java-interview-column-17.html#sec-15",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-17",
+    "title": "17　java.io 包下的类",
+    "heading": "6. FileInputStream 可以实现什么功能？",
+    "href": "java-interview-column-17.html#sec-16",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-17",
+    "title": "17　java.io 包下的类",
+    "heading": "7. 不定项选择：为了提高读写性能，可以采用什么流？",
+    "href": "java-interview-column-17.html#sec-17",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-17",
+    "title": "17　java.io 包下的类",
+    "heading": "8. FileInputStream 和 BufferedInputStream 的区别是什么？",
+    "href": "java-interview-column-17.html#sec-18",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-17",
+    "title": "17　java.io 包下的类",
+    "heading": "9. 以下这段代码运行在 Windwos 平台，执行的结果是？",
+    "href": "java-interview-column-17.html#sec-19",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-17",
+    "title": "17　java.io 包下的类",
+    "heading": "总结",
+    "href": "java-interview-column-17.html#sec-20",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-18",
+    "title": "18　JDK 原生动态代理",
+    "heading": "18　JDK 原生动态代理",
+    "href": "java-interview-column-18.html",
+    "level": "0"
+  },
+  {
+    "page": "java-interview-column-18",
+    "title": "18　JDK 原生动态代理",
+    "heading": "反射",
+    "href": "java-interview-column-18.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-18",
+    "title": "18　JDK 原生动态代理",
+    "heading": "反射的使用场景",
+    "href": "java-interview-column-18.html#sec-2",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-18",
+    "title": "18　JDK 原生动态代理",
+    "heading": "反射的基本使用",
+    "href": "java-interview-column-18.html#sec-3",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-18",
+    "title": "18　JDK 原生动态代理",
+    "heading": "反射使用总结",
+    "href": "java-interview-column-18.html#sec-7",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-18",
+    "title": "18　JDK 原生动态代理",
+    "heading": "动态代理",
+    "href": "java-interview-column-18.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-18",
+    "title": "18　JDK 原生动态代理",
+    "heading": "动态代理的使用场景",
+    "href": "java-interview-column-18.html#sec-9",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-18",
+    "title": "18　JDK 原生动态代理",
+    "heading": "动态代理和反射的关系",
+    "href": "java-interview-column-18.html#sec-10",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-18",
+    "title": "18　JDK 原生动态代理",
+    "heading": "1）JDK 原生动态代理",
+    "href": "java-interview-column-18.html#sec-11",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-18",
+    "title": "18　JDK 原生动态代理",
+    "heading": "2）cglib 动态代理",
+    "href": "java-interview-column-18.html#sec-12",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-18",
+    "title": "18　JDK 原生动态代理",
+    "heading": "相关面试题",
+    "href": "java-interview-column-18.html#sec-13",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-18",
+    "title": "18　JDK 原生动态代理",
+    "heading": "1. 动态代理解决了什么问题？",
+    "href": "java-interview-column-18.html#sec-14",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-18",
+    "title": "18　JDK 原生动态代理",
+    "heading": "2. 动态代理和反射的关系是什么？",
+    "href": "java-interview-column-18.html#sec-15",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-18",
+    "title": "18　JDK 原生动态代理",
+    "heading": "3. 以下描述错误的是？",
+    "href": "java-interview-column-18.html#sec-16",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-18",
+    "title": "18　JDK 原生动态代理",
+    "heading": "4. 请补全以下代码？",
+    "href": "java-interview-column-18.html#sec-17",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-18",
+    "title": "18　JDK 原生动态代理",
+    "heading": "5. cglib 可以代理任何类这句话对吗？为什么？",
+    "href": "java-interview-column-18.html#sec-18",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-18",
+    "title": "18　JDK 原生动态代理",
+    "heading": "6. JDK 原生动态代理和 cglib 有什么区别？",
+    "href": "java-interview-column-18.html#sec-19",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-18",
+    "title": "18　JDK 原生动态代理",
+    "heading": "7. 为什么 JDK 原生的动态代理必须要通过接口来完成？",
+    "href": "java-interview-column-18.html#sec-20",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-18",
+    "title": "18　JDK 原生动态代理",
+    "heading": "总结",
+    "href": "java-interview-column-18.html#sec-21",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-19",
+    "title": "19　为什么需要线程",
+    "heading": "19　为什么需要线程",
+    "href": "java-interview-column-19.html",
+    "level": "0"
+  },
+  {
+    "page": "java-interview-column-19",
+    "title": "19　为什么需要线程",
+    "heading": "线程介绍",
+    "href": "java-interview-column-19.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-19",
+    "title": "19　为什么需要线程",
+    "heading": "什么是进程",
+    "href": "java-interview-column-19.html#sec-2",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-19",
+    "title": "19　为什么需要线程",
+    "heading": "为什么需要线程",
+    "href": "java-interview-column-19.html#sec-3",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-19",
+    "title": "19　为什么需要线程",
+    "heading": "为什么需要多线程",
+    "href": "java-interview-column-19.html#sec-4",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-19",
+    "title": "19　为什么需要线程",
+    "heading": "线程使用",
+    "href": "java-interview-column-19.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-19",
+    "title": "19　为什么需要线程",
+    "heading": "1）继承 Thread 类",
+    "href": "java-interview-column-19.html#sec-6",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-19",
+    "title": "19　为什么需要线程",
+    "heading": "2）实现 Runnable 接口",
+    "href": "java-interview-column-19.html#sec-7",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-19",
+    "title": "19　为什么需要线程",
+    "heading": "3）实现 Callable 接口",
+    "href": "java-interview-column-19.html#sec-8",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-19",
+    "title": "19　为什么需要线程",
+    "heading": "4）JDK 8 创建线程",
+    "href": "java-interview-column-19.html#sec-9",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-19",
+    "title": "19　为什么需要线程",
+    "heading": "线程高级用法",
+    "href": "java-interview-column-19.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-19",
+    "title": "19　为什么需要线程",
+    "heading": "线程等待",
+    "href": "java-interview-column-19.html#sec-11",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-19",
+    "title": "19　为什么需要线程",
+    "heading": "死锁",
+    "href": "java-interview-column-19.html#sec-18",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-19",
+    "title": "19　为什么需要线程",
+    "heading": "相关面试题",
+    "href": "java-interview-column-19.html#sec-19",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-19",
+    "title": "19　为什么需要线程",
+    "heading": "1. 线程和进程有什么区别和联系？",
+    "href": "java-interview-column-19.html#sec-20",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-19",
+    "title": "19　为什么需要线程",
+    "heading": "2. 如何保证一个线程执行完再执行第二个线程？",
+    "href": "java-interview-column-19.html#sec-21",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-19",
+    "title": "19　为什么需要线程",
+    "heading": "3. 线程有哪些常用的方法？",
+    "href": "java-interview-column-19.html#sec-22",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-19",
+    "title": "19　为什么需要线程",
+    "heading": "4. wait() 和 sleep() 有什么区别？",
+    "href": "java-interview-column-19.html#sec-23",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-19",
+    "title": "19　为什么需要线程",
+    "heading": "5. 守护线程是什么？",
+    "href": "java-interview-column-19.html#sec-24",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-19",
+    "title": "19　为什么需要线程",
+    "heading": "6. 线程有哪些状态？",
+    "href": "java-interview-column-19.html#sec-25",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-19",
+    "title": "19　为什么需要线程",
+    "heading": "7. 线程中的 start() 和 run() 有那些区别？",
+    "href": "java-interview-column-19.html#sec-26",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-19",
+    "title": "19　为什么需要线程",
+    "heading": "8. 产生死锁需要具备哪些条件？",
+    "href": "java-interview-column-19.html#sec-27",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-19",
+    "title": "19　为什么需要线程",
+    "heading": "9. 如何预防死锁？",
+    "href": "java-interview-column-19.html#sec-28",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-19",
+    "title": "19　为什么需要线程",
+    "heading": "10. thread.wait() 和 thread.wait(0) 有什么区别？代表什么含义？",
+    "href": "java-interview-column-19.html#sec-29",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-19",
+    "title": "19　为什么需要线程",
+    "heading": "11. 如何让两个程序依次输出 11/22/33 等数字，请写出实现代码？",
+    "href": "java-interview-column-19.html#sec-30",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-19",
+    "title": "19　为什么需要线程",
+    "heading": "12. 说一下线程的调度策略？",
+    "href": "java-interview-column-19.html#sec-31",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-19",
+    "title": "19　为什么需要线程",
+    "heading": "总结",
+    "href": "java-interview-column-19.html#sec-32",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-20",
+    "title": "20　线程池之 ThreadPoolExecutor",
+    "heading": "20　线程池之 ThreadPoolExecutor",
+    "href": "java-interview-column-20.html",
+    "level": "0"
+  },
+  {
+    "page": "java-interview-column-20",
+    "title": "20　线程池之 ThreadPoolExecutor",
+    "heading": "线程池介绍",
+    "href": "java-interview-column-20.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-20",
+    "title": "20　线程池之 ThreadPoolExecutor",
+    "heading": "为什么要使用线程池？",
+    "href": "java-interview-column-20.html#sec-2",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-20",
+    "title": "20　线程池之 ThreadPoolExecutor",
+    "heading": "线程池使用",
+    "href": "java-interview-column-20.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-20",
+    "title": "20　线程池之 ThreadPoolExecutor",
+    "heading": "ThreadPoolExecutor 的使用",
+    "href": "java-interview-column-20.html#sec-4",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-20",
+    "title": "20　线程池之 ThreadPoolExecutor",
+    "heading": "ThreadPoolExecutor 参数说明",
+    "href": "java-interview-column-20.html#sec-5",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-20",
+    "title": "20　线程池之 ThreadPoolExecutor",
+    "heading": "线程池执行方法 execute() VS submit()",
+    "href": "java-interview-column-20.html#sec-13",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-20",
+    "title": "20　线程池之 ThreadPoolExecutor",
+    "heading": "线程池关闭",
+    "href": "java-interview-column-20.html#sec-14",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-20",
+    "title": "20　线程池之 ThreadPoolExecutor",
+    "heading": "相关面试题",
+    "href": "java-interview-column-20.html#sec-15",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-20",
+    "title": "20　线程池之 ThreadPoolExecutor",
+    "heading": "1. ThreadPoolExecutor 有哪些常用的方法？",
+    "href": "java-interview-column-20.html#sec-16",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-20",
+    "title": "20　线程池之 ThreadPoolExecutor",
+    "heading": "2. 以下程序执行的结果是什么？",
+    "href": "java-interview-column-20.html#sec-17",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-20",
+    "title": "20　线程池之 ThreadPoolExecutor",
+    "heading": "3. 在 ThreadPool 中 submit() 和 execute() 有什么区别？",
+    "href": "java-interview-column-20.html#sec-18",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-20",
+    "title": "20　线程池之 ThreadPoolExecutor",
+    "heading": "4. 说一下 ThreadPoolExecutor 都需要哪些参数？",
+    "href": "java-interview-column-20.html#sec-19",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-20",
+    "title": "20　线程池之 ThreadPoolExecutor",
+    "heading": "5. 在线程池中 shutdownNow() 和 shutdown() 有什么区别？",
+    "href": "java-interview-column-20.html#sec-20",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-20",
+    "title": "20　线程池之 ThreadPoolExecutor",
+    "heading": "6. 说一说线程池的工作原理？",
+    "href": "java-interview-column-20.html#sec-21",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-20",
+    "title": "20　线程池之 ThreadPoolExecutor",
+    "heading": "7. 以下线程名称被打印了几次？",
+    "href": "java-interview-column-20.html#sec-22",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-20",
+    "title": "20　线程池之 ThreadPoolExecutor",
+    "heading": "总结",
+    "href": "java-interview-column-20.html#sec-23",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-21",
+    "title": "21　线程池之 Executors",
+    "heading": "21　线程池之 Executors",
+    "href": "java-interview-column-21.html",
+    "level": "0"
+  },
+  {
+    "page": "java-interview-column-21",
+    "title": "21　线程池之 Executors",
+    "heading": "FixedThreadPool 使用",
+    "href": "java-interview-column-21.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-21",
+    "title": "21　线程池之 Executors",
+    "heading": "CachedThreadPool 使用",
+    "href": "java-interview-column-21.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-21",
+    "title": "21　线程池之 Executors",
+    "heading": "SingleThreadExecutor 使用",
+    "href": "java-interview-column-21.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-21",
+    "title": "21　线程池之 Executors",
+    "heading": "ScheduledThreadPool 使用",
+    "href": "java-interview-column-21.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-21",
+    "title": "21　线程池之 Executors",
+    "heading": "SingleThreadScheduledExecutor 使用",
+    "href": "java-interview-column-21.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-21",
+    "title": "21　线程池之 Executors",
+    "heading": "WorkStealingPool 使用",
+    "href": "java-interview-column-21.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-21",
+    "title": "21　线程池之 Executors",
+    "heading": "ThreadPoolExecutor VS Executors",
+    "href": "java-interview-column-21.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-21",
+    "title": "21　线程池之 Executors",
+    "heading": "为什么不允许使用 Executors？",
+    "href": "java-interview-column-21.html#sec-8",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-21",
+    "title": "21　线程池之 Executors",
+    "heading": "为什么 Executors 会存在 OOM 的缺陷？",
+    "href": "java-interview-column-21.html#sec-9",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-21",
+    "title": "21　线程池之 Executors",
+    "heading": "相关面试题",
+    "href": "java-interview-column-21.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-21",
+    "title": "21　线程池之 Executors",
+    "heading": "1. 以下程序会输出什么结果？",
+    "href": "java-interview-column-21.html#sec-11",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-21",
+    "title": "21　线程池之 Executors",
+    "heading": "2. Executors 能创建单线程的线程池吗？怎么创建？",
+    "href": "java-interview-column-21.html#sec-12",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-21",
+    "title": "21　线程池之 Executors",
+    "heading": "3. Executors 中哪个线程适合执行短时间内大量任务？",
+    "href": "java-interview-column-21.html#sec-13",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-21",
+    "title": "21　线程池之 Executors",
+    "heading": "4. 可以执行周期性任务的线程池都有哪些？",
+    "href": "java-interview-column-21.html#sec-14",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-21",
+    "title": "21　线程池之 Executors",
+    "heading": "5. JDK 8 新增了什么线程池？有什么特点？",
+    "href": "java-interview-column-21.html#sec-15",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-21",
+    "title": "21　线程池之 Executors",
+    "heading": "6. newFixedThreadPool 和 ThreadPoolExecutor 有什么关系？",
+    "href": "java-interview-column-21.html#sec-16",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-21",
+    "title": "21　线程池之 Executors",
+    "heading": "7. 单线程的线程池存在的意义是什么？",
+    "href": "java-interview-column-21.html#sec-17",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-21",
+    "title": "21　线程池之 Executors",
+    "heading": "8. 线程池为什么建议使用 ThreadPoolExecutor 创建，而非 Executors？",
+    "href": "java-interview-column-21.html#sec-18",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-21",
+    "title": "21　线程池之 Executors",
+    "heading": "总结",
+    "href": "java-interview-column-21.html#sec-19",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-22",
+    "title": "22　ThreadLocal 有什么用",
+    "heading": "22　ThreadLocal 有什么用",
+    "href": "java-interview-column-22.html",
+    "level": "0"
+  },
+  {
+    "page": "java-interview-column-22",
+    "title": "22　ThreadLocal 有什么用",
+    "heading": "ThreadLocal 基础使用",
+    "href": "java-interview-column-22.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-22",
+    "title": "22　ThreadLocal 有什么用",
+    "heading": "ThreadLocal 数据共享",
+    "href": "java-interview-column-22.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-22",
+    "title": "22　ThreadLocal 有什么用",
+    "heading": "ThreadLocal 高级用法",
+    "href": "java-interview-column-22.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-22",
+    "title": "22　ThreadLocal 有什么用",
+    "heading": "内存溢出代码演示",
+    "href": "java-interview-column-22.html#sec-4",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-22",
+    "title": "22　ThreadLocal 有什么用",
+    "heading": "内存溢出原理分析",
+    "href": "java-interview-column-22.html#sec-5",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-22",
+    "title": "22　ThreadLocal 有什么用",
+    "heading": "ThreadLocal 的正确使用方法",
+    "href": "java-interview-column-22.html#sec-6",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-22",
+    "title": "22　ThreadLocal 有什么用",
+    "heading": "相关面试题",
+    "href": "java-interview-column-22.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-22",
+    "title": "22　ThreadLocal 有什么用",
+    "heading": "1. ThreadLocal 为什么是线程安全的？",
+    "href": "java-interview-column-22.html#sec-8",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-22",
+    "title": "22　ThreadLocal 有什么用",
+    "heading": "2. ThreadLocal 如何共享数据？",
+    "href": "java-interview-column-22.html#sec-9",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-22",
+    "title": "22　ThreadLocal 有什么用",
+    "heading": "3. 以下程序打印的结果是 true 还是 false？",
+    "href": "java-interview-column-22.html#sec-10",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-22",
+    "title": "22　ThreadLocal 有什么用",
+    "heading": "4. ThreadLocal 为什么会发生内存溢出？",
+    "href": "java-interview-column-22.html#sec-11",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-22",
+    "title": "22　ThreadLocal 有什么用",
+    "heading": "5. 解决 ThreadLocal 内存溢出的关键代码是什么？",
+    "href": "java-interview-column-22.html#sec-12",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-22",
+    "title": "22　ThreadLocal 有什么用",
+    "heading": "6. ThreadLocal 和 Synchonized 有什么区别？",
+    "href": "java-interview-column-22.html#sec-13",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-22",
+    "title": "22　ThreadLocal 有什么用",
+    "heading": "总结",
+    "href": "java-interview-column-22.html#sec-14",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-23",
+    "title": "23　synchronized 和 ReentrantLock",
+    "heading": "23　synchronized 和 ReentrantLock",
+    "href": "java-interview-column-23.html",
+    "level": "0"
+  },
+  {
+    "page": "java-interview-column-23",
+    "title": "23　synchronized 和 ReentrantLock",
+    "heading": "线程安全",
+    "href": "java-interview-column-23.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-23",
+    "title": "23　synchronized 和 ReentrantLock",
+    "heading": "1）非线程安全事例",
+    "href": "java-interview-column-23.html#sec-2",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-23",
+    "title": "23　synchronized 和 ReentrantLock",
+    "heading": "2）非线程安全代码示例",
+    "href": "java-interview-column-23.html#sec-3",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-23",
+    "title": "23　synchronized 和 ReentrantLock",
+    "heading": "3）线程安全的解决方案",
+    "href": "java-interview-column-23.html#sec-4",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-23",
+    "title": "23　synchronized 和 ReentrantLock",
+    "heading": "线程同步和锁",
+    "href": "java-interview-column-23.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-23",
+    "title": "23　synchronized 和 ReentrantLock",
+    "heading": "1）synchronized",
+    "href": "java-interview-column-23.html#sec-6",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-23",
+    "title": "23　synchronized 和 ReentrantLock",
+    "heading": "2）ReentrantLock",
+    "href": "java-interview-column-23.html#sec-10",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-23",
+    "title": "23　synchronized 和 ReentrantLock",
+    "heading": "相关面试题",
+    "href": "java-interview-column-23.html#sec-14",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-23",
+    "title": "23　synchronized 和 ReentrantLock",
+    "heading": "1. ReentrantLock 常用的方法有哪些？",
+    "href": "java-interview-column-23.html#sec-15",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-23",
+    "title": "23　synchronized 和 ReentrantLock",
+    "heading": "2. ReentrantLock 有哪些优势？",
+    "href": "java-interview-column-23.html#sec-16",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-23",
+    "title": "23　synchronized 和 ReentrantLock",
+    "heading": "3. ReentrantLock 怎么创建公平锁？",
+    "href": "java-interview-column-23.html#sec-17",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-23",
+    "title": "23　synchronized 和 ReentrantLock",
+    "heading": "4. 公平锁和非公平锁有哪些区别？",
+    "href": "java-interview-column-23.html#sec-18",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-23",
+    "title": "23　synchronized 和 ReentrantLock",
+    "heading": "5. ReentrantLock 中 lock() 和 lockInterruptibly() 有什么区别？",
+    "href": "java-interview-column-23.html#sec-19",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-23",
+    "title": "23　synchronized 和 ReentrantLock",
+    "heading": "6. synchronized 和 ReentrantLock 有什么区别？",
+    "href": "java-interview-column-23.html#sec-20",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-23",
+    "title": "23　synchronized 和 ReentrantLock",
+    "heading": "7. ReentrantLock 的 tryLock(3, TimeUnit.SECONDS) 表示等待 3 秒后再去获取锁，这种说法对吗？为什么？",
+    "href": "java-interview-column-23.html#sec-21",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-23",
+    "title": "23　synchronized 和 ReentrantLock",
+    "heading": "8. synchronized 是如何实现锁升级的？",
+    "href": "java-interview-column-23.html#sec-22",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-23",
+    "title": "23　synchronized 和 ReentrantLock",
+    "heading": "总结",
+    "href": "java-interview-column-23.html#sec-23",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-24",
+    "title": "24　Java 并发包中的高级同步工具",
+    "heading": "24　Java 并发包中的高级同步工具",
+    "href": "java-interview-column-24.html",
+    "level": "0"
+  },
+  {
+    "page": "java-interview-column-24",
+    "title": "24　Java 并发包中的高级同步工具",
+    "heading": "CountDownLatch 介绍和使用",
+    "href": "java-interview-column-24.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-24",
+    "title": "24　Java 并发包中的高级同步工具",
+    "heading": "CyclicBarrier 介绍和使用",
+    "href": "java-interview-column-24.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-24",
+    "title": "24　Java 并发包中的高级同步工具",
+    "heading": "Semaphore 介绍和使用",
+    "href": "java-interview-column-24.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-24",
+    "title": "24　Java 并发包中的高级同步工具",
+    "heading": "Phaser 介绍和使用",
+    "href": "java-interview-column-24.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-24",
+    "title": "24　Java 并发包中的高级同步工具",
+    "heading": "相关面试题",
+    "href": "java-interview-column-24.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-24",
+    "title": "24　Java 并发包中的高级同步工具",
+    "heading": "1. 以下哪个类用于控制某组资源的访问权限？",
+    "href": "java-interview-column-24.html#sec-6",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-24",
+    "title": "24　Java 并发包中的高级同步工具",
+    "heading": "2. 以下哪个类不能被重用？",
+    "href": "java-interview-column-24.html#sec-7",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-24",
+    "title": "24　Java 并发包中的高级同步工具",
+    "heading": "3. 以下哪个方法不属于 CountDownLatch 类？",
+    "href": "java-interview-column-24.html#sec-8",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-24",
+    "title": "24　Java 并发包中的高级同步工具",
+    "heading": "4. CyclicBarrier 与 CountDownLatch 有什么区别？",
+    "href": "java-interview-column-24.html#sec-9",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-24",
+    "title": "24　Java 并发包中的高级同步工具",
+    "heading": "5. 以下哪个类不包含 await() 方法？",
+    "href": "java-interview-column-24.html#sec-10",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-24",
+    "title": "24　Java 并发包中的高级同步工具",
+    "heading": "6. 以下程序执行花费了多长时间？",
+    "href": "java-interview-column-24.html#sec-11",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-24",
+    "title": "24　Java 并发包中的高级同步工具",
+    "heading": "7. Semaphore 有哪些常用的方法？",
+    "href": "java-interview-column-24.html#sec-12",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-24",
+    "title": "24　Java 并发包中的高级同步工具",
+    "heading": "8. Phaser 常用方法有哪些？",
+    "href": "java-interview-column-24.html#sec-13",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-24",
+    "title": "24　Java 并发包中的高级同步工具",
+    "heading": "9. 以下程序是否可以正常执行？“发车了”打印了多少次？",
+    "href": "java-interview-column-24.html#sec-14",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-24",
+    "title": "24　Java 并发包中的高级同步工具",
+    "heading": "总结",
+    "href": "java-interview-column-24.html#sec-15",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-25",
+    "title": "25　Java 中的各种锁和 CAS",
+    "heading": "25　Java 中的各种锁和 CAS",
+    "href": "java-interview-column-25.html",
+    "level": "0"
+  },
+  {
+    "page": "java-interview-column-25",
+    "title": "25　Java 中的各种锁和 CAS",
+    "heading": "乐观锁和悲观锁",
+    "href": "java-interview-column-25.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-25",
+    "title": "25　Java 中的各种锁和 CAS",
+    "heading": "悲观锁",
+    "href": "java-interview-column-25.html#sec-2",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-25",
+    "title": "25　Java 中的各种锁和 CAS",
+    "heading": "乐观锁",
+    "href": "java-interview-column-25.html#sec-3",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-25",
+    "title": "25　Java 中的各种锁和 CAS",
+    "heading": "公平锁和非公平锁",
+    "href": "java-interview-column-25.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-25",
+    "title": "25　Java 中的各种锁和 CAS",
+    "heading": "公平锁",
+    "href": "java-interview-column-25.html#sec-5",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-25",
+    "title": "25　Java 中的各种锁和 CAS",
+    "heading": "非公平锁",
+    "href": "java-interview-column-25.html#sec-6",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-25",
+    "title": "25　Java 中的各种锁和 CAS",
+    "heading": "独占锁和共享锁",
+    "href": "java-interview-column-25.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-25",
+    "title": "25　Java 中的各种锁和 CAS",
+    "heading": "独占锁",
+    "href": "java-interview-column-25.html#sec-8",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-25",
+    "title": "25　Java 中的各种锁和 CAS",
+    "heading": "共享锁",
+    "href": "java-interview-column-25.html#sec-9",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-25",
+    "title": "25　Java 中的各种锁和 CAS",
+    "heading": "可重入锁",
+    "href": "java-interview-column-25.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-25",
+    "title": "25　Java 中的各种锁和 CAS",
+    "heading": "自旋锁",
+    "href": "java-interview-column-25.html#sec-11",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-25",
+    "title": "25　Java 中的各种锁和 CAS",
+    "heading": "CAS 与 ABA",
+    "href": "java-interview-column-25.html#sec-12",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-25",
+    "title": "25　Java 中的各种锁和 CAS",
+    "heading": "ABA 问题描述",
+    "href": "java-interview-column-25.html#sec-13",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-25",
+    "title": "25　Java 中的各种锁和 CAS",
+    "heading": "ABA 问题的解决",
+    "href": "java-interview-column-25.html#sec-14",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-25",
+    "title": "25　Java 中的各种锁和 CAS",
+    "heading": "相关面试题",
+    "href": "java-interview-column-25.html#sec-15",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-25",
+    "title": "25　Java 中的各种锁和 CAS",
+    "heading": "1. synchronized 是哪种锁的实现？为什么？",
+    "href": "java-interview-column-25.html#sec-16",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-25",
+    "title": "25　Java 中的各种锁和 CAS",
+    "heading": "2. new ReentrantLock() 创建的是公平锁还是非公平锁？",
+    "href": "java-interview-column-25.html#sec-17",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-25",
+    "title": "25　Java 中的各种锁和 CAS",
+    "heading": "3. synchronized 使用的是公平锁还是非公平锁？",
+    "href": "java-interview-column-25.html#sec-18",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-25",
+    "title": "25　Java 中的各种锁和 CAS",
+    "heading": "4. 为什么非公平锁吞吐量大于公平锁？",
+    "href": "java-interview-column-25.html#sec-19",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-25",
+    "title": "25　Java 中的各种锁和 CAS",
+    "heading": "5. volatile 的作用是什么？",
+    "href": "java-interview-column-25.html#sec-20",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-25",
+    "title": "25　Java 中的各种锁和 CAS",
+    "heading": "6. volatile 对比 synchronized 有什么区别？",
+    "href": "java-interview-column-25.html#sec-21",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-25",
+    "title": "25　Java 中的各种锁和 CAS",
+    "heading": "7. CAS 是如何实现的？",
+    "href": "java-interview-column-25.html#sec-22",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-25",
+    "title": "25　Java 中的各种锁和 CAS",
+    "heading": "8. CAS 会产生什么问题？应该怎么解决？",
+    "href": "java-interview-column-25.html#sec-23",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-25",
+    "title": "25　Java 中的各种锁和 CAS",
+    "heading": "9. 以下说法错误的是？",
+    "href": "java-interview-column-25.html#sec-24",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-25",
+    "title": "25　Java 中的各种锁和 CAS",
+    "heading": "总结",
+    "href": "java-interview-column-25.html#sec-25",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-26",
+    "title": "26　Spring 核心功能演示",
+    "heading": "26　Spring 核心功能演示",
+    "href": "java-interview-column-26.html",
+    "level": "0"
+  },
+  {
+    "page": "java-interview-column-26",
+    "title": "26　Spring 核心功能演示",
+    "heading": "Spring 介绍",
+    "href": "java-interview-column-26.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-26",
+    "title": "26　Spring 核心功能演示",
+    "heading": "Spring 1.x",
+    "href": "java-interview-column-26.html#sec-2",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-26",
+    "title": "26　Spring 核心功能演示",
+    "heading": "Spring 2.x",
+    "href": "java-interview-column-26.html#sec-3",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-26",
+    "title": "26　Spring 核心功能演示",
+    "heading": "Spring 3.x",
+    "href": "java-interview-column-26.html#sec-4",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-26",
+    "title": "26　Spring 核心功能演示",
+    "heading": "Spring 4.x",
+    "href": "java-interview-column-26.html#sec-5",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-26",
+    "title": "26　Spring 核心功能演示",
+    "heading": "Spring 5.x",
+    "href": "java-interview-column-26.html#sec-6",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-26",
+    "title": "26　Spring 核心功能演示",
+    "heading": "Spring 核心",
+    "href": "java-interview-column-26.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-26",
+    "title": "26　Spring 核心功能演示",
+    "heading": "控制反转（IoC）",
+    "href": "java-interview-column-26.html#sec-8",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-26",
+    "title": "26　Spring 核心功能演示",
+    "heading": "依赖注入（DI）",
+    "href": "java-interview-column-26.html#sec-9",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-26",
+    "title": "26　Spring 核心功能演示",
+    "heading": "面向切面编程（AOP）",
+    "href": "java-interview-column-26.html#sec-14",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-26",
+    "title": "26　Spring 核心功能演示",
+    "heading": "相关面试题",
+    "href": "java-interview-column-26.html#sec-24",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-26",
+    "title": "26　Spring 核心功能演示",
+    "heading": "1. @Value 注解的作用是什么？",
+    "href": "java-interview-column-26.html#sec-25",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-26",
+    "title": "26　Spring 核心功能演示",
+    "heading": "2. Spring 通知类型有哪些？",
+    "href": "java-interview-column-26.html#sec-26",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-26",
+    "title": "26　Spring 核心功能演示",
+    "heading": "3. 怎么理解 Spring 中的 IOC 容器？",
+    "href": "java-interview-column-26.html#sec-27",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-26",
+    "title": "26　Spring 核心功能演示",
+    "heading": "4. 怎么理解 Spring 中的依赖注入？",
+    "href": "java-interview-column-26.html#sec-28",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-26",
+    "title": "26　Spring 核心功能演示",
+    "heading": "5. IoC 和 DI 有什么关系？",
+    "href": "java-interview-column-26.html#sec-29",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-26",
+    "title": "26　Spring 核心功能演示",
+    "heading": "6. @Component 和 @Bean 有什么区别？",
+    "href": "java-interview-column-26.html#sec-30",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-26",
+    "title": "26　Spring 核心功能演示",
+    "heading": "7. Spring 中 bean 的作用域有几种类型？",
+    "href": "java-interview-column-26.html#sec-31",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-26",
+    "title": "26　Spring 核心功能演示",
+    "heading": "8. 什么是 Spring 的内部 bean？",
+    "href": "java-interview-column-26.html#sec-32",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-26",
+    "title": "26　Spring 核心功能演示",
+    "heading": "9. Spring 注入方式有哪些？",
+    "href": "java-interview-column-26.html#sec-33",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-26",
+    "title": "26　Spring 核心功能演示",
+    "heading": "10. 在 Spring 中如何操作数据库？",
+    "href": "java-interview-column-26.html#sec-34",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-26",
+    "title": "26　Spring 核心功能演示",
+    "heading": "11. Spring 的 JdbcTemplate 对象和 JDBC 有什么区别？",
+    "href": "java-interview-column-26.html#sec-35",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-26",
+    "title": "26　Spring 核心功能演示",
+    "heading": "12. Spring 有几种实现事务的方式？",
+    "href": "java-interview-column-26.html#sec-36",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-26",
+    "title": "26　Spring 核心功能演示",
+    "heading": "13. Spring 事务隔离级别有哪些？",
+    "href": "java-interview-column-26.html#sec-37",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-26",
+    "title": "26　Spring 核心功能演示",
+    "heading": "14. Spring 声明式事务无效可能的原因有哪些？",
+    "href": "java-interview-column-26.html#sec-38",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-26",
+    "title": "26　Spring 核心功能演示",
+    "heading": "15. Spring 中的 Bean 是线程安全的吗？",
+    "href": "java-interview-column-26.html#sec-39",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-26",
+    "title": "26　Spring 核心功能演示",
+    "heading": "16. 说一下 Spring 中 Bean 的生命周期？",
+    "href": "java-interview-column-26.html#sec-40",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-26",
+    "title": "26　Spring 核心功能演示",
+    "heading": "17. Spring 有哪些优点?",
+    "href": "java-interview-column-26.html#sec-41",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-26",
+    "title": "26　Spring 核心功能演示",
+    "heading": "18. Spring 和 Struts 的区别？",
+    "href": "java-interview-column-26.html#sec-42",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-26",
+    "title": "26　Spring 核心功能演示",
+    "heading": "19. Spring、SpringBoot、SpringCloud 的区别是什么？",
+    "href": "java-interview-column-26.html#sec-43",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-26",
+    "title": "26　Spring 核心功能演示",
+    "heading": "20. Spring 中都是用了哪些设计模式？",
+    "href": "java-interview-column-26.html#sec-44",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-26",
+    "title": "26　Spring 核心功能演示",
+    "heading": "总结",
+    "href": "java-interview-column-26.html#sec-45",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-27",
+    "title": "27　Spring MVC 核心组件",
+    "heading": "27　Spring MVC 核心组件",
+    "href": "java-interview-column-27.html",
+    "level": "0"
+  },
+  {
+    "page": "java-interview-column-27",
+    "title": "27　Spring MVC 核心组件",
+    "heading": "Spring MVC 介绍",
+    "href": "java-interview-column-27.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-27",
+    "title": "27　Spring MVC 核心组件",
+    "heading": "执行流程",
+    "href": "java-interview-column-27.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-27",
+    "title": "27　Spring MVC 核心组件",
+    "heading": "核心组件",
+    "href": "java-interview-column-27.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-27",
+    "title": "27　Spring MVC 核心组件",
+    "heading": "自动类型转换",
+    "href": "java-interview-column-27.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-27",
+    "title": "27　Spring MVC 核心组件",
+    "heading": "1. JSP 页面代码",
+    "href": "java-interview-column-27.html#sec-5",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-27",
+    "title": "27　Spring MVC 核心组件",
+    "heading": "2. 编写实体类",
+    "href": "java-interview-column-27.html#sec-6",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-27",
+    "title": "27　Spring MVC 核心组件",
+    "heading": "3. 编写控制器",
+    "href": "java-interview-column-27.html#sec-7",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-27",
+    "title": "27　Spring MVC 核心组件",
+    "heading": "4. 执行结果",
+    "href": "java-interview-column-27.html#sec-8",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-27",
+    "title": "27　Spring MVC 核心组件",
+    "heading": "中文乱码处理",
+    "href": "java-interview-column-27.html#sec-9",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-27",
+    "title": "27　Spring MVC 核心组件",
+    "heading": "拦截器",
+    "href": "java-interview-column-27.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-27",
+    "title": "27　Spring MVC 核心组件",
+    "heading": "1. 配置全局拦截器",
+    "href": "java-interview-column-27.html#sec-11",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-27",
+    "title": "27　Spring MVC 核心组件",
+    "heading": "2. 添加拦截器实现代码",
+    "href": "java-interview-column-27.html#sec-12",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-27",
+    "title": "27　Spring MVC 核心组件",
+    "heading": "参数验证",
+    "href": "java-interview-column-27.html#sec-13",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-27",
+    "title": "27　Spring MVC 核心组件",
+    "heading": "1. pom.xml 添加验证依赖包",
+    "href": "java-interview-column-27.html#sec-14",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-27",
+    "title": "27　Spring MVC 核心组件",
+    "heading": "2. 开启注解验证",
+    "href": "java-interview-column-27.html#sec-15",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-27",
+    "title": "27　Spring MVC 核心组件",
+    "heading": "3. 编写控制器",
+    "href": "java-interview-column-27.html#sec-16",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-27",
+    "title": "27　Spring MVC 核心组件",
+    "heading": "4. 编写实体类",
+    "href": "java-interview-column-27.html#sec-17",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-27",
+    "title": "27　Spring MVC 核心组件",
+    "heading": "5. 执行结果",
+    "href": "java-interview-column-27.html#sec-18",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-27",
+    "title": "27　Spring MVC 核心组件",
+    "heading": "相关面试题",
+    "href": "java-interview-column-27.html#sec-19",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-27",
+    "title": "27　Spring MVC 核心组件",
+    "heading": "1. 简述一下 Spring MVC 的执行流程？",
+    "href": "java-interview-column-27.html#sec-20",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-27",
+    "title": "27　Spring MVC 核心组件",
+    "heading": "2. POJO 和 JavaBean 有什么区别？",
+    "href": "java-interview-column-27.html#sec-21",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-27",
+    "title": "27　Spring MVC 核心组件",
+    "heading": "3. 如何实现跨域访问？",
+    "href": "java-interview-column-27.html#sec-22",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-27",
+    "title": "27　Spring MVC 核心组件",
+    "heading": "4. 以下代码描述正确的是？",
+    "href": "java-interview-column-27.html#sec-23",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-27",
+    "title": "27　Spring MVC 核心组件",
+    "heading": "5. @RequestMapping 注解的常用属性有哪些？",
+    "href": "java-interview-column-27.html#sec-24",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-27",
+    "title": "27　Spring MVC 核心组件",
+    "heading": "6. 访问以下接口不传递任何参数的情况下，执行的结果是？",
+    "href": "java-interview-column-27.html#sec-25",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-27",
+    "title": "27　Spring MVC 核心组件",
+    "heading": "7. 访问页面时显示 403 代表的含义是？",
+    "href": "java-interview-column-27.html#sec-26",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-27",
+    "title": "27　Spring MVC 核心组件",
+    "heading": "8. forward 和 redirect 有什么区别？",
+    "href": "java-interview-column-27.html#sec-27",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-27",
+    "title": "27　Spring MVC 核心组件",
+    "heading": "9. 访问以下接口不传递任何参数的情况下，执行的结果是？",
+    "href": "java-interview-column-27.html#sec-28",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-27",
+    "title": "27　Spring MVC 核心组件",
+    "heading": "10. Spring MVC 中如何在后端代码中实现页面跳转？",
+    "href": "java-interview-column-27.html#sec-29",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-27",
+    "title": "27　Spring MVC 核心组件",
+    "heading": "11. Spring MVC 的常用注解有哪些？",
+    "href": "java-interview-column-27.html#sec-30",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-27",
+    "title": "27　Spring MVC 核心组件",
+    "heading": "12. 拦截器的使用场景有哪些？",
+    "href": "java-interview-column-27.html#sec-31",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-27",
+    "title": "27　Spring MVC 核心组件",
+    "heading": "13. Spring MVC 如何排除拦截目录？",
+    "href": "java-interview-column-27.html#sec-32",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-27",
+    "title": "27　Spring MVC 核心组件",
+    "heading": "14. @Validated 和 @Valid 有什么区别 ？",
+    "href": "java-interview-column-27.html#sec-33",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-27",
+    "title": "27　Spring MVC 核心组件",
+    "heading": "15. Spring MVC 有几种获取 request 的方式？",
+    "href": "java-interview-column-27.html#sec-34",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-27",
+    "title": "27　Spring MVC 核心组件",
+    "heading": "总结",
+    "href": "java-interview-column-27.html#sec-35",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-28",
+    "title": "28　Spring Boot 的创建方式",
+    "heading": "28　Spring Boot 的创建方式",
+    "href": "java-interview-column-28.html",
+    "level": "0"
+  },
+  {
+    "page": "java-interview-column-28",
+    "title": "28　Spring Boot 的创建方式",
+    "heading": "为什么要用 Spring Boot？",
+    "href": "java-interview-column-28.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-28",
+    "title": "28　Spring Boot 的创建方式",
+    "heading": "Spring Boot 使用",
+    "href": "java-interview-column-28.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-28",
+    "title": "28　Spring Boot 的创建方式",
+    "heading": "创建 Spring Boot 项目",
+    "href": "java-interview-column-28.html#sec-3",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-28",
+    "title": "28　Spring Boot 的创建方式",
+    "heading": "创建一个 Web 应用",
+    "href": "java-interview-column-28.html#sec-6",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-28",
+    "title": "28　Spring Boot 的创建方式",
+    "heading": "设置配置文件",
+    "href": "java-interview-column-28.html#sec-7",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-28",
+    "title": "28　Spring Boot 的创建方式",
+    "heading": "Spring Boot 发布",
+    "href": "java-interview-column-28.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-28",
+    "title": "28　Spring Boot 的创建方式",
+    "heading": "内置容器运行",
+    "href": "java-interview-column-28.html#sec-9",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-28",
+    "title": "28　Spring Boot 的创建方式",
+    "heading": "外置容器（Tomcat）运行",
+    "href": "java-interview-column-28.html#sec-12",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-28",
+    "title": "28　Spring Boot 的创建方式",
+    "heading": "相关面试题",
+    "href": "java-interview-column-28.html#sec-17",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-28",
+    "title": "28　Spring Boot 的创建方式",
+    "heading": "1. Spring Boot 2.0 支持最低的 JDK 版本是？",
+    "href": "java-interview-column-28.html#sec-18",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-28",
+    "title": "28　Spring Boot 的创建方式",
+    "heading": "2. Spring、Spring Boot、Spring Cloud 是什么关系？",
+    "href": "java-interview-column-28.html#sec-19",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-28",
+    "title": "28　Spring Boot 的创建方式",
+    "heading": "3. Spring Boot 项目有哪些优势？",
+    "href": "java-interview-column-28.html#sec-20",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-28",
+    "title": "28　Spring Boot 的创建方式",
+    "heading": "4. 如何将 Spring Boot 项目打包成 war 包？",
+    "href": "java-interview-column-28.html#sec-21",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-28",
+    "title": "28　Spring Boot 的创建方式",
+    "heading": "5. 在 Maven 项目中如何修改打包名称？",
+    "href": "java-interview-column-28.html#sec-22",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-28",
+    "title": "28　Spring Boot 的创建方式",
+    "heading": "6. Ant、Maven、Gradle 有什么区别？",
+    "href": "java-interview-column-28.html#sec-23",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-28",
+    "title": "28　Spring Boot 的创建方式",
+    "heading": "7. Maven 如何设置发布的包名？",
+    "href": "java-interview-column-28.html#sec-24",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-28",
+    "title": "28　Spring Boot 的创建方式",
+    "heading": "8. Spring Boot 热部署有几种方式？",
+    "href": "java-interview-column-28.html#sec-25",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-28",
+    "title": "28　Spring Boot 的创建方式",
+    "heading": "9. Spring Boot 2.0 可以在 Tomcat 7 运行吗？为什么？",
+    "href": "java-interview-column-28.html#sec-26",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-28",
+    "title": "28　Spring Boot 的创建方式",
+    "heading": "10. 如何使用 Jetty 代替 Tomcat？",
+    "href": "java-interview-column-28.html#sec-27",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-28",
+    "title": "28　Spring Boot 的创建方式",
+    "heading": "11. Spring Boot 不支持以下哪个内嵌容器？",
+    "href": "java-interview-column-28.html#sec-28",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-28",
+    "title": "28　Spring Boot 的创建方式",
+    "heading": "12. Spring Boot 中配置文件有几种格式？",
+    "href": "java-interview-column-28.html#sec-29",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-28",
+    "title": "28　Spring Boot 的创建方式",
+    "heading": "13. 项目中有两个配置 application.properties 和 application.yml，以下说法正确的是？",
+    "href": "java-interview-column-28.html#sec-30",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-28",
+    "title": "28　Spring Boot 的创建方式",
+    "heading": "14. RequestMapping 和 GetMapping 有什么不同？",
+    "href": "java-interview-column-28.html#sec-31",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-28",
+    "title": "28　Spring Boot 的创建方式",
+    "heading": "15. 以下关于 @RestController 和 @Controller 说法正确的？",
+    "href": "java-interview-column-28.html#sec-32",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-28",
+    "title": "28　Spring Boot 的创建方式",
+    "heading": "16. Spring Cache 常用的缓存注解有哪些？",
+    "href": "java-interview-column-28.html#sec-33",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-28",
+    "title": "28　Spring Boot 的创建方式",
+    "heading": "17. Spring Boot Admin 和 Spring Boot Actuator 的关系是什么？",
+    "href": "java-interview-column-28.html#sec-34",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-28",
+    "title": "28　Spring Boot 的创建方式",
+    "heading": "18. 如何理解 Spring Boot 中的 Stater？",
+    "href": "java-interview-column-28.html#sec-35",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-28",
+    "title": "28　Spring Boot 的创建方式",
+    "heading": "19. 常见的 starter 有哪些?",
+    "href": "java-interview-column-28.html#sec-36",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-28",
+    "title": "28　Spring Boot 的创建方式",
+    "heading": "20. Spring Boot Starter JDBC 和 Spring JDBC 有什么关系？",
+    "href": "java-interview-column-28.html#sec-37",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-28",
+    "title": "28　Spring Boot 的创建方式",
+    "heading": "21. Spring Boot 有哪几种读取配置的方式？",
+    "href": "java-interview-column-28.html#sec-38",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-28",
+    "title": "28　Spring Boot 的创建方式",
+    "heading": "22. 使用 @Value 读取中文乱码是什么原因？如何处理？",
+    "href": "java-interview-column-28.html#sec-39",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-28",
+    "title": "28　Spring Boot 的创建方式",
+    "heading": "总结",
+    "href": "java-interview-column-28.html#sec-40",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-29",
+    "title": "29　MyBatis 核心组件",
+    "heading": "29　MyBatis 核心组件",
+    "href": "java-interview-column-29.html",
+    "level": "0"
+  },
+  {
+    "page": "java-interview-column-29",
+    "title": "29　MyBatis 核心组件",
+    "heading": "MyBatis 介绍",
+    "href": "java-interview-column-29.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-29",
+    "title": "29　MyBatis 核心组件",
+    "heading": "MyBatis 重要组件",
+    "href": "java-interview-column-29.html#sec-2",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-29",
+    "title": "29　MyBatis 核心组件",
+    "heading": "MyBatis 执行流程",
+    "href": "java-interview-column-29.html#sec-3",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-29",
+    "title": "29　MyBatis 核心组件",
+    "heading": "MyBatis XML 版",
+    "href": "java-interview-column-29.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-29",
+    "title": "29　MyBatis 核心组件",
+    "heading": "1）创建数据表",
+    "href": "java-interview-column-29.html#sec-5",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-29",
+    "title": "29　MyBatis 核心组件",
+    "heading": "2）添加依赖",
+    "href": "java-interview-column-29.html#sec-6",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-29",
+    "title": "29　MyBatis 核心组件",
+    "heading": "3）增加配置文件",
+    "href": "java-interview-column-29.html#sec-7",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-29",
+    "title": "29　MyBatis 核心组件",
+    "heading": "4）创建实体类",
+    "href": "java-interview-column-29.html#sec-8",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-29",
+    "title": "29　MyBatis 核心组件",
+    "heading": "5）创建 XML 文件",
+    "href": "java-interview-column-29.html#sec-9",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-29",
+    "title": "29　MyBatis 核心组件",
+    "heading": "6）增加 Mapper 文件",
+    "href": "java-interview-column-29.html#sec-10",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-29",
+    "title": "29　MyBatis 核心组件",
+    "heading": "7）添加 Mapper 包扫描",
+    "href": "java-interview-column-29.html#sec-11",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-29",
+    "title": "29　MyBatis 核心组件",
+    "heading": "8）编写测试代码",
+    "href": "java-interview-column-29.html#sec-12",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-29",
+    "title": "29　MyBatis 核心组件",
+    "heading": "总结",
+    "href": "java-interview-column-29.html#sec-13",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-30",
+    "title": "30　对数据库的基本操作步骤",
+    "heading": "30　对数据库的基本操作步骤",
+    "href": "java-interview-column-30.html",
+    "level": "0"
+  },
+  {
+    "page": "java-interview-column-30",
+    "title": "30　对数据库的基本操作步骤",
+    "heading": "MyBatis 注解版",
+    "href": "java-interview-column-30.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-30",
+    "title": "30　对数据库的基本操作步骤",
+    "heading": "1）创建数据表",
+    "href": "java-interview-column-30.html#sec-2",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-30",
+    "title": "30　对数据库的基本操作步骤",
+    "heading": "2）添加依赖",
+    "href": "java-interview-column-30.html#sec-3",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-30",
+    "title": "30　对数据库的基本操作步骤",
+    "heading": "3）增加配置文件",
+    "href": "java-interview-column-30.html#sec-4",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-30",
+    "title": "30　对数据库的基本操作步骤",
+    "heading": "4）创建实体类",
+    "href": "java-interview-column-30.html#sec-5",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-30",
+    "title": "30　对数据库的基本操作步骤",
+    "heading": "5）增加 Mapper 文件",
+    "href": "java-interview-column-30.html#sec-6",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-30",
+    "title": "30　对数据库的基本操作步骤",
+    "heading": "6）添加 Mapper 包扫描",
+    "href": "java-interview-column-30.html#sec-7",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-30",
+    "title": "30　对数据库的基本操作步骤",
+    "heading": "7）编写测试代码",
+    "href": "java-interview-column-30.html#sec-8",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-30",
+    "title": "30　对数据库的基本操作步骤",
+    "heading": "相关面试题",
+    "href": "java-interview-column-30.html#sec-9",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-30",
+    "title": "30　对数据库的基本操作步骤",
+    "heading": "1. MyBatis 有哪些优缺点？",
+    "href": "java-interview-column-30.html#sec-10",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-30",
+    "title": "30　对数据库的基本操作步骤",
+    "heading": "2. 以下不属于 MyBatis 优点的是？",
+    "href": "java-interview-column-30.html#sec-11",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-30",
+    "title": "30　对数据库的基本操作步骤",
+    "heading": "3. MyBatis 和 Hibernate 有哪些不同？",
+    "href": "java-interview-column-30.html#sec-12",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-30",
+    "title": "30　对数据库的基本操作步骤",
+    "heading": "4. “#”和“$”有什么区别？",
+    "href": "java-interview-column-30.html#sec-13",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-30",
+    "title": "30　对数据库的基本操作步骤",
+    "heading": "5. 在 MyBatis 中怎么解决实体类属性名和表字段名不一致的问题？",
+    "href": "java-interview-column-30.html#sec-14",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-30",
+    "title": "30　对数据库的基本操作步骤",
+    "heading": "6. 在 MyBatis 中如何实现 like 查询？",
+    "href": "java-interview-column-30.html#sec-15",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-30",
+    "title": "30　对数据库的基本操作步骤",
+    "heading": "7. MyBatis 有几种分页方式？",
+    "href": "java-interview-column-30.html#sec-16",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-30",
+    "title": "30　对数据库的基本操作步骤",
+    "heading": "8. RowBounds 是一次性查询全部结果吗？为什么？",
+    "href": "java-interview-column-30.html#sec-17",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-30",
+    "title": "30　对数据库的基本操作步骤",
+    "heading": "9. 为什么阿里巴巴不允许使用 HashMap 或 Hashtable 作为查询结果集直接输出？",
+    "href": "java-interview-column-30.html#sec-18",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-30",
+    "title": "30　对数据库的基本操作步骤",
+    "heading": "10. 什么是动态 SQL？",
+    "href": "java-interview-column-30.html#sec-19",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-30",
+    "title": "30　对数据库的基本操作步骤",
+    "heading": "11. 为什么不建议在程序中滥用事务？",
+    "href": "java-interview-column-30.html#sec-20",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-30",
+    "title": "30　对数据库的基本操作步骤",
+    "heading": "12. 如何开启 MyBatis 的延迟加载？",
+    "href": "java-interview-column-30.html#sec-21",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-30",
+    "title": "30　对数据库的基本操作步骤",
+    "heading": "13. 什么是 MyBatis 的一级缓存和二级缓存？",
+    "href": "java-interview-column-30.html#sec-22",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-30",
+    "title": "30　对数据库的基本操作步骤",
+    "heading": "14. 如何设置 Ehcache 为 MyBatis 的二级缓存？",
+    "href": "java-interview-column-30.html#sec-23",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-30",
+    "title": "30　对数据库的基本操作步骤",
+    "heading": "15. MyBatis 有哪些拦截器？如何实现拦截功能？",
+    "href": "java-interview-column-30.html#sec-24",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-30",
+    "title": "30　对数据库的基本操作步骤",
+    "heading": "总结",
+    "href": "java-interview-column-30.html#sec-25",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-31",
+    "title": "31　消息队列面试题汇总",
+    "heading": "31　消息队列面试题汇总",
+    "href": "java-interview-column-31.html",
+    "level": "0"
+  },
+  {
+    "page": "java-interview-column-31",
+    "title": "31　消息队列面试题汇总",
+    "heading": "1. 消息队列的应用场景有哪些？",
+    "href": "java-interview-column-31.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-31",
+    "title": "31　消息队列面试题汇总",
+    "heading": "2. RabbitMQ 有哪些优点？",
+    "href": "java-interview-column-31.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-31",
+    "title": "31　消息队列面试题汇总",
+    "heading": "3. RabbitMQ 有哪些重要的角色？",
+    "href": "java-interview-column-31.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-31",
+    "title": "31　消息队列面试题汇总",
+    "heading": "4. RabbitMQ 有哪些重要的组件？它们有什么作用？",
+    "href": "java-interview-column-31.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-31",
+    "title": "31　消息队列面试题汇总",
+    "heading": "5. 什么是消息持久化？",
+    "href": "java-interview-column-31.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-31",
+    "title": "31　消息队列面试题汇总",
+    "heading": "6. RabbitMQ 要实现消息持久化，需要满足哪些条件？",
+    "href": "java-interview-column-31.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-31",
+    "title": "31　消息队列面试题汇总",
+    "heading": "7. 消息持久化有哪些缺点？如何缓解？",
+    "href": "java-interview-column-31.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-31",
+    "title": "31　消息队列面试题汇总",
+    "heading": "8. 如何使用 Java 代码连接 RabbitMQ？",
+    "href": "java-interview-column-31.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-31",
+    "title": "31　消息队列面试题汇总",
+    "heading": "9. 使用 Java 代码编写一个 RabbitMQ 消费和生产的示例？",
+    "href": "java-interview-column-31.html#sec-9",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-31",
+    "title": "31　消息队列面试题汇总",
+    "heading": "10. RabbitMQ 交换器类型有哪些？",
+    "href": "java-interview-column-31.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-31",
+    "title": "31　消息队列面试题汇总",
+    "heading": "11. RabbitMQ 如何确保每个消息能被消费？",
+    "href": "java-interview-column-31.html#sec-11",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-31",
+    "title": "31　消息队列面试题汇总",
+    "heading": "12. RabbitMQ 接收到消息之后必须消费吗？",
+    "href": "java-interview-column-31.html#sec-12",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-31",
+    "title": "31　消息队列面试题汇总",
+    "heading": "13. topic 模式下发布了一个路由键为“com.mq.rabbit.error”的消息，请问以下不能接收到消息的是？",
+    "href": "java-interview-column-31.html#sec-13",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-31",
+    "title": "31　消息队列面试题汇总",
+    "heading": "14. 以下可以获取历史消息的是？",
+    "href": "java-interview-column-31.html#sec-14",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-31",
+    "title": "31　消息队列面试题汇总",
+    "heading": "15. RabbitMQ 包含事务功能吗？如何使用？",
+    "href": "java-interview-column-31.html#sec-15",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-31",
+    "title": "31　消息队列面试题汇总",
+    "heading": "16. RabbitMQ 的事务在什么情况下是无效的？",
+    "href": "java-interview-column-31.html#sec-16",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-31",
+    "title": "31　消息队列面试题汇总",
+    "heading": "17. Kafka 可以脱离 ZooKeeper 单独使用吗？",
+    "href": "java-interview-column-31.html#sec-17",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-31",
+    "title": "31　消息队列面试题汇总",
+    "heading": "18. Kafka 有几种数据保留的策略？",
+    "href": "java-interview-column-31.html#sec-18",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-31",
+    "title": "31　消息队列面试题汇总",
+    "heading": "19. Kafka 同时设置了 7 天和 10G 清除数据，到第五天的时候消息达到了 10G，这个时候 Kafka 将如何处理？",
+    "href": "java-interview-column-31.html#sec-19",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-31",
+    "title": "31　消息队列面试题汇总",
+    "heading": "20. 什么情况会导致 Kafka 运行变慢？",
+    "href": "java-interview-column-31.html#sec-20",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-31",
+    "title": "31　消息队列面试题汇总",
+    "heading": "21. 使用 Kafka 集群需要注意什么？",
+    "href": "java-interview-column-31.html#sec-21",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-32",
+    "title": "32　Java 分布式框架面试题合集",
+    "heading": "32　Java 分布式框架面试题合集",
+    "href": "java-interview-column-32.html",
+    "level": "0"
+  },
+  {
+    "page": "java-interview-column-32",
+    "title": "32　Java 分布式框架面试题合集",
+    "heading": "1. 什么是 ZooKeeper？",
+    "href": "java-interview-column-32.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-32",
+    "title": "32　Java 分布式框架面试题合集",
+    "heading": "2. ZooKeeper 提供了哪些功能？",
+    "href": "java-interview-column-32.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-32",
+    "title": "32　Java 分布式框架面试题合集",
+    "heading": "3. ZooKeeper 有几种搭建模式？",
+    "href": "java-interview-column-32.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-32",
+    "title": "32　Java 分布式框架面试题合集",
+    "heading": "4. ZooKeeper 有哪些特性？",
+    "href": "java-interview-column-32.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-32",
+    "title": "32　Java 分布式框架面试题合集",
+    "heading": "5. 以下关于 ZooKeeper 描述错误的是？",
+    "href": "java-interview-column-32.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-32",
+    "title": "32　Java 分布式框架面试题合集",
+    "heading": "6. ZooKeeper 如何实现分布式锁？",
+    "href": "java-interview-column-32.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-32",
+    "title": "32　Java 分布式框架面试题合集",
+    "heading": "7. ZooKeeper 如何实现分布式事务？",
+    "href": "java-interview-column-32.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-32",
+    "title": "32　Java 分布式框架面试题合集",
+    "heading": "8. 集群中为什么要有主节点？",
+    "href": "java-interview-column-32.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-32",
+    "title": "32　Java 分布式框架面试题合集",
+    "heading": "9. Dubbo 是什么？",
+    "href": "java-interview-column-32.html#sec-9",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-32",
+    "title": "32　Java 分布式框架面试题合集",
+    "heading": "10. Dubbo 有哪些特性？",
+    "href": "java-interview-column-32.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-32",
+    "title": "32　Java 分布式框架面试题合集",
+    "heading": "11. Dubbo 有哪些核心组件？",
+    "href": "java-interview-column-32.html#sec-11",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-32",
+    "title": "32　Java 分布式框架面试题合集",
+    "heading": "12. Dubbo 有哪些负载均衡策略？",
+    "href": "java-interview-column-32.html#sec-12",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-32",
+    "title": "32　Java 分布式框架面试题合集",
+    "heading": "13. Dubbo 不支持以下哪种协议？",
+    "href": "java-interview-column-32.html#sec-13",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-32",
+    "title": "32　Java 分布式框架面试题合集",
+    "heading": "14. Dubbo 默认使用什么注册中心，还有别的选择吗？",
+    "href": "java-interview-column-32.html#sec-14",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-32",
+    "title": "32　Java 分布式框架面试题合集",
+    "heading": "15. Dubbo 支持多注册中心吗？",
+    "href": "java-interview-column-32.html#sec-15",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-32",
+    "title": "32　Java 分布式框架面试题合集",
+    "heading": "16. Dubbo 支持的连接方式有哪些？",
+    "href": "java-interview-column-32.html#sec-16",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-32",
+    "title": "32　Java 分布式框架面试题合集",
+    "heading": "17. 什么是服务熔断？",
+    "href": "java-interview-column-32.html#sec-17",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-32",
+    "title": "32　Java 分布式框架面试题合集",
+    "heading": "18. Dubbo 可以对结果进行缓存吗？支持的缓存类型都有哪些？",
+    "href": "java-interview-column-32.html#sec-18",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-32",
+    "title": "32　Java 分布式框架面试题合集",
+    "heading": "19. Dubbo 有几种集群容错模式？",
+    "href": "java-interview-column-32.html#sec-19",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-32",
+    "title": "32　Java 分布式框架面试题合集",
+    "heading": "① Failover Cluster",
+    "href": "java-interview-column-32.html#sec-20",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-32",
+    "title": "32　Java 分布式框架面试题合集",
+    "heading": "② Failfast Cluster",
+    "href": "java-interview-column-32.html#sec-21",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-32",
+    "title": "32　Java 分布式框架面试题合集",
+    "heading": "③ Failsafe Cluster",
+    "href": "java-interview-column-32.html#sec-22",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-32",
+    "title": "32　Java 分布式框架面试题合集",
+    "heading": "④ Failback Cluster",
+    "href": "java-interview-column-32.html#sec-23",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-32",
+    "title": "32　Java 分布式框架面试题合集",
+    "heading": "⑤ Forking Cluster",
+    "href": "java-interview-column-32.html#sec-24",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-32",
+    "title": "32　Java 分布式框架面试题合集",
+    "heading": "⑥ Broadcast Cluster",
+    "href": "java-interview-column-32.html#sec-25",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-33",
+    "title": "33　MySQL 面试题汇总",
+    "heading": "33　MySQL 面试题汇总",
+    "href": "java-interview-column-33.html",
+    "level": "0"
+  },
+  {
+    "page": "java-interview-column-33",
+    "title": "33　MySQL 面试题汇总",
+    "heading": "1. 说一下 MySQL 执行一条查询语句的内部执行过程？",
+    "href": "java-interview-column-33.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-33",
+    "title": "33　MySQL 面试题汇总",
+    "heading": "2. MySQL 查询缓存有什么优缺点？",
+    "href": "java-interview-column-33.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-33",
+    "title": "33　MySQL 面试题汇总",
+    "heading": "3. MySQL 的常用引擎都有哪些？",
+    "href": "java-interview-column-33.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-33",
+    "title": "33　MySQL 面试题汇总",
+    "heading": "4. 常用的存储引擎 InnoDB 和 MyISAM 有什么区别？",
+    "href": "java-interview-column-33.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-33",
+    "title": "33　MySQL 面试题汇总",
+    "heading": "5. 什么叫回表查询？",
+    "href": "java-interview-column-33.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-33",
+    "title": "33　MySQL 面试题汇总",
+    "heading": "6. 如果把一个 InnoDB 表的主键删掉，是不是就没有主键，就没办法进行回表查询了？",
+    "href": "java-interview-column-33.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-33",
+    "title": "33　MySQL 面试题汇总",
+    "heading": "7. 一张自增表中有三条数据，删除两条数据之后重启数据库，再新增一条数据，此时这条数据的 ID 是几？",
+    "href": "java-interview-column-33.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-33",
+    "title": "33　MySQL 面试题汇总",
+    "heading": "8. 什么是独立表空间和共享表空间？它们的区别是什么？",
+    "href": "java-interview-column-33.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-33",
+    "title": "33　MySQL 面试题汇总",
+    "heading": "9. 清空表的所有数据性能最好的语句是？",
+    "href": "java-interview-column-33.html#sec-9",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-33",
+    "title": "33　MySQL 面试题汇总",
+    "heading": "10. 唯一索引和普通索引哪个性能更好？",
+    "href": "java-interview-column-33.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-33",
+    "title": "33　MySQL 面试题汇总",
+    "heading": "11. left join 和 right join 的区别是什么？",
+    "href": "java-interview-column-33.html#sec-11",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-33",
+    "title": "33　MySQL 面试题汇总",
+    "heading": "12. 什么是最左匹配原则？它的生效原则有哪些？",
+    "href": "java-interview-column-33.html#sec-12",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-33",
+    "title": "33　MySQL 面试题汇总",
+    "heading": "13. 以下 or 查询有什么问题吗？该如何优化？",
+    "href": "java-interview-column-33.html#sec-13",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-33",
+    "title": "33　MySQL 面试题汇总",
+    "heading": "14. 事务是什么？它有什么特性？",
+    "href": "java-interview-column-33.html#sec-14",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-33",
+    "title": "33　MySQL 面试题汇总",
+    "heading": "15. MySQL 中有几种事务隔离级别？分别是什么？",
+    "href": "java-interview-column-33.html#sec-15",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-33",
+    "title": "33　MySQL 面试题汇总",
+    "heading": "16. 如何设置 MySQL 的事务隔离级别？",
+    "href": "java-interview-column-33.html#sec-16",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-33",
+    "title": "33　MySQL 面试题汇总",
+    "heading": "17. MySQL 出现了中文乱码该如何解决？",
+    "href": "java-interview-column-33.html#sec-17",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-33",
+    "title": "33　MySQL 面试题汇总",
+    "heading": "18. InnoDB 为什么要使用 B+ 树，而不是 B 树、Hash、红黑树或二叉树？",
+    "href": "java-interview-column-33.html#sec-18",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-33",
+    "title": "33　MySQL 面试题汇总",
+    "heading": "19. MySQL 是如何处理死锁？",
+    "href": "java-interview-column-33.html#sec-19",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-33",
+    "title": "33　MySQL 面试题汇总",
+    "heading": "20. 什么是全局锁？它的应用场景有哪些？",
+    "href": "java-interview-column-33.html#sec-20",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-33",
+    "title": "33　MySQL 面试题汇总",
+    "heading": "21. 使用全局锁会导致什么问题？",
+    "href": "java-interview-column-33.html#sec-21",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-33",
+    "title": "33　MySQL 面试题汇总",
+    "heading": "22. InnoDB 存储引擎有几种锁算法？",
+    "href": "java-interview-column-33.html#sec-22",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-33",
+    "title": "33　MySQL 面试题汇总",
+    "heading": "23. InnoDB 如何实现行锁？",
+    "href": "java-interview-column-33.html#sec-23",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-33",
+    "title": "33　MySQL 面试题汇总",
+    "heading": "24. MySQL 性能指标都有哪些？如何得到这些指标？",
+    "href": "java-interview-column-33.html#sec-24",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-33",
+    "title": "33　MySQL 面试题汇总",
+    "heading": "25. MySQL 中的重要日志分为哪几个？",
+    "href": "java-interview-column-33.html#sec-25",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-33",
+    "title": "33　MySQL 面试题汇总",
+    "heading": "26. redo log 和 binlog 有什么区别？",
+    "href": "java-interview-column-33.html#sec-26",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-33",
+    "title": "33　MySQL 面试题汇总",
+    "heading": "27. 慢查询日志的获取方式有哪些？",
+    "href": "java-interview-column-33.html#sec-27",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-33",
+    "title": "33　MySQL 面试题汇总",
+    "heading": "28. 如何定位慢查询？",
+    "href": "java-interview-column-33.html#sec-28",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-33",
+    "title": "33　MySQL 面试题汇总",
+    "heading": "29. MySQL 中常见的读写分离方案有哪些？",
+    "href": "java-interview-column-33.html#sec-29",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-33",
+    "title": "33　MySQL 面试题汇总",
+    "heading": "30. 怎样保证主备数据库无延迟？",
+    "href": "java-interview-column-33.html#sec-30",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-33",
+    "title": "33　MySQL 面试题汇总",
+    "heading": "31. 什么是 MySQL 多实例，如何配置 MySQL 多实例？",
+    "href": "java-interview-column-33.html#sec-31",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-33",
+    "title": "33　MySQL 面试题汇总",
+    "heading": "32. 表的优化策略有哪些？",
+    "href": "java-interview-column-33.html#sec-32",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-33",
+    "title": "33　MySQL 面试题汇总",
+    "heading": "33. 数据库分片方案有哪些？",
+    "href": "java-interview-column-33.html#sec-33",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-33",
+    "title": "33　MySQL 面试题汇总",
+    "heading": "34. 查询语句的优化方案有哪些？",
+    "href": "java-interview-column-33.html#sec-34",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-33",
+    "title": "33　MySQL 面试题汇总",
+    "heading": "35. MySQL 毫无规律的异常重启，可能产生的原因是什么？该如何解决？",
+    "href": "java-interview-column-33.html#sec-35",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-34",
+    "title": "34　Redis 面试题汇总",
+    "heading": "34　Redis 面试题汇总",
+    "href": "java-interview-column-34.html",
+    "level": "0"
+  },
+  {
+    "page": "java-interview-column-34",
+    "title": "34　Redis 面试题汇总",
+    "heading": "1. Redis 使用场景有哪些？",
+    "href": "java-interview-column-34.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-34",
+    "title": "34　Redis 面试题汇总",
+    "heading": "2. Redis 有哪些功能？",
+    "href": "java-interview-column-34.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-34",
+    "title": "34　Redis 面试题汇总",
+    "heading": "3. Redis 支持哪些数据类型？",
+    "href": "java-interview-column-34.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-34",
+    "title": "34　Redis 面试题汇总",
+    "heading": "4. Redis 相比 Memcached 有哪些优势？",
+    "href": "java-interview-column-34.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-34",
+    "title": "34　Redis 面试题汇总",
+    "heading": "5. Redis 支持哪些淘汰策略？",
+    "href": "java-interview-column-34.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-34",
+    "title": "34　Redis 面试题汇总",
+    "heading": "6. 官方为什么不支持 Windows 版本？",
+    "href": "java-interview-column-34.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-34",
+    "title": "34　Redis 面试题汇总",
+    "heading": "7. 为什么 Redis 是单线程的？",
+    "href": "java-interview-column-34.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-34",
+    "title": "34　Redis 面试题汇总",
+    "heading": "8. 为什么 Redis 需要把所有数据放到内存中？",
+    "href": "java-interview-column-34.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-34",
+    "title": "34　Redis 面试题汇总",
+    "heading": "9. 在 Redis 中 key 的最大容量是多少？",
+    "href": "java-interview-column-34.html#sec-9",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-34",
+    "title": "34　Redis 面试题汇总",
+    "heading": "10. Jedis 和 Redisson 有什么区别？",
+    "href": "java-interview-column-34.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-34",
+    "title": "34　Redis 面试题汇总",
+    "heading": "11. Redis 如何设置过期时间？如何设置永久有效？",
+    "href": "java-interview-column-34.html#sec-11",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-34",
+    "title": "34　Redis 面试题汇总",
+    "heading": "12. 如何保证 Redis 的数据一致性？",
+    "href": "java-interview-column-34.html#sec-12",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-34",
+    "title": "34　Redis 面试题汇总",
+    "heading": "13. Redis 的数据结构是什么？它有什么优缺点？",
+    "href": "java-interview-column-34.html#sec-13",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-34",
+    "title": "34　Redis 面试题汇总",
+    "heading": "14. Redis 为什么用跳跃表来存储？",
+    "href": "java-interview-column-34.html#sec-14",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-34",
+    "title": "34　Redis 面试题汇总",
+    "heading": "15. 什么是缓存穿透？如何解决？",
+    "href": "java-interview-column-34.html#sec-15",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-34",
+    "title": "34　Redis 面试题汇总",
+    "heading": "16. 什么是缓存雪崩，该如何解决？",
+    "href": "java-interview-column-34.html#sec-16",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-34",
+    "title": "34　Redis 面试题汇总",
+    "heading": "17. 什么是缓存预热？有几种实现方式？",
+    "href": "java-interview-column-34.html#sec-17",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-34",
+    "title": "34　Redis 面试题汇总",
+    "heading": "18. 在 Java 程序中如何使用 Redis？",
+    "href": "java-interview-column-34.html#sec-18",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-34",
+    "title": "34　Redis 面试题汇总",
+    "heading": "19. 什么是 Redis 持久化？如何进行 Redis 持久化？",
+    "href": "java-interview-column-34.html#sec-19",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-34",
+    "title": "34　Redis 面试题汇总",
+    "heading": "20. RDB 和 AOF 有什么区别？",
+    "href": "java-interview-column-34.html#sec-20",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-34",
+    "title": "34　Redis 面试题汇总",
+    "heading": "21. Redis 的监控工具都有哪些？",
+    "href": "java-interview-column-34.html#sec-21",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-34",
+    "title": "34　Redis 面试题汇总",
+    "heading": "22. 如何定位 Redis 的慢查询？",
+    "href": "java-interview-column-34.html#sec-22",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-34",
+    "title": "34　Redis 面试题汇总",
+    "heading": "23. SAVE 和 BGSAVE 有什么区别？",
+    "href": "java-interview-column-34.html#sec-23",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-34",
+    "title": "34　Redis 面试题汇总",
+    "heading": "24. Redis 是如何实现同步的？",
+    "href": "java-interview-column-34.html#sec-24",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-34",
+    "title": "34　Redis 面试题汇总",
+    "heading": "25. Redis 可以切换数据库吗？如何切换？",
+    "href": "java-interview-column-34.html#sec-25",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-34",
+    "title": "34　Redis 面试题汇总",
+    "heading": "26. Redis 有哪些集群策略？",
+    "href": "java-interview-column-34.html#sec-26",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-34",
+    "title": "34　Redis 面试题汇总",
+    "heading": "27. Redis 集群方案都有哪些？",
+    "href": "java-interview-column-34.html#sec-27",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-34",
+    "title": "34　Redis 面试题汇总",
+    "heading": "28. Redis 如何做内存优化？",
+    "href": "java-interview-column-34.html#sec-28",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-34",
+    "title": "34　Redis 面试题汇总",
+    "heading": "29. 分布式锁设计时需要注意哪些事项？",
+    "href": "java-interview-column-34.html#sec-29",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-34",
+    "title": "34　Redis 面试题汇总",
+    "heading": "30. Redis 集群实现的原理是什么？",
+    "href": "java-interview-column-34.html#sec-30",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-34",
+    "title": "34　Redis 面试题汇总",
+    "heading": "31. Redis 常见的性能问题有哪些？",
+    "href": "java-interview-column-34.html#sec-31",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-35",
+    "title": "35　设计模式常见面试题汇总",
+    "heading": "35　设计模式常见面试题汇总",
+    "href": "java-interview-column-35.html",
+    "level": "0"
+  },
+  {
+    "page": "java-interview-column-35",
+    "title": "35　设计模式常见面试题汇总",
+    "heading": "1. 说一下设计模式？你都知道哪些？",
+    "href": "java-interview-column-35.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-35",
+    "title": "35　设计模式常见面试题汇总",
+    "heading": "2. 什么是单例模式？",
+    "href": "java-interview-column-35.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-35",
+    "title": "35　设计模式常见面试题汇总",
+    "heading": "3. 什么是简单工厂模式？",
+    "href": "java-interview-column-35.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-35",
+    "title": "35　设计模式常见面试题汇总",
+    "heading": "4. 什么是抽象工厂模式？",
+    "href": "java-interview-column-35.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-35",
+    "title": "35　设计模式常见面试题汇总",
+    "heading": "5. 什么是观察者模式？",
+    "href": "java-interview-column-35.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-35",
+    "title": "35　设计模式常见面试题汇总",
+    "heading": "1）定义观察者（消息接收方）",
+    "href": "java-interview-column-35.html#sec-6",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-35",
+    "title": "35　设计模式常见面试题汇总",
+    "heading": "2）定义被观察者（消息发送方）",
+    "href": "java-interview-column-35.html#sec-7",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-35",
+    "title": "35　设计模式常见面试题汇总",
+    "heading": "3）代码调用",
+    "href": "java-interview-column-35.html#sec-8",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-35",
+    "title": "35　设计模式常见面试题汇总",
+    "heading": "6. 什么是装饰器模式？",
+    "href": "java-interview-column-35.html#sec-9",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-35",
+    "title": "35　设计模式常见面试题汇总",
+    "heading": "1）定义顶层对象，定义行为",
+    "href": "java-interview-column-35.html#sec-10",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-35",
+    "title": "35　设计模式常见面试题汇总",
+    "heading": "2）定义装饰器超类",
+    "href": "java-interview-column-35.html#sec-11",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-35",
+    "title": "35　设计模式常见面试题汇总",
+    "heading": "3）定义具体装饰器",
+    "href": "java-interview-column-35.html#sec-12",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-35",
+    "title": "35　设计模式常见面试题汇总",
+    "heading": "4）定义具体对象",
+    "href": "java-interview-column-35.html#sec-13",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-35",
+    "title": "35　设计模式常见面试题汇总",
+    "heading": "5）装饰器模式调用",
+    "href": "java-interview-column-35.html#sec-14",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-35",
+    "title": "35　设计模式常见面试题汇总",
+    "heading": "7. 什么是模板方法模式？",
+    "href": "java-interview-column-35.html#sec-15",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-35",
+    "title": "35　设计模式常见面试题汇总",
+    "heading": "8. 什么是代理模式？",
+    "href": "java-interview-column-35.html#sec-16",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-35",
+    "title": "35　设计模式常见面试题汇总",
+    "heading": "9. 什么是策略模式？",
+    "href": "java-interview-column-35.html#sec-17",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-35",
+    "title": "35　设计模式常见面试题汇总",
+    "heading": "10. 什么是适配器模式？",
+    "href": "java-interview-column-35.html#sec-18",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-35",
+    "title": "35　设计模式常见面试题汇总",
+    "heading": "11. JDK 类库常用的设计模式有哪些？",
+    "href": "java-interview-column-35.html#sec-19",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-35",
+    "title": "35　设计模式常见面试题汇总",
+    "heading": "1）工厂模式",
+    "href": "java-interview-column-35.html#sec-20",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-35",
+    "title": "35　设计模式常见面试题汇总",
+    "heading": "2）适配器模式",
+    "href": "java-interview-column-35.html#sec-21",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-35",
+    "title": "35　设计模式常见面试题汇总",
+    "heading": "3）代理模式",
+    "href": "java-interview-column-35.html#sec-22",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-35",
+    "title": "35　设计模式常见面试题汇总",
+    "heading": "4）单例模式",
+    "href": "java-interview-column-35.html#sec-23",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-35",
+    "title": "35　设计模式常见面试题汇总",
+    "heading": "5）装饰器",
+    "href": "java-interview-column-35.html#sec-24",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-35",
+    "title": "35　设计模式常见面试题汇总",
+    "heading": "6）模板方法模式",
+    "href": "java-interview-column-35.html#sec-25",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-35",
+    "title": "35　设计模式常见面试题汇总",
+    "heading": "12. IO 使用了什么设计模式？",
+    "href": "java-interview-column-35.html#sec-26",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-35",
+    "title": "35　设计模式常见面试题汇总",
+    "heading": "13. Spring 中都使用了哪些设计模式？",
+    "href": "java-interview-column-35.html#sec-27",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-36",
+    "title": "36　算法常用面试题汇总",
+    "heading": "36　算法常用面试题汇总",
+    "href": "java-interview-column-36.html",
+    "level": "0"
+  },
+  {
+    "page": "java-interview-column-36",
+    "title": "36　算法常用面试题汇总",
+    "heading": "1. 说一下什么是二分法？使用二分法时需要注意什么？如何用代码实现？",
+    "href": "java-interview-column-36.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-36",
+    "title": "36　算法常用面试题汇总",
+    "heading": "2. 什么是斐波那契数列？用代码如何实现？",
+    "href": "java-interview-column-36.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-36",
+    "title": "36　算法常用面试题汇总",
+    "heading": "4. 什么是冒泡排序？用代码如何实现？",
+    "href": "java-interview-column-36.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-36",
+    "title": "36　算法常用面试题汇总",
+    "heading": "5. 什么是选择排序？用代码如何实现？",
+    "href": "java-interview-column-36.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-36",
+    "title": "36　算法常用面试题汇总",
+    "heading": "6. 什么是插入排序？用代码如何实现？",
+    "href": "java-interview-column-36.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-36",
+    "title": "36　算法常用面试题汇总",
+    "heading": "7. 什么是快速排序？用代码如何实现？",
+    "href": "java-interview-column-36.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-36",
+    "title": "36　算法常用面试题汇总",
+    "heading": "8. 什么是堆排序？用代码如何实现？",
+    "href": "java-interview-column-36.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-36",
+    "title": "36　算法常用面试题汇总",
+    "heading": "总结",
+    "href": "java-interview-column-36.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-37",
+    "title": "37　JVM 面试题汇总",
+    "heading": "37　JVM 面试题汇总",
+    "href": "java-interview-column-37.html",
+    "level": "0"
+  },
+  {
+    "page": "java-interview-column-37",
+    "title": "37　JVM 面试题汇总",
+    "heading": "1. 什么是 JVM？它有什么作用？",
+    "href": "java-interview-column-37.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-37",
+    "title": "37　JVM 面试题汇总",
+    "heading": "2. JVM 主要组成部分有哪些？",
+    "href": "java-interview-column-37.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-37",
+    "title": "37　JVM 面试题汇总",
+    "heading": "3. JVM 是如何工作的？",
+    "href": "java-interview-column-37.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-37",
+    "title": "37　JVM 面试题汇总",
+    "heading": "4. JVM 内存布局是怎样的？",
+    "href": "java-interview-column-37.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-37",
+    "title": "37　JVM 面试题汇总",
+    "heading": "5. 在 Java 中负责字节码解释执行的是？",
+    "href": "java-interview-column-37.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-37",
+    "title": "37　JVM 面试题汇总",
+    "heading": "6. 静态变量存储在哪个区？",
+    "href": "java-interview-column-37.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-37",
+    "title": "37　JVM 面试题汇总",
+    "heading": "7. 垃圾回收算法有哪些？",
+    "href": "java-interview-column-37.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-37",
+    "title": "37　JVM 面试题汇总",
+    "heading": "8. 哪些对象可以作为引用链的 Root 对象？",
+    "href": "java-interview-column-37.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-37",
+    "title": "37　JVM 面试题汇总",
+    "heading": "9. 对象引用关系都有哪些？",
+    "href": "java-interview-column-37.html#sec-9",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-37",
+    "title": "37　JVM 面试题汇总",
+    "heading": "10. 内存溢出和内存泄漏的区别是什么？",
+    "href": "java-interview-column-37.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-37",
+    "title": "37　JVM 面试题汇总",
+    "heading": "11. 垃圾回收的分类都有哪些？",
+    "href": "java-interview-column-37.html#sec-11",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-37",
+    "title": "37　JVM 面试题汇总",
+    "heading": "12. 分代垃圾回收器的组成部分有哪些？",
+    "href": "java-interview-column-37.html#sec-12",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-37",
+    "title": "37　JVM 面试题汇总",
+    "heading": "13. 新生代的组成部分有哪些？",
+    "href": "java-interview-column-37.html#sec-13",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-37",
+    "title": "37　JVM 面试题汇总",
+    "heading": "14. 新生代垃圾回收是怎么执行的？",
+    "href": "java-interview-column-37.html#sec-14",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-37",
+    "title": "37　JVM 面试题汇总",
+    "heading": "15. 为什么新生代有两个 Survivor 分区？",
+    "href": "java-interview-column-37.html#sec-15",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-37",
+    "title": "37　JVM 面试题汇总",
+    "heading": "16. 什么是 CMS 垃圾回收器？",
+    "href": "java-interview-column-37.html#sec-16",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-37",
+    "title": "37　JVM 面试题汇总",
+    "heading": "17. CMS 垃圾回收器有哪些优缺点？",
+    "href": "java-interview-column-37.html#sec-17",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-37",
+    "title": "37　JVM 面试题汇总",
+    "heading": "18. 什么是 G1 垃圾回收器？",
+    "href": "java-interview-column-37.html#sec-18",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-37",
+    "title": "37　JVM 面试题汇总",
+    "heading": "19. 垃圾回收的调优参数有哪些？",
+    "href": "java-interview-column-37.html#sec-19",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-38",
+    "title": "38　常见面试题翻车合集",
+    "heading": "38　常见面试题翻车合集",
+    "href": "java-interview-column-38.html",
+    "level": "0"
+  },
+  {
+    "page": "java-interview-column-38",
+    "title": "38　常见面试题翻车合集",
+    "heading": "1. 去掉 main 方法的 static 修饰符，程序会怎样？",
+    "href": "java-interview-column-38.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-38",
+    "title": "38　常见面试题翻车合集",
+    "heading": "2. 以下程序运行的结果是？",
+    "href": "java-interview-column-38.html#sec-2",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-38",
+    "title": "38　常见面试题翻车合集",
+    "heading": "3. 以下程序有几处错误？",
+    "href": "java-interview-column-38.html#sec-3",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-38",
+    "title": "38　常见面试题翻车合集",
+    "heading": "4. 以下程序执行的结果是？",
+    "href": "java-interview-column-38.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-38",
+    "title": "38　常见面试题翻车合集",
+    "heading": "5. switch 语法可以配合 return 一起使用吗？return 和 break 在 switch 使用上有何不同？",
+    "href": "java-interview-column-38.html#sec-5",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-38",
+    "title": "38　常见面试题翻车合集",
+    "heading": "6. 一个栈的入栈顺序是 A、B、C、D、E 则出栈不可能的顺序是？",
+    "href": "java-interview-column-38.html#sec-6",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-38",
+    "title": "38　常见面试题翻车合集",
+    "heading": "7. 可以在 finally 块中使用 return 吗？",
+    "href": "java-interview-column-38.html#sec-7",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-38",
+    "title": "38　常见面试题翻车合集",
+    "heading": "8. FileInputStream 可以实现什么功能？",
+    "href": "java-interview-column-38.html#sec-8",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-38",
+    "title": "38　常见面试题翻车合集",
+    "heading": "9. 以下程序打印的结果是什么？",
+    "href": "java-interview-column-38.html#sec-9",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-38",
+    "title": "38　常见面试题翻车合集",
+    "heading": "10. 如何设置守护线程？",
+    "href": "java-interview-column-38.html#sec-10",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-38",
+    "title": "38　常见面试题翻车合集",
+    "heading": "11. 以下说法中关于线程通信的说法错误的是？",
+    "href": "java-interview-column-38.html#sec-11",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-38",
+    "title": "38　常见面试题翻车合集",
+    "heading": "12. ReentrantLock 默认创建的是公平锁还是非公平锁？",
+    "href": "java-interview-column-38.html#sec-12",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-38",
+    "title": "38　常见面试题翻车合集",
+    "heading": "13. ReentrantLock 如何在一段时间内无阻塞尝试访问锁？",
+    "href": "java-interview-column-38.html#sec-13",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-38",
+    "title": "38　常见面试题翻车合集",
+    "heading": "14. 枚举比较使用 equals 还是 ==？",
+    "href": "java-interview-column-38.html#sec-14",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-38",
+    "title": "38　常见面试题翻车合集",
+    "heading": "15. 在 Spring 中使用 @Value 赋值静态变量为什么 null？怎么解决？",
+    "href": "java-interview-column-38.html#sec-15",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-38",
+    "title": "38　常见面试题翻车合集",
+    "heading": "16. 如何自己实现一个定时任务？",
+    "href": "java-interview-column-38.html#sec-16",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-38",
+    "title": "38　常见面试题翻车合集",
+    "heading": "17. 如何定义一个不定长度的数组？",
+    "href": "java-interview-column-38.html#sec-17",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-38",
+    "title": "38　常见面试题翻车合集",
+    "heading": "18. 如何优雅的格式化百分比小数？",
+    "href": "java-interview-column-38.html#sec-18",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-38",
+    "title": "38　常见面试题翻车合集",
+    "heading": "19. 什么是跨域问题？为什么会产生跨域问题？",
+    "href": "java-interview-column-38.html#sec-19",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-38",
+    "title": "38　常见面试题翻车合集",
+    "heading": "20. 跨域的解决方案有哪些？",
+    "href": "java-interview-column-38.html#sec-20",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-38",
+    "title": "38　常见面试题翻车合集",
+    "heading": "21. 什么原因会导致 Nginx 转发时丢失部分 header 信息？该如何解决？",
+    "href": "java-interview-column-38.html#sec-21",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-38",
+    "title": "38　常见面试题翻车合集",
+    "heading": "22. 如何设计一个高效的系统？",
+    "href": "java-interview-column-38.html#sec-22",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-38",
+    "title": "38　常见面试题翻车合集",
+    "heading": "（1）优化代码",
+    "href": "java-interview-column-38.html#sec-23",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-38",
+    "title": "38　常见面试题翻车合集",
+    "heading": "（2）设计优化",
+    "href": "java-interview-column-38.html#sec-24",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-38",
+    "title": "38　常见面试题翻车合集",
+    "heading": "（3）参数调优",
+    "href": "java-interview-column-38.html#sec-25",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-38",
+    "title": "38　常见面试题翻车合集",
+    "heading": "（4）使用缓存",
+    "href": "java-interview-column-38.html#sec-26",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-38",
+    "title": "38　常见面试题翻车合集",
+    "heading": "（5）优化数据库",
+    "href": "java-interview-column-38.html#sec-27",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-38",
+    "title": "38　常见面试题翻车合集",
+    "heading": "（6）屏蔽无效和恶意访问",
+    "href": "java-interview-column-38.html#sec-28",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-38",
+    "title": "38　常见面试题翻车合集",
+    "heading": "（7）搭建分布式环境，使用负载分发",
+    "href": "java-interview-column-38.html#sec-29",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-39",
+    "title": "39　结语：日拱一卒无有尽，功不唐捐终入海",
+    "heading": "39　结语：日拱一卒无有尽，功不唐捐终入海",
+    "href": "java-interview-column-39.html",
+    "level": "0"
+  },
+  {
+    "page": "java-interview-column-39",
+    "title": "39　结语：日拱一卒无有尽，功不唐捐终入海",
+    "heading": "结语|日拱一卒无有尽，功不唐捐终入海",
+    "href": "java-interview-column-39.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-39",
+    "title": "39　结语：日拱一卒无有尽，功不唐捐终入海",
+    "heading": "第一、学习力",
+    "href": "java-interview-column-39.html#sec-2",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-39",
+    "title": "39　结语：日拱一卒无有尽，功不唐捐终入海",
+    "heading": "第二、思考力",
+    "href": "java-interview-column-39.html#sec-3",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-39",
+    "title": "39　结语：日拱一卒无有尽，功不唐捐终入海",
+    "heading": "第三、行动力",
+    "href": "java-interview-column-39.html#sec-4",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-40",
+    "title": "40　加餐：Java 面试通关攻略",
+    "heading": "40　加餐：Java 面试通关攻略",
+    "href": "java-interview-column-40.html",
+    "level": "0"
+  },
+  {
+    "page": "java-interview-column-40",
+    "title": "40　加餐：Java 面试通关攻略",
+    "heading": "一. 面试前准备",
+    "href": "java-interview-column-40.html#sec-1",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-40",
+    "title": "40　加餐：Java 面试通关攻略",
+    "heading": "1. 研究待面试的公司",
+    "href": "java-interview-column-40.html#sec-2",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-40",
+    "title": "40　加餐：Java 面试通关攻略",
+    "heading": "2. 打造完美的简历",
+    "href": "java-interview-column-40.html#sec-3",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-40",
+    "title": "40　加餐：Java 面试通关攻略",
+    "heading": "二. 面试中表现",
+    "href": "java-interview-column-40.html#sec-4",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-40",
+    "title": "40　加餐：Java 面试通关攻略",
+    "heading": "1. 注意着装",
+    "href": "java-interview-column-40.html#sec-5",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-40",
+    "title": "40　加餐：Java 面试通关攻略",
+    "heading": "2. 注意礼仪",
+    "href": "java-interview-column-40.html#sec-6",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-40",
+    "title": "40　加餐：Java 面试通关攻略",
+    "heading": "3. 准备自我介绍",
+    "href": "java-interview-column-40.html#sec-7",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-40",
+    "title": "40　加餐：Java 面试通关攻略",
+    "heading": "4. 保持足够自信",
+    "href": "java-interview-column-40.html#sec-8",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-40",
+    "title": "40　加餐：Java 面试通关攻略",
+    "heading": "5. 保持热情和正念",
+    "href": "java-interview-column-40.html#sec-9",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-40",
+    "title": "40　加餐：Java 面试通关攻略",
+    "heading": "6. Java 必须掌握的技术知识",
+    "href": "java-interview-column-40.html#sec-10",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-40",
+    "title": "40　加餐：Java 面试通关攻略",
+    "heading": "7. 为重要的问题准备答案",
+    "href": "java-interview-column-40.html#sec-11",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-40",
+    "title": "40　加餐：Java 面试通关攻略",
+    "heading": "8. 添加联系方式",
+    "href": "java-interview-column-40.html#sec-12",
+    "level": "3"
+  },
+  {
+    "page": "java-interview-column-40",
+    "title": "40　加餐：Java 面试通关攻略",
+    "heading": "三. 面试后复盘",
+    "href": "java-interview-column-40.html#sec-13",
+    "level": "2"
+  },
+  {
+    "page": "java-interview-column-40",
+    "title": "40　加餐：Java 面试通关攻略",
+    "heading": "四. 总结",
+    "href": "java-interview-column-40.html#sec-14",
+    "level": "2"
   }
 ];

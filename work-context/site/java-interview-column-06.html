@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《Java 面试全解析》">
+  <title>06　异常处理 · DeliveryAI 知识体系</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/aihero-theme.css">
+</head>
+<body data-page="java-interview-column-06">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="回到总览">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text"><strong>DeliveryAI</strong><span>/knowledge</span></span>
+      </a>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
+      <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="book.html">全书</a><a class="nav-link" href="index.html">总览</a><a class="nav-link" href="evaluation.html">Agent 评测</a><a class="nav-link" href="e2e.html">端到端测试</a><a class="nav-link" href="architecture.html">技术架构</a><a class="nav-link" href="customer-service.html">智能客服</a><a class="nav-link" href="tech-background.html">知识库</a><a class="nav-link active" href="interview.html">面试</a></nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索页面、章节、关键词…" autocomplete="off" aria-label="搜索资料">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="切换主题">◐</button>
+        <button class="icon-button" id="printButton" type="button" aria-label="打印本页">⎙</button>
+      </div>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">全书</div><a class="side-link" href="book.html">全书目录</a><a class="side-link" href="book-01-foundations.html">01 基础</a><a class="side-link" href="book-02-context.html">02 上下文</a><a class="side-link" href="book-03-runtime.html">03 运行时</a><a class="side-link" href="book-04-orchestration.html">04 编排</a><a class="side-link" href="book-05-quality.html">05 评测与 E2E</a><a class="side-link" href="book-06-deliveryai.html">06 项目实战</a><a class="side-link" href="book-07-interview.html">07 面试与复盘</a><a class="side-link" href="book-appendix.html">附录</a></div><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a><a class="side-link" href="knowledge-map.html">页面体系</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a><a class="side-link" href="architecture-cloud.html">公有云与私有化</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a><a class="side-link" href="agent-dev-evaluation-a-side.html">A 面四维</a><a class="side-link" href="java-backend-interview.html">Java 后端面试讲义</a><a class="side-link" href="java-interview-column.html">Java 面试全解析</a></div></nav>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">异常处理基础介绍</a></li><li class="toc-l2"><a href="#sec-2">异常处理的发展</a></li><li class="toc-l2"><a href="#sec-3">异常处理的基本原则</a></li><li class="toc-l2"><a href="#sec-4">异常处理对程序性能的影响</a></li><li class="toc-l2"><a href="#sec-5">相关面试题</a></li><li class="toc-l3"><a href="#sec-6">1. try 可以单独使用吗？</a></li><li class="toc-l3"><a href="#sec-7">2. 以下 try-catch 可以正常运行吗？</a></li><li class="toc-l3"><a href="#sec-8">3. 以下 try-finally 可以正常运行吗？</a></li><li class="toc-l3"><a href="#sec-9">4. 以下代码 catch 里也发生了异常，程序会怎么执行？</a></li><li class="toc-l3"><a href="#sec-10">5. 以下代码 finally 里也发生了异常，程序会怎么运行？</a></li><li class="toc-l3"><a href="#sec-11">6. 常见的运行时异常都有哪些？</a></li><li class="toc-l3"><a href="#sec-12">7. Exception 和 Error 有什么区别？</a></li><li class="toc-l3"><a href="#sec-13">8. throw 和 throws 的区别是什么？</a></li><li class="toc-l3"><a href="#sec-14">9. Integer.parseInt(null) 和 Double.parseDouble(null) 抛出的异常一样吗？为什么？</a></li><li class="toc-l3"><a href="#sec-15">10. NoClassDefFoundError 和 ClassNoFoundException 有什么区别？</a></li><li class="toc-l3"><a href="#sec-16">11. 使用 try-catch 为什么比较耗费性能？</a></li><li class="toc-l3"><a href="#sec-17">12. 常见的 OOM 原因有哪些？</a></li><li class="toc-l3"><a href="#sec-18">13. 以下程序的返回结果是？</a></li><li class="toc-l3"><a href="#sec-19">14. finally、finalize 的区别是什么？</a></li><li class="toc-l3"><a href="#sec-20">15. 为什么 finally 总能被执行？</a></li></ul></nav></div>
+      </div>
+    </aside>
+    <main class="content" id="mainContent">
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA INTERVIEW COLUMN</span><h1>06　异常处理</h1><p class="page-lead">《Java 面试全解析》</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>6 / 40</strong><span>篇</span></div></div></aside></header><section class="doc-part"><blockquote><p>说明：原专栏配图所在图床已下线，无法迁移；本节保留完整文字内容，涉及图的结论以正文说明为准。</p></blockquote>
+<p>在程序开发中，异常处理也是我们经常使用到的模块，只是平常很少去深究异常模块的一些知识点。比如，try-catch 处理要遵循的原则是什么，finally 为什么总是能执行，try-catch 为什么比较消耗程序的执行性能等问题，我们本讲内容都会给出相应的答案，当然还有面试中经常被问到的异常模块的一些面试题，也是我们本篇要讲解的重点内容。</p>
+<h2 id="sec-1">异常处理基础介绍</h2>
+<p>先来看看 <strong>异常处理的语法格式</strong> ：</p>
+<blockquote><p>try{ ... } catch(Exception e){ ... } finally{ ... }</p></blockquote>
+<p>其中，</p>
+<ul class="md-list"><li><strong>try</strong> ：是用来监测可能会出现异常的代码段。</li><li><strong>catch</strong> ：是用来捕获 try 代码块中某些代码引发的异常，如果 try 里面没有异常发生，那么 catch 也一定不会执行。在 Java 语言中，try 后面可以有多个 catch 代码块，用来捕获不同类型的异常，需要注意的是前面的 catch 捕获异常类型一定不能包含后面的异常类型，这样的话，编译器会报错。</li><li><strong>finally</strong> ：不论 try-catch 如何执行，finally 一定是最后执行的代码块，所有通常用来处理一些资源的释放，比如关闭数据库连接、关闭打开的系统资源等。</li></ul>
+<p><strong>异常处理的基本使用</strong> ，具体可以参考下面的代码段：</p>
+<div class="code-wrap"><pre><code class="language-java">try {
+    int i = 10 / 0;
+} catch (ArithmeticException e) {
+    System.out.println(e);
+} finally {
+    System.out.println("finally");
+}</code></pre></div>
+<p><strong>多 catch 的使用</strong> ，具体可以参考下面的代码段：</p>
+<div class="code-wrap"><pre><code class="language-java">try {
+    int i = Integer.parseInt(null);
+} catch (ArithmeticException ae) {
+    System.out.println("ArithmeticException");
+} catch (NullPointerException ne) {
+    System.out.println("NullPointerException");
+} catch (Exception e) {
+    System.out.println("Exception");
+}</code></pre></div>
+<p>需要注意的是 Java 虚拟机会从上往下匹配错误类型，因此前面的 catch 异常类型不能包含后面的异常类型。比如上面的代码如果把 Exception 放在最前面编译器就会报错，具体可以参考下面的图片。</p>
+<h2 id="sec-2">异常处理的发展</h2>
+<p>随着 Java 语言的发展，JDK 7 的时候引入了一些更加便利的特性，用来更方便的处理异常信息，如 try-with-resources 和 multiple catch，具体可以参考下面的代码段：</p>
+<div class="code-wrap"><pre><code class="language-java">try (FileReader fileReader = new FileReader("");
+     FileWriter fileWriter = new FileWriter("")) { // try-with-resources
+    System.out.println("try");
+} catch (IOException | NullPointerException e) { // multiple catch
+    System.out.println(e);
+}</code></pre></div>
+<h2 id="sec-3">异常处理的基本原则</h2>
+<p>先来看下面这段代码，有没有发现一些问题？</p>
+<div class="code-wrap"><pre><code class="language-java">try {
+  // ...
+  int i = Integer.parseInt(null);
+} catch (Exception e) {
+}</code></pre></div>
+<p>以上的这段代码，看似“正常”，却违背了异常处理的两个基本原则：</p>
+<ul class="md-list"><li>第一，尽量不要捕获通用异常，也就是像 Exception 这样的异常，而是应该捕获特定异常，这样更有助于你发现问题；</li><li>第二，不要忽略异常，像上面的这段代码只是加了 catch，但没有进行如何的错误处理，信息就已经输出了，这样在程序出现问题的时候，根本找不到问题出现的原因，因此要切记不要直接忽略异常。</li></ul>
+<h2 id="sec-4">异常处理对程序性能的影响</h2>
+<p>异常处理固然好用，但一定不要滥用，比如下面的代码片段：</p>
+<div class="code-wrap"><pre><code class="language-java">// 使用 com.alibaba.fastjson
+JSONArray array = new JSONArray();
+String jsonStr = "{'name':'laowang'}";
+try {
+    array = JSONArray.parseArray(jsonStr);
+} catch (Exception e) {
+    array.add(JSONObject.parse(jsonStr));
+}
+System.out.println(array.size());</code></pre></div>
+<p>这段代码是借助了 try-catch 去处理程序的业务逻辑，通常是不可取的，原因包括下列两个方面。</p>
+<ul class="md-list"><li>try-catch 代码段会产生额外的性能开销，或者换个角度说，它往往会影响 JVM 对代码进行优化，因此建议仅捕获有必要的代码段，尽量不要一个大的 try 包住整段的代码；与此同时，利用异常控制代码流程，也不是一个好主意，远比我们通常意义上的条件语句（if/else、switch）要低效。</li><li>Java 每实例化一个 Exception，都会对当时的栈进行快照，这是一个相对比较重的操作。如果发生的非常频繁，这个开销可就不能被忽略了。</li></ul>
+<p>以上使用 try-catch 处理业务的代码，可以修改为下列代码：</p>
+<div class="code-wrap"><pre><code class="language-java">// 使用 com.alibaba.fastjson
+JSONArray array = new JSONArray();
+String jsonStr = "{'name':'laowang'}";
+if (null != jsonStr &amp;&amp; !jsonStr.equals("")) {
+    String firstChar = jsonStr.substring(0, 1);
+    if (firstChar.equals("{")) {
+        array.add(JSONObject.parse(jsonStr));
+    } else if (firstChar.equals("[")) {
+        array = JSONArray.parseArray(jsonStr);
+    }
+}
+System.out.println(array.size());</code></pre></div>
+<h2 id="sec-5">相关面试题</h2>
+<h3 id="sec-6">1. try 可以单独使用吗？</h3>
+<p>答：try 不能单独使用，否则就失去了 try 的意义和价值。</p>
+<h3 id="sec-7">2. 以下 try-catch 可以正常运行吗？</h3>
+<div class="code-wrap"><pre><code class="language-java">try {
+    int i = 10 / 0;
+} catch {
+    System.out.println("last");
+}</code></pre></div>
+<p>答：不能正常运行，catch 后必须包含异常信息，如 catch (Exception e)。</p>
+<h3 id="sec-8">3. 以下 try-finally 可以正常运行吗？</h3>
+<div class="code-wrap"><pre><code class="language-java">try {
+    int i = 10 / 0;
+} finally {
+    System.out.println("last");
+}</code></pre></div>
+<p>答：可以正常运行。</p>
+<h3 id="sec-9">4. 以下代码 catch 里也发生了异常，程序会怎么执行？</h3>
+<div class="code-wrap"><pre><code class="language-java">try {
+    int i = 10 / 0;
+    System.out.println("try");
+} catch (Exception e) {
+    int j = 2 / 0;
+    System.out.println("catch");
+} finally {
+    System.out.println("finally");
+}
+System.out.println("main");</code></pre></div>
+<p>答：程序会打印出 finally 之后抛出异常并终止运行。</p>
+<h3 id="sec-10">5. 以下代码 finally 里也发生了异常，程序会怎么运行？</h3>
+<div class="code-wrap"><pre><code class="language-java">try {
+    System.out.println("try");
+} catch (Exception e) {
+    System.out.println("catch");
+} finally {
+    int k = 3 / 0;
+    System.out.println("finally");
+}
+System.out.println("main");</code></pre></div>
+<p>答：程序在输出 try 之后抛出异常并终止运行，不会再执行 finally 异常之后的代码。</p>
+<h3 id="sec-11">6. 常见的运行时异常都有哪些？</h3>
+<p>答：常见的运行时异常如下：</p>
+<ul class="md-list"><li>java.lang.NullPointerException 空指针异常；出现原因：调用了未经初始化的对象或者是不存在的对象；</li><li>java.lang.ClassNotFoundException 指定的类找不到；出现原因：类的名称和路径加载错误，通常是程序</li></ul>
+<p>试图通过字符串来加载某个类时引发的异常；</p>
+<ul class="md-list"><li>java.lang.NumberFormatException 字符串转换为数字异常；出现原因：字符型数据中包含非数字型字符；</li><li>java.lang.IndexOutOfBoundsException 数组角标越界异常，常见于操作数组对象时发生；</li><li>java.lang.ClassCastException 数据类型转换异常；</li><li>java.lang.NoClassDefFoundException 未找到类定义错误；</li><li>java.lang.NoSuchMethodException 方法不存在异常；</li><li>java.lang.IllegalArgumentException 方法传递参数错误。</li></ul>
+<h3 id="sec-12">7. Exception 和 Error 有什么区别？</h3>
+<p>答：Exception 和 Error 都属于 Throwable 的子类，在 Java 中只有 Throwable 及其之类才能被捕获或抛出，它们的区别如下：</p>
+<ul class="md-list"><li>Exception（异常）是程序正常运行中，可以预期的意外情况，并且可以使用 try/catch 进行捕获处理的。Exception 又分为运行时异常（Runtime Exception）和受检查的异常（Checked Exception），运行时异常编译能通过，但如果运行过程中出现这类未处理的异常，程序会终止运行；而受检查的异常，要么用 try/catch 捕获，要么用 throws 字句声明抛出，否则编译不会通过。</li><li>Error（错误）是指突发的非正常情况，通常是不可以恢复的，比如 Java 虚拟机内存溢出，诸如此类的问题叫做 Error。</li></ul>
+<h3 id="sec-13">8. throw 和 throws 的区别是什么？</h3>
+<p>答：它们的区别如下：</p>
+<ul class="md-list"><li>throw 语句用在方法体内，表示抛出异常由方法体内的语句处理，执行 throw 一定是抛出了某种异常；</li><li>throws 语句用在方法声明的后面，该方法的调用者要对异常进行处理，throws 代表可能会出现某种异常，并不一定会发生这种异常。</li></ul>
+<h3 id="sec-14">9. Integer.parseInt(null) 和 Double.parseDouble(null) 抛出的异常一样吗？为什么？</h3>
+<p>答：Integer.parseInt(null) 和 Double.parseDouble(null) 抛出的异常类型不一样，如下所示：</p>
+<ul class="md-list"><li>Integer.parseInt(null) 抛出的异常是 NumberFormatException；</li><li>Double.parseDouble(null) 抛出的异常是 NullPointerException。</li></ul>
+<p>至于为什么会产生不同的异常，其实没有特殊的原因，主要是由于这两个功能是不同人开发的，因而就产生了两种不同的异常信息。</p>
+<h3 id="sec-15">10. NoClassDefFoundError 和 ClassNoFoundException 有什么区别？</h3>
+<ul class="md-list"><li>NoClassDefFoundError 是 Error（错误）类型，而 ClassNoFoundExcept 是 Exception（异常）类型；</li><li>ClassNoFoundExcept 是 Java 使用 Class.forName 方法动态加载类，没有加载到，就会抛出 ClassNoFoundExcept 异常；</li><li>NoClassDefFoundError 是 Java 虚拟机或者 ClassLoader 尝试加载类的时候却找不到类订阅导致的，也就是说要查找的类在编译的时候是存在的，运行的时候却找不到，这个时候就会出现 NoClassDefFoundError 的错误。</li></ul>
+<h3 id="sec-16">11. 使用 try-catch 为什么比较耗费性能？</h3>
+<p>答：这个问题要从 JVM（Java 虚拟机）层面找答案了。首先 Java 虚拟机在构造异常实例的时候需要生成该异常的栈轨迹，这个操作会逐一访问当前线程的栈帧，并且记录下各种调试信息，包括栈帧所指向方法的名字，方法所在的类名、文件名，以及在代码中的第几行触发该异常等信息，这就是使用异常捕获耗时的主要原因了。</p>
+<h3 id="sec-17">12. 常见的 OOM 原因有哪些？</h3>
+<p>答：常见的 OOM 原因有以下几个：</p>
+<ul class="md-list"><li>数据库资源没有关闭；</li><li>加载特别大的图片；</li><li>递归次数过多，并一直操作未释放的变量。</li></ul>
+<h3 id="sec-18">13. 以下程序的返回结果是？</h3>
+<div class="code-wrap"><pre><code class="language-java">public static int getNumber() {
+    try {
+        int number = 0 / 1;
+        return 2;
+    } finally {
+        return 3;
+    }
+}</code></pre></div>
+<p>A：0</p>
+<p>B：2</p>
+<p>C：3</p>
+<p>D：1</p>
+<p>答：3</p>
+<p>题目解析：程序最后一定会执行 finally 里的代码，会把之前的结果覆盖为 3。</p>
+<h3 id="sec-19">14. finally、finalize 的区别是什么？</h3>
+<p>答：finally、finalize 的区别如下：</p>
+<ul class="md-list"><li>finally 是异常处理语句的一部分，表示总是执行；</li><li>finalize 是 Object 类的一个方法，子类可以覆盖该方法以实现资源清理工作，垃圾回收之前会调用此方法。</li></ul>
+<h3 id="sec-20">15. 为什么 finally 总能被执行？</h3>
+<p>答：finally 总会被执行，都是编译器的作用，因为编译器在编译 Java 代码时，会复制 finally 代码块的内容，然后分别放在 try-catch 代码块所有的正常执行路径及异常执行路径的出口中，这样 finally 才会不管发生什么情况都会执行。</p>
+<ul class="md-list"><li><em> </em></li></ul></section><nav class="hero-actions" aria-label="章节导航"><a class="text-link" href="java-interview-column-05.html">上一篇</a><a class="text-link" href="java-interview-column.html">专栏目录</a><a class="text-link" href="java-interview-column-07.html">下一篇</a></nav>
+      <footer class="page-footer">
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-27</span>
+        <a href="index.html">回到总览</a>
+      </footer>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

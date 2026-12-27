@@ -19,10 +19,17 @@ ASSETS = SITE / "assets"
 JAVA_INTERVIEW = "java-backend-interview"
 JAVA_INTERVIEW_DOCS = DOCS / "interview/java-backend"
 JAVA_INTERVIEW_CHAPTERS = sorted(JAVA_INTERVIEW_DOCS.glob("[0-9][0-9]-*.md"))
+JAVA_COLUMN = "java-interview-column"
+JAVA_COLUMN_DOCS = DOCS / "interview/java-interview-column"
+JAVA_COLUMN_CHAPTERS = sorted(JAVA_COLUMN_DOCS.glob("[0-9][0-9]-*.md"))
 
 
 def java_chapter_slug(path: Path) -> str:
     return f"{JAVA_INTERVIEW}-{path.name[:2]}"
+
+
+def java_column_slug(path: Path) -> str:
+    return f"{JAVA_COLUMN}-{path.name[:2]}"
 
 
 def cjk_count(text: str) -> int:
@@ -39,7 +46,9 @@ def join_lines(lines: list[str]) -> str:
         line = line.strip()
         if not out:
             out = line
-        elif re.search(r"[A-Za-z0-9]$", out) and re.match(r"[A-Za-z0-9]", line):
+        elif re.search(r"[A-Za-z0-9]$", out) and re.match(r"[A-Za-z0-9\u4e00-\u9fff]", line):
+            out += " " + line
+        elif re.search(r"[\u4e00-\u9fff]$", out) and re.match(r"[A-Za-z0-9]", line):
             out += " " + line
         else:
             out += line
@@ -80,6 +89,11 @@ DOC_TO_PAGE = {
     **{
         path.relative_to(ROOT).as_posix(): f"{java_chapter_slug(path)}.html"
         for path in JAVA_INTERVIEW_CHAPTERS
+    },
+    "docs/interview/java-interview-column/README.md": f"{JAVA_COLUMN}.html",
+    **{
+        path.relative_to(ROOT).as_posix(): f"{java_column_slug(path)}.html"
+        for path in JAVA_COLUMN_CHAPTERS
     },
 }
 
@@ -1421,7 +1435,7 @@ def knowledge_system_diagrams() -> str:
     )
     maintain = flowchart_asset("site-knowledge-system-05", "页面维护闭环")
     return (
-        diagram("页面体系：8 个导航组、71 个页面", "图 01", groups, "从全书进入，按学习地图读一遍；也可以按主题全景、实现细节、问答和实践逐层展开。", "地图")
+        diagram("页面体系：8 个导航组、112 个页面", "图 01", groups, "从全书进入，按学习地图读一遍；也可以按主题全景、实现细节、问答和实践逐层展开。", "地图")
         + diagram("内容生产与发布流水线", "图 02", pipeline, "Markdown 是唯一源文档，HTML 和搜索索引由脚本生成；发布前跑门禁，Pages 只托管静态产物。", "流水线")
         + diagram("三条阅读路径", "图 03", paths, "时间不同，顺序不同；面试速览先背主线，项目深挖看状态机，架构评审先补背景。", "路径")
         + diagram("图示类型与颜色约定", "图 04", legend, "颜色只做辅助，不替代文字；每张图都应有标题、编号、短标签和图注。", "图例")
@@ -1774,8 +1788,8 @@ def build_home_v2() -> tuple[str, list[tuple[int, str, str]]]:
   <aside class="quick-panel">
     <span class="mono-label">KNOWLEDGE SYSTEM</span>
     <div class="quick-stats">
-      <div><strong>71</strong><span>功能页面</span></div>
-      <div><strong>277,000+</strong><span>中文字符</span></div>
+      <div><strong>112</strong><span>功能页面</span></div>
+      <div><strong>370,000+</strong><span>中文字符</span></div>
       <div><strong>105</strong><span>专题问答</span></div>
       <div><strong>81</strong><span>可编辑流程图与图解</span></div>
     </div>
@@ -1799,7 +1813,8 @@ def build_home_v2() -> tuple[str, list[tuple[int, str, str]]]:
     <a class="index-row" href="glossary.html"><span class="row-num">07</span><span class="row-main"><strong>技术名词表</strong><span>按平台、Agent、评测、可靠性、智能客服分类的 50+ 名词</span></span><span class="row-arrow">→</span></a>
     <a class="index-row" href="agent-dev-evaluation-a-side.html"><span class="row-num">08</span><span class="row-main"><strong>面试与 A 面四维</strong><span>30 秒 / 2 分钟介绍、四步答题法、A 面四维与 105 个问答索引</span></span><span class="row-arrow">→</span></a>
     <a class="index-row" href="java-backend-interview.html"><span class="row-num">09</span><span class="row-main"><strong>Java 后端开发面试讲义</strong><span>34 章 · LeetCode Hot 100、牛客字节面经与 Java 后端实战</span></span><span class="row-arrow">→</span></a>
-    <a class="index-row" href="knowledge-map.html"><span class="row-num">10</span><span class="row-main"><strong>页面体系</strong><span>8 个导航组、71 个页面、图示读法、阅读路径和维护闭环</span></span><span class="row-arrow">→</span></a>
+    <a class="index-row" href="java-interview-column.html"><span class="row-num">10</span><span class="row-main"><strong>Java 面试全解析</strong><span>40 篇 · 基础、集合、并发、Spring、MySQL、Redis、JVM 面试题</span></span><span class="row-arrow">→</span></a>
+    <a class="index-row" href="knowledge-map.html"><span class="row-num">11</span><span class="row-main"><strong>页面体系</strong><span>8 个导航组、112 个页面、图示读法、阅读路径和维护闭环</span></span><span class="row-arrow">→</span></a>
   </div>
 </section>
 
@@ -1820,9 +1835,10 @@ def build_home_v2() -> tuple[str, list[tuple[int, str, str]]]:
   <div class="band-intro">
     <span class="band-index">03</span>
     <h2>最近更新</h2>
-    <p>截至 2026-12-25。</p>
+    <p>截至 2026-12-27。</p>
   </div>
   <div class="timeline compact">
+    <div class="timeline-item accent-amber"><span class="timeline-dot"></span><div><span class="col-kicker">2026-12-27</span><h3>《Java 面试全解析》40 篇上线</h3><p>搬运并校对 40 篇 Java 面试专栏：清理读者群与公众号引流内容，统一标题、表格和代码块格式，修复失效链接，新增 40 个章节页和专栏目录。</p></div></div>
     <div class="timeline-item accent-teal"><span class="timeline-dot"></span><div><span class="col-kicker">2026-12-25</span><h3>A 面四维与问答题上线</h3><p>新增 Agent 开发 / 评测岗 A 面页面，补齐四维能力拆解、项目事实核对、面试速记，并直接并入 44 道评测问答和 61 道 E2E 问答原文。</p></div></div>
     <div class="timeline-item accent-amber"><span class="timeline-dot"></span><div><span class="col-kicker">2026-12-24</span><h3>《Agent 工程体系》全书上线</h3><p>按 Agent 体系学习地图重排七篇三十章：新增全书目录、七个篇章页和附录；封面与第 1、5 篇用哆啦A梦漫画，技术图用 HTML / CSS 流程图，新增 17 张图示。</p></div></div>
     <div class="timeline-item accent-blue"><span class="timeline-dot"></span><div><span class="col-kicker">2026-12-24</span><h3>页面体系与图示补充</h3><p>新增页面体系与知识地图，补齐评测实践、架构问答、RAG、客服格局和平台退潮等页面的图示与图注。</p></div></div>
@@ -1987,6 +2003,7 @@ NAV_GROUPS = [
             ("interview.html", "面试速查"),
             ("agent-dev-evaluation-a-side.html", "A 面四维"),
             (f"{JAVA_INTERVIEW}.html", "Java 后端面试讲义"),
+            (f"{JAVA_COLUMN}.html", "Java 面试全解析"),
         ],
     },
 ]
@@ -2067,7 +2084,7 @@ def page_shell_v2(
     <main class="content" id="mainContent">
       {body}
       <footer class="page-footer">
-        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-25</span>
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-27</span>
         <a href="index.html">回到总览</a>
       </footer>
     </main>
@@ -2394,10 +2411,10 @@ def main_v2() -> None:
         "home",
         "页面体系与知识地图",
         "SYSTEM / PAGE MAP",
-        "8 个导航组、71 个页面的分组、图示读法、阅读路径、内容生产流水线和维护清单。",
+        "8 个导航组、112 个页面的分组、图示读法、阅读路径、内容生产流水线和维护清单。",
         [SourcePart(DOCS / "knowledge/knowledge-system.md")],
         knowledge_system_diagrams(),
-        [("71", "功能页面"), ("8", "导航组"), ("7", "图示类型"), ("1", "唯一源文档")],
+        [("112", "功能页面"), ("8", "导航组"), ("7", "图示类型"), ("1", "唯一源文档")],
     )
 
     add(
@@ -2685,6 +2702,38 @@ def main_v2() -> None:
             [SourcePart(path)],
             "",
             [(f"{index + 1} / {len(JAVA_INTERVIEW_CHAPTERS)}", "章节")],
+            after_body=chapter_nav,
+        )
+
+    add(
+        JAVA_COLUMN,
+        "interview",
+        "Java 面试全解析",
+        "INTERVIEW / JAVA COLUMN",
+        "40 篇按「核心知识点 + 相关面试题」组织的 Java 面试专栏：基础、集合、IO、并发、Spring、MySQL、Redis、设计模式、算法与 JVM。",
+        [SourcePart(JAVA_COLUMN_DOCS / "README.md")],
+        "",
+        [(str(len(JAVA_COLUMN_CHAPTERS)), "篇"), ("500+", "道面试题"), ("10 万+", "字")],
+    )
+    for index, path in enumerate(JAVA_COLUMN_CHAPTERS):
+        title, _ = first_h1(path.read_text(encoding="utf-8"))
+        chapter_links = [f'<a class="text-link" href="{JAVA_COLUMN}.html">专栏目录</a>']
+        if index > 0:
+            previous_slug = java_column_slug(JAVA_COLUMN_CHAPTERS[index - 1])
+            chapter_links.insert(0, f'<a class="text-link" href="{previous_slug}.html">上一篇</a>')
+        if index + 1 < len(JAVA_COLUMN_CHAPTERS):
+            next_slug = java_column_slug(JAVA_COLUMN_CHAPTERS[index + 1])
+            chapter_links.append(f'<a class="text-link" href="{next_slug}.html">下一篇</a>')
+        chapter_nav = '<nav class="hero-actions" aria-label="章节导航">' + "".join(chapter_links) + "</nav>"
+        add(
+            java_column_slug(path),
+            "interview",
+            title or path.stem,
+            "JAVA INTERVIEW COLUMN",
+            "《Java 面试全解析》",
+            [SourcePart(path)],
+            "",
+            [(f"{index + 1} / {len(JAVA_COLUMN_CHAPTERS)}", "篇")],
             after_body=chapter_nav,
         )
 

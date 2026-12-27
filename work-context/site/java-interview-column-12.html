@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《Java 面试全解析》">
+  <title>12　克隆和序列化 · DeliveryAI 知识体系</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/aihero-theme.css">
+</head>
+<body data-page="java-interview-column-12">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="回到总览">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text"><strong>DeliveryAI</strong><span>/knowledge</span></span>
+      </a>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
+      <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="book.html">全书</a><a class="nav-link" href="index.html">总览</a><a class="nav-link" href="evaluation.html">Agent 评测</a><a class="nav-link" href="e2e.html">端到端测试</a><a class="nav-link" href="architecture.html">技术架构</a><a class="nav-link" href="customer-service.html">智能客服</a><a class="nav-link" href="tech-background.html">知识库</a><a class="nav-link active" href="interview.html">面试</a></nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索页面、章节、关键词…" autocomplete="off" aria-label="搜索资料">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="切换主题">◐</button>
+        <button class="icon-button" id="printButton" type="button" aria-label="打印本页">⎙</button>
+      </div>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">全书</div><a class="side-link" href="book.html">全书目录</a><a class="side-link" href="book-01-foundations.html">01 基础</a><a class="side-link" href="book-02-context.html">02 上下文</a><a class="side-link" href="book-03-runtime.html">03 运行时</a><a class="side-link" href="book-04-orchestration.html">04 编排</a><a class="side-link" href="book-05-quality.html">05 评测与 E2E</a><a class="side-link" href="book-06-deliveryai.html">06 项目实战</a><a class="side-link" href="book-07-interview.html">07 面试与复盘</a><a class="side-link" href="book-appendix.html">附录</a></div><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">知识总览</a><a class="side-link" href="knowledge-map.html">页面体系</a></div><div class="side-group"><div class="side-group-title">Agent 评测</div><a class="side-link" href="evaluation.html">评测全景</a><a class="side-link" href="evaluation-optimization.html">优化与报告</a><a class="side-link" href="evaluation-qa.html">44 个问答</a><a class="side-link" href="evaluation-practices.html">项目经验</a><a class="side-link" href="evaluation-practices-2026.html">评测资料补编</a></div><div class="side-group"><div class="side-group-title">端到端测试</div><a class="side-link" href="e2e.html">E2E 全景</a><a class="side-link" href="e2e-ui.html">UI 两段式协议</a><a class="side-link" href="e2e-gate.html">门禁与报告</a><a class="side-link" href="e2e-qa.html">61 个问答</a><a class="side-link" href="e2e-project.html">项目资料</a></div><div class="side-group"><div class="side-group-title">技术架构</div><a class="side-link" href="architecture.html">架构全景</a><a class="side-link" href="architecture-execution.html">执行链路</a><a class="side-link" href="architecture-platform.html">平台与数据</a><a class="side-link" href="architecture-qa.html">架构问答</a><a class="side-link" href="architecture-project.html">项目介绍</a><a class="side-link" href="architecture-cloud.html">公有云与私有化</a></div><div class="side-group"><div class="side-group-title">智能客服</div><a class="side-link" href="customer-service.html">客服全景</a><a class="side-link" href="customer-service-practice.html">业务与底座</a><a class="side-link" href="customer-service-rag.html">RAG 链路</a><a class="side-link" href="customer-service-landscape.html">产品格局</a><a class="side-link" href="customer-service-platform-shift.html">平台退潮</a></div><div class="side-group"><div class="side-group-title">知识库</div><a class="side-link" href="tech-background.html">背景技术</a><a class="side-link" href="glossary.html">名词表</a></div><div class="side-group"><div class="side-group-title">面试</div><a class="side-link" href="interview.html">面试速查</a><a class="side-link" href="agent-dev-evaluation-a-side.html">A 面四维</a><a class="side-link" href="java-backend-interview.html">Java 后端面试讲义</a><a class="side-link" href="java-interview-column.html">Java 面试全解析</a></div></nav>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#sec-1">克隆</a></li><li class="toc-l3"><a href="#sec-2">1）浅克隆</a></li><li class="toc-l3"><a href="#sec-3">2）深克隆</a></li><li class="toc-l2"><a href="#sec-4">序列化和反序列化</a></li><li class="toc-l3"><a href="#sec-5">1）介绍</a></li><li class="toc-l3"><a href="#sec-6">2）序列化和反序列代码实现</a></li><li class="toc-l2"><a href="#sec-7">相关面试题</a></li><li class="toc-l3"><a href="#sec-8">1. serialVersionUID 的作用是什么？</a></li><li class="toc-l3"><a href="#sec-9">2. 可序列化接口（Serializalbe）的用途是什么？</a></li><li class="toc-l3"><a href="#sec-10">3. 常用的序列化方式都有哪些？</a></li><li class="toc-l3"><a href="#sec-11">4. 使用克隆有什么好处？</a></li><li class="toc-l3"><a href="#sec-12">5. 浅克隆和深克隆有什么区别？</a></li><li class="toc-l3"><a href="#sec-13">6. 如何实现浅克隆？</a></li><li class="toc-l3"><a href="#sec-14">7. 以下代码执行的结果是？</a></li><li class="toc-l3"><a href="#sec-15">8. 深克隆如何实现？有几种实现方式？</a></li><li class="toc-l3"><a href="#sec-16">9. 为什么不能直接使用 Object 的 Clone 方法，还要重写 clone() 方法之后才能实现克隆？</a></li><li class="toc-l3"><a href="#sec-17">10. 序列化可不可以实现深克隆？实现的原理是什么？</a></li><li class="toc-l3"><a href="#sec-18">11. 序列化时某些成员不需要序列化，如何实现？</a></li><li class="toc-l3"><a href="#sec-19">12. 是否可以自定义序列化过程，覆盖 Java 中的默认序列化过程？</a></li><li class="toc-l3"><a href="#sec-20">13. 在 Java 中的序列化和反序列化过程中使用了哪些方法？</a></li><li class="toc-l2"><a href="#sec-21">总结</a></li></ul></nav></div>
+      </div>
+    </aside>
+    <main class="content" id="mainContent">
+      <header class="page-header hero-grid compact"><div class="hero-copy"><span class="eyebrow">JAVA INTERVIEW COLUMN</span><h1>12　克隆和序列化</h1><p class="page-lead">《Java 面试全解析》</p></div><aside class="quick-panel"><span class="mono-label">AT A GLANCE</span><div class="quick-stats"><div><strong>12 / 40</strong><span>篇</span></div></div></aside></header><section class="doc-part"><blockquote><p>说明：原专栏配图所在图床已下线，无法迁移；本节保留完整文字内容，涉及图的结论以正文说明为准。</p></blockquote>
+<h2 id="sec-1">克隆</h2>
+<p>在开始学习克隆之前，我们先来看看下面的代码，普通的对象复制，存在什么问题？</p>
+<div class="code-wrap"><pre><code class="language-java">class CloneTest {
+    public static void main(String[] args) throws CloneNotSupportedException {
+        // 等号赋值（ 基本类型）
+        int number = 6;
+        int number2 = number;
+        // 修改 number2 的值
+        number2 = 9;
+        System.out.println("number：" + number);
+        System.out.println("number2：" + number2);
+        // 等号赋值（对象）
+        Dog dog = new Dog();
+        dog.name = "旺财";
+        dog.age = 5;
+        Dog dog2 = dog;
+        // 修改 dog2 的值
+        dog2.name = "大黄";
+        dog2.age = 3;
+        System.out.println(dog.name + "，" + dog.age + "岁");
+        System.out.println(dog2.name + "，" + dog2.age + "岁");
+    }
+}</code></pre></div>
+<p>程序执行结果：</p>
+<div class="code-wrap"><pre><code class="language-text">number：6
+number2：9
+大黄，3岁
+大黄，3岁</code></pre></div>
+<p>可以看出，如果使用等号复制时，对于值类型来说，彼此之间的修改操作是相对独立的，而对于引用类型来说，因为复制的是引用对象的内存地址，所以修改其中一个值，另一个值也会跟着变化，原理如下图所示：</p>
+<p>因此为了防止这种问题的发生，就要使用对象克隆来解决引用类型复制的问题。</p>
+<h3 id="sec-2">1）浅克隆</h3>
+<p>默认的 clone() 方法，为浅克隆，代码如下：</p>
+<div class="code-wrap"><pre><code class="language-java">class CloneTest {
+    public static void main(String[] args) throws CloneNotSupportedException {
+        Dog dog = new Dog();
+        dog.name = "旺财";
+        dog.age = 5;
+        // 克隆
+        Dog dog3 = (Dog) dog.clone();
+        dog3.name = "小白";
+        dog3.age = 2;
+        System.out.println(dog.name + "，" + dog.age + "岁");
+        System.out.println(dog3.name + "，" + dog3.age + "岁");
+    }
+}
+class Dog implements Cloneable {
+    public String name;
+    public int age;
+    @Override
+    protected Object clone() throws CloneNotSupportedException {
+        return super.clone();
+    }
+}</code></pre></div>
+<p>程序执行结果：</p>
+<div class="code-wrap"><pre><code class="language-text">旺财，5岁
+小白，2岁</code></pre></div>
+<p>可以看出使用克隆就可以解决引用类型复制的问题了，原理如下图所示：</p>
+<p>以上这种复制方式叫做 <strong>浅克隆。</strong></p>
+<p><strong>浅克隆的实现条件</strong> ：需要克隆的对象必须实现 Cloneable 接口，并重写 clone() 方法，即可实现对此对象的克隆。</p>
+<p>然而 <strong>使用浅克隆也会存在一个问题</strong> ，请参考以下代码。</p>
+<div class="code-wrap"><pre><code class="language-java">class CloneTest {
+    public static void main(String[] args) throws CloneNotSupportedException {
+        DogChild dogChild = new DogChild();
+        dogChild.name = "二狗";
+        Dog dog4 = new Dog();
+        dog4.name = "大黄";
+        dog4.dogChild = dogChild;
+        Dog dog5 = (Dog) dog4.clone();
+        dog5.name = "旺财";
+        dog5.dogChild.name = "狗二";
+        System.out.println("dog name 4："+dog4.name);
+        System.out.println("dog name 5："+dog5.name);
+        System.out.println("dog child name 4："+dog4.dogChild.name);
+        System.out.println("dog child name 5："+dog5.dogChild.name);
+    }
+}
+class Dog implements Cloneable {
+    public String name;
+    public DogChild dogChild;
+    @Override
+    protected Object clone() throws CloneNotSupportedException {
+        return super.clone();
+    }
+}
+class DogChild {
+    public String name;
+}</code></pre></div>
+<p>程序执行结果：</p>
+<div class="code-wrap"><pre><code class="language-text">dog name 4：大黄
+dog name 5：旺财
+dog child name 4：狗二
+dog child name 5：狗二</code></pre></div>
+<p>也就是说浅克隆，只会复制对象的值类型，而不会复制对象的引用类型。原因如下图所示：</p>
+<p>要处理引用类型不被复制的问题，就要使用到 <strong>深克隆</strong> 。</p>
+<h3 id="sec-3">2）深克隆</h3>
+<p><strong>定义</strong> ：深克隆就是复制整个对象信息，包含值类型和引用类型。</p>
+<p><strong>深克隆的实现方式</strong> 通常包含以下两种。</p>
+<ul class="md-list"><li>序列化实现深克隆：先将原对象序列化到内存的字节流中，再从字节流中反序列化出刚刚存储的对象，这个新对象和原对象就不存在任何地址上的共享，这样就实现了深克隆。</li><li>所有引用类型都实现克隆：要复制对象的所有引用类型都要实现克隆，所有对象都是复制的新对象，从而实现了深克隆。</li></ul>
+<p><strong>深克隆实现方式一：序列化</strong></p>
+<p>实现思路：先将要拷贝对象写入到内存中的字节流中，然后再从这个字节流中读出刚刚存储的信息，作为一个新对象返回，那么这个新对象和原对象就不存在任何地址上的共享，自然实现了深拷贝。请参考以下代码：</p>
+<div class="code-wrap"><pre><code class="language-java">class CloneTest {
+    public static void main(String[] args) throws CloneNotSupportedException {
+        BirdChild birdChild = new BirdChild();
+        birdChild.name = "小小鸟";
+        Bird bird = new Bird();
+        bird.name = "小鸟";
+        bird.birdChild = birdChild;
+        // 使用序列化克隆对象
+        Bird bird2 = CloneUtils.clone(bird);
+        bird2.name = "黄雀";
+        bird2.birdChild.name = "小黄雀";
+        System.out.println("bird name:" + bird.name);
+        System.out.println("bird child name:" + bird.birdChild.name);
+        System.out.println("bird name 2:" + bird2.name);
+        System.out.println("bird child name 2:" + bird2.birdChild.name);
+    }
+}
+class CloneUtils {
+    public static &lt;T extends Serializable&gt; T clone(T obj) {
+        T cloneObj = null;
+        try {
+            //写入字节流
+            ByteArrayOutputStream bo = new ByteArrayOutputStream();
+            ObjectOutputStream oos = new ObjectOutputStream(bo);
+            oos.writeObject(obj);
+            oos.close();
+            //分配内存,写入原始对象,生成新对象
+            ByteArrayInputStream bi = new ByteArrayInputStream(bo.toByteArray());//获取上面的输出字节流
+            ObjectInputStream oi = new ObjectInputStream(bi);
+            //返回生成的新对象
+            cloneObj = (T) oi.readObject();
+            oi.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return cloneObj;
+    }
+}</code></pre></div>
+<p>程序执行结果：</p>
+<div class="code-wrap"><pre><code class="language-text">bird name:小鸟
+bird child name:小小鸟
+bird name 2:黄雀
+bird child name 2:小黄雀</code></pre></div>
+<p><strong>深克隆实现方式二：所有引用类型都实现克隆</strong></p>
+<div class="code-wrap"><pre><code class="language-java">class SerializableTest {
+    public static void main(String[] args) throws IOException, ClassNotFoundException {
+    ParrotChild parrotChild = new ParrotChild();
+        parrotChild.name = "小鹦鹉";
+        Parrot parrot = new Parrot();
+        parrot.name = "大鹦鹉";
+        parrot.parrotChild = parrotChild;
+        // 克隆
+        Parrot parrot2 = (Parrot) parrot.clone();
+        parrot2.name = "老鹦鹉";
+        parrot2.parrotChild.name = "少鹦鹉";
+        System.out.println("parrot name:" + parrot.name);
+        System.out.println("parrot child name:" + parrot.parrotChild.name);
+        System.out.println("parrot name 2:" + parrot2.name);
+        System.out.println("parrot child name 2:" + parrot2.parrotChild.name);
+    }
+ }
+class Parrot implements Cloneable {
+    public String name;
+    public ParrotChild parrotChild;
+    @Override
+    protected Object clone() throws CloneNotSupportedException {
+        Parrot bird = (Parrot) super.clone();
+        bird.parrotChild = (ParrotChild) parrotChild.clone();
+        return bird;
+    }
+}
+class ParrotChild implements Cloneable {
+    public String name;
+    @Override
+    protected Object clone() throws CloneNotSupportedException {
+        return super.clone();
+    }
+}</code></pre></div>
+<p>程序执行结果：</p>
+<div class="code-wrap"><pre><code class="language-text">parrot name:大鹦鹉
+parrot child name:小鹦鹉
+parrot name 2:老鹦鹉
+parrot child name 2:少鹦鹉</code></pre></div>
+<h2 id="sec-4">序列化和反序列化</h2>
+<h3 id="sec-5">1）介绍</h3>
+<p>内存中的数据对象只有转换成二进制流才能进行数据持久化或者网络传输，将对象转换成二进制流的过程叫做序列化（Serialization）；相反，把二进制流恢复为数据对象的过程就称之为反序列化（Deserialization）。</p>
+<h3 id="sec-6">2）序列化和反序列代码实现</h3>
+<p>先把对象序列化到磁盘，再从磁盘中反序列化出对象，请参考以下代码：</p>
+<div class="code-wrap"><pre><code class="language-java">class SerializableTest {
+    public static void main(String[] args) throws IOException, ClassNotFoundException {
+        // 对象赋值
+        User user = new User();
+        user.setName("老王");
+        user.setAge(30);
+        System.out.println(user);
+        // 创建输出流（序列化内容到磁盘）
+        ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("test.out"));
+        // 序列化对象
+        oos.writeObject(user);
+        oos.flush();
+        oos.close();
+        // 创建输入流（从磁盘反序列化）
+        ObjectInputStream ois = new ObjectInputStream(new FileInputStream("test.out"));
+        // 反序列化
+        User user2 = (User) ois.readObject();
+        ois.close();
+        System.out.println(user2);
+    }
+}
+class User implements Serializable {
+    private static final long serialVersionUID = 3831264392873197003L;
+    private String name;
+    private int age;
+    @Override
+    public String toString() {
+        return "{name:" + name + ",age:" + age + "}";
+    }
+    // setter/getter...
+    public String getName() {
+        return name;
+    }
+    public void setName(String name) {
+        this.name = name;
+    }
+    public int getAge() {
+        return age;
+    }
+    public void setAge(int age) {
+        this.age = age;
+    }
+}</code></pre></div>
+<p>程序执行结果：</p>
+<div class="code-wrap"><pre><code class="language-text">{name:老王,age:30}
+{name:老王,age:30}</code></pre></div>
+<p>更多序列化和反序列化的实现方式以及代码示例，请看下文面试部分的内容。</p>
+<p><strong>开发工具设置</strong> ：IDEA 开启自动生成 serialVersionUID 点击 Settings → Inspections → 搜索 Serialization issues → 勾选 Serializable class without 'SerialVersionUID' 保存设置，如下图所示：</p>
+<p>设置完之后，光标放到类名上，点击提示，生成 serialVersionUID，如下图所示：</p>
+<h2 id="sec-7">相关面试题</h2>
+<h3 id="sec-8">1. serialVersionUID 的作用是什么？</h3>
+<p>答：如果显示定义了 serialVersionUID 值之后，可以使序列化和反序列化向后兼容。也就是说如果 serialVersionUID 的值相同，修改对象的字段（删除或增加），程序不会报错，之后给没有的字段赋值为 null，而如果没有指定 serialVersionUID 的值，如果修改对象的字段，程序就会报错。如下图所示：</p>
+<h3 id="sec-9">2. 可序列化接口（Serializalbe）的用途是什么？</h3>
+<p>答：可序列化 Serializalbe 接口存在于 java.io 包中，构成了 Java 序列化机制的核心，它没有任何方法，它的用途是标记某对象为可序列化对象，指示编译器使用 Java 序列化机制序列化此对象。</p>
+<h3 id="sec-10">3. 常用的序列化方式都有哪些？</h3>
+<p>答：常用的序列化有以下三种方式：</p>
+<p><strong>1）Java 原生序列化方式</strong></p>
+<p>请参考以下代码：</p>
+<div class="code-wrap"><pre><code class="language-java">// 序列化和反序列化
+class SerializableTest {
+    public static void main(String[] args) throws IOException, ClassNotFoundException {
+        // 对象赋值
+        User user = new User();
+        user.setName("老王");
+        user.setAge(30);
+        System.out.println(user);
+        // 创建输出流（序列化内容到磁盘）
+        ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("test.out"));
+        // 序列化对象
+        oos.writeObject(user);
+        oos.flush();
+        oos.close();
+        // 创建输入流（从磁盘反序列化）
+        ObjectInputStream ois = new ObjectInputStream(new FileInputStream("test.out"));
+        // 反序列化
+        User user2 = (User) ois.readObject();
+        ois.close();
+        System.out.println(user2);
+    }
+}
+class User implements Serializable {
+    private static final long serialVersionUID = 5132320539584511249L;
+    private String name;
+    private int age;
+    @Override
+    public String toString() {
+        return "{name:" + name + ",age:" + age + "}";
+    }
+    public String getName() {
+        return name;
+    }
+    public void setName(String name) {
+        this.name = name;
+    }
+    public int getAge() {
+        return age;
+    }
+    public void setAge(int age) {
+        this.age = age;
+    }
+}</code></pre></div>
+<p><strong>2）JSON 格式，可使用 fastjson 或 GSON</strong></p>
+<p>JSON 是一种轻量级的数据格式，JSON 序列化的优点是可读性比较高，方便调试。我们本篇以 fastjson 的序列化为例，请参考以下代码：</p>
+<div class="code-wrap"><pre><code class="language-java">// 序列化和反序列化
+class SerializableTest {
+    public static void main(String[] args) throws IOException, ClassNotFoundException {
+        // 对象赋值
+        User user = new User();
+        user.setName("老王");
+        user.setAge(30);
+        System.out.println(user);
+
+        String jsonSerialize = JSON.toJSONString(user);
+        User user3 = (User) JSON.parseObject(jsonSerialize, User.class);
+        System.out.println(user3);
+    }
+}
+class User implements Serializable {
+    private static final long serialVersionUID = 5132320539584511249L;
+    private String name;
+    private int age;
+    @Override
+    public String toString() {
+        return "{name:" + name + ",age:" + age + "}";
+    }
+    public String getName() {
+        return name;
+    }
+    public void setName(String name) {
+        this.name = name;
+    }
+    public int getAge() {
+        return age;
+    }
+    public void setAge(int age) {
+        this.age = age;
+    }
+}</code></pre></div>
+<p><strong>3）Hessian 方式序列化</strong></p>
+<p>Hessian 序列化的优点是可以跨编程语言，比 Java 原生的序列化和反序列化效率高。请参考以下示例代码：</p>
+<div class="code-wrap"><pre><code class="language-java">// 序列化和反序列化
+class SerializableTest {
+    public static void main(String[] args) throws IOException, ClassNotFoundException {
+       // 序列化
+        ByteArrayOutputStream bo = new ByteArrayOutputStream();
+        HessianOutput hessianOutput = new HessianOutput(bo);
+        hessianOutput.writeObject(user);
+        byte[] hessianBytes = bo.toByteArray();
+        // 反序列化
+        ByteArrayInputStream bi = new ByteArrayInputStream(hessianBytes);
+        HessianInput hessianInput = new HessianInput(bi);
+        User user4 = (User) hessianInput.readObject();
+        System.out.println(user4);
+    }
+}
+class User implements Serializable {
+    private static final long serialVersionUID = 5132320539584511249L;
+    private String name;
+    private int age;
+    @Override
+    public String toString() {
+        return "{name:" + name + ",age:" + age + "}";
+    }
+    public String getName() {
+        return name;
+    }
+    public void setName(String name) {
+        this.name = name;
+    }
+    public int getAge() {
+        return age;
+    }
+    public void setAge(int age) {
+        this.age = age;
+    }
+}</code></pre></div>
+<h3 id="sec-11">4. 使用克隆有什么好处？</h3>
+<p>答：好处包含以下几点。</p>
+<ul class="md-list"><li>使用方便：假如要复制一个对象，但这个对象中的部分属性已经被修改过了，如果不使用克隆的话，需要给属性手动赋值，相比克隆而已麻烦很多；</li><li>性能高：查看 clone 方法可以知道，它是 native 方法，native 方法是原生函数，使用操作系统底层的语言实现的，因此执行效率更高；</li><li>隔离性：克隆可以确保对象操作时相互隔离。</li></ul>
+<p>clone() 源代码，如下图：</p>
+<h3 id="sec-12">5. 浅克隆和深克隆有什么区别？</h3>
+<p>答：区别主要在对引用类型的复制上，具体信息如下。</p>
+<ul class="md-list"><li>浅克隆：只会复制对象的值类型，而不会复制对象的引用类型；</li><li>深克隆：复制整个对象，包含值类型和引用类型。</li></ul>
+<h3 id="sec-13">6. 如何实现浅克隆？</h3>
+<p>答：克隆的对象实现 Cloneable 接口，并重写 clone() 方法就可以实现浅克隆了。</p>
+<h3 id="sec-14">7. 以下代码执行的结果是？</h3>
+<div class="code-wrap"><pre><code class="language-java">import java.util.Arrays;
+class CloneTest {
+    public static void main(String[] args) throws CloneNotSupportedException {
+        CloneObj cloneObj = new CloneObj();
+        cloneObj.name = "老王";
+        cloneObj.age = 30;
+        cloneObj.sistersAge = new int[]{18, 19};
+        CloneObj cloneObj2 = (CloneObj) cloneObj.clone();
+        cloneObj2.name = "磊哥";
+        cloneObj2.age = 33;
+        cloneObj2.sistersAge[0] = 20;
+        System.out.println(cloneObj.name + "|" + cloneObj2.name);
+        System.out.println(cloneObj.age + "|" + cloneObj2.age);
+        System.out.println(Arrays.toString(cloneObj.sistersAge) + "|" + Arrays.toString(cloneObj2.sistersAge));
+    }
+}
+class CloneObj implements Cloneable {
+    public String name;
+    public int age;
+    public int[] sistersAge;
+    @Override
+    protected Object clone() throws CloneNotSupportedException {
+        return super.clone();
+    }
+}</code></pre></div>
+<p>答：执行结果如下。</p>
+<div class="code-wrap"><pre><code class="language-text">老王|磊哥
+30|33
+[20, 19]|[20, 19]</code></pre></div>
+<h3 id="sec-15">8. 深克隆如何实现？有几种实现方式？</h3>
+<p>答：一般实现方式有两种。</p>
+<ul class="md-list"><li>通过序列化实现深克隆（序列化实现方式：Java 原生序列化、JSON 序列化、Hessian 序列化）；</li><li>所有引用类型都实现克隆，从而实现深克隆。</li></ul>
+<h3 id="sec-16">9. 为什么不能直接使用 Object 的 Clone 方法，还要重写 clone() 方法之后才能实现克隆？</h3>
+<p>答：虽然所有类都是 Object 的子类，但因为 Object 中的 clone() 方法被声明为 protected 访问级别，所以非 java.lang 包下的其他类是不能直接使用的。因此要想实现克隆功能，就必须实现 Cloneable，并重写 clone() 方法才行。</p>
+<h3 id="sec-17">10. 序列化可不可以实现深克隆？实现的原理是什么？</h3>
+<p>答：先将原对象序列化到内存的字节流中，再从字节流中反序列化出刚刚存储的对象，这个新对象和原对象就不存在任何地址上的共享，这样就实现了深克隆。</p>
+<h3 id="sec-18">11. 序列化时某些成员不需要序列化，如何实现？</h3>
+<p>答：可以把不需要序列化的成员设置为瞬态（trasient）和静态变量，这样就不会被序列化了，瞬态的使用如下：</p>
+<blockquote><p>public transient int num;</p></blockquote>
+<h3 id="sec-19">12. 是否可以自定义序列化过程，覆盖 Java 中的默认序列化过程？</h3>
+<p>答：可以，在 Java 中默认序列化一个对象需要调用 ObjectOutputStream.writeObject(saveThisObject) 和 ObjectInputStream.readObject()读取对象，你可以自定义这两个方法，从而实现自定义序列化的过程。需要注意的重要一点是，记得声明这些方法为私有方法，以避免被继承、重写或重载。</p>
+<h3 id="sec-20">13. 在 Java 中的序列化和反序列化过程中使用了哪些方法？</h3>
+<p>答：在 Java 中序列化由 java.io.ObjectOutputStream 类完成，该类是一个筛选器流，它封装在较低级别的字节流中，以处理序列化机制。要通过序列化机制存储任何对象，我们需要调用 ObjectOutputStream.writeObject(savethisobject) 方法，如果要反序列化该对象，我们需要调用 ObjectInputStream.readObject() 方法，readObject() 方法会读取字节，并把这些字节转换为对象再返回。</p>
+<h2 id="sec-21">总结</h2>
+<p>序列化常见的使用场景是远程服务调用（RPC）和网络对象传输等，可通过 implements Serializable 来实现对象序列化，在序列化对象中通过定义 serialVersionUID 来防止执行不兼容的类更改。调用 Object 类中的 clone()方法默认是浅克隆，浅克隆只能复制值类型，不能复制引用类型，因此更多的时候我们需要深克隆，深克隆通常的实现方式有两种：序列化和所有引用类型都实现克隆。</p>
+<blockquote><p><a href="https://github.com/vipstone/java-interview/tree/master/interview-code/src/main/java/com/interview" target="_blank" rel="noreferrer">点击此处下载本文源码</a></p></blockquote></section><nav class="hero-actions" aria-label="章节导航"><a class="text-link" href="java-interview-column-11.html">上一篇</a><a class="text-link" href="java-interview-column.html">专栏目录</a><a class="text-link" href="java-interview-column-13.html">下一篇</a></nav>
+      <footer class="page-footer">
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-27</span>
+        <a href="index.html">回到总览</a>
+      </footer>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
