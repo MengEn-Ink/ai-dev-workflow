@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="先练集合、并发、JVM、Spring、MySQL、Redis 和消息可靠性；最后做一轮 Hot 100。">
+  <title>Java 高频面试 · DeliveryAI 知识体系</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/aihero-theme.css">
+</head>
+<body data-page="review-java">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="回到面试复习首页">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text"><strong>面试复习</strong></span>
+      </a>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
+      <nav class="nav-links" aria-label="主导航"><a class="nav-link active" aria-current=page href="review-java.html">Java 高频面试</a><a class="nav-link" href="review-agent.html">Agent 面试考点</a><a class="nav-link" href="review-resume.html">简历项目深挖</a><a class="nav-link" href="review-library.html">资料库</a></nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索页面、章节、关键词…" autocomplete="off" aria-label="搜索资料">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="切换主题">◐</button>
+        <button class="icon-button" id="printButton" type="button" aria-label="打印本页">⎙</button>
+      </div>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">复习首页</a><a class="side-link active" aria-current="page" href="review-java.html">Java 高频面试</a><a class="side-link" href="review-agent.html">Agent 面试考点</a><a class="side-link" href="review-resume.html">简历项目深挖</a><a class="side-link" href="review-library.html">资料库</a><a class="side-link" href="knowledge-map.html">页面体系</a></div></nav>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#collections">HashMap 查找为什么通常是 O(1)？并发写怎么办？</a></li><li class="toc-l2"><a href="#concurrency">线程池队列满了会怎样？并行化如何避免把下游拖垮？</a></li><li class="toc-l2"><a href="#jvm">接口突然变慢，怎么判断是不是 GC？</a></li><li class="toc-l2"><a href="#spring">为什么调用了 @Transactional，异常后却没回滚？</a></li><li class="toc-l2"><a href="#mysql">联合索引怎么选？两个事务为什么会死锁？</a></li><li class="toc-l2"><a href="#redis">数据库更新后，如何避免缓存长时间读到旧值？</a></li><li class="toc-l2"><a href="#messaging">MQ 已经重试了，为什么消费者还要做幂等？</a></li><li class="toc-l2"><a href="#network">调用下游超时时，为什么不能一律重试？</a></li><li class="toc-l2"><a href="#algorithms">Hot 100 快练：最长无重复子串和 LRU 怎么手写？</a></li></ul></nav></div>
+      </div>
+    </aside>
+    <main class="content" id="mainContent">
+      <section class="review-intro"><h1>Java 高频面试</h1><p>先用一句话说出机制，再用一个失败场景说明边界。做完必会题，可以去 <a href="java-backend-interview.html">34 章后端讲义</a>或 <a href="java-interview-column.html">Java 面试全解析</a>补细节。</p><div class="review-toolbar" hidden><button type="button" data-review-filter aria-pressed="false">只看不会和模糊</button><p data-review-count role="status"></p></div></section><p data-review-empty hidden>还没有标记为「不会」或「模糊」的题。</p><article class="review-item" id="collections" data-review-item><h2>HashMap 查找为什么通常是 O(1)？并发写怎么办？</h2><details><summary>查看答题要点</summary><div class="review-answer"><p><strong>答题要点：</strong> 先按哈希定位桶，再用 equals 确认键；冲突时查桶内结构，命中复杂度取决于分布。扩容会迁移条目。并发使用 ConcurrentHashMap；读后判断再写是复合操作，还要考虑 computeIfAbsent 等原子接口。</p>
+<p><strong>继续读：</strong> <a href="java-backend-interview-01.html">Java 基础与集合</a>。</p></div></details><div class="review-ratings" role="group" aria-label="掌握程度" hidden><button type="button" data-review-rate="again" aria-pressed="false">不会</button><button type="button" data-review-rate="hard" aria-pressed="false">模糊</button><button type="button" data-review-rate="known" aria-pressed="false">熟练</button></div></article><article class="review-item" id="concurrency" data-review-item><h2>线程池队列满了会怎样？并行化如何避免把下游拖垮？</h2><details><summary>查看答题要点</summary><div class="review-answer"><p><strong>答题要点：</strong> ThreadPoolExecutor 先补核心线程，再尝试入队；队列满后尝试扩到最大线程数，仍不能接收才拒绝。用有界队列、调用超时和限流把并发控制在下游能承受的范围内。用队列等待、拒绝数和端到端延迟判断瓶颈。</p>
+<p><strong>继续读：</strong> <a href="java-backend-interview-02.html">并发专题</a> · <a href="review-resume.html#customer-service">客服知识发布案例</a>。</p></div></details><div class="review-ratings" role="group" aria-label="掌握程度" hidden><button type="button" data-review-rate="again" aria-pressed="false">不会</button><button type="button" data-review-rate="hard" aria-pressed="false">模糊</button><button type="button" data-review-rate="known" aria-pressed="false">熟练</button></div></article><article class="review-item" id="jvm" data-review-item><h2>接口突然变慢，怎么判断是不是 GC？</h2><details><summary>查看答题要点</summary><div class="review-answer"><p><strong>答题要点：</strong> 把请求延迟和 GC 暂停按时间对齐，区分停顿、CPU 争抢和分配速率过高。结合堆占用、对象晋升和线程状态缩小范围；如果 GC 时间无法解释延迟，再看线程池排队、锁和下游请求。</p>
+<p><strong>继续读：</strong> <a href="java-interview-column-36.html">JVM 面试题</a>。</p></div></details><div class="review-ratings" role="group" aria-label="掌握程度" hidden><button type="button" data-review-rate="again" aria-pressed="false">不会</button><button type="button" data-review-rate="hard" aria-pressed="false">模糊</button><button type="button" data-review-rate="known" aria-pressed="false">熟练</button></div></article><article class="review-item" id="spring" data-review-item><h2>为什么调用了 @Transactional，异常后却没回滚？</h2><details><summary>查看答题要点</summary><div class="review-answer"><p><strong>答题要点：</strong> 先确认调用经过 Spring 事务代理。同类内部直接调用通常绕过代理；异常被吞掉，或异常类型不满足回滚规则，也可能不回滚。最后核对传播行为、数据源和写操作所在的事务边界。</p>
+<p><strong>继续读：</strong> <a href="java-backend-interview-05.html">Spring 专题</a>。</p></div></details><div class="review-ratings" role="group" aria-label="掌握程度" hidden><button type="button" data-review-rate="again" aria-pressed="false">不会</button><button type="button" data-review-rate="hard" aria-pressed="false">模糊</button><button type="button" data-review-rate="known" aria-pressed="false">熟练</button></div></article><article class="review-item" id="mysql" data-review-item><h2>联合索引怎么选？两个事务为什么会死锁？</h2><details><summary>查看答题要点</summary><div class="review-answer"><p><strong>答题要点：</strong> 用真实查询里的等值、范围和排序来设计索引，用 EXPLAIN 和实际扫描行数验证。死锁是事务持锁后互等；读死锁记录找到冲突 SQL 和加锁顺序，统一顺序、缩短事务，必要时安全重试。</p>
+<p><strong>继续读：</strong> <a href="java-backend-interview-06.html">索引与 SQL</a> · <a href="java-backend-interview-07.html">事务、MVCC 与锁</a> · <a href="review-resume.html#deliveryai-state">DeliveryAI 状态与并发案例</a>。</p></div></details><div class="review-ratings" role="group" aria-label="掌握程度" hidden><button type="button" data-review-rate="again" aria-pressed="false">不会</button><button type="button" data-review-rate="hard" aria-pressed="false">模糊</button><button type="button" data-review-rate="known" aria-pressed="false">熟练</button></div></article><article class="review-item" id="redis" data-review-item><h2>数据库更新后，如何避免缓存长时间读到旧值？</h2><details><summary>查看答题要点</summary><div class="review-answer"><p><strong>答题要点：</strong> 常用做法是数据库提交后删除缓存，并用 TTL 兜底；要说明删缓存失败和并发回填旧值的窗口。按业务容忍度选择重试、版本校验或关键读回源。先说缓存承诺多新的数据，再谈方案。</p>
+<p><strong>继续读：</strong> <a href="java-backend-interview-08.html">Redis 与缓存</a> · <a href="review-resume.html#customer-service">客服知识发布案例</a>。</p></div></details><div class="review-ratings" role="group" aria-label="掌握程度" hidden><button type="button" data-review-rate="again" aria-pressed="false">不会</button><button type="button" data-review-rate="hard" aria-pressed="false">模糊</button><button type="button" data-review-rate="known" aria-pressed="false">熟练</button></div></article><article class="review-item" id="messaging" data-review-item><h2>MQ 已经重试了，为什么消费者还要做幂等？</h2><details><summary>查看答题要点</summary><div class="review-answer"><p><strong>答题要点：</strong> 确认丢失或消费者提交后崩溃，都可能触发重新投递。以业务事件 ID 去重，在业务写入所在事务里保证重复处理不会再产生副作用；成功后再确认。失败要区分可重试和需人工处理的记录。</p>
+<p><strong>继续读：</strong> <a href="java-backend-interview-09.html">系统设计</a> · <a href="review-resume.html#factory">智慧工厂巡检案例</a>。</p></div></details><div class="review-ratings" role="group" aria-label="掌握程度" hidden><button type="button" data-review-rate="again" aria-pressed="false">不会</button><button type="button" data-review-rate="hard" aria-pressed="false">模糊</button><button type="button" data-review-rate="known" aria-pressed="false">熟练</button></div></article><article class="review-item" id="network" data-review-item><h2>调用下游超时时，为什么不能一律重试？</h2><details><summary>查看答题要点</summary><div class="review-answer"><p><strong>答题要点：</strong> 超时只说明没收到结果，服务端可能已经执行。先判断接口是否幂等、总时限还有多少、下游是否过载。必要时限制次数并退避；写操作可凭幂等键或查状态确认结果。</p>
+<p><strong>继续读：</strong> <a href="java-backend-interview-04.html">操作系统与网络</a> · <a href="review-resume.html#model-adapter">客服多模型接入案例</a>。</p></div></details><div class="review-ratings" role="group" aria-label="掌握程度" hidden><button type="button" data-review-rate="again" aria-pressed="false">不会</button><button type="button" data-review-rate="hard" aria-pressed="false">模糊</button><button type="button" data-review-rate="known" aria-pressed="false">熟练</button></div></article><article class="review-item" id="algorithms" data-review-item><h2>Hot 100 快练：最长无重复子串和 LRU 怎么手写？</h2><details><summary>查看答题要点</summary><div class="review-answer"><p><strong>答题要点：</strong> 滑动窗口始终保留无重复区间，左边界只能右移。LRU 用哈希表定位节点、双向链表维护最近访问顺序，命中时移到前端，容量满时淘汰末尾。说出复杂度，再测重复字符、空输入和容量为 1。</p>
+<p><strong>动手练：</strong> <a href="java-backend-interview-34.html">Hot 100 Java 手撕</a>。</p></div></details><div class="review-ratings" role="group" aria-label="掌握程度" hidden><button type="button" data-review-rate="again" aria-pressed="false">不会</button><button type="button" data-review-rate="hard" aria-pressed="false">模糊</button><button type="button" data-review-rate="known" aria-pressed="false">熟练</button></div></article>
+      <footer class="page-footer">
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-27</span>
+        <a href="index.html">回到复习首页</a>
+      </footer>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

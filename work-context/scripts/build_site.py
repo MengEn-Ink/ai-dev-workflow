@@ -22,6 +22,11 @@ JAVA_INTERVIEW_CHAPTERS = sorted(JAVA_INTERVIEW_DOCS.glob("[0-9][0-9]-*.md"))
 JAVA_COLUMN = "java-interview-column"
 JAVA_COLUMN_DOCS = DOCS / "interview/java-interview-column"
 JAVA_COLUMN_CHAPTERS = sorted(JAVA_COLUMN_DOCS.glob("[0-9][0-9]-*.md"))
+REVIEW_ROUTES = (
+    ("review-java", "Java 高频面试", "先练集合、并发、JVM、Spring、MySQL、Redis 和消息可靠性；最后做一轮 Hot 100。"),
+    ("review-agent", "Agent 面试考点", "按 A 面四维练项目贡献、Agent 工程、评测与 E2E、编程基本功。"),
+    ("review-resume", "简历项目深挖", "沿着简历里的技术决策练讲述和追问，分清自己的职责与实际验收结果。"),
+)
 
 
 def java_chapter_slug(path: Path) -> str:
@@ -404,6 +409,7 @@ def join_lines(lines: list[str]) -> str:
 
 
 DOC_TO_PAGE = {
+    **{f"docs/interview/review/{slug}.md": f"{slug}.html" for slug, _, _ in REVIEW_ROUTES},
     "docs/book/README.md": "book.html",
     "docs/book/part-01-foundations.md": "book-01-foundations.html",
     "docs/book/part-02-context.md": "book-02-context.html",
@@ -1757,13 +1763,13 @@ def knowledge_system_diagrams() -> str:
     groups = (
         '<div class="stack">'
         '<div class="stack-layer accent-amber"><span class="layer-index">01</span><div><strong>全书 · 9 页</strong><p>全书目录 + 七篇三十章 + 附录；按 Agent 体系学习地图重排。</p></div></div>'
-        '<div class="stack-layer accent-teal"><span class="layer-index">02</span><div><strong>总览 · 2 页</strong><p>知识总览、页面体系；负责导航、阅读路径和维护说明。</p></div></div>'
+        '<div class="stack-layer accent-teal"><span class="layer-index">02</span><div><strong>总览 · 6 页</strong><p>复习首页、三条复习路线、资料库与页面体系。</p></div></div>'
         '<div class="stack-layer accent-amber"><span class="layer-index">03</span><div><strong>Agent 评测 · 5 页</strong><p>全景、优化与报告、实现问答、项目经验、公开资料补编。</p></div></div>'
         '<div class="stack-layer accent-blue"><span class="layer-index">04</span><div><strong>端到端测试 · 5 页</strong><p>全景、UI 协议、门禁与报告、实现问答、项目资料。</p></div></div>'
         '<div class="stack-layer accent-rose"><span class="layer-index">05</span><div><strong>技术架构 · 6 页</strong><p>全景、执行链路、平台与数据、架构问答、项目介绍、公有云与私有化。</p></div></div>'
         '<div class="stack-layer accent-green"><span class="layer-index">06</span><div><strong>智能客服 · 5 页</strong><p>全景、业务与底座、RAG 链路、产品格局、平台退潮。</p></div></div>'
         '<div class="stack-layer accent-teal"><span class="layer-index">07</span><div><strong>知识库 · 2 页</strong><p>背景技术、技术名词表；解释概念和项目用法。</p></div></div>'
-        '<div class="stack-layer accent-amber"><span class="layer-index">08</span><div><strong>面试 · 37 页</strong><p>Agent 面试速查、A 面四维与 Java 后端开发面试讲义。</p></div></div>'
+        '<div class="stack-layer accent-amber"><span class="layer-index">08</span><div><strong>面试资料 · 75 页</strong><p>Agent 面试速查、A 面四维、Java 后端讲义与 Java 面试全解析。</p></div></div>'
         "</div>"
     )
     pipeline = flowchart_asset("site-knowledge-system-02", "内容生产与发布流水线")
@@ -1784,7 +1790,7 @@ def knowledge_system_diagrams() -> str:
     )
     maintain = flowchart_asset("site-knowledge-system-05", "页面维护闭环")
     return (
-        diagram("页面体系：8 个导航组、109 个页面", "图 01", groups, "从全书进入，按学习地图读一遍；也可以按主题全景、实现细节、问答和实践逐层展开。", "地图")
+        diagram("页面体系：8 个导航组、113 个页面", "图 01", groups, "从首页选复习方向，需要补知识时再按主题查资料。", "地图")
         + diagram("内容生产与发布流水线", "图 02", pipeline, "Markdown 是唯一源文档，HTML 和搜索索引由脚本生成；发布前跑门禁，Pages 只托管静态产物。", "流水线")
         + diagram("三条阅读路径", "图 03", paths, "时间不同，顺序不同；面试速览先背主线，项目深挖看状态机，架构评审先补背景。", "路径")
         + diagram("图示类型与颜色约定", "图 04", legend, "颜色只做辅助，不替代文字；每张图都应有标题、编号、短标签和图注。", "图例")
@@ -2121,11 +2127,73 @@ def main() -> None:
 
 
 def build_home_v2() -> tuple[str, list[tuple[int, str, str]]]:
+    entries = "".join(
+        f'<li><a class="review-entry" href="{slug}.html">'
+        f'<strong>{esc(title)}</strong><span>{esc(description)}</span></a></li>'
+        for slug, title, description in REVIEW_ROUTES
+    )
+    return f"""
+<section class="review-intro">
+  <h1>面试复习工作台</h1>
+  <p>先不看答案，试着把这题讲清楚。对照要点补漏，再把考点带回简历里的真实项目。</p>
+  <a class="cta-gold" data-review-resume hidden>继续复习</a>
+</section>
+<section aria-labelledby="review-routes">
+  <h2 id="review-routes">选择复习方向</h2>
+  <ul class="review-entries">{entries}</ul>
+</section>
+<section class="review-library-link" aria-labelledby="review-library">
+  <h2 id="review-library">需要补课时再查资料</h2>
+  <p>全书、Java 讲义和专栏、Agent 评测、E2E、架构、客服专题与术语都在这里。</p>
+  <a class="text-link" href="review-library.html">打开资料库</a>
+</section>
+""", []
+
+
+def build_review_page(slug: str, title: str) -> tuple[str, list[tuple[int, str, str]]]:
+    path = DOCS / "interview/review" / f"{slug}.md"
+    intro, *sections = re.split(r"^## ", path.read_text(encoding="utf-8"), flags=re.M)
+    intro_html, _, _ = render_markdown(intro, path)
+    toc = []
+    cards = []
+    seen = set()
+    for section in sections:
+        header, _, answer = section.partition("\n")
+        item_id, _, question = header.partition(" | ")
+        # 复习记录和跨页链接绑定固定 ID，改题面不会清空进度。
+        if not re.fullmatch(r"[a-z][a-z0-9-]*", item_id) or item_id in seen or not question.strip() or not answer.strip():
+            raise ValueError(f"{path.name}: invalid or duplicate review item {header!r}")
+        seen.add(item_id)
+        toc.append((2, question.strip(), item_id))
+        answer_html, _, _ = render_markdown(answer, path)
+        buttons = "".join(
+            f'<button type="button" data-review-rate="{rating}" aria-pressed="false">{label}</button>'
+            for rating, label in (("again", "不会"), ("hard", "模糊"), ("known", "熟练"))
+        )
+        cards.append(
+            f'<article class="review-item" id="{item_id}" data-review-item>'
+            f'<h2>{esc(question.strip())}</h2>'
+            '<details><summary>查看答题要点</summary>'
+            f'<div class="review-answer">{answer_html}</div></details>'
+            f'<div class="review-ratings" role="group" aria-label="掌握程度" hidden>{buttons}</div>'
+            '</article>'
+        )
+    return (
+        f'<section class="review-intro"><h1>{esc(title)}</h1>{intro_html}'
+        '<div class="review-toolbar" hidden>'
+        '<button type="button" data-review-filter aria-pressed="false">只看不会和模糊</button>'
+        '<p data-review-count role="status"></p></div></section>'
+        f'<p data-review-empty hidden>还没有标记为「不会」或「模糊」的题。</p>{"".join(cards)}',
+        toc,
+    )
+
+
+def build_library() -> tuple[str, list[tuple[int, str, str]]]:
     body = """
 <section class="hero-grid">
   <div class="hero-copy">
     <span class="eyebrow">WORK CONTEXT / 2026-12-25</span>
-    <h1>DeliveryAI 知识体系</h1>
+    <h1>面试复习资料库</h1>
     <p>按 Agent 体系学习地图重排的全书，加上可检索、可面试、可复盘的功能页面：Agent 评测、端到端测试、DeliveryAI 技术架构、智能客服、背景技术和名词表。</p>
     <div class="hero-actions">
       <a class="cta-gold" href="book.html">从全书开始读 →</a>
@@ -2137,7 +2205,7 @@ def build_home_v2() -> tuple[str, list[tuple[int, str, str]]]:
   <aside class="quick-panel">
     <span class="mono-label">KNOWLEDGE SYSTEM</span>
     <div class="quick-stats">
-      <div><strong>109</strong><span>功能页面</span></div>
+      <div><strong>113</strong><span>功能页面</span></div>
       <div><strong>370,000+</strong><span>中文字符</span></div>
       <div><strong>105</strong><span>专题问答</span></div>
       <div><strong>81</strong><span>可编辑流程图与图解</span></div>
@@ -2163,7 +2231,7 @@ def build_home_v2() -> tuple[str, list[tuple[int, str, str]]]:
     <a class="index-row" href="agent-dev-evaluation-a-side.html"><span class="row-num">08</span><span class="row-main"><strong>面试与 A 面四维</strong><span>30 秒 / 2 分钟介绍、四步答题法、A 面四维与 105 个问答索引</span></span><span class="row-arrow">→</span></a>
     <a class="index-row" href="java-backend-interview.html"><span class="row-num">09</span><span class="row-main"><strong>Java 后端开发面试讲义</strong><span>34 章 · LeetCode Hot 100、牛客字节面经与 Java 后端实战</span></span><span class="row-arrow">→</span></a>
     <a class="index-row" href="java-interview-column.html"><span class="row-num">10</span><span class="row-main"><strong>Java 面试全解析</strong><span>37 篇 · 基础、集合、并发、框架、数据库与 JVM · 19 张漫画 + 9 组讲解图</span></span><span class="row-arrow">→</span></a>
-    <a class="index-row" href="knowledge-map.html"><span class="row-num">11</span><span class="row-main"><strong>页面体系</strong><span>8 个导航组、109 个页面、图示读法、阅读路径和维护闭环</span></span><span class="row-arrow">→</span></a>
+    <a class="index-row" href="knowledge-map.html"><span class="row-num">11</span><span class="row-main"><strong>页面体系</strong><span>页面分组、图示读法、阅读路径和维护闭环</span></span><span class="row-arrow">→</span></a>
   </div>
 </section>
 
@@ -2288,7 +2356,9 @@ NAV_GROUPS = [
         "key": "home",
         "label": "总览",
         "pages": [
-            ("index.html", "知识总览"),
+            ("index.html", "复习首页"),
+            *((f"{slug}.html", title) for slug, title, _ in REVIEW_ROUTES),
+            ("review-library.html", "资料库"),
             ("knowledge-map.html", "页面体系"),
         ],
     },
@@ -2358,9 +2428,11 @@ NAV_GROUPS = [
 ]
 
 
-def side_nav_html(active_slug: str) -> str:
+def side_nav_html(active_slug: str, show_library: bool) -> str:
     out = ['<nav class="side-nav" aria-label="知识体系导航">']
-    for group in NAV_GROUPS:
+    for group in sorted(NAV_GROUPS, key=lambda group: group["key"] != "home"):
+        if group["key"] != "home" and not show_library:
+            continue
         out.append('<div class="side-group">')
         out.append(f'<div class="side-group-title">{esc(group["label"])}</div>')
         for href, label in group["pages"]:
@@ -2372,13 +2444,13 @@ def side_nav_html(active_slug: str) -> str:
     return "".join(out)
 
 
-def top_nav_html(active_key: str) -> str:
-    out = []
-    for group in NAV_GROUPS:
-        href = group["pages"][0][0]
-        active = " active" if group["key"] == active_key else ""
-        out.append(f'<a class="nav-link{active}" href="{href}">{esc(group["label"])}</a>')
-    return "".join(out)
+def top_nav_html(active_slug: str) -> str:
+    entries = [(slug, title) for slug, title, _ in REVIEW_ROUTES] + [("review-library", "资料库")]
+    return "".join(
+        f'<a class="nav-link{" active" if slug == active_slug else ""}"'
+        f'{" aria-current=page" if slug == active_slug else ""} href="{slug}.html">{esc(title)}</a>'
+        for slug, title in entries
+    )
 
 
 def page_shell_v2(
@@ -2389,8 +2461,8 @@ def page_shell_v2(
     page_title: str,
     page_desc: str,
 ) -> str:
-    nav = top_nav_html(nav_key)
-    side = side_nav_html(slug)
+    nav = top_nav_html(slug)
+    side = side_nav_html(slug, nav_key != "home" or slug in ("review-library", "knowledge-map"))
     toc_block = f'<div class="toc-block">{toc}</div>' if toc.strip() else ""
     full_title = page_title if slug == "index" else f"{page_title} · DeliveryAI 知识体系"
     return f"""<!doctype html>
@@ -2407,9 +2479,9 @@ def page_shell_v2(
   <div class="reading-progress" id="readingProgress"></div>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="index.html" aria-label="回到总览">
+      <a class="brand" href="index.html" aria-label="回到面试复习首页">
         <span class="brand-mark" aria-hidden="true">D</span>
-        <span class="brand-text"><strong>DeliveryAI</strong><span>/knowledge</span></span>
+        <span class="brand-text"><strong>面试复习</strong></span>
       </a>
       <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
       <nav class="nav-links" aria-label="主导航">{nav}</nav>
@@ -2434,7 +2506,7 @@ def page_shell_v2(
       {body}
       <footer class="page-footer">
         <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-27</span>
-        <a href="index.html">回到总览</a>
+        <a href="index.html">回到复习首页</a>
       </footer>
     </main>
   </div>
@@ -2662,7 +2734,12 @@ def main_v2() -> None:
         records.append((slug, nav_key, title, body + after_body, toc, description))
 
     home_body, home_toc = build_home_v2()
-    records.append(("index", "home", "DeliveryAI 知识体系", home_body, home_toc, "DeliveryAI 知识体系总览：评测、E2E、架构、智能客服、背景技术和面试速查。"))
+    records.append(("index", "home", "面试复习工作台", home_body, home_toc, "Java 高频面试、Agent 面试考点与简历项目深挖。"))
+    for slug, title, description in REVIEW_ROUTES:
+        body, toc = build_review_page(slug, title)
+        records.append((slug, "home", title, body, toc, description))
+    library_body, library_toc = build_library()
+    records.append(("review-library", "home", "面试复习资料库", library_body, library_toc, "全书、Java 讲义与专栏、Agent 评测、E2E、架构、客服和术语。"))
 
     add(
         "book",
@@ -2760,10 +2837,10 @@ def main_v2() -> None:
         "home",
         "页面体系与知识地图",
         "SYSTEM / PAGE MAP",
-        "8 个导航组、109 个页面的分组、图示读法、阅读路径、内容生产流水线和维护清单。",
+        "复习路线、资料分组、图示读法与静态站点的维护方式。",
         [SourcePart(DOCS / "knowledge/knowledge-system.md")],
         knowledge_system_diagrams(),
-        [("109", "功能页面"), ("8", "导航组"), ("7", "图示类型"), ("1", "唯一源文档")],
+        [("113", "功能页面"), ("8", "导航组"), ("7", "图示类型"), ("1", "唯一源文档")],
     )
 
     add(

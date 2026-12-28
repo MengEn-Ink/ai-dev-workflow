@@ -368,6 +368,156 @@ code {
   padding-left: 20px;
 }
 
+.review-intro {
+  padding-block: clamp(1.75rem, 5vw, 4.5rem) 1.75rem;
+  max-width: 70ch;
+}
+
+.review-intro h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.15;
+  letter-spacing: -.03em;
+  margin: 0 0 .6em;
+}
+
+.review-intro p,
+.review-library-link p {
+  color: var(--ink-soft);
+  line-height: 1.75;
+}
+
+.review-intro .cta-gold {
+  height: auto;
+  min-height: 2.75rem;
+  padding-block: .5rem;
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+}
+
+.content .review-entries {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+}
+
+.review-entries li,
+.review-item,
+.review-library-link {
+  border-top: 1px solid var(--line);
+}
+
+.review-entry {
+  color: var(--ink);
+  display: grid;
+  grid-template-columns: minmax(10rem, 1fr) minmax(0, 2fr);
+  gap: .4rem 1.25rem;
+  padding: 1.25rem .5rem;
+  text-decoration: none;
+}
+
+.review-entry strong {
+  font-size: 1.13rem;
+}
+
+.review-entry span {
+  color: var(--ink-soft);
+}
+
+.review-entry:hover {
+  background: var(--surface-2);
+}
+
+.review-entry:hover strong {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.review-library-link {
+  margin-block: 1.25rem 2.75rem;
+  padding-top: 1rem;
+}
+
+.review-item {
+  padding: 1rem 0 1.45rem;
+  scroll-margin-top: 5.5rem;
+}
+
+.content .review-item h2 {
+  margin-top: .5rem;
+}
+
+.review-item:target {
+  border-top-color: var(--accent-fill);
+}
+
+.review-item summary {
+  cursor: pointer;
+  width: fit-content;
+  padding-block: .55rem;
+}
+
+.review-answer {
+  max-width: 70ch;
+  color: var(--ink-soft);
+  line-height: 1.75;
+}
+
+.review-answer a,
+.review-intro p a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.review-toolbar,
+.review-ratings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem;
+  margin-top: 1rem;
+}
+
+.review-toolbar p {
+  margin: 0;
+}
+
+.review-toolbar button,
+.review-ratings button {
+  min-height: 2.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: .5rem;
+  padding: .35rem .85rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.review-toolbar button:hover,
+.review-ratings button:hover {
+  background: var(--surface-2);
+}
+
+.review-toolbar button[aria-pressed="true"],
+.review-ratings button[aria-pressed="true"] {
+  background: var(--accent-fill);
+  color: var(--accent-fill-foreground);
+  border-color: var(--accent-fill);
+}
+
+.review-toolbar[hidden],
+.review-ratings[hidden],
+.review-item[hidden],
+[data-review-resume][hidden] {
+  display: none;
+}
+
+@media (max-width: 580px) {
+  .review-entry { grid-template-columns: 1fr; }
+}
+
 .content {
   width: 100%;
   max-width: var(--content-w);

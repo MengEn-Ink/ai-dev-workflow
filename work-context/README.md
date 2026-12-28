@@ -86,6 +86,6 @@ python3 work-context/scripts/build_site.py   # 重建静态知识网站
 python3 work-context/scripts/build_task_index.py   # 打印任务索引，加 --write 才覆盖 README
 ```
 
-## 规模
+## 面试复习站点
 
-公开知识网站 109 页、91 张图示、约 36.8 万中文字符，更新于 2026-12-27。
+打开[复习首页](site/index.html)，按 Java 高频面试、Agent 面试考点和简历项目深挖复习。全书、讲义、题库和专题仍可从[资料库](site/review-library.html)查阅。

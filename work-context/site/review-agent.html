@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="按 A 面四维练项目贡献、Agent 工程、评测与 E2E、编程基本功。">
+  <title>Agent 面试考点 · DeliveryAI 知识体系</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/aihero-theme.css">
+</head>
+<body data-page="review-agent">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="回到面试复习首页">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text"><strong>面试复习</strong></span>
+      </a>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开导航">☰</button>
+      <nav class="nav-links" aria-label="主导航"><a class="nav-link" href="review-java.html">Java 高频面试</a><a class="nav-link active" aria-current=page href="review-agent.html">Agent 面试考点</a><a class="nav-link" href="review-resume.html">简历项目深挖</a><a class="nav-link" href="review-library.html">资料库</a></nav>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索页面、章节、关键词…" autocomplete="off" aria-label="搜索资料">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="切换主题">◐</button>
+        <button class="icon-button" id="printButton" type="button" aria-label="打印本页">⎙</button>
+      </div>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <nav class="side-nav" aria-label="知识体系导航"><div class="side-group"><div class="side-group-title">总览</div><a class="side-link" href="index.html">复习首页</a><a class="side-link" href="review-java.html">Java 高频面试</a><a class="side-link active" aria-current="page" href="review-agent.html">Agent 面试考点</a><a class="side-link" href="review-resume.html">简历项目深挖</a><a class="side-link" href="review-library.html">资料库</a><a class="side-link" href="knowledge-map.html">页面体系</a></div></nav>
+        <div class="toc-block"><nav class="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><ul><li class="toc-l2"><a href="#contribution">两分钟介绍 DeliveryAI，怎样讲清自己的贡献？</a></li><li class="toc-l2"><a href="#workflow">什么时候用 Agent，什么时候用固定 Workflow？</a></li><li class="toc-l2"><a href="#context">上下文塞不下时，怎么保证 Agent 还能接着工作？</a></li><li class="toc-l2"><a href="#harness">工具调用失败、超时或重复执行，Harness 怎么兜住？</a></li><li class="toc-l2"><a href="#evaluation">怎么证明优化后的 Agent 更好，而不是只挑了好看的样本？</a></li><li class="toc-l2"><a href="#e2e">什么证据才能说明 Agent E2E 通过？BLOCKED 怎么判？</a></li><li class="toc-l2"><a href="#backend">怎样避免两个请求同时启动同一个优化任务？</a></li></ul></nav></div>
+      </div>
+    </aside>
+    <main class="content" id="mainContent">
+      <section class="review-intro"><h1>Agent 面试考点</h1><p>按 <a href="agent-dev-evaluation-a-side.html">A 面四维</a>复习：先练项目与贡献，再练 Agent 工程、评测与 E2E，最后回查编程基本功。</p><div class="review-toolbar" hidden><button type="button" data-review-filter aria-pressed="false">只看不会和模糊</button><p data-review-count role="status"></p></div></section><p data-review-empty hidden>还没有标记为「不会」或「模糊」的题。</p><article class="review-item" id="contribution" data-review-item><h2>两分钟介绍 DeliveryAI，怎样讲清自己的贡献？</h2><details><summary>查看答题要点</summary><div class="review-answer"><p><strong>答题要点：</strong> 先交代平台要解决什么，再讲自己负责的评测优化接口、工作流集成及参与的 E2E 建设。挑一个决策讲触发条件、替代方案和验证。协作接口、已实现能力、按环境验收的结果分开讲。</p>
+<p><strong>项目演练：</strong> <a href="review-resume.html#deliveryai-eval">评测后端</a> · <a href="review-resume.html#deliveryai-e2e">E2E 门禁</a>。</p></div></details><div class="review-ratings" role="group" aria-label="掌握程度" hidden><button type="button" data-review-rate="again" aria-pressed="false">不会</button><button type="button" data-review-rate="hard" aria-pressed="false">模糊</button><button type="button" data-review-rate="known" aria-pressed="false">熟练</button></div></article><article class="review-item" id="workflow" data-review-item><h2>什么时候用 Agent，什么时候用固定 Workflow？</h2><details><summary>查看答题要点</summary><div class="review-answer"><p><strong>答题要点：</strong> 可预测、可审计的流程用固定步骤；信息不足、要根据工具回传调整路径时，把判断交给 Agent。常见组合是 Workflow 管状态、权限和证据，Agent 在授权节点内行动。举一个必须由人确认的步骤解释原因。</p>
+<p><strong>继续读：</strong> <a href="book-04-orchestration.html">编排与多 Agent</a> · <a href="review-resume.html#ai-workflow">个人 AI 工作流</a>。</p></div></details><div class="review-ratings" role="group" aria-label="掌握程度" hidden><button type="button" data-review-rate="again" aria-pressed="false">不会</button><button type="button" data-review-rate="hard" aria-pressed="false">模糊</button><button type="button" data-review-rate="known" aria-pressed="false">熟练</button></div></article><article class="review-item" id="context" data-review-item><h2>上下文塞不下时，怎么保证 Agent 还能接着工作？</h2><details><summary>查看答题要点</summary><div class="review-answer"><p><strong>答题要点：</strong> 保留用户硬约束、当前状态和引用证据；历史过程做摘要，原始资料按需检索。恢复时回读任务标识、输入版本和最后已验证结果。压缩后用同一任务检查有无漏规则、重复动作和找不到来源。</p>
+<p><strong>继续读：</strong> <a href="book-02-context.html">上下文、记忆与检索</a>。</p></div></details><div class="review-ratings" role="group" aria-label="掌握程度" hidden><button type="button" data-review-rate="again" aria-pressed="false">不会</button><button type="button" data-review-rate="hard" aria-pressed="false">模糊</button><button type="button" data-review-rate="known" aria-pressed="false">熟练</button></div></article><article class="review-item" id="harness" data-review-item><h2>工具调用失败、超时或重复执行，Harness 怎么兜住？</h2><details><summary>查看答题要点</summary><div class="review-answer"><p><strong>答题要点：</strong> 在调用边界检查参数和权限，限定时间、步数与资源；超时后有副作用的写操作先确认结果，再按幂等键恢复。工具返回是数据，不能改写系统规则。能回放任务状态和工具证据，才能定位失败。</p>
+<p><strong>继续读：</strong> <a href="book-03-runtime.html">运行时与 Harness</a> · <a href="architecture.html">执行链路</a>。</p></div></details><div class="review-ratings" role="group" aria-label="掌握程度" hidden><button type="button" data-review-rate="again" aria-pressed="false">不会</button><button type="button" data-review-rate="hard" aria-pressed="false">模糊</button><button type="button" data-review-rate="known" aria-pressed="false">熟练</button></div></article><article class="review-item" id="evaluation" data-review-item><h2>怎么证明优化后的 Agent 更好，而不是只挑了好看的样本？</h2><details><summary>查看答题要点</summary><div class="review-answer"><p><strong>答题要点：</strong> 冻结输入和固定回归集，用同一环境、指标和评分器比较基线与候选；把终态、关键副作用、成本和时延分开看。用人工标注样本校准 Judge，分桶检查退化，保留失败样本和对照证据。</p>
+<p><strong>继续读：</strong> <a href="evaluation-qa.html">44 道评测问答</a> · <a href="review-resume.html#deliveryai-eval">DeliveryAI 评测后端</a>。</p></div></details><div class="review-ratings" role="group" aria-label="掌握程度" hidden><button type="button" data-review-rate="again" aria-pressed="false">不会</button><button type="button" data-review-rate="hard" aria-pressed="false">模糊</button><button type="button" data-review-rate="known" aria-pressed="false">熟练</button></div></article><article class="review-item" id="e2e" data-review-item><h2>什么证据才能说明 Agent E2E 通过？BLOCKED 怎么判？</h2><details><summary>查看答题要点</summary><div class="review-answer"><p><strong>答题要点：</strong> 确认请求命中候选版本，验证业务终态、实际副作用以及异步结果稳定。环境或前置条件没满足记 BLOCKED；缺证据或旧证据不能算 PASS，也不能直接认定是产品缺陷。</p>
+<p><strong>继续读：</strong> <a href="e2e-qa.html">61 道 E2E 问答</a> · <a href="review-resume.html#deliveryai-e2e">DeliveryAI E2E 门禁</a>。</p></div></details><div class="review-ratings" role="group" aria-label="掌握程度" hidden><button type="button" data-review-rate="again" aria-pressed="false">不会</button><button type="button" data-review-rate="hard" aria-pressed="false">模糊</button><button type="button" data-review-rate="known" aria-pressed="false">熟练</button></div></article><article class="review-item" id="backend" data-review-item><h2>怎样避免两个请求同时启动同一个优化任务？</h2><details><summary>查看答题要点</summary><div class="review-answer"><p><strong>答题要点：</strong> 用条件更新做状态抢占，只允许符合前态的请求推进；需要请求级幂等时记录操作与幂等键。结合唯一约束、事务边界和回读结果，区分重复请求与真正的状态冲突。</p>
+<p><strong>继续读：</strong> <a href="review-java.html#mysql">Java 高频：MySQL 与锁</a> · <a href="review-resume.html#deliveryai-state">DeliveryAI 状态与并发案例</a>。</p></div></details><div class="review-ratings" role="group" aria-label="掌握程度" hidden><button type="button" data-review-rate="again" aria-pressed="false">不会</button><button type="button" data-review-rate="hard" aria-pressed="false">模糊</button><button type="button" data-review-rate="known" aria-pressed="false">熟练</button></div></article>
+      <footer class="page-footer">
+        <span>DeliveryAI 知识体系 · 资料已脱敏 · 更新于 2026-12-27</span>
+        <a href="index.html">回到复习首页</a>
+      </footer>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

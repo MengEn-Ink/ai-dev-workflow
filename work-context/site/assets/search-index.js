@@ -1,9 +1,205 @@
 window.SEARCH_INDEX = [
   {
     "page": "index",
-    "title": "DeliveryAI 知识体系",
-    "heading": "DeliveryAI 知识体系",
+    "title": "面试复习工作台",
+    "heading": "面试复习工作台",
     "href": "index.html",
+    "level": "0"
+  },
+  {
+    "page": "review-java",
+    "title": "Java 高频面试",
+    "heading": "Java 高频面试",
+    "href": "review-java.html",
+    "level": "0"
+  },
+  {
+    "page": "review-java",
+    "title": "Java 高频面试",
+    "heading": "HashMap 查找为什么通常是 O(1)？并发写怎么办？",
+    "href": "review-java.html#collections",
+    "level": "2"
+  },
+  {
+    "page": "review-java",
+    "title": "Java 高频面试",
+    "heading": "线程池队列满了会怎样？并行化如何避免把下游拖垮？",
+    "href": "review-java.html#concurrency",
+    "level": "2"
+  },
+  {
+    "page": "review-java",
+    "title": "Java 高频面试",
+    "heading": "接口突然变慢，怎么判断是不是 GC？",
+    "href": "review-java.html#jvm",
+    "level": "2"
+  },
+  {
+    "page": "review-java",
+    "title": "Java 高频面试",
+    "heading": "为什么调用了 @Transactional，异常后却没回滚？",
+    "href": "review-java.html#spring",
+    "level": "2"
+  },
+  {
+    "page": "review-java",
+    "title": "Java 高频面试",
+    "heading": "联合索引怎么选？两个事务为什么会死锁？",
+    "href": "review-java.html#mysql",
+    "level": "2"
+  },
+  {
+    "page": "review-java",
+    "title": "Java 高频面试",
+    "heading": "数据库更新后，如何避免缓存长时间读到旧值？",
+    "href": "review-java.html#redis",
+    "level": "2"
+  },
+  {
+    "page": "review-java",
+    "title": "Java 高频面试",
+    "heading": "MQ 已经重试了，为什么消费者还要做幂等？",
+    "href": "review-java.html#messaging",
+    "level": "2"
+  },
+  {
+    "page": "review-java",
+    "title": "Java 高频面试",
+    "heading": "调用下游超时时，为什么不能一律重试？",
+    "href": "review-java.html#network",
+    "level": "2"
+  },
+  {
+    "page": "review-java",
+    "title": "Java 高频面试",
+    "heading": "Hot 100 快练：最长无重复子串和 LRU 怎么手写？",
+    "href": "review-java.html#algorithms",
+    "level": "2"
+  },
+  {
+    "page": "review-agent",
+    "title": "Agent 面试考点",
+    "heading": "Agent 面试考点",
+    "href": "review-agent.html",
+    "level": "0"
+  },
+  {
+    "page": "review-agent",
+    "title": "Agent 面试考点",
+    "heading": "两分钟介绍 DeliveryAI，怎样讲清自己的贡献？",
+    "href": "review-agent.html#contribution",
+    "level": "2"
+  },
+  {
+    "page": "review-agent",
+    "title": "Agent 面试考点",
+    "heading": "什么时候用 Agent，什么时候用固定 Workflow？",
+    "href": "review-agent.html#workflow",
+    "level": "2"
+  },
+  {
+    "page": "review-agent",
+    "title": "Agent 面试考点",
+    "heading": "上下文塞不下时，怎么保证 Agent 还能接着工作？",
+    "href": "review-agent.html#context",
+    "level": "2"
+  },
+  {
+    "page": "review-agent",
+    "title": "Agent 面试考点",
+    "heading": "工具调用失败、超时或重复执行，Harness 怎么兜住？",
+    "href": "review-agent.html#harness",
+    "level": "2"
+  },
+  {
+    "page": "review-agent",
+    "title": "Agent 面试考点",
+    "heading": "怎么证明优化后的 Agent 更好，而不是只挑了好看的样本？",
+    "href": "review-agent.html#evaluation",
+    "level": "2"
+  },
+  {
+    "page": "review-agent",
+    "title": "Agent 面试考点",
+    "heading": "什么证据才能说明 Agent E2E 通过？BLOCKED 怎么判？",
+    "href": "review-agent.html#e2e",
+    "level": "2"
+  },
+  {
+    "page": "review-agent",
+    "title": "Agent 面试考点",
+    "heading": "怎样避免两个请求同时启动同一个优化任务？",
+    "href": "review-agent.html#backend",
+    "level": "2"
+  },
+  {
+    "page": "review-resume",
+    "title": "简历项目深挖",
+    "heading": "简历项目深挖",
+    "href": "review-resume.html",
+    "level": "0"
+  },
+  {
+    "page": "review-resume",
+    "title": "简历项目深挖",
+    "heading": "DeliveryAI：怎么讲评测优化后端和人工采纳？",
+    "href": "review-resume.html#deliveryai-eval",
+    "level": "2"
+  },
+  {
+    "page": "review-resume",
+    "title": "简历项目深挖",
+    "heading": "DeliveryAI：InnoDB 死锁怎么定位和修复？",
+    "href": "review-resume.html#deliveryai-state",
+    "level": "2"
+  },
+  {
+    "page": "review-resume",
+    "title": "简历项目深挖",
+    "heading": "DeliveryAI：端到端门禁怎样给出可信结论？",
+    "href": "review-resume.html#deliveryai-e2e",
+    "level": "2"
+  },
+  {
+    "page": "review-resume",
+    "title": "简历项目深挖",
+    "heading": "个人 AI 工作流：为什么 CLI 只给计划，不直接调模型？",
+    "href": "review-resume.html#ai-workflow",
+    "level": "2"
+  },
+  {
+    "page": "review-resume",
+    "title": "简历项目深挖",
+    "heading": "智能客服：知识发布怎么通过并行和缓存提速？",
+    "href": "review-resume.html#customer-service",
+    "level": "2"
+  },
+  {
+    "page": "review-resume",
+    "title": "简历项目深挖",
+    "heading": "智能客服：统一模型接口时，哪些差异不能抹平？",
+    "href": "review-resume.html#model-adapter",
+    "level": "2"
+  },
+  {
+    "page": "review-resume",
+    "title": "简历项目深挖",
+    "heading": "智慧工厂：RabbitMQ 派发巡检任务怎样防重？",
+    "href": "review-resume.html#factory",
+    "level": "2"
+  },
+  {
+    "page": "review-resume",
+    "title": "简历项目深挖",
+    "heading": "效能度量看板：月度指标如何复算和对账？",
+    "href": "review-resume.html#dashboard",
+    "level": "2"
+  },
+  {
+    "page": "review-library",
+    "title": "面试复习资料库",
+    "heading": "面试复习资料库",
+    "href": "review-library.html",
     "level": "0"
   },
   {

@@ -4,7 +4,9 @@
 
 ## 打开方式
 
-直接用浏览器打开 [`index.html`](index.html)，不需要启动服务，也不需要联网。
+从[面试复习首页](index.html)进入 Java 高频面试、Agent 面试考点或简历项目深挖。先口答，再展开要点，标记「不会 / 模糊 / 熟练」。每条路线可只看待重练题；首页「继续复习」回到上次标记的题。进度保存在当前浏览器的站点存储中，不跨设备同步。
+
+可以直接打开本地 HTML 离线阅读；跨页复习记录用 GitHub Pages 或本地 HTTP 地址验证，浏览器对 `file://` 的存储行为可能不同。
 
 ## 页面（按功能拆分）
 
@@ -19,7 +21,9 @@
 | 全书 | `book-06-deliveryai.html` | 第六篇 项目实战：DeliveryAI |
 | 全书 | `book-07-interview.html` | 第七篇 面试与复盘 |
 | 全书 | `book-appendix.html` | 附录：名词、背景、学习地图、研究索引、页面维护 |
-| 总览 | `index.html` | 知识体系、功能入口、阅读路径、最近更新 |
+| 总览 | `index.html` | 复习首页与继续复习 |
+| 总览 | [Java 高频面试](review-java.html) · [Agent 面试考点](review-agent.html) · [简历项目深挖](review-resume.html) | 自测、解题要点、考点与项目互链 |
+| 总览 | [资料库](review-library.html) | 全书、专题、题库、名词和阅读路径 |
 | 总览 | `knowledge-map.html` | 页面体系、8 个导航组、图示读法、阅读路径、生成流水线与维护清单 |
 | Agent 评测 | `evaluation.html` | 三套评测系统、优化链路、状态与接口 |
 | Agent 评测 | `evaluation-optimization.html` | 优化任务、四阶段工作流、报告、采纳 |
@@ -58,6 +62,8 @@ python3 work-context/scripts/build_site.py
 
 生成器只使用 Python 标准库，从 Markdown 按 H2 分节组成独立功能页。流程图和算法图解使用 `assets/flowcharts/` 中的 Excalidraw 源文件和 PNG 预览。页面上可点图看大图或打开源文件。更新时先改 `.excalidraw`，再导出同名 PNG 并重新生成页面。站点可离线打开，主题令牌来自 `skills/dev-aihero-theme/references/tokens.css`。
 
+三条复习路线维护在 [`../docs/interview/review/`](../docs/interview/review/)。每道题用 `## 稳定的英文 ID | 题面` 开头；改写题面时保留 ID，已有链接和复习记录用它定位。补课链接指向现有专题，项目口径以脱敏简历和简历复盘为准。
+
 ## 发布
 
 GitHub Pages 的部署步骤与访问地址见 [PUBLISH.md](PUBLISH.md)。
@@ -67,4 +73,4 @@ GitHub Pages 的部署步骤与访问地址见 [PUBLISH.md](PUBLISH.md)。
 - 全部资料已脱敏，不写内部链接、系统 ID、工单号、人名和内部代号。
 - 数字和状态带日期；动态数量以仓库最新命令或报告为准。
 - 站点不依赖外部 CDN、字体或脚本，断网也能打开。
-- 页面总数 109 页，按 8 个导航组组织。页面关系与维护流程见 `knowledge-map.html`。
+- 页面关系与维护流程见 [知识地图](knowledge-map.html)，页面总数以构建输出为准。

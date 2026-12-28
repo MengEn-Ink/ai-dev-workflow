@@ -33,6 +33,80 @@
 
   initTheme();
 
+  const reviewItems = Array.from(document.querySelectorAll("[data-review-item]"));
+  const resumeReview = document.querySelector("[data-review-resume]");
+  if (reviewItems.length || resumeReview) {
+    // 同一 Pages 站点共用一份进度；路径前缀用来区分同域名下的其他站点。
+    const reviewKey = "interview-review-v1:" + location.pathname.replace(/[^/]*$/, "");
+    let review = { ratings: {}, last: null };
+    try {
+      const saved = JSON.parse(localStorage.getItem(reviewKey));
+      if (saved && saved.ratings) review = saved;
+    } catch (_) {
+      // 存储不可用时仍可在当前页练习。
+    }
+    if (resumeReview && review.last && /^review-(java|agent|resume)\.html#[a-z][a-z0-9-]*$/.test(review.last.href)) {
+      resumeReview.href = review.last.href;
+      resumeReview.textContent = "继续复习：" + review.last.title;
+      resumeReview.hidden = false;
+    }
+    if (reviewItems.length) {
+      const filter = document.querySelector("[data-review-filter]");
+      const count = document.querySelector("[data-review-count]");
+      const empty = document.querySelector("[data-review-empty]");
+      const itemKey = function (item) { return page + ".html#" + item.id; };
+      let weakOnly = false;
+
+      function updateReview() {
+        let weak = 0;
+        let done = 0;
+        reviewItems.forEach(function (item) {
+          const rating = review.ratings[itemKey(item)];
+          if (rating === "again" || rating === "hard") weak += 1;
+          if (rating === "known") done += 1;
+          item.hidden = weakOnly && rating !== "again" && rating !== "hard";
+          item.querySelectorAll("[data-review-rate]").forEach(function (button) {
+            button.setAttribute("aria-pressed", String(button.dataset.reviewRate === rating));
+          });
+        });
+        filter.setAttribute("aria-pressed", String(weakOnly));
+        count.textContent = "熟练 " + done + " / " + reviewItems.length + " · 待重练 " + weak;
+        empty.hidden = !weakOnly || weak > 0;
+      }
+
+      document.querySelector(".review-toolbar").hidden = false;
+      filter.addEventListener("click", function () {
+        weakOnly = !weakOnly;
+        updateReview();
+      });
+      reviewItems.forEach(function (item) {
+        item.querySelector(".review-ratings").hidden = false;
+        item.querySelector(".review-ratings").addEventListener("click", function (event) {
+          const button = event.target.closest("[data-review-rate]");
+          if (!button) return;
+          const href = itemKey(item);
+          review.ratings[href] = button.dataset.reviewRate;
+          review.last = { href: href, title: item.querySelector("h2").textContent };
+          try {
+            localStorage.setItem(reviewKey, JSON.stringify(review));
+          } catch (_) {
+            // 页面中的标记照常生效。
+          }
+          updateReview();
+          if (item.hidden) filter.focus();
+        });
+      });
+      window.addEventListener("hashchange", function () {
+        const target = reviewItems.find(function (item) { return "#" + item.id === location.hash; });
+        if (!target || !target.hidden) return;
+        weakOnly = false;
+        updateReview();
+        target.scrollIntoView();
+      });
+      updateReview();
+    }
+  }
+
   const themeButton = document.getElementById("themeButton");
   if (themeButton) {
     themeButton.addEventListener("click", function () {
